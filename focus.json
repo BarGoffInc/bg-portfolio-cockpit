@@ -1,14 +1,20 @@
 {
- "about": "Cull verdicts for the Charts 'focus' highlight (Pablo t1705u test: undervalued, oversold, underappreciated; full grades in the Nov 25 cull). The engine (build_module.py) reads this plus the live Max Buy recipe state and writes a 'focus' field per name into engine.json: tier 'buy' = verdict keep + confirmed closed-week Max Buy with rung 1 due (act mbbuy); tier 'gun' = verdict keep + an active recipe plan waiting on a Max Buy or an add; tier 'exit' = held name graded out; everything else plain. The Sunday scan only has to update maxbuy-labels.json; names move between Buy now and Gunning for on their own. Change a verdict here only when a name is re-graded. Verdicts: keep, core (flag only), hold (keep, no adds targeted), meme (flag only), out (held, exiting), drop (watch, dropped).",
- "updated_et": "Nov 25, 2026 12:55 AM ET",
- "src": "Nov 25 cull (t1705u), SUPER/SPX6900 (t1707u), focus list (t1708u)",
+ "about": "Cull verdicts for the Charts focus groups. The engine (build_module.py) reads this plus the live Max Buy recipe state and active plans.json buy/option rungs, then writes names[].focus and a top-level focus map into engine.json (the map covers watch names not yet in the live engine, e.g. LAES). Tiers: 'buy' = verdict keep/core/hold + confirmed closed-week Max Buy with rung 1 due (act mbbuy) — a Core name with a due Max Buy still surfaces in Buy now; 'gun' = verdict keep + an active recipe or buy plan waiting on a Max Buy or an add; 'core' = verdict core or hold (TSLA, SPCX, BTC, SOL held to Nov 2028; AVGO hold, no adds); 'exit' = held name graded out; 'muted' = drop (or out and not held); 'plain' = memes and ungraded names (heading: Memes & other). The Sunday scan only has to update maxbuy-labels.json; names move between Buy now and Gunning for on their own. Change a verdict here only when a name is re-graded. Verdicts: keep, core (long-term hold to Nov 2028), hold (grouped with Core; no adds targeted), meme, out (held, exiting), drop (watch, dropped).",
+ "updated_et": "Nov 29, 2026 2:30 AM ET",
+ "src": "Nov 25 cull (t1705u), SUPER/SPX6900 (t1707u), focus list (t1708u), Charts grouping Core / Memes & other (t1780u, t1781u)",
+ "notes": {
+  "WOOD": "Project wound down Nov 19; $16 dust left untouched, no sell plan",
+  "RENDER": "Pablo said no RENDER"
+ },
  "verdicts": {
-  "BTC":"keep","SOL":"keep","TAO":"keep","ALAB":"keep","VVV":"keep","CBRS":"keep","RENDER":"keep",
+  "BTC":"core","SOL":"core","TAO":"keep","ALAB":"keep","VVV":"keep","CBRS":"keep",
   "NVDA":"keep","MRVL":"keep","POWL":"keep","LEU":"keep","APP":"keep","MU":"keep","TLN":"keep","ASML":"keep",
+  "LAES":"keep","AKT":"keep",
   "AVGO":"hold",
   "TSLA":"core","SPCX":"core",
-  "PONS":"meme","SPX6900":"meme","SPX":"meme","DJI6930":"meme","WOOD":"meme","ZCM":"meme",
+  "PONS":"meme","SPX6900":"meme","SPX":"meme","DJI6930":"meme","ZCM":"meme",
   "ETH":"out","UNI":"out","SUI":"out","DRIFT":"out","HOOD":"out","HYPE":"out","NEAR":"out","XRP":"out",
+  "WOOD":"drop","RENDER":"drop",
   "SUPER":"drop","ARM":"drop","CRWV":"drop","FORM":"drop","AAPL":"drop","AMZN":"drop","TEM":"drop","TSM":"drop","U":"drop","UMAC":"drop","URNM":"drop","PLTR":"drop","AMD":"drop","GEV":"drop","CAT":"drop","CMI":"drop","NRG":"drop","WMB":"drop","MTZ":"drop","ZEC":"drop","LIT":"drop"
  }
 }
