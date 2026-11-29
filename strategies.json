@@ -1,0 +1,290 @@
+{
+ "about": "Per-name Strategy options for the Charts profile: A cash-secured puts, B long-dated calls, C leveraged Hyperliquid perp, and a Hybrid. The page renderer (charts JS) only displays what is in names[]; add a name here to roll the panel out. All ideas are PLANNED, NOT PLACED. Option quotes are from the Nasdaq option-chain API (the last trade is the prior session close when markets are shut).",
+ "updated_et": "Nov 29, 2026 2:45 AM ET",
+ "names": {
+  "MRVL": {
+   "ticker": "MRVL",
+   "as_of": "Nov 27, 2026 close",
+   "as_of_note": "Markets are closed (Sunday Nov 29). Option quotes and the $140.54 last trade are as of the Friday Nov 27 close, from the Nasdaq option-chain API. Hyperliquid funding is a Nov 29, 2:32 AM ET snapshot and changes every hour.",
+   "source": "https://api.nasdaq.com/api/quote/MRVL/option-chain?assetclass=stocks&limit=0&fromdate=all&money=all",
+   "spot": 140.54,
+   "budget": 6400,
+   "budget_note": "$6,400 rung-1 budget (40% of the $16,000 seat)",
+   "mb_close": 141.2,
+   "mb_week_end": "2026-11-06",
+   "cut": 78.5,
+   "targets": [
+    {
+     "label": "+40% trim",
+     "price": 196.76,
+     "note": "40% above the Nov 27 close of $140.54, the first-trim rule"
+    }
+   ],
+   "down": {
+    "label": "−20% move",
+    "price": 112.43
+   },
+   "has_options": true,
+   "has_perp": true,
+   "iv_note": "Front-month implied vol is about 83–98%; the Jan 2028 $140 call is about 71%. Premiums are rich.",
+   "pick": "C",
+   "pick_why": "House rule: a weekly Max Buy is done as a leveraged Hyperliquid perp when one exists, and xyz:MRVL does. High IV makes the Jan 15 $140 put unusually well paid and the Jan 2028 call expensive (expiry break-even $183.98; a +40% move held to expiry only nets about $1,278 on a $4,398 debit). The perp still uses the least cash for the $6,324 seat, and the $78.50 weekly cut sits above the estimated $73 liquidation. If the goal were income rather than an 18-month levered seat, the CSP would be the better tool in this vol.",
+   "disclaimer": "All four ideas are PLANNED, NOT PLACED. Nothing is sent to a broker or to Hyperliquid from this page.",
+   "cards": [
+    {
+     "id": "A",
+     "kind": "csp",
+     "title": "Cash-secured puts",
+     "available": true,
+     "status": "planned",
+     "is_pick": false,
+     "summary": "Sell 1 Jan 15, 2027 $140 put at a limit near the mid $16.35 (bid $16.00 / ask $16.70). Open interest 6,196; 49 days to expiry.",
+     "specs": [
+      {
+       "label": "Expiry",
+       "value": "Jan 15, 2027 (49 days from the Nov 27 close)"
+      },
+      {
+       "label": "Strike",
+       "value": "$140, at the last price and just under the $141.20 Max Buy close"
+      },
+      {
+       "label": "Bid / ask / mid",
+       "value": "$16.00 / $16.70 / $16.35"
+      },
+      {
+       "label": "Premium collected",
+       "value": "$1,635 per contract, at the mid"
+      },
+      {
+       "label": "Cash needed",
+       "value": "$14,000 ($140 × 100) reserved to secure the put"
+      },
+      {
+       "label": "Effective buy if assigned",
+       "value": "$123.65 (strike minus mid premium)"
+      },
+      {
+       "label": "Annualized yield",
+       "value": "About 87% on the $14,000 cash (rich — front-month IV is about 83%, not a normal yield)"
+      },
+      {
+       "label": "If assigned",
+       "value": "100 shares at $123.65 become the stock ladder: scale out on Gemini Trims after the API fill; weekly-close cut $78.50. That is a larger seat than the 45-perp rung 1."
+      }
+     ],
+     "also": "A $135 put on the same expiry (mid $14.00, bid $13.70 / ask $14.30) needs $13,500 cash, effective buy $121.00, about 77% annualized. Use it if you want a little more room under the last price.",
+     "capital": {
+      "label": "Capital tied up",
+      "value": 14000,
+      "display": "$14,000",
+      "note": "Cash reserved for 1 put, until expiry or you buy it back."
+     },
+     "worst": {
+      "label": "Worst case",
+      "value": -12365,
+      "display": "−$12,365",
+      "note": "If MRVL went to $0 you keep the $1,635 premium and own 100 worthless shares ($14,000 − $1,635)."
+     },
+     "payoffs": [
+      {
+       "label": "At +40% ($196.76)",
+       "value": 1635,
+       "display": "+$1,635",
+       "note": "If that is the price at the Jan 15 expiry: the put expires worthless and you keep the premium. Upside is capped there unless you later own the shares."
+      },
+      {
+       "label": "At −20% ($112.43)",
+       "value": -1122,
+       "display": "−$1,122",
+       "note": "If that is the price at the Jan 15 expiry: assigned 100 shares at an effective $123.65, then marked at $112.43."
+      }
+     ],
+     "best": "Best when you want to be paid to wait and are happy owning 100 shares at the effective price if assigned."
+    },
+    {
+     "id": "B",
+     "kind": "call",
+     "title": "Long-dated calls",
+     "available": true,
+     "status": "planned",
+     "is_pick": false,
+     "summary": "Buy 1 Jan 21, 2028 $140 call at a limit near the mid $43.98 (bid $42.50 / ask $45.45). About 71% IV, estimated 0.67 delta — in the 0.6–0.7 house range. One contract fits the $6,400 budget ($4,398); about $2,002 would be left over. A Jan 19, 2029 $140 call exists (mid $59.75) but costs more than the budget.",
+     "specs": [
+      {
+       "label": "Expiry",
+       "value": "Jan 21, 2028 (420 days, about 14 months)"
+      },
+      {
+       "label": "Strike",
+       "value": "$140 (at the money)"
+      },
+      {
+       "label": "Bid / ask / mid",
+       "value": "$42.50 / $45.45 / $43.98"
+      },
+      {
+       "label": "Mid limit",
+       "value": "$43.98 per share ($4,398 for 1 contract)"
+      },
+      {
+       "label": "Contracts",
+       "value": "1, sized to the $6,400 rung-1 budget"
+      },
+      {
+       "label": "Max loss",
+       "value": "$4,398, the premium, if the call expires worthless"
+      },
+      {
+       "label": "Break-even at expiry",
+       "value": "$183.98 (strike plus mid premium), a 31% rise from $140.54"
+      },
+      {
+       "label": "+40% trim",
+       "value": "If the stock reaches $196.76, sell half the contract (or close half the value) and trail the rest; this is the same +40% first-trim rule, applied to the stock, not a +40% gain on the call."
+      }
+     ],
+     "capital": {
+      "label": "Capital tied up",
+      "value": 4398,
+      "display": "$4,398",
+      "note": "Debit for 1 contract at the mid. Leftover cash is not required."
+     },
+     "worst": {
+      "label": "Worst case",
+      "value": -4398,
+      "display": "−$4,398",
+      "note": "The premium. No liquidation and no assignment of shares."
+     },
+     "payoffs": [
+      {
+       "label": "At +40% ($196.76)",
+       "value": 4213,
+       "display": "About +$4,213",
+       "note": "Estimated mark if the stock moved there now and implied vol stayed about 71%. If $196.76 is the price at the Jan 2028 expiry, the gain is only about $1,278, because the call is expensive."
+      },
+      {
+       "label": "At −20% ($112.43)",
+       "value": -1740,
+       "display": "About −$1,740",
+       "note": "Estimated mark if the stock moved there now and vol stayed about 71%. If that is the price at expiry, the call is worthless and the full $4,398 is lost."
+      }
+     ],
+     "best": "Best when you want a defined max loss, no liquidation or funding, and you do not have (or do not want) a perp. In this vol the call is a costly way to hold the seat."
+    },
+    {
+     "id": "C",
+     "kind": "perp",
+     "title": "Hyperliquid perp",
+     "available": true,
+     "status": "planned",
+     "is_pick": true,
+     "summary": "The existing house ladder on xyz:MRVL, isolated 2x. Monday: cancel the resting 20-at-$125 order (oid 616782821579), then place 45 xyz:MRVL at $140.54 GTC. Adds 2–4 are $3,200 each, only on a Friday close under both $141.20 and the lowest paid. Weekly-close cut $78.50.",
+     "specs": [
+      {
+       "label": "Rung 1",
+       "value": "45 xyz:MRVL at $140.54 GTC, isolated 2x (notional $6,324)"
+      },
+      {
+       "label": "Rungs 2–4",
+       "value": "$3,200 each (20% of the $16,000 budget), no price until a qualifying weekly close"
+      },
+      {
+       "label": "Capital at 2x",
+       "value": "About $3,162 of USDC margin for rung 1"
+      },
+      {
+       "label": "Estimated liquidation at 2x",
+       "value": "About $73, assuming a 2% maintenance margin (Hyperliquid-style). Isolated; a gap through that level could cost more than the margin."
+      },
+      {
+       "label": "Weekly-close cut",
+       "value": "$78.50 (Friday 4 PM ET). The cut sits above the estimated liquidation, so if you sell on a weekly close under $78.50 you should be out before a 2x liq."
+      },
+      {
+       "label": "Funding",
+       "value": "Last hourly funding on xyz:MRVL was about 0.000345%, or roughly 3% a year (about $191 a year / $16 a month on this $6,324 seat). Longs pay when the rate is positive. It changes every hour; this is a Nov 29, 2:32 AM ET snapshot, not a quote."
+      }
+     ],
+     "capital": {
+      "label": "Capital tied up",
+      "value": 3162,
+      "display": "$3,162",
+      "note": "Isolated margin for 45 xyz:MRVL at $140.54, 2x. Notional is $6,324."
+     },
+     "worst": {
+      "label": "Worst case",
+      "value": -3162,
+      "display": "About −$3,162",
+      "note": "The posted margin if liquidation works as designed. A gap through about $73 can cost more. A weekly close under $78.50 is a −$2,792 loss on rung 1 if you exit there."
+     },
+     "payoffs": [
+      {
+       "label": "At +40% ($196.76)",
+       "value": 2530,
+       "display": "+$2,530",
+       "note": "45 × ($196.76 − $140.54). About +80% on the $3,162 margin. Then trim per the house rule."
+      },
+      {
+       "label": "At −20% ($112.43)",
+       "value": -1265,
+       "display": "−$1,265",
+       "note": "45 × ($112.43 − $140.54). About −40% on the margin. The weekly cut has not been hit."
+      }
+     ],
+     "best": "Best for a house-recipe weekly Max Buy when a perp exists: least cash, full $6,324 exposure, and the cut sits above the estimated liquidation. Funding and liquidation risk are the tradeoffs."
+    },
+    {
+     "id": "H",
+     "kind": "hybrid",
+     "title": "Hybrid",
+     "available": true,
+     "status": "planned",
+     "is_pick": false,
+     "summary": "Perp rung 1 (45 xyz:MRVL at $140.54, isolated 2x, about $3,162 margin) plus 1 Jan 21, 2028 $140 call at a mid limit of $43.98 ($4,398). Combined outlay about $7,560, which is $1,160 over the $6,400 rung-1 budget — stated so, not hidden.",
+     "specs": [
+      {
+       "label": "Net cost",
+       "value": "About $7,560 to open both ($3,162 margin + $4,398 call debit)"
+      },
+      {
+       "label": "Why this pairing",
+       "value": "Keeps the house Max Buy as a perp and adds a defined-risk call for extra upside. A leftover-budget $180 call would still be out of the money at the +40% target if held to expiry, so the at-the-money $140 call is the one shown."
+      },
+      {
+       "label": "Other hybrid",
+       "value": "Sell the Jan 15, 2027 $140 put (credit $1,635 mid) to lower the same $140 call to a $2,763 net debit. You must reserve $14,000 cash until Jan 15, and you may be assigned 100 shares at $123.65. That structure cheapens the call but ties up much more cash."
+      }
+     ],
+     "capital": {
+      "label": "Capital tied up",
+      "value": 7560,
+      "display": "$7,560",
+      "note": "Perp margin plus the call debit. $1,160 over the $6,400 rung-1 budget."
+     },
+     "worst": {
+      "label": "Worst case",
+      "value": -7560,
+      "display": "About −$7,560",
+      "note": "Call premium to zero plus the perp margin if liquidation works. A gap on the perp can cost more."
+     },
+     "payoffs": [
+      {
+       "label": "At +40% ($196.76)",
+       "value": 6743,
+       "display": "About +$6,743",
+       "note": "Perp +$2,530 plus an estimated +$4,213 mark on the call if the stock moved there now and vol stayed about 71%. If $196.76 is the price at the Jan 2028 expiry, the call’s gain shrinks to about $1,278 and the total is about +$3,808."
+      },
+      {
+       "label": "At −20% ($112.43)",
+       "value": -3005,
+       "display": "About −$3,005",
+       "note": "Perp −$1,265 plus an estimated −$1,740 mark on the call if the stock moved there now. If that is the price at the call’s expiry, add a worthless call and the total is about −$5,663."
+      }
+     ],
+     "best": "Best when you want the house perp seat and will spend a little more than the $6,400 budget for extra upside with a defined loss on the call."
+    }
+   ]
+  }
+ }
+}
