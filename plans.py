@@ -13,7 +13,9 @@ book.json fills (broker/exchange APIs) and appends 'filled' / 'partially filled'
   python3 plans.py supersede VVV-20261122-012 VVV-20261122-013 --by-set VVV-r3 --note "why"
   python3 plans.py event --ticker VVV --text "VVV ladder moved up after breakout"
   python3 plans.py match      # fill-backed status updates from book.json (run by the 3-hourly refresh)
-  python3 plans.py bake       # daily candles -> candles/<TICKER>.json (Yahoo stocks, Coinbase crypto)
+  python3 plans.py bake [--ticker LAES ...]  # daily candles -> candles/<TICKER>.json (Yahoo stocks, Coinbase crypto)
+  python3 plans.py review --ticker ASML [--note "..."]   # stamp "Levels last reviewed" on Charts (one name)
+  python3 plans.py review --all-active [--note "..."]    # stamp every name with a live plan (Sunday rescore)
   python3 plans.py list [--ticker VVV] [--active]
 """
 import argparse, datetime as dt, json, os, re, sys, urllib.request
@@ -205,9 +207,28 @@ def _get(url):
         return json.loads(r.read())
 
 
-def bake(db):
+def review(db, tickers, note="", at=None):
+    """Stamp a per-name 'Levels last reviewed' date for the Charts page. Does not change levels."""
+    d = parse_at(at) if isinstance(at, (str, type(None))) else at
+    db.setdefault("reviews", {})
+    out = []
+    for t in tickers:
+        t = (t or "").upper()
+        if not t:
+            continue
+        rec = {"at": d.isoformat(), "at_et": et_label(d),
+               "date_et": d.astimezone(ET).strftime("%b %-d, %Y ET"), "note": note}
+        db["reviews"][t] = rec
+        out.append(t)
+    return out
+
+
+def bake(db, only=None):
     tickers = {}
+    want = {t.upper() for t in (only or []) if t}
     for e in db["entries"]:
+        if want and e["ticker"] not in want:
+            continue
         tickers.setdefault(e["ticker"], e["asset_type"])
     os.makedirs(CANDLES, exist_ok=True)
     done = []
@@ -265,7 +286,12 @@ def main():
     su = sp.add_parser("supersede"); su.add_argument("ids", nargs="+"); su.add_argument("--by-set", required=True)
     su.add_argument("--note", default=""); su.add_argument("--at")
     ev = sp.add_parser("event"); ev.add_argument("--ticker", required=True); ev.add_argument("--text", required=True); ev.add_argument("--at")
-    sp.add_parser("match"); sp.add_parser("bake")
+    sp.add_parser("match")
+    bk = sp.add_parser("bake"); bk.add_argument("--ticker", action="append", dest="tickers")
+    rev = sp.add_parser("review")
+    rev.add_argument("--ticker", action="append", dest="tickers")
+    rev.add_argument("--all-active", action="store_true")
+    rev.add_argument("--note", default=""); rev.add_argument("--at")
     li = sp.add_parser("list"); li.add_argument("--ticker"); li.add_argument("--active", action="store_true")
     o = ap.parse_args()
     db = load()
@@ -285,7 +311,16 @@ def main():
     elif o.cmd == "match":
         n = match(db); save(db) if n else None; print(f"matched {n} plan entries")
     elif o.cmd == "bake":
-        bake(db)
+        bake(db, only=o.tickers)
+    elif o.cmd == "review":
+        if o.all_active:
+            ts = sorted({e["ticker"] for e in db["entries"] if e["status"] in ACTIVE})
+        else:
+            ts = o.tickers or []
+        if not ts:
+            raise SystemExit("review needs --ticker and/or --all-active")
+        stamped = review(db, ts, o.note, o.at); save(db)
+        print("reviewed", " ".join(stamped))
     elif o.cmd == "list":
         for e in db["entries"]:
             if (not o.ticker or e["ticker"] == o.ticker.upper()) and (not o.active or e["status"] in ACTIVE):
