@@ -620,7 +620,7 @@ function scoreParts(t){
   const p=bd.pillars||{};
   const fund=((p.business||0)/5)*20+((p.tam||0)/5)*25+((p.crowd||0)/5)*15;
   const chart=((p.tech||0)/5)*30, mood=((p.regime||0)/5)*10;
-  return {score:bd.score,fund:Math.round(fund*10)/10,chart:Math.round(chart*10)/10,mood:Math.round(mood*10)/10,action:bd.action,seat:bd.seat,pillars:p,as_of:(R&&R.as_of)||''};}
+  return {score:bd.score,fund:Math.round(fund*10)/10,chart:Math.round(chart*10)/10,mood:Math.round(mood*10)/10,action:bd.action,seat:bd.seat,pillars:p,as_of:(bd.as_of)||(R&&R.as_of)||''};}
 function acctName(id){
   const a=((B&&B.accounts)||[]).find(x=>x.id===id);
   if(a&&a.name)return a.name;
@@ -716,10 +716,11 @@ function paintProfile(t,last){
 function paintBlurb(t,bd,sc){
   const box=$('#blurbwrap');
   if(!bd&&!sc){box.hidden=true;box.innerHTML='';return;}
-  const blurb=(bd&&(bd.note||bd.why))||(sc&&sc.action)||'';
+  const blurb=(bd&&(bd.why||bd.note))||(sc&&sc.action)||'';
   const hist=(HIST&&HIST[t])||[];
   const tech=bd&&bd.tech;
   const parts=[];
+  if(bd&&bd.note&&bd.note!==blurb)parts.push(`<p>${esc(bd.note)}</p>`);
   if(bd&&bd.why&&bd.why!==blurb)parts.push(`<p>${esc(bd.why)}</p>`);
   if(bd&&bd.gate)parts.push(`<p><b>Buy gate.</b> ${esc(bd.gate)}</p>`);
   if(bd&&bd.gate_notes&&bd.gate_notes.length)parts.push(`<p><b>Gate notes.</b> ${esc(bd.gate_notes.join('; '))}.</p>`);
@@ -737,8 +738,10 @@ function paintBlurb(t,bd,sc){
       ${row('Weekly Gemini', tech.gW)}
       ${row('RSI18 vs signal', tech.rsi!=null?(Number(tech.rsi).toFixed(1)+(tech.sig!=null?' vs '+Number(tech.sig).toFixed(1):'')):'')}`);
   }
-  if(bd&&bd.vc&&bd.vc.full&&bd.vc.full.length){
-    parts.push('<h3>Elite-VC analysis</h3>'+bd.vc.full.map(x=>`<p><b>${esc(x[0])}.</b> ${esc(x[1])}</p>`).join(''));
+  if(bd&&bd.vc&&bd.vc.full){
+    const f=bd.vc.full;
+    const html=typeof f==='string'?`<p>${esc(f)}</p>`:(Array.isArray(f)?f.map(x=>Array.isArray(x)&&x.length>=2?`<p><b>${esc(x[0])}.</b> ${esc(x[1])}</p>`:`<p>${esc(String(x))}</p>`).join(''):'');
+    if(html)parts.push('<h3>Elite-VC analysis</h3>'+html);
   }
   if(hist.length){
     const rows=hist.slice().reverse().slice(0,8).map(h=>`<tr><td>${esc(h.date)}</td><td><b>${esc(h.score)}</b></td><td>${esc(h.action||'')}</td><td>${h.px!=null?px(h.px):''}</td></tr>`).join('');

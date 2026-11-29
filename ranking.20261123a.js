@@ -307,6 +307,15 @@
       (r != null ? '<p class="rk-sub">R/R ' + r.toFixed(1) + ': the reward from the middle of the entry zone to the average of T1 and T2, divided by the risk down to the stop.' + (l.entry ? '' : ' Measured from today\'s price.') + '</p>' : '');
   }
   function profileHref(t) { return 'charts.html?t=' + encodeURIComponent(t); }
+  function vcFullHtml(full) {
+    if (!full) return '';
+    if (typeof full === 'string') return '<p>' + esc(full) + '</p>';
+    if (!full.length) return '';
+    return full.map(function (x) {
+      if (Array.isArray(x) && x.length >= 2) return '<p><b>' + esc(x[0]) + '.</b> ' + esc(x[1]) + '</p>';
+      return '<p>' + esc(String(x)) + '</p>';
+    }).join('');
+  }
   function vcText(n) {
     if (!n || !n.vc) return '<span class="muted">No elite-VC write-up yet</span>';
     return '<b>VC: ' + esc(n.vc.verdict) + '</b>, ' + esc(n.vc.line || '');
@@ -328,7 +337,7 @@
       (s ? kv('Size from score', Math.round(s.tier * 100) + '% of a ' + s.seatPct.toFixed(1) + '% seat = ' + usd(s.target)) + kv('After market regime', usd(s.now) + ' · held ' + usd(s.held)) : kv('Size from score', 'Not a barbell seat')) +
       kv('Market cap · daily volume', esc(n.mcap) + ' · ' + esc(n.vol)) + '</div>';
     h += '<div style="grid-column:1/-1"><h4>Elite VC lens · Conviction view</h4>' + (n.vc ? ('<div><b>' + esc(n.vc.verdict) + '</b>: ' + esc(n.vc.line || '') + '</div>') : '<div class="muted">No elite-VC write-up yet.</div>');
-    if (n.vc && n.vc.full) { h += '<details class="rk-more"><summary>Full VC analysis</summary><div class="rk-vcfull">' + n.vc.full.map(function (x) { return '<p><b>' + esc(x[0]) + '.</b> ' + esc(x[1]) + '</p>'; }).join('') + '</div></details>'; }
+    if (n.vc && n.vc.full) { var fh = vcFullHtml(n.vc.full); if (fh) h += '<details class="rk-more"><summary>Full VC analysis</summary><div class="rk-vcfull">' + fh + '</div></details>'; }
     h += '</div></div>';
     return h;
   }
