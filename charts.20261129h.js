@@ -1033,7 +1033,7 @@ function bind(){
   $('#tf').addEventListener('click',e=>{const b=e.target.closest('button[data-tf]');if(!b)return;TF=b.dataset.tf;document.querySelectorAll('#tf button').forEach(x=>x.classList.toggle('on',x===b));show(TK);});
   $('#showold').addEventListener('change',()=>show(TK));
   $('#showperp').addEventListener('change',()=>show(TK));
-  document.addEventListener('click',e=>{if(e.target.closest('[data-refresh]')){e.preventDefault();init();}});
+  document.addEventListener('click',async e=>{const b=e.target.closest('[data-refresh]');if(!b)return;e.preventDefault();if(b.disabled)return;b.disabled=true;b.textContent='Refreshing…';try{await init();const t=new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});b.textContent='Reloaded '+t;}catch(err){b.textContent='Reload failed';}setTimeout(()=>{b.disabled=false;b.textContent='Refresh';},4000);});
   document.addEventListener('submit',e=>{const f=e.target.closest('form.tks');if(!f)return;e.preventDefault();const v=(f.q.value||'').trim().split(/\s/)[0].toUpperCase();
     if(!v)return;if((P&&P.entries.some(x=>x.ticker===v))||boardOf(v)||engineOf(v)||positionsFor(v).length)show(v);else location.href='ticker.html?tk='+encodeURIComponent(v);});}
 
