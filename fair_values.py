@@ -6,6 +6,12 @@ Top 25 buy-now rank both read it).
   python3 fair_values.py --prices   # every book/engine refresh: re-mark price + % vs value only (1 CoinGecko call
                                     # for crypto, engine/data_live candles for the rest); values themselves unchanged
   options: --dir DIR (default: this folder)  --only T1,T2 (full mode, rebuild just these names)
+           --annotate                         # no network: add/refresh fv_confidence on the current values.json
+
+Each name carries fv_confidence (high | low), computed in this builder so it survives --prices refreshes:
+  high = earnings or filed cash-flow / sum-of-the-parts from financials
+  low  = crypto, pre-profit (sales multiple or cash-box), analyst-target-mechanical, or missing financials
+The existing `confidence` field (low/medium) is unchanged and is what the Top 25 rank still uses.
 
 Wired in:
   ranking/publish.py      -> --full, then buynow_rank.py      (Sunday weekly rescore publish)
@@ -214,6 +220,71 @@ def entry(t, price, base, low, conf, method, inputs, source, as_of, reason=None,
              inputs=inputs, source=source)
     e.update({k: v for k, v in extra.items() if v is not None})
     return e
+
+
+def fv_confidence_of(t, e, cls=None):
+    """Binary UI flag. high = earnings/cash-flow based; low = crypto, pre-profit, mechanical target, or missing financials.
+    Leaves the existing `confidence` (low/medium) field alone so Top 25 ranks do not change.
+    """
+    method = e.get("method") or ""
+    reason = e.get("reason") or ""
+    text = f"{method} {reason}".lower()
+    is_crypto = (cls == "crypto") or t in CG or t in FLOOR or t == "SN51+SN4"
+    if e.get("fair_value") is None:
+        why = "Low-confidence fair value: no number on file (not enough data)."
+        if reason:
+            why = "Low-confidence fair value: " + reason.rstrip(".") + "."
+        return "low", why
+    if is_crypto:
+        head = text.lstrip()
+        if head.startswith("no fundamental value") or "liquidity floor" in text:
+            why = "Low-confidence fair value: meme or lottery token with no cash flows (DEX liquidity floor)."
+        elif head.startswith("network value vs usage") or (head.startswith("defillama") and "chain fees" in text):
+            why = "Low-confidence fair value: crypto chain-fee proxy; fees are not all paid to token holders."
+        elif head.startswith("defillama") or ( "protocol revenue" in text and "week moving average" not in text):
+            why = "Low-confidence fair value: crypto protocol-revenue proxy (DefiLlama), not earnings."
+        elif "week moving average" in text or "cycle anchor" in text:
+            why = "Low-confidence fair value: crypto cycle average (200-week or shorter history), not a cash-flow value."
+        else:
+            why = "Low-confidence fair value: crypto proxy, not an earnings or cash-flow value."
+        return "low", why
+    if "mechanical" in text and "analyst" in text or "0.65-0.90x analyst" in text or "0.65–0.90x analyst" in text:
+        return "low", "Low-confidence fair value: mechanical haircut of the Wall Street mean price target, not earnings."
+    if "cash plus short-term" in text or "cash-box" in text:
+        return "low", "Low-confidence fair value: cash-box (cash minus burn) for a pre-profit name, not an earnings value."
+    if text.lstrip().startswith("earnings are negative") or ("sales value" in text and "earnings are negative" in text):
+        return "low", "Low-confidence fair value: pre-profit sales multiple, not earnings."
+    if "too little revenue" in text or "pre-revenue" in text:
+        return "low", "Low-confidence fair value: not enough reported financials for an earnings or sales value, so a long-run average is used."
+    if "week moving average" in text or "cycle anchor" in text:
+        return "low", "Low-confidence fair value: long-run average price (a fund or a name with no usable earnings), not a cash-flow value."
+    if text.lstrip().startswith("sum of the parts") or "filed segment revenue" in text:
+        return "high", "Earnings/cash-flow based: sum of the parts from filed segment revenue."
+    if "eps of" in text or "trailing annual eps" in text or "trailing eps from" in text:
+        return "high", "Earnings-based: low (not consensus) forward or trailing EPS times a conservative multiple."
+    return "low", "Low-confidence fair value: the method is not earnings or cash-flow based."
+
+def attach_fv_confidence(t, e, cls=None):
+    if not isinstance(e, dict):
+        return e
+    conf, why = fv_confidence_of(t, e, cls)
+    e["fv_confidence"] = conf
+    e["fv_confidence_why"] = why
+    return e
+
+def annotate(dirp):
+    """Add or refresh fv_confidence on the current values.json. No network, no price or value changes."""
+    path = os.path.join(dirp, "values.json")
+    doc = load(dirp, "values.json")
+    if not doc: raise SystemExit("values.json missing; run --full")
+    _, cls = universe(dirp)
+    n_high = n_low = 0
+    for t, v in (doc.get("names") or {}).items():
+        attach_fv_confidence(t, v, cls.get(t))
+        if v.get("fv_confidence") == "high": n_high += 1
+        else: n_low += 1
+    tmp = path + ".tmp"; json.dump(doc, open(tmp, "w"), ensure_ascii=False, indent=1); os.replace(tmp, path)
+    print(f"annotated {path}: {n_high} high / {n_low} low fv_confidence")
 
 def inp(label, value):
     return {"label": label, "value": value}
@@ -565,6 +636,8 @@ def build_one(t, cls, today, crypto_as_of):
         if not e: e = run(m_wma, t, today, crypto_as_of, True)
     if e and tried:
         e["inputs"].append(inp("Methods tried first", "; ".join(tried)))
+    if e:
+        attach_fv_confidence(t, e, cls)
     return e, tried
 
 ABOUT = ("Conservative fair-value estimates for every Charts profile, built by fair_values.py from live public data (Nasdaq, SEC EDGAR, "
@@ -574,7 +647,7 @@ ABOUT = ("Conservative fair-value estimates for every Charts profile, built by f
          "TSLA and SPCX use a sum of the parts from filed segment revenue, with robotaxi/Optimus and Starship/SI optionality shown as a separate range "
          "that is not in the value. Crypto: protocol revenue × multiple where real revenue exists, chain fees for L1s, the 200-week average for majors and "
          "tokens without revenue, and a DEX-liquidity floor for memes (no fundamental value). Street price targets are recorded as inputs and are never the fair value. "
-         "Weekly rescore rebuilds values (--full); every refresh re-marks price and % vs value (--prices). Nothing here is a trade.")
+         "Weekly rescore rebuilds values (--full); every refresh re-marks price and % vs value (--prices). fv_confidence is high when the value is earnings or filed cash-flow / sum-of-the-parts based, and low for crypto, pre-profit names, mechanical analyst-target haircuts, or missing financials. Nothing here is a trade.")
 
 def full(dirp, only=None):
     path = os.path.join(dirp, "values.json")
@@ -600,7 +673,8 @@ def full(dirp, only=None):
         else:
             e["value_as_of"] = fmt_et(now)
             out[t] = e
-        print(f"{t:8} {str(out[t].get('fair_value')):>12}  {str(out[t].get('pct_vs_value')):>8}%  {out[t].get('confidence')}", flush=True)
+        attach_fv_confidence(t, out[t], cls.get(t))
+        print(f"{t:8} {str(out[t].get('fair_value')):>12}  {str(out[t].get('pct_vs_value')):>8}%  {out[t].get('fv_confidence') or out[t].get('confidence')}", flush=True)
     stock_asof = next((v["as_of"] for v in out.values() if v.get("as_of", "").endswith("close")), None)
     doc = dict(about=ABOUT, updated_et=fmt_et(now), as_of_stocks=stock_asof, as_of_crypto=crypto_as_of, built_by="fair_values.py --full",
                names=dict(sorted(out.items())))
@@ -641,6 +715,9 @@ def prices(dirp):
                 o["high"] = sig(hi)
                 o["text"] = re.sub(r"\$0 to \$[0-9,.]+ per share", f"$0 to {money(hi)} per share", o.get("text", ""))
             n += 1
+    _, cls = universe(dirp)
+    for t, v in (doc.get("names") or {}).items():
+        attach_fv_confidence(t, v, cls.get(t))
     doc["prices_marked_et"] = fmt_et(now)
     tmp = path + ".tmp"; json.dump(doc, open(tmp, "w"), ensure_ascii=False, indent=1); os.replace(tmp, path)
     print(f"re-marked {n} prices in {path}")
@@ -650,4 +727,5 @@ if __name__ == "__main__":
     dirp = a[a.index("--dir") + 1] if "--dir" in a else HERE
     only = set(a[a.index("--only") + 1].split(",")) if "--only" in a else None
     if "--prices" in a: prices(dirp)
+    elif "--annotate" in a: annotate(dirp)
     else: full(dirp, only)
