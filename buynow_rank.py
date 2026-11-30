@@ -298,7 +298,13 @@ def build(d=HERE, now=None):
             tgt, tsrc = rr_rule.first_target(t, entry, pe_by.get(t, []), fv, d, cls_ == "crypto")
         gp = rr_rule.guideposts(live, mb_note, score, gate, core, px, fv, conf, entry, c, tgt, tsrc, risk,
                                 hold=hold.get(t) if live else None, cls=cls_)
+        # Top 25 eligibility (Pablo t1814u): the house's own "no" and a failed gate without a Max Buy keep a name out
+        hv = b.get("house") or {}
+        house_no = (not core) and ("house: pass" in (b.get("seat") or "").lower() or hv.get("own") is False)
+        gate_no = (not core) and gate is False and not live
+        top_block = ("house said no" + (f" ({hv.get('verdict')})" if hv.get("verdict") else "")) if house_no else ("fails gate" if gate_no else None)
         rows.append({
+            "top_eligible": top_block is None, "top_block": top_block,
             "entry": entry, "target": tgt, "target_src": tsrc, "rr": gp["rr"], "checks": gp["checks"],
             "house_call": gp["verdict"], "verdict_kind": gp["verdict_kind"], "weighed": gp["weighed"], "sizing": gp["sizing"],
             "t": t, "points": total, "status": status,
@@ -311,9 +317,15 @@ def build(d=HERE, now=None):
             "flags": flags, "note": note or None,
         })
 
-    rows.sort(key=lambda r: (-r["points"], -(r["score"] or 0), r["t"]))
+    rows.sort(key=lambda r: (not r["top_eligible"], -r["points"], -(r["score"] or 0), r["t"]))
+    n_ok = 0
     for i, r in enumerate(rows, 1):
-        r["rank"] = i if i <= TOP_N else None
+        if r["top_eligible"]:
+            n_ok += 1
+            r["rank"] = n_ok if n_ok <= TOP_N else None
+        else:
+            r["rank"] = None
+            r["reason"] = f"Not ranked: {r['top_block']} · " + r["reason"]
         r["pos"] = i
 
     out = {
@@ -328,6 +340,7 @@ def build(d=HERE, now=None):
             "A confirmed Gemini weekly Max Buy on a closed week is worth 30 points, and only those names count as a buy now (house rule: only a Max Buy starts a position). Every other ranked name is waiting for its weekly Max Buy.",
             "The Conviction score adds up to 40 points (score × 0.4).",
             "Fair value adds or takes away up to 15 points (20 points per 100% under or over values.json fair value); low-confidence values, mostly crypto, count half.",
+            "Names the house said no to (seat 'house: pass' or house.own false) and non-core names that fail the gate without a Max Buy are never ranked in the Top 25; they stay in the rest list with the reason. Core names stay eligible.",
             "Up to 10 more for price sitting at the planned buy 1 with room above the weekly-close cut; names outside the core lose 5 each for failing the gate, for a score under 60, and for having no score at all. Missing inputs score neutral and are flagged.",
         ],
         "risk_unit": risk,

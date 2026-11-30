@@ -344,7 +344,7 @@ function paintTop25(){const el=$('#top25');if(!el)return;
   el.hidden=false;
   const rows=BN.top.map(r=>`<li class="t25-${r.status}${r.t===TK?' on':''}"><button type="button" data-tk="${esc(r.t)}"><span class="t25r">#${r.rank}</span><b class="t25t">${esc(r.t)}</b><span class="t25s ${r.status}">${r.status==='buy'?'Buy now · Max Buy':r.status==='hold'?'On hold · Max Buy valid':'Waiting for weekly Max Buy'}</span><span class="t25y">${esc(r.reason||'')}</span></button></li>`).join('');
   const f=(BN.formula||[]).map(x=>`<li>${esc(x)}</li>`).join('');
-  el.innerHTML=`<details class="t25" ${(el.dataset.open||(window.innerWidth<760?'0':'1'))==='0'?'':'open'}><summary><h2>Top 25: should make us money if we buy now</h2><span class="muted">Built ${esc(BN.as_of_et||'')} · ${BN.top.filter(r=>r.status==='buy').length} buy now, the rest waiting</span></summary>
+  el.innerHTML=`<details class="t25" ${(el.dataset.open||(window.innerWidth<760?'0':'1'))==='0'?'':'open'}><summary><h2>Top ${BN.top.length<BN.top_n?BN.top.length+' (of 25 slots)':'25'}: should make us money if we buy now</h2><span class="muted">Built ${esc(BN.as_of_et||'')} · ${BN.top.filter(r=>r.status==='buy').length} buy now, the rest waiting</span></summary>
    <p class="t25warn">Only a green “Buy now” row has a confirmed closed-week weekly Max Buy. Every other name is <b>waiting for its weekly Max Buy</b>; a rank is not a buy signal. Nothing here places trades.</p>
    <ol class="t25l">${rows}</ol>
    <p class="t25acct"><a href="scorecard.html">Scorecard — did these ranks actually make money?</a> We save each week’s list, scores and fair values, then measure the results later. Windows that have not matured yet say so; numbers are never invented.</p>
@@ -895,6 +895,7 @@ function paintStrategies(t){
 
 function bnLine(t){const r=bnOf(t);if(!BN)return '';const hc=r&&r.house_call?`<p class="bnline hc v-${esc(r.verdict_kind||'')}"><b>House call:</b> ${esc(r.house_call)}</p>`:'';
   if(!r)return `<p class="bnline muted">Not in the buy-now ranking (Exiting, Dropped or not on the board).</p>`;
+  if(!r.rank&&r.top_block)return `<p class="bnline muted"><b>Not ranked in the Top 25: ${esc(r.top_block)}.</b> House "no" names and non-core names that fail the gate without a Max Buy are kept out.</p>`+hc;
   if(!r.rank)return `<p class="bnline muted">Buy-now rank: outside the Top 25 (#${r.pos} of ${BN.universe}).</p>`+hc;
   return `<p class="bnline ${r.status}"><b>Buy-now rank #${r.rank} of ${BN.top_n}.</b> ${r.status==='buy'?'Confirmed weekly Max Buy: an actual buy now.':r.status==='hold'?esc(r.status_label||'Max Buy valid, buy on hold')+'. Not a buy today.':'Waiting for weekly Max Buy: not a buy yet.'}</p>`+hc;}
 function paintProfile(t,last){

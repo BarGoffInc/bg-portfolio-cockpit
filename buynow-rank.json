@@ -1,6 +1,6 @@
 {
  "about": "Top 25 'should make us money if we buy now' ranking for the Charts page. Built by buynow_rank.py from engine.json, ranking.json, plans.json, values.json, maxbuy-labels.json and focus.json only. A ranked name without a live confirmed weekly Max Buy is WAITING, not a buy; a live Max Buy the owner put on hold (plans.py defer) is HOLD, not a buy. Nothing here places trades.",
- "as_of_et": "Nov 29, 2026 10:22 PM ET",
+ "as_of_et": "Nov 29, 2026 10:36 PM ET",
  "inputs": {
   "engine": "Nov 29, 2026 3:01 PM ET",
   "ranking": "Nov 29 10:30 PM ET (weekly rescore + house reviews)",
@@ -17,6 +17,7 @@
   "A confirmed Gemini weekly Max Buy on a closed week is worth 30 points, and only those names count as a buy now (house rule: only a Max Buy starts a position). Every other ranked name is waiting for its weekly Max Buy.",
   "The Conviction score adds up to 40 points (score × 0.4).",
   "Fair value adds or takes away up to 15 points (20 points per 100% under or over values.json fair value); low-confidence values, mostly crypto, count half.",
+  "Names the house said no to (seat 'house: pass' or house.own false) and non-core names that fail the gate without a Max Buy are never ranked in the Top 25; they stay in the rest list with the reason. Core names stay eligible.",
   "Up to 10 more for price sitting at the planned buy 1 with room above the weekly-close cut; names outside the core lose 5 each for failing the gate, for a score under 60, and for having no score at all. Missing inputs score neutral and are flagged."
  ],
  "risk_unit": {
@@ -154,6 +155,8 @@
  ],
  "top": [
   {
+   "top_eligible": true,
+   "top_block": null,
    "entry": 140.54,
    "target": 254.5443835843423,
    "target_src": "nearest prior weekly swing high",
@@ -248,6 +251,8 @@
    "pos": 1
   },
   {
+   "top_eligible": true,
+   "top_block": null,
    "entry": 206.84,
    "target": 330.0,
    "target_src": "first planned scale-out (plans.json)",
@@ -337,6 +342,8 @@
    "pos": 2
   },
   {
+   "top_eligible": true,
+   "top_block": null,
    "entry": 150.49000549316406,
    "target": 184.02869221788941,
    "target_src": "nearest prior weekly swing high",
@@ -420,6 +427,8 @@
    "pos": 3
   },
   {
+   "top_eligible": true,
+   "top_block": null,
    "entry": 186.63,
    "target": 275.18,
    "target_src": "first planned scale-out (plans.json)",
@@ -504,6 +513,8 @@
    "pos": 4
   },
   {
+   "top_eligible": true,
+   "top_block": null,
    "entry": 399.2099914550781,
    "target": 428.989990234375,
    "target_src": "nearest prior weekly swing high",
@@ -587,6 +598,8 @@
    "pos": 5
   },
   {
+   "top_eligible": true,
+   "top_block": null,
    "entry": 158.57000732421875,
    "target": 203.78647883314102,
    "target_src": "nearest prior weekly swing high",
@@ -670,6 +683,8 @@
    "pos": 6
   },
   {
+   "top_eligible": true,
+   "top_block": null,
    "entry": 192.69000244140625,
    "target": 251.12472502996576,
    "target_src": "nearest prior weekly swing high",
@@ -751,6 +766,8 @@
    "pos": 7
   },
   {
+   "top_eligible": true,
+   "top_block": null,
    "entry": 178.7100067138672,
    "target": 189.4272541477217,
    "target_src": "nearest prior weekly swing high",
@@ -832,6 +849,8 @@
    "pos": 8
   },
   {
+   "top_eligible": true,
+   "top_block": null,
    "entry": 400.0,
    "target": 454.29,
    "target_src": "first planned scale-out (plans.json)",
@@ -916,6 +935,8 @@
    "pos": 9
   },
   {
+   "top_eligible": true,
+   "top_block": null,
    "entry": 22.36,
    "target": null,
    "target_src": null,
@@ -981,87 +1002,8 @@
    "pos": 10
   },
   {
-   "entry": 1.3700000047683716,
-   "target": 1.53,
-   "target_src": "first planned scale-out (plans.json)",
-   "rr": {
-    "rr": 0.33,
-    "passes": false,
-    "qualifying_entry": 1.0425,
-    "qualifying_above_cut": true,
-    "qualifying_pct_below_entry": 23.9
-   },
-   "checks": [
-    {
-     "check": "Max Buy",
-     "grade": "miss",
-     "text": "No confirmed closed-week weekly Max Buy"
-    },
-    {
-     "check": "Score/gate",
-     "grade": "miss",
-     "text": "Score 60, fails the gate"
-    },
-    {
-     "check": "Fair value",
-     "grade": "pass",
-     "text": "18% below fair value $1.68"
-    },
-    {
-     "check": "1% risk sizing",
-     "grade": "pass",
-     "text": "1R $5,474 = 1.117e+04 shares ≈ $15,304 (3% of the book) to the $0.88 cut"
-    },
-    {
-     "check": "R:R vs 3:1",
-     "grade": "miss",
-     "text": "0.3:1 to $1.53 (first planned scale-out (plans.json))"
-    },
-    {
-     "check": "Qualifying entry",
-     "grade": "miss",
-     "text": "$1.04 for 3:1 (24% under the $1.37 entry, above the cut)"
-    }
-   ],
-   "house_call": "Wait — no confirmed weekly Max Buy (misses 3:1 (0.3:1), score 60, fails the gate); 3:1 at $1.04",
-   "verdict_kind": "wait",
-   "weighed": 0.22,
-   "sizing": {
-    "units": 11170.87744231246,
-    "notional": 15304.102149234965,
-    "pct_book": 2.79592018871001
-   },
-   "t": "LAES",
-   "points": 29.4,
-   "status": "wait",
-   "status_label": "Waiting for weekly Max Buy",
-   "hold": null,
-   "reason": "score 60 · 18% under fair value · 11% above buy 1 $1.22 · cut $0.88 is 36% below · fails the gate",
-   "tier": "gun",
-   "verdict": "keep",
-   "core": false,
-   "in_charts": true,
-   "px": 1.3700000047683716,
-   "score": 60,
-   "gate_pass": false,
-   "fair_value": 1.68,
-   "fv_conf": "medium",
-   "buy1": 1.22,
-   "cut": 0.88,
-   "parts": {
-    "max_buy": 0,
-    "score": 24.0,
-    "fair_value": 3.7,
-    "entry": 2.7,
-    "cut_room": 4.0,
-    "gate": -5
-   },
-   "flags": [],
-   "note": null,
-   "rank": 11,
-   "pos": 11
-  },
-  {
+   "top_eligible": true,
+   "top_block": null,
    "entry": 1325.8199462890625,
    "target": 1484.3814146625052,
    "target_src": "nearest prior weekly swing high",
@@ -1141,10 +1083,12 @@
     "buy 1 has no price yet (neutral)"
    ],
    "note": null,
-   "rank": 12,
-   "pos": 12
+   "rank": 11,
+   "pos": 11
   },
   {
+   "top_eligible": true,
+   "top_block": null,
    "entry": 60457.1,
    "target": 74122.0,
    "target_src": "first planned scale-out (plans.json)",
@@ -1225,10 +1169,12 @@
     "buy 1 has no price yet (neutral)"
    ],
    "note": null,
-   "rank": 13,
-   "pos": 13
+   "rank": 12,
+   "pos": 12
   },
   {
+   "top_eligible": true,
+   "top_block": null,
    "entry": 72.27,
    "target": 97.0,
    "target_src": "first planned scale-out (plans.json)",
@@ -1309,10 +1255,12 @@
     "buy 1 has no price yet (neutral)"
    ],
    "note": null,
-   "rank": 14,
-   "pos": 14
+   "rank": 13,
+   "pos": 13
   },
   {
+   "top_eligible": true,
+   "top_block": null,
    "entry": 359.6400146484375,
    "target": 373.9700012207031,
    "target_src": "nearest prior weekly swing high",
@@ -1393,10 +1341,12 @@
     "buy 1 has no price yet (neutral)"
    ],
    "note": null,
-   "rank": 15,
-   "pos": 15
+   "rank": 14,
+   "pos": 14
   },
   {
+   "top_eligible": true,
+   "top_block": null,
    "entry": 133.58999633789062,
    "target": 176.4199981689453,
    "target_src": "nearest prior weekly swing high",
@@ -1477,93 +1427,12 @@
     "buy 1 has no price yet (neutral)"
    ],
    "note": null,
-   "rank": 16,
-   "pos": 16
+   "rank": 15,
+   "pos": 15
   },
   {
-   "entry": 646.9500122070312,
-   "target": 1035.9669894636015,
-   "target_src": "nearest prior weekly swing high",
-   "rr": {
-    "rr": 1.33,
-    "passes": false,
-    "qualifying_entry": 525.24174737,
-    "qualifying_above_cut": true,
-    "qualifying_pct_below_entry": 18.8
-   },
-   "checks": [
-    {
-     "check": "Max Buy",
-     "grade": "miss",
-     "text": "No confirmed closed-week weekly Max Buy"
-    },
-    {
-     "check": "Score/gate",
-     "grade": "miss",
-     "text": "Score 58, fails the gate"
-    },
-    {
-     "check": "Fair value",
-     "grade": "pass",
-     "text": "28% below fair value $900.14"
-    },
-    {
-     "check": "1% risk sizing",
-     "grade": "pass",
-     "text": "1R $5,474 = 18.75 shares ≈ $12,130 (2% of the book) to the $355.00 cut"
-    },
-    {
-     "check": "R:R vs 3:1",
-     "grade": "miss",
-     "text": "1.3:1 to $1,036 (nearest prior weekly swing high)"
-    },
-    {
-     "check": "Qualifying entry",
-     "grade": "miss",
-     "text": "$525.24 for 3:1 (19% under the $646.95 entry, above the cut)"
-    }
-   ],
-   "house_call": "Wait — no confirmed weekly Max Buy (misses 3:1 (1.3:1), score 58, fails the gate); 3:1 at $525.24",
-   "verdict_kind": "wait",
-   "weighed": 0.22,
-   "sizing": {
-    "units": 18.748860322425333,
-    "notional": 12129.575414460993,
-    "pct_book": 2.215963043834451
-   },
-   "t": "MU",
-   "points": 25.8,
-   "status": "wait",
-   "status_label": "Waiting for weekly Max Buy",
-   "hold": null,
-   "reason": "score 58 · 28% under fair value · cut $355.00 is 45% below · fails the gate",
-   "tier": "gun",
-   "verdict": "keep",
-   "core": false,
-   "in_charts": true,
-   "px": 646.9500122070312,
-   "score": 58,
-   "gate_pass": false,
-   "fair_value": 900.14,
-   "fv_conf": "medium",
-   "buy1": null,
-   "cut": 355.0,
-   "parts": {
-    "max_buy": 0,
-    "score": 23.2,
-    "fair_value": 5.6,
-    "entry": 3.0,
-    "cut_room": 4.0,
-    "gate": -10
-   },
-   "flags": [
-    "buy 1 has no price yet (neutral)"
-   ],
-   "note": null,
-   "rank": 17,
-   "pos": 17
-  },
-  {
+   "top_eligible": true,
+   "top_block": null,
    "entry": 312.3399963378906,
    "target": 350.4087929535237,
    "target_src": "nearest prior weekly swing high",
@@ -1643,93 +1512,12 @@
     "buy 1 has no price yet (neutral)"
    ],
    "note": "sleeve needs 60+, score 57; live short Jan 15 $340 put: assignment is the entry",
-   "rank": 18,
-   "pos": 18
+   "rank": 16,
+   "pos": 16
   },
   {
-   "entry": 0.00271,
-   "target": 0.003357,
-   "target_src": "nearest prior weekly swing high",
-   "rr": {
-    "rr": 0.55,
-    "passes": false,
-    "qualifying_entry": 0.00199425,
-    "qualifying_above_cut": true,
-    "qualifying_pct_below_entry": 26.4
-   },
-   "checks": [
-    {
-     "check": "Max Buy",
-     "grade": "miss",
-     "text": "No confirmed closed-week weekly Max Buy"
-    },
-    {
-     "check": "Score/gate",
-     "grade": "miss",
-     "text": "Score 51, fails the gate"
-    },
-    {
-     "check": "Fair value",
-     "grade": "pass",
-     "text": "79% below fair value $0.0127 (low confidence)"
-    },
-    {
-     "check": "1% risk sizing",
-     "grade": "pass",
-     "text": "1R $5,474 = 4.678e+06 units ≈ $12,678 (2% of the book) to the $0.00154 cut"
-    },
-    {
-     "check": "R:R vs 3:1",
-     "grade": "miss",
-     "text": "0.6:1 to $0.003357 (nearest prior weekly swing high)"
-    },
-    {
-     "check": "Qualifying entry",
-     "grade": "miss",
-     "text": "$0.001994 for 3:1 (26% under the $0.00271 entry, above the cut)"
-    }
-   ],
-   "house_call": "Wait — no confirmed weekly Max Buy (misses 3:1 (0.6:1), score 51, fails the gate); 3:1 at $0.001994",
-   "verdict_kind": "wait",
-   "weighed": 0.22,
-   "sizing": {
-    "units": 4678401.709401708,
-    "notional": 12678.468632478629,
-    "pct_book": 2.3162408396003547
-   },
-   "t": "PUMP",
-   "points": 25.2,
-   "status": "wait",
-   "status_label": "Waiting for weekly Max Buy",
-   "hold": null,
-   "reason": "score 51 · 79% under fair value (low conf.) · 9% above buy 1 $0.00247 · cut $0.00154 is 43% below · fails the gate",
-   "tier": "plain",
-   "verdict": null,
-   "core": false,
-   "in_charts": true,
-   "px": 0.00271,
-   "score": 51,
-   "gate_pass": false,
-   "fair_value": 0.0127,
-   "fv_conf": "low",
-   "buy1": 0.00247,
-   "cut": 0.00154,
-   "parts": {
-    "max_buy": 0,
-    "score": 20.4,
-    "fair_value": 7.5,
-    "entry": 3.3,
-    "cut_room": 4.0,
-    "gate": -10
-   },
-   "flags": [
-    "fair value low-confidence (half weight)"
-   ],
-   "note": null,
-   "rank": 19,
-   "pos": 19
-  },
-  {
+   "top_eligible": true,
+   "top_block": null,
    "entry": 25.5956,
    "target": 36.92,
    "target_src": "first planned scale-out (plans.json)",
@@ -1810,257 +1598,12 @@
     "buy 1 has no price yet (neutral)"
    ],
    "note": null,
-   "rank": 20,
-   "pos": 20
+   "rank": 17,
+   "pos": 17
   },
   {
-   "entry": 0.5007,
-   "target": 0.701,
-   "target_src": "nearest prior weekly swing high",
-   "rr": {
-    "rr": 1.89,
-    "passes": false,
-    "qualifying_entry": 0.4715,
-    "qualifying_above_cut": true,
-    "qualifying_pct_below_entry": 5.8
-   },
-   "checks": [
-    {
-     "check": "Max Buy",
-     "grade": "miss",
-     "text": "No confirmed closed-week weekly Max Buy"
-    },
-    {
-     "check": "Score/gate",
-     "grade": "miss",
-     "text": "Score 58, fails the gate"
-    },
-    {
-     "check": "Fair value",
-     "grade": "pass",
-     "text": "33% below fair value $0.744 (low confidence)"
-    },
-    {
-     "check": "1% risk sizing",
-     "grade": "pass",
-     "text": "1R $5,474 = 5.179e+04 units ≈ $25,929 (5% of the book) to the $0.395 cut"
-    },
-    {
-     "check": "R:R vs 3:1",
-     "grade": "miss",
-     "text": "1.9:1 to $0.701 (nearest prior weekly swing high)"
-    },
-    {
-     "check": "Qualifying entry",
-     "grade": "near",
-     "text": "$0.4715 for 3:1 (6% under the $0.5007 entry, above the cut)"
-    }
-   ],
-   "house_call": "Wait — no confirmed weekly Max Buy (misses 3:1 (1.9:1), score 58, fails the gate); 3:1 at $0.4715",
-   "verdict_kind": "wait",
-   "weighed": 0.22,
-   "sizing": {
-    "units": 51785.525070955526,
-    "notional": 25929.012403027435,
-    "pct_book": 4.736994600794704
-   },
-   "t": "ASTER",
-   "points": 25.0,
-   "status": "wait",
-   "status_label": "Waiting for weekly Max Buy",
-   "hold": null,
-   "reason": "score 58 · 33% under fair value (low conf.) · 5% above buy 1 $0.476 · cut $0.395 is 21% below · fails the gate",
-   "tier": "plain",
-   "verdict": null,
-   "core": false,
-   "in_charts": true,
-   "px": 0.5007,
-   "score": 58,
-   "gate_pass": false,
-   "fair_value": 0.744,
-   "fv_conf": "low",
-   "buy1": 0.476,
-   "cut": 0.395,
-   "parts": {
-    "max_buy": 0,
-    "score": 23.2,
-    "fair_value": 3.3,
-    "entry": 4.5,
-    "cut_room": 4.0,
-    "gate": -10
-   },
-   "flags": [
-    "fair value low-confidence (half weight)"
-   ],
-   "note": null,
-   "rank": 21,
-   "pos": 21
-  },
-  {
-   "entry": 20.850000381469727,
-   "target": 31.459999084472656,
-   "target_src": "nearest prior weekly swing high",
-   "rr": {
-    "rr": 2.83,
-    "passes": false,
-    "qualifying_entry": 20.68999977,
-    "qualifying_above_cut": true,
-    "qualifying_pct_below_entry": 0.8
-   },
-   "checks": [
-    {
-     "check": "Max Buy",
-     "grade": "miss",
-     "text": "No confirmed closed-week weekly Max Buy"
-    },
-    {
-     "check": "Score/gate",
-     "grade": "miss",
-     "text": "Score 52, fails the gate"
-    },
-    {
-     "check": "Fair value",
-     "grade": "pass",
-     "text": "41% below fair value $35.33 (low confidence)"
-    },
-    {
-     "check": "1% risk sizing",
-     "grade": "pass",
-     "text": "1R $5,474 = 1,460 shares ≈ $30,434 (6% of the book) to the $17.10 cut"
-    },
-    {
-     "check": "R:R vs 3:1",
-     "grade": "near",
-     "text": "2.8:1 to $31.46 (nearest prior weekly swing high)"
-    },
-    {
-     "check": "Qualifying entry",
-     "grade": "near",
-     "text": "$20.69 for 3:1 (1% under the $20.85 entry, above the cut)"
-    }
-   ],
-   "house_call": "Wait — no confirmed weekly Max Buy (misses 3:1 (2.8:1), score 52, fails the gate); 3:1 at $20.69",
-   "verdict_kind": "wait",
-   "weighed": 0.33,
-   "sizing": {
-    "units": 1459.6611848489197,
-    "notional": 30433.93626091653,
-    "pct_book": 5.560003192873602
-   },
-   "t": "OKLO",
-   "points": 23.7,
-   "status": "wait",
-   "status_label": "Waiting for weekly Max Buy",
-   "hold": null,
-   "reason": "score 52 · 41% under fair value (low conf.) · 4% above buy 1 $20.00 · cut $17.10 is 18% below · fails the gate",
-   "tier": "plain",
-   "verdict": null,
-   "core": false,
-   "in_charts": true,
-   "px": 20.850000381469727,
-   "score": 52,
-   "gate_pass": false,
-   "fair_value": 35.33,
-   "fv_conf": "low",
-   "buy1": 20.0,
-   "cut": 17.1,
-   "parts": {
-    "max_buy": 0,
-    "score": 20.8,
-    "fair_value": 4.1,
-    "entry": 4.8,
-    "cut_room": 4.0,
-    "gate": -10
-   },
-   "flags": [
-    "fair value low-confidence (half weight)"
-   ],
-   "note": null,
-   "rank": 22,
-   "pos": 22
-  },
-  {
-   "entry": 94.3949966430664,
-   "target": 97.19999694824219,
-   "target_src": "nearest prior weekly swing high",
-   "rr": {
-    "rr": 0.09,
-    "passes": false,
-    "qualifying_entry": 71.77499924,
-    "qualifying_above_cut": true,
-    "qualifying_pct_below_entry": 24.0
-   },
-   "checks": [
-    {
-     "check": "Max Buy",
-     "grade": "miss",
-     "text": "No confirmed closed-week weekly Max Buy"
-    },
-    {
-     "check": "Score/gate",
-     "grade": "miss",
-     "text": "Score 59, fails the gate"
-    },
-    {
-     "check": "Fair value",
-     "grade": "pass",
-     "text": "12% below fair value $107.13"
-    },
-    {
-     "check": "1% risk sizing",
-     "grade": "pass",
-     "text": "1R $5,474 = 176 shares ≈ $16,617 (3% of the book) to the $63.30 cut"
-    },
-    {
-     "check": "R:R vs 3:1",
-     "grade": "miss",
-     "text": "0.1:1 to $97.20 (nearest prior weekly swing high)"
-    },
-    {
-     "check": "Qualifying entry",
-     "grade": "miss",
-     "text": "$71.77 for 3:1 (24% under the $94.39 entry, above the cut)"
-    }
-   ],
-   "house_call": "Wait — no confirmed weekly Max Buy (misses 3:1 (0.1:1), score 59, fails the gate); 3:1 at $71.77",
-   "verdict_kind": "wait",
-   "weighed": 0.22,
-   "sizing": {
-    "units": 176.03250011028823,
-    "notional": 16616.587256981245,
-    "pct_book": 3.0356992737125563
-   },
-   "t": "SNDK",
-   "points": 23.5,
-   "status": "wait",
-   "status_label": "Waiting for weekly Max Buy",
-   "hold": null,
-   "reason": "score 59 · 12% under fair value · 8% above buy 1 $86.40 · cut $63.30 is 33% below · fails the gate",
-   "tier": "plain",
-   "verdict": null,
-   "core": false,
-   "in_charts": true,
-   "px": 94.3949966430664,
-   "score": 59,
-   "gate_pass": false,
-   "fair_value": 107.13,
-   "fv_conf": "medium",
-   "buy1": 86.4,
-   "cut": 63.3,
-   "parts": {
-    "max_buy": 0,
-    "score": 23.6,
-    "fair_value": 2.4,
-    "entry": 3.5,
-    "cut_room": 4.0,
-    "gate": -10
-   },
-   "flags": [],
-   "note": null,
-   "rank": 23,
-   "pos": 23
-  },
-  {
+   "top_eligible": true,
+   "top_block": null,
    "entry": 23.520000457763672,
    "target": 24.0,
    "target_src": "nearest prior weekly swing high",
@@ -2138,95 +1681,12 @@
    },
    "flags": [],
    "note": null,
-   "rank": 24,
-   "pos": 24
+   "rank": 18,
+   "pos": 18
   },
   {
-   "entry": 0.12422,
-   "target": 0.1845,
-   "target_src": "nearest prior weekly swing high",
-   "rr": {
-    "rr": 1.15,
-    "passes": false,
-    "qualifying_entry": 0.0999,
-    "qualifying_above_cut": true,
-    "qualifying_pct_below_entry": 19.6
-   },
-   "checks": [
-    {
-     "check": "Max Buy",
-     "grade": "miss",
-     "text": "No confirmed closed-week weekly Max Buy"
-    },
-    {
-     "check": "Score/gate",
-     "grade": "miss",
-     "text": "Score 41, fails the gate"
-    },
-    {
-     "check": "Fair value",
-     "grade": "pass",
-     "text": "82% below fair value $0.6898 (low confidence)"
-    },
-    {
-     "check": "1% risk sizing",
-     "grade": "pass",
-     "text": "1R $5,474 = 1.042e+05 units ≈ $12,946 (2% of the book) to the $0.0717 cut"
-    },
-    {
-     "check": "R:R vs 3:1",
-     "grade": "miss",
-     "text": "1.1:1 to $0.1845 (nearest prior weekly swing high)"
-    },
-    {
-     "check": "Qualifying entry",
-     "grade": "miss",
-     "text": "$0.0999 for 3:1 (20% under the $0.1242 entry, above the cut)"
-    }
-   ],
-   "house_call": "Wait — no confirmed weekly Max Buy (misses 3:1 (1.1:1), score 41, fails the gate); 3:1 at $0.0999",
-   "verdict_kind": "wait",
-   "weighed": 0.22,
-   "sizing": {
-    "units": 104221.82025894897,
-    "notional": 12946.43451256664,
-    "pct_book": 2.3651957672869144
-   },
-   "t": "FET",
-   "points": 22.6,
-   "status": "wait",
-   "status_label": "Waiting for weekly Max Buy",
-   "hold": null,
-   "reason": "score 41 · 82% under fair value (low conf.) · 4% above buy 1 $0.119 · cut $0.0717 is 42% below · fails the gate",
-   "tier": "plain",
-   "verdict": null,
-   "core": false,
-   "in_charts": true,
-   "px": 0.12422,
-   "score": 41,
-   "gate_pass": false,
-   "fair_value": 0.6898,
-   "fv_conf": "low",
-   "buy1": 0.119,
-   "cut": 0.0717,
-   "parts": {
-    "max_buy": 0,
-    "score": 16.4,
-    "fair_value": 7.5,
-    "entry": 4.7,
-    "cut_room": 4.0,
-    "gate": -10
-   },
-   "flags": [
-    "fair value low-confidence (half weight)"
-   ],
-   "note": null,
-   "rank": 25,
-   "pos": 25
-  }
- ],
- "rest": [
-  {
+   "top_eligible": true,
+   "top_block": null,
    "entry": 94.23999786376953,
    "target": 214.0,
    "target_src": "nearest prior weekly swing high",
@@ -2307,176 +1767,12 @@
     "buy 1 has no price yet (neutral)"
    ],
    "note": null,
-   "rank": null,
-   "pos": 26
+   "rank": 19,
+   "pos": 19
   },
   {
-   "entry": 81.62000274658203,
-   "target": 152.27000427246094,
-   "target_src": "nearest prior weekly swing high",
-   "rr": {
-    "rr": 1.83,
-    "passes": false,
-    "qualifying_entry": 70.31750107,
-    "qualifying_above_cut": true,
-    "qualifying_pct_below_entry": 13.8
-   },
-   "checks": [
-    {
-     "check": "Max Buy",
-     "grade": "miss",
-     "text": "No confirmed closed-week weekly Max Buy"
-    },
-    {
-     "check": "Score/gate",
-     "grade": "miss",
-     "text": "Score 45, fails the gate"
-    },
-    {
-     "check": "Fair value",
-     "grade": "pass",
-     "text": "52% below fair value $168.74 (low confidence)"
-    },
-    {
-     "check": "1% risk sizing",
-     "grade": "pass",
-     "text": "1R $5,474 = 141.7 shares ≈ $11,568 (2% of the book) to the $43.00 cut"
-    },
-    {
-     "check": "R:R vs 3:1",
-     "grade": "miss",
-     "text": "1.8:1 to $152.27 (nearest prior weekly swing high)"
-    },
-    {
-     "check": "Qualifying entry",
-     "grade": "miss",
-     "text": "$70.32 for 3:1 (14% under the $81.62 entry, above the cut)"
-    }
-   ],
-   "house_call": "Wait — no confirmed weekly Max Buy (misses 3:1 (1.8:1), score 45, fails the gate); 3:1 at $70.32",
-   "verdict_kind": "wait",
-   "weighed": 0.22,
-   "sizing": {
-    "units": 141.73302979592455,
-    "notional": 11568.250281224755,
-    "pct_book": 2.1134140502939194
-   },
-   "t": "MSTR",
-   "points": 20.0,
-   "status": "wait",
-   "status_label": "Waiting for weekly Max Buy",
-   "hold": null,
-   "reason": "score 45 · 52% under fair value (low conf.) · 11% above buy 1 $72.80 · cut $43.00 is 47% below · fails the gate",
-   "tier": "plain",
-   "verdict": null,
-   "core": false,
-   "in_charts": true,
-   "px": 81.62000274658203,
-   "score": 45,
-   "gate_pass": false,
-   "fair_value": 168.74,
-   "fv_conf": "low",
-   "buy1": 72.8,
-   "cut": 43.0,
-   "parts": {
-    "max_buy": 0,
-    "score": 18.0,
-    "fair_value": 5.2,
-    "entry": 2.8,
-    "cut_room": 4.0,
-    "gate": -10
-   },
-   "flags": [
-    "fair value low-confidence (half weight)"
-   ],
-   "note": null,
-   "rank": null,
-   "pos": 27
-  },
-  {
-   "entry": 0.2486,
-   "target": 0.2766,
-   "target_src": "nearest prior weekly swing high",
-   "rr": {
-    "rr": 0.32,
-    "passes": false,
-    "qualifying_entry": 0.1899,
-    "qualifying_above_cut": true,
-    "qualifying_pct_below_entry": 23.6
-   },
-   "checks": [
-    {
-     "check": "Max Buy",
-     "grade": "miss",
-     "text": "No confirmed closed-week weekly Max Buy"
-    },
-    {
-     "check": "Score/gate",
-     "grade": "miss",
-     "text": "Score 52, fails the gate"
-    },
-    {
-     "check": "Fair value",
-     "grade": "pass",
-     "text": "29% below fair value $0.3503 (low confidence)"
-    },
-    {
-     "check": "1% risk sizing",
-     "grade": "pass",
-     "text": "1R $5,474 = 6.249e+04 units ≈ $15,534 (3% of the book) to the $0.161 cut"
-    },
-    {
-     "check": "R:R vs 3:1",
-     "grade": "miss",
-     "text": "0.3:1 to $0.2766 (nearest prior weekly swing high)"
-    },
-    {
-     "check": "Qualifying entry",
-     "grade": "miss",
-     "text": "$0.1899 for 3:1 (24% under the $0.2486 entry, above the cut)"
-    }
-   ],
-   "house_call": "Wait — no confirmed weekly Max Buy (misses 3:1 (0.3:1), score 52, fails the gate); 3:1 at $0.1899",
-   "verdict_kind": "wait",
-   "weighed": 0.22,
-   "sizing": {
-    "units": 62485.50228310503,
-    "notional": 15533.89586757991,
-    "pct_book": 2.837901409829309
-   },
-   "t": "JUP",
-   "points": 19.3,
-   "status": "wait",
-   "status_label": "Waiting for weekly Max Buy",
-   "hold": null,
-   "reason": "score 52 · 29% under fair value (low conf.) · 15% above buy 1 $0.212 · cut $0.161 is 35% below · fails the gate",
-   "tier": "plain",
-   "verdict": null,
-   "core": false,
-   "in_charts": true,
-   "px": 0.2486,
-   "score": 52,
-   "gate_pass": false,
-   "fair_value": 0.3503,
-   "fv_conf": "low",
-   "buy1": 0.212,
-   "cut": 0.161,
-   "parts": {
-    "max_buy": 0,
-    "score": 20.8,
-    "fair_value": 2.9,
-    "entry": 1.6,
-    "cut_room": 4.0,
-    "gate": -10
-   },
-   "flags": [
-    "fair value low-confidence (half weight)"
-   ],
-   "note": null,
-   "rank": null,
-   "pos": 28
-  },
-  {
+   "top_eligible": true,
+   "top_block": null,
    "entry": 1392.3800048828125,
    "target": 1949.33200684,
    "target_src": "+40% first-trim rule",
@@ -2554,976 +1850,12 @@
    },
    "flags": [],
    "note": null,
-   "rank": null,
-   "pos": 29
+   "rank": 20,
+   "pos": 20
   },
   {
-   "entry": 1.57,
-   "target": 1.648,
-   "target_src": "nearest prior weekly swing high",
-   "rr": {
-    "rr": 0.17,
-    "passes": false,
-    "qualifying_entry": 1.237,
-    "qualifying_above_cut": true,
-    "qualifying_pct_below_entry": 21.2
-   },
-   "checks": [
-    {
-     "check": "Max Buy",
-     "grade": "miss",
-     "text": "No confirmed closed-week weekly Max Buy"
-    },
-    {
-     "check": "Score/gate",
-     "grade": "miss",
-     "text": "Score 50, fails the gate"
-    },
-    {
-     "check": "Fair value",
-     "grade": "pass",
-     "text": "7% below fair value $1.68 (low confidence)"
-    },
-    {
-     "check": "1% risk sizing",
-     "grade": "pass",
-     "text": "1R $5,474 = 1.165e+04 units ≈ $18,285 (3% of the book) to the $1.10 cut"
-    },
-    {
-     "check": "R:R vs 3:1",
-     "grade": "miss",
-     "text": "0.2:1 to $1.65 (nearest prior weekly swing high)"
-    },
-    {
-     "check": "Qualifying entry",
-     "grade": "miss",
-     "text": "$1.24 for 3:1 (21% under the $1.57 entry, above the cut)"
-    }
-   ],
-   "house_call": "Wait — no confirmed weekly Max Buy (misses 3:1 (0.2:1), score 50, fails the gate); 3:1 at $1.24",
-   "verdict_kind": "wait",
-   "weighed": 0.22,
-   "sizing": {
-    "units": 11646.234042553191,
-    "notional": 18284.58744680851,
-    "pct_book": 3.3404277288701363
-   },
-   "t": "CAKE",
-   "points": 19.2,
-   "status": "wait",
-   "status_label": "Waiting for weekly Max Buy",
-   "hold": null,
-   "reason": "score 50 · 7% under fair value (low conf.) · 5% above buy 1 $1.49 · cut $1.10 is 30% below · fails the gate",
-   "tier": "plain",
-   "verdict": null,
-   "core": false,
-   "in_charts": true,
-   "px": 1.57,
-   "score": 50,
-   "gate_pass": false,
-   "fair_value": 1.68,
-   "fv_conf": "low",
-   "buy1": 1.49,
-   "cut": 1.1,
-   "parts": {
-    "max_buy": 0,
-    "score": 20.0,
-    "fair_value": 0.7,
-    "entry": 4.5,
-    "cut_room": 4.0,
-    "gate": -10
-   },
-   "flags": [
-    "fair value low-confidence (half weight)"
-   ],
-   "note": null,
-   "rank": null,
-   "pos": 30
-  },
-  {
-   "entry": 1110000.0,
-   "target": null,
-   "target_src": null,
-   "rr": null,
-   "checks": [
-    {
-     "check": "Max Buy",
-     "grade": "miss",
-     "text": "No confirmed closed-week weekly Max Buy"
-    },
-    {
-     "check": "Score/gate",
-     "grade": "miss",
-     "text": "Score 66, fails the gate"
-    },
-    {
-     "check": "Fair value",
-     "grade": "miss",
-     "text": "126% above fair value $490,998 (low confidence)"
-    },
-    {
-     "check": "1% risk sizing",
-     "grade": "miss",
-     "text": "No weekly-close cut, so 1% risk can't be sized"
-    }
-   ],
-   "house_call": "Wait — no confirmed weekly Max Buy (126% above fair value, score 66, fails the gate)",
-   "verdict_kind": "wait",
-   "weighed": 0.0,
-   "sizing": null,
-   "t": "SKHY",
-   "points": 18.9,
-   "status": "wait",
-   "status_label": "Waiting for weekly Max Buy",
-   "hold": null,
-   "reason": "score 66 · 126% over fair value (low conf.) · fails the gate",
-   "tier": "plain",
-   "verdict": null,
-   "core": false,
-   "in_charts": false,
-   "px": 1110000.0,
-   "score": 66,
-   "gate_pass": false,
-   "fair_value": 490998.08,
-   "fv_conf": "low",
-   "buy1": null,
-   "cut": null,
-   "parts": {
-    "max_buy": 0,
-    "score": 26.4,
-    "fair_value": -7.5,
-    "entry": 3.0,
-    "cut_room": 2.0,
-    "gate": -5
-   },
-   "flags": [
-    "fair value low-confidence (half weight)",
-    "no buy plan (neutral)",
-    "no weekly-close cut (neutral)"
-   ],
-   "note": null,
-   "rank": null,
-   "pos": 31
-  },
-  {
-   "entry": 1.5563,
-   "target": 1.636,
-   "target_src": "nearest prior weekly swing high",
-   "rr": {
-    "rr": 0.13,
-    "passes": false,
-    "qualifying_entry": 1.12225,
-    "qualifying_above_cut": true,
-    "qualifying_pct_below_entry": 27.9
-   },
-   "checks": [
-    {
-     "check": "Max Buy",
-     "grade": "miss",
-     "text": "No confirmed closed-week weekly Max Buy"
-    },
-    {
-     "check": "Score/gate",
-     "grade": "miss",
-     "text": "Score 50, fails the gate"
-    },
-    {
-     "check": "Fair value",
-     "grade": "pass",
-     "text": "12% below fair value $1.77 (low confidence)"
-    },
-    {
-     "check": "1% risk sizing",
-     "grade": "pass",
-     "text": "1R $5,474 = 9,043 units ≈ $14,074 (3% of the book) to the $0.951 cut"
-    },
-    {
-     "check": "R:R vs 3:1",
-     "grade": "miss",
-     "text": "0.1:1 to $1.64 (nearest prior weekly swing high)"
-    },
-    {
-     "check": "Qualifying entry",
-     "grade": "miss",
-     "text": "$1.12 for 3:1 (28% under the $1.56 entry, above the cut)"
-    }
-   ],
-   "house_call": "Wait — no confirmed weekly Max Buy (misses 3:1 (0.1:1), score 50, fails the gate); 3:1 at $1.12",
-   "verdict_kind": "wait",
-   "weighed": 0.22,
-   "sizing": {
-    "units": 9043.003469354038,
-    "notional": 14073.62629935569,
-    "pct_book": 2.571123448800015
-   },
-   "t": "MORPHO",
-   "points": 18.8,
-   "status": "wait",
-   "status_label": "Waiting for weekly Max Buy",
-   "hold": null,
-   "reason": "score 50 · 12% under fair value (low conf.) · 8% above buy 1 $1.43 · cut $0.951 is 39% below · fails the gate",
-   "tier": "plain",
-   "verdict": null,
-   "core": false,
-   "in_charts": true,
-   "px": 1.5563,
-   "score": 50,
-   "gate_pass": false,
-   "fair_value": 1.77,
-   "fv_conf": "low",
-   "buy1": 1.43,
-   "cut": 0.951,
-   "parts": {
-    "max_buy": 0,
-    "score": 20.0,
-    "fair_value": 1.2,
-    "entry": 3.6,
-    "cut_room": 4.0,
-    "gate": -10
-   },
-   "flags": [
-    "fair value low-confidence (half weight)"
-   ],
-   "note": null,
-   "rank": null,
-   "pos": 32
-  },
-  {
-   "entry": 272.44000244140625,
-   "target": 327.8142346184234,
-   "target_src": "nearest prior weekly swing high",
-   "rr": {
-    "rr": 1.34,
-    "passes": false,
-    "qualifying_entry": 255.20355865,
-    "qualifying_above_cut": true,
-    "qualifying_pct_below_entry": 6.3
-   },
-   "checks": [
-    {
-     "check": "Max Buy",
-     "grade": "miss",
-     "text": "No confirmed closed-week weekly Max Buy"
-    },
-    {
-     "check": "Score/gate",
-     "grade": "miss",
-     "text": "Score 56, fails the gate"
-    },
-    {
-     "check": "Fair value",
-     "grade": "near",
-     "text": "13% above fair value $241.02"
-    },
-    {
-     "check": "1% risk sizing",
-     "grade": "pass",
-     "text": "1R $5,474 = 132.1 shares ≈ $35,986 (7% of the book) to the $231.00 cut"
-    },
-    {
-     "check": "R:R vs 3:1",
-     "grade": "miss",
-     "text": "1.3:1 to $327.81 (nearest prior weekly swing high)"
-    },
-    {
-     "check": "Qualifying entry",
-     "grade": "near",
-     "text": "$255.20 for 3:1 (6% under the $272.44 entry, above the cut)"
-    }
-   ],
-   "house_call": "Wait — no confirmed weekly Max Buy (misses 3:1 (1.3:1), score 56, fails the gate); 3:1 at $255.20",
-   "verdict_kind": "wait",
-   "weighed": 0.17,
-   "sizing": {
-    "units": 132.08807136871033,
-    "notional": 35986.07448617209,
-    "pct_book": 6.574328319766236
-   },
-   "t": "GOOG",
-   "points": 18.7,
-   "status": "wait",
-   "status_label": "Waiting for weekly Max Buy",
-   "hold": null,
-   "reason": "score 56 · 13% over fair value · 4% above buy 1 $262.00 · cut $231.00 is 15% below · fails the gate",
-   "tier": "plain",
-   "verdict": null,
-   "core": false,
-   "in_charts": true,
-   "px": 272.44000244140625,
-   "score": 56,
-   "gate_pass": false,
-   "fair_value": 241.02,
-   "fv_conf": "medium",
-   "buy1": 262.0,
-   "cut": 231.0,
-   "parts": {
-    "max_buy": 0,
-    "score": 22.4,
-    "fair_value": -2.6,
-    "entry": 4.9,
-    "cut_room": 4.0,
-    "gate": -10
-   },
-   "flags": [],
-   "note": null,
-   "rank": null,
-   "pos": 33
-  },
-  {
-   "entry": 7.050000190734863,
-   "target": 14.529999732971191,
-   "target_src": "nearest prior weekly swing high",
-   "rr": {
-    "rr": 2.65,
-    "passes": false,
-    "qualifying_entry": 6.80499993,
-    "qualifying_above_cut": true,
-    "qualifying_pct_below_entry": 3.5
-   },
-   "checks": [
-    {
-     "check": "Max Buy",
-     "grade": "miss",
-     "text": "No confirmed closed-week weekly Max Buy"
-    },
-    {
-     "check": "Score/gate",
-     "grade": "miss",
-     "text": "Score 50, fails the gate"
-    },
-    {
-     "check": "Fair value",
-     "grade": "pass",
-     "text": "40% below fair value $11.73 (low confidence)"
-    },
-    {
-     "check": "1% risk sizing",
-     "grade": "pass",
-     "text": "1R $5,474 = 1,941 shares ≈ $13,684 (3% of the book) to the $4.23 cut"
-    },
-    {
-     "check": "R:R vs 3:1",
-     "grade": "near",
-     "text": "2.6:1 to $14.53 (nearest prior weekly swing high)"
-    },
-    {
-     "check": "Qualifying entry",
-     "grade": "near",
-     "text": "$6.80 for 3:1 (4% under the $7.05 entry, above the cut)"
-    }
-   ],
-   "house_call": "Wait — no confirmed weekly Max Buy (misses 3:1 (2.6:1), score 50, fails the gate); 3:1 at $6.80",
-   "verdict_kind": "wait",
-   "weighed": 0.33,
-   "sizing": {
-    "units": 1941.0388758071688,
-    "notional": 13684.324444664324,
-    "pct_book": 2.5000015427633215
-   },
-   "t": "INFQ",
-   "points": 18.0,
-   "status": "wait",
-   "status_label": "Waiting for weekly Max Buy",
-   "hold": null,
-   "reason": "score 50 · 40% under fair value (low conf.) · 25% above buy 1 $5.28 · cut $4.23 is 40% below · fails the gate",
-   "tier": "plain",
-   "verdict": null,
-   "core": false,
-   "in_charts": true,
-   "px": 7.050000190734863,
-   "score": 50,
-   "gate_pass": false,
-   "fair_value": 11.73,
-   "fv_conf": "low",
-   "buy1": 5.28,
-   "cut": 4.23,
-   "parts": {
-    "max_buy": 0,
-    "score": 20.0,
-    "fair_value": 4.0,
-    "entry": 0.0,
-    "cut_room": 4.0,
-    "gate": -10
-   },
-   "flags": [
-    "fair value low-confidence (half weight)"
-   ],
-   "note": null,
-   "rank": null,
-   "pos": 34
-  },
-  {
-   "entry": 89.68000030517578,
-   "target": 111.16999816894531,
-   "target_src": "nearest prior weekly swing high",
-   "rr": {
-    "rr": 1.63,
-    "passes": false,
-    "qualifying_entry": 85.16749954,
-    "qualifying_above_cut": true,
-    "qualifying_pct_below_entry": 5.0
-   },
-   "checks": [
-    {
-     "check": "Max Buy",
-     "grade": "miss",
-     "text": "No confirmed closed-week weekly Max Buy"
-    },
-    {
-     "check": "Score/gate",
-     "grade": "miss",
-     "text": "Score 52, fails the gate"
-    },
-    {
-     "check": "Fair value",
-     "grade": "near",
-     "text": "12% above fair value $80.40"
-    },
-    {
-     "check": "1% risk sizing",
-     "grade": "pass",
-     "text": "1R $5,474 = 415.3 shares ≈ $37,245 (7% of the book) to the $76.50 cut"
-    },
-    {
-     "check": "R:R vs 3:1",
-     "grade": "miss",
-     "text": "1.6:1 to $111.17 (nearest prior weekly swing high)"
-    },
-    {
-     "check": "Qualifying entry",
-     "grade": "near",
-     "text": "$85.17 for 3:1 (5% under the $89.68 entry, above the cut)"
-    }
-   ],
-   "house_call": "Wait — no confirmed weekly Max Buy (misses 3:1 (1.6:1), score 52, fails the gate); 3:1 at $85.17",
-   "verdict_kind": "wait",
-   "weighed": 0.17,
-   "sizing": {
-    "units": 415.30575669641433,
-    "notional": 37244.620387275696,
-    "pct_book": 6.804253202585297
-   },
-   "t": "BABA",
-   "points": 17.2,
-   "status": "wait",
-   "status_label": "Waiting for weekly Max Buy",
-   "hold": null,
-   "reason": "score 52 · 12% over fair value · 4% above buy 1 $86.10 · cut $76.50 is 15% below · fails the gate",
-   "tier": "plain",
-   "verdict": null,
-   "core": false,
-   "in_charts": true,
-   "px": 89.68000030517578,
-   "score": 52,
-   "gate_pass": false,
-   "fair_value": 80.4,
-   "fv_conf": "medium",
-   "buy1": 86.1,
-   "cut": 76.5,
-   "parts": {
-    "max_buy": 0,
-    "score": 20.8,
-    "fair_value": -2.3,
-    "entry": 4.8,
-    "cut_room": 3.9,
-    "gate": -10
-   },
-   "flags": [],
-   "note": null,
-   "rank": null,
-   "pos": 35
-  },
-  {
-   "entry": 346.0,
-   "target": 359.9805569052809,
-   "target_src": "nearest prior weekly swing high",
-   "rr": {
-    "rr": 0.26,
-    "passes": false,
-    "qualifying_entry": 309.74513923,
-    "qualifying_above_cut": true,
-    "qualifying_pct_below_entry": 10.5
-   },
-   "checks": [
-    {
-     "check": "Max Buy",
-     "grade": "miss",
-     "text": "No confirmed closed-week weekly Max Buy"
-    },
-    {
-     "check": "Score/gate",
-     "grade": "miss",
-     "text": "Score 57, fails the gate"
-    },
-    {
-     "check": "Fair value",
-     "grade": "miss",
-     "text": "31% above fair value $264.42"
-    },
-    {
-     "check": "1% risk sizing",
-     "grade": "pass",
-     "text": "1R $5,474 = 103.3 shares ≈ $35,734 (7% of the book) to the $293.00 cut"
-    },
-    {
-     "check": "R:R vs 3:1",
-     "grade": "miss",
-     "text": "0.3:1 to $359.98 (nearest prior weekly swing high)"
-    },
-    {
-     "check": "Qualifying entry",
-     "grade": "miss",
-     "text": "$309.75 for 3:1 (10% under the $346.00 entry, above the cut)"
-    }
-   ],
-   "house_call": "Wait — no confirmed weekly Max Buy (misses 3:1 (0.3:1), 31% above fair value, score 57, fails the gate); 3:1 at $309.75",
-   "verdict_kind": "wait",
-   "weighed": 0.11,
-   "sizing": {
-    "units": 103.27792452830188,
-    "notional": 35734.16188679245,
-    "pct_book": 6.528306180373292
-   },
-   "t": "ADI",
-   "points": 15.4,
-   "status": "wait",
-   "status_label": "Waiting for weekly Max Buy",
-   "hold": null,
-   "reason": "score 57 · 31% over fair value · 4% above buy 1 $332.00 · cut $293.00 is 15% below · fails the gate",
-   "tier": "plain",
-   "verdict": null,
-   "core": false,
-   "in_charts": true,
-   "px": 346.0,
-   "score": 57,
-   "gate_pass": false,
-   "fair_value": 264.42,
-   "fv_conf": "medium",
-   "buy1": 332.0,
-   "cut": 293.0,
-   "parts": {
-    "max_buy": 0,
-    "score": 22.8,
-    "fair_value": -6.2,
-    "entry": 4.8,
-    "cut_room": 4.0,
-    "gate": -10
-   },
-   "flags": [],
-   "note": null,
-   "rank": null,
-   "pos": 36
-  },
-  {
-   "entry": 514.6300048828125,
-   "target": 960.0,
-   "target_src": "nearest prior weekly swing high",
-   "rr": {
-    "rr": 2.19,
-    "passes": false,
-    "qualifying_entry": 473.25,
-    "qualifying_above_cut": true,
-    "qualifying_pct_below_entry": 8.0
-   },
-   "checks": [
-    {
-     "check": "Max Buy",
-     "grade": "miss",
-     "text": "No confirmed closed-week weekly Max Buy"
-    },
-    {
-     "check": "Score/gate",
-     "grade": "miss",
-     "text": "Score 71, fails the gate"
-    },
-    {
-     "check": "Fair value",
-     "grade": "miss",
-     "text": "74% above fair value $295.20"
-    },
-    {
-     "check": "1% risk sizing",
-     "grade": "pass",
-     "text": "1R $5,474 = 26.88 shares ≈ $13,834 (3% of the book) to the $311.00 cut"
-    },
-    {
-     "check": "R:R vs 3:1",
-     "grade": "near",
-     "text": "2.2:1 to $960.00 (nearest prior weekly swing high)"
-    },
-    {
-     "check": "Qualifying entry",
-     "grade": "near",
-     "text": "$473.25 for 3:1 (8% under the $514.63 entry, above the cut)"
-    }
-   ],
-   "house_call": "Wait — no confirmed weekly Max Buy (misses 3:1 (2.2:1), 74% above fair value, score 71, fails the gate); 3:1 at $473.25",
-   "verdict_kind": "wait",
-   "weighed": 0.22,
-   "sizing": {
-    "units": 26.88076348645225,
-    "notional": 13833.64744428665,
-    "pct_book": 2.527281495890377
-   },
-   "t": "LITE",
-   "points": 13.6,
-   "status": "wait",
-   "status_label": "Waiting for weekly Max Buy",
-   "hold": null,
-   "reason": "score 71 · 74% over fair value · 16% above buy 1 $430.00 · cut $311.00 is 40% below · fails the gate",
-   "tier": "plain",
-   "verdict": null,
-   "core": false,
-   "in_charts": true,
-   "px": 514.6300048828125,
-   "score": 71,
-   "gate_pass": false,
-   "fair_value": 295.2,
-   "fv_conf": "medium",
-   "buy1": 430.0,
-   "cut": 311.0,
-   "parts": {
-    "max_buy": 0,
-    "score": 28.4,
-    "fair_value": -14.9,
-    "entry": 1.1,
-    "cut_room": 4.0,
-    "gate": -5
-   },
-   "flags": [],
-   "note": null,
-   "rank": null,
-   "pos": 37
-  },
-  {
-   "entry": 322.9599914550781,
-   "target": 331.00984340709647,
-   "target_src": "nearest prior weekly swing high",
-   "rr": {
-    "rr": 0.15,
-    "passes": false,
-    "qualifying_entry": 285.25246085,
-    "qualifying_above_cut": true,
-    "qualifying_pct_below_entry": 11.7
-   },
-   "checks": [
-    {
-     "check": "Max Buy",
-     "grade": "miss",
-     "text": "No confirmed closed-week weekly Max Buy"
-    },
-    {
-     "check": "Score/gate",
-     "grade": "miss",
-     "text": "Score 40, fails the gate"
-    },
-    {
-     "check": "Fair value",
-     "grade": "near",
-     "text": "6% above fair value $303.96"
-    },
-    {
-     "check": "1% risk sizing",
-     "grade": "pass",
-     "text": "1R $5,474 = 103.4 shares ≈ $33,380 (6% of the book) to the $270.00 cut"
-    },
-    {
-     "check": "R:R vs 3:1",
-     "grade": "miss",
-     "text": "0.1:1 to $331.01 (nearest prior weekly swing high)"
-    },
-    {
-     "check": "Qualifying entry",
-     "grade": "miss",
-     "text": "$285.25 for 3:1 (12% under the $322.96 entry, above the cut)"
-    }
-   ],
-   "house_call": "Wait — no confirmed weekly Max Buy (misses 3:1 (0.1:1), score 40, fails the gate); 3:1 at $285.25",
-   "verdict_kind": "wait",
-   "weighed": 0.17,
-   "sizing": {
-    "units": 103.35594567916316,
-    "notional": 33379.83533337405,
-    "pct_book": 6.098192144454654
-   },
-   "t": "JPM",
-   "points": 13.5,
-   "status": "wait",
-   "status_label": "Waiting for weekly Max Buy",
-   "hold": null,
-   "reason": "score 40 · 6% over fair value · 4% above buy 1 $310.00 · cut $270.00 is 16% below · fails the gate",
-   "tier": "plain",
-   "verdict": null,
-   "core": false,
-   "in_charts": true,
-   "px": 322.9599914550781,
-   "score": 40,
-   "gate_pass": false,
-   "fair_value": 303.96,
-   "fv_conf": "medium",
-   "buy1": 310.0,
-   "cut": 270.0,
-   "parts": {
-    "max_buy": 0,
-    "score": 16.0,
-    "fair_value": -1.3,
-    "entry": 4.8,
-    "cut_room": 4.0,
-    "gate": -10
-   },
-   "flags": [],
-   "note": null,
-   "rank": null,
-   "pos": 38
-  },
-  {
-   "entry": 26.850000381469727,
-   "target": 29.049999237060547,
-   "target_src": "nearest prior weekly swing high",
-   "rr": {
-    "rr": 0.45,
-    "passes": false,
-    "qualifying_entry": 23.76249981,
-    "qualifying_above_cut": true,
-    "qualifying_pct_below_entry": 11.5
-   },
-   "checks": [
-    {
-     "check": "Max Buy",
-     "grade": "miss",
-     "text": "No confirmed closed-week weekly Max Buy"
-    },
-    {
-     "check": "Score/gate",
-     "grade": "miss",
-     "text": "Score 56, fails the gate"
-    },
-    {
-     "check": "Fair value",
-     "grade": "near",
-     "text": "No fair value on file"
-    },
-    {
-     "check": "1% risk sizing",
-     "grade": "pass",
-     "text": "1R $5,474 = 1,129 shares ≈ $30,303 (6% of the book) to the $22.00 cut"
-    },
-    {
-     "check": "R:R vs 3:1",
-     "grade": "miss",
-     "text": "0.5:1 to $29.05 (nearest prior weekly swing high)"
-    },
-    {
-     "check": "Qualifying entry",
-     "grade": "miss",
-     "text": "$23.76 for 3:1 (12% under the $26.85 entry, above the cut)"
-    }
-   ],
-   "house_call": "Wait — no confirmed weekly Max Buy (misses 3:1 (0.5:1), score 56, fails the gate); 3:1 at $23.76",
-   "verdict_kind": "wait",
-   "weighed": 0.17,
-   "sizing": {
-    "units": 1128.6040349426241,
-    "notional": 30303.01876873773,
-    "pct_book": 5.536085758458393
-   },
-   "t": "ASTS",
-   "points": 13.1,
-   "status": "wait",
-   "status_label": "Waiting for weekly Max Buy",
-   "hold": null,
-   "reason": "score 56 · conservative fair value is $0 (low conf.) · 6% above buy 1 $25.20 · cut $22.00 is 18% below · fails the gate",
-   "tier": "plain",
-   "verdict": null,
-   "core": false,
-   "in_charts": true,
-   "px": 26.850000381469727,
-   "score": 56,
-   "gate_pass": false,
-   "fair_value": 0.0,
-   "fv_conf": "low",
-   "buy1": 25.2,
-   "cut": 22.0,
-   "parts": {
-    "max_buy": 0,
-    "score": 22.4,
-    "fair_value": -7.5,
-    "entry": 4.2,
-    "cut_room": 4.0,
-    "gate": -10
-   },
-   "flags": [
-    "fair value low-confidence (half weight)"
-   ],
-   "note": null,
-   "rank": null,
-   "pos": 39
-  },
-  {
-   "entry": 278.739990234375,
-   "target": 317.0,
-   "target_src": "nearest prior weekly swing high",
-   "rr": {
-    "rr": 0.33,
-    "passes": false,
-    "qualifying_entry": 201.5,
-    "qualifying_above_cut": true,
-    "qualifying_pct_below_entry": 27.7
-   },
-   "checks": [
-    {
-     "check": "Max Buy",
-     "grade": "miss",
-     "text": "No confirmed closed-week weekly Max Buy"
-    },
-    {
-     "check": "Score/gate",
-     "grade": "miss",
-     "text": "Score 53, fails the gate"
-    },
-    {
-     "check": "Fair value",
-     "grade": "miss",
-     "text": "36% above fair value $205.28"
-    },
-    {
-     "check": "1% risk sizing",
-     "grade": "pass",
-     "text": "1R $5,474 = 47.29 shares ≈ $13,183 (2% of the book) to the $163.00 cut"
-    },
-    {
-     "check": "R:R vs 3:1",
-     "grade": "miss",
-     "text": "0.3:1 to $317.00 (nearest prior weekly swing high)"
-    },
-    {
-     "check": "Qualifying entry",
-     "grade": "miss",
-     "text": "$201.50 for 3:1 (28% under the $278.74 entry, above the cut)"
-    }
-   ],
-   "house_call": "Wait — no confirmed weekly Max Buy (misses 3:1 (0.3:1), 36% above fair value, score 53, fails the gate); 3:1 at $201.50",
-   "verdict_kind": "wait",
-   "weighed": 0.11,
-   "sizing": {
-    "units": 47.293333867711794,
-    "notional": 13182.543420437021,
-    "pct_book": 2.4083307160615517
-   },
-   "t": "KEYS",
-   "points": 12.6,
-   "status": "wait",
-   "status_label": "Waiting for weekly Max Buy",
-   "hold": null,
-   "reason": "score 53 · 36% over fair value · 5% above buy 1 $266.00 · cut $163.00 is 42% below · fails the gate",
-   "tier": "plain",
-   "verdict": null,
-   "core": false,
-   "in_charts": true,
-   "px": 278.739990234375,
-   "score": 53,
-   "gate_pass": false,
-   "fair_value": 205.28,
-   "fv_conf": "medium",
-   "buy1": 266.0,
-   "cut": 163.0,
-   "parts": {
-    "max_buy": 0,
-    "score": 21.2,
-    "fair_value": -7.2,
-    "entry": 4.6,
-    "cut_room": 4.0,
-    "gate": -10
-   },
-   "flags": [],
-   "note": null,
-   "rank": null,
-   "pos": 40
-  },
-  {
-   "entry": 0.10097,
-   "target": 0.1185,
-   "target_src": "nearest prior weekly swing high",
-   "rr": {
-    "rr": 0.54,
-    "passes": false,
-    "qualifying_entry": 0.080925,
-    "qualifying_above_cut": true,
-    "qualifying_pct_below_entry": 19.9
-   },
-   "checks": [
-    {
-     "check": "Max Buy",
-     "grade": "miss",
-     "text": "No confirmed closed-week weekly Max Buy"
-    },
-    {
-     "check": "Score/gate",
-     "grade": "miss",
-     "text": "Score 55, fails the gate"
-    },
-    {
-     "check": "Fair value",
-     "grade": "miss",
-     "text": "4638% above fair value $0.002131 (low confidence)"
-    },
-    {
-     "check": "1% risk sizing",
-     "grade": "pass",
-     "text": "1R $5,474 = 1.681e+05 units ≈ $16,969 (3% of the book) to the $0.0684 cut"
-    },
-    {
-     "check": "R:R vs 3:1",
-     "grade": "miss",
-     "text": "0.5:1 to $0.1185 (nearest prior weekly swing high)"
-    },
-    {
-     "check": "Qualifying entry",
-     "grade": "miss",
-     "text": "$0.08092 for 3:1 (20% under the $0.101 entry, above the cut)"
-    }
-   ],
-   "house_call": "Wait — no confirmed weekly Max Buy (misses 3:1 (0.5:1), 4638% above fair value, score 55, fails the gate); 3:1 at $0.08092",
-   "verdict_kind": "wait",
-   "weighed": 0.11,
-   "sizing": {
-    "units": 168060.48510899598,
-    "notional": 16969.067181455324,
-    "pct_book": 3.1000941481940574
-   },
-   "t": "ENA",
-   "points": 12.5,
-   "status": "wait",
-   "status_label": "Waiting for weekly Max Buy",
-   "hold": null,
-   "reason": "score 55 · 4638% over fair value (low conf.) · 7% above buy 1 $0.0941 · cut $0.0684 is 32% below · fails the gate",
-   "tier": "plain",
-   "verdict": null,
-   "core": false,
-   "in_charts": true,
-   "px": 0.10097,
-   "score": 55,
-   "gate_pass": false,
-   "fair_value": 0.002131,
-   "fv_conf": "low",
-   "buy1": 0.0941,
-   "cut": 0.0684,
-   "parts": {
-    "max_buy": 0,
-    "score": 22.0,
-    "fair_value": -7.5,
-    "entry": 4.0,
-    "cut_room": 4.0,
-    "gate": -10
-   },
-   "flags": [
-    "fair value low-confidence (half weight)"
-   ],
-   "note": null,
-   "rank": null,
-   "pos": 41
-  },
-  {
+   "top_eligible": true,
+   "top_block": null,
    "entry": 85.43000030517578,
    "target": 118.29000091552734,
    "target_src": "nearest prior weekly swing high",
@@ -3603,10 +1935,1765 @@
     "buy 1 has no price yet (neutral)"
    ],
    "note": null,
+   "rank": 21,
+   "pos": 21
+  }
+ ],
+ "rest": [
+  {
+   "top_eligible": false,
+   "top_block": "fails gate",
+   "entry": 1.3700000047683716,
+   "target": 1.53,
+   "target_src": "first planned scale-out (plans.json)",
+   "rr": {
+    "rr": 0.33,
+    "passes": false,
+    "qualifying_entry": 1.0425,
+    "qualifying_above_cut": true,
+    "qualifying_pct_below_entry": 23.9
+   },
+   "checks": [
+    {
+     "check": "Max Buy",
+     "grade": "miss",
+     "text": "No confirmed closed-week weekly Max Buy"
+    },
+    {
+     "check": "Score/gate",
+     "grade": "miss",
+     "text": "Score 60, fails the gate"
+    },
+    {
+     "check": "Fair value",
+     "grade": "pass",
+     "text": "18% below fair value $1.68"
+    },
+    {
+     "check": "1% risk sizing",
+     "grade": "pass",
+     "text": "1R $5,474 = 1.117e+04 shares ≈ $15,304 (3% of the book) to the $0.88 cut"
+    },
+    {
+     "check": "R:R vs 3:1",
+     "grade": "miss",
+     "text": "0.3:1 to $1.53 (first planned scale-out (plans.json))"
+    },
+    {
+     "check": "Qualifying entry",
+     "grade": "miss",
+     "text": "$1.04 for 3:1 (24% under the $1.37 entry, above the cut)"
+    }
+   ],
+   "house_call": "Wait — no confirmed weekly Max Buy (misses 3:1 (0.3:1), score 60, fails the gate); 3:1 at $1.04",
+   "verdict_kind": "wait",
+   "weighed": 0.22,
+   "sizing": {
+    "units": 11170.87744231246,
+    "notional": 15304.102149234965,
+    "pct_book": 2.79592018871001
+   },
+   "t": "LAES",
+   "points": 29.4,
+   "status": "wait",
+   "status_label": "Waiting for weekly Max Buy",
+   "hold": null,
+   "reason": "Not ranked: fails gate · score 60 · 18% under fair value · 11% above buy 1 $1.22 · cut $0.88 is 36% below · fails the gate",
+   "tier": "gun",
+   "verdict": "keep",
+   "core": false,
+   "in_charts": true,
+   "px": 1.3700000047683716,
+   "score": 60,
+   "gate_pass": false,
+   "fair_value": 1.68,
+   "fv_conf": "medium",
+   "buy1": 1.22,
+   "cut": 0.88,
+   "parts": {
+    "max_buy": 0,
+    "score": 24.0,
+    "fair_value": 3.7,
+    "entry": 2.7,
+    "cut_room": 4.0,
+    "gate": -5
+   },
+   "flags": [],
+   "note": null,
+   "rank": null,
+   "pos": 22
+  },
+  {
+   "top_eligible": false,
+   "top_block": "fails gate",
+   "entry": 646.9500122070312,
+   "target": 1035.9669894636015,
+   "target_src": "nearest prior weekly swing high",
+   "rr": {
+    "rr": 1.33,
+    "passes": false,
+    "qualifying_entry": 525.24174737,
+    "qualifying_above_cut": true,
+    "qualifying_pct_below_entry": 18.8
+   },
+   "checks": [
+    {
+     "check": "Max Buy",
+     "grade": "miss",
+     "text": "No confirmed closed-week weekly Max Buy"
+    },
+    {
+     "check": "Score/gate",
+     "grade": "miss",
+     "text": "Score 58, fails the gate"
+    },
+    {
+     "check": "Fair value",
+     "grade": "pass",
+     "text": "28% below fair value $900.14"
+    },
+    {
+     "check": "1% risk sizing",
+     "grade": "pass",
+     "text": "1R $5,474 = 18.75 shares ≈ $12,130 (2% of the book) to the $355.00 cut"
+    },
+    {
+     "check": "R:R vs 3:1",
+     "grade": "miss",
+     "text": "1.3:1 to $1,036 (nearest prior weekly swing high)"
+    },
+    {
+     "check": "Qualifying entry",
+     "grade": "miss",
+     "text": "$525.24 for 3:1 (19% under the $646.95 entry, above the cut)"
+    }
+   ],
+   "house_call": "Wait — no confirmed weekly Max Buy (misses 3:1 (1.3:1), score 58, fails the gate); 3:1 at $525.24",
+   "verdict_kind": "wait",
+   "weighed": 0.22,
+   "sizing": {
+    "units": 18.748860322425333,
+    "notional": 12129.575414460993,
+    "pct_book": 2.215963043834451
+   },
+   "t": "MU",
+   "points": 25.8,
+   "status": "wait",
+   "status_label": "Waiting for weekly Max Buy",
+   "hold": null,
+   "reason": "Not ranked: fails gate · score 58 · 28% under fair value · cut $355.00 is 45% below · fails the gate",
+   "tier": "gun",
+   "verdict": "keep",
+   "core": false,
+   "in_charts": true,
+   "px": 646.9500122070312,
+   "score": 58,
+   "gate_pass": false,
+   "fair_value": 900.14,
+   "fv_conf": "medium",
+   "buy1": null,
+   "cut": 355.0,
+   "parts": {
+    "max_buy": 0,
+    "score": 23.2,
+    "fair_value": 5.6,
+    "entry": 3.0,
+    "cut_room": 4.0,
+    "gate": -10
+   },
+   "flags": [
+    "buy 1 has no price yet (neutral)"
+   ],
+   "note": null,
+   "rank": null,
+   "pos": 23
+  },
+  {
+   "top_eligible": false,
+   "top_block": "house said no (Pass (watch))",
+   "entry": 0.00271,
+   "target": 0.003357,
+   "target_src": "nearest prior weekly swing high",
+   "rr": {
+    "rr": 0.55,
+    "passes": false,
+    "qualifying_entry": 0.00199425,
+    "qualifying_above_cut": true,
+    "qualifying_pct_below_entry": 26.4
+   },
+   "checks": [
+    {
+     "check": "Max Buy",
+     "grade": "miss",
+     "text": "No confirmed closed-week weekly Max Buy"
+    },
+    {
+     "check": "Score/gate",
+     "grade": "miss",
+     "text": "Score 51, fails the gate"
+    },
+    {
+     "check": "Fair value",
+     "grade": "pass",
+     "text": "79% below fair value $0.0127 (low confidence)"
+    },
+    {
+     "check": "1% risk sizing",
+     "grade": "pass",
+     "text": "1R $5,474 = 4.678e+06 units ≈ $12,678 (2% of the book) to the $0.00154 cut"
+    },
+    {
+     "check": "R:R vs 3:1",
+     "grade": "miss",
+     "text": "0.6:1 to $0.003357 (nearest prior weekly swing high)"
+    },
+    {
+     "check": "Qualifying entry",
+     "grade": "miss",
+     "text": "$0.001994 for 3:1 (26% under the $0.00271 entry, above the cut)"
+    }
+   ],
+   "house_call": "Wait — no confirmed weekly Max Buy (misses 3:1 (0.6:1), score 51, fails the gate); 3:1 at $0.001994",
+   "verdict_kind": "wait",
+   "weighed": 0.22,
+   "sizing": {
+    "units": 4678401.709401708,
+    "notional": 12678.468632478629,
+    "pct_book": 2.3162408396003547
+   },
+   "t": "PUMP",
+   "points": 25.2,
+   "status": "wait",
+   "status_label": "Waiting for weekly Max Buy",
+   "hold": null,
+   "reason": "Not ranked: house said no (Pass (watch)) · score 51 · 79% under fair value (low conf.) · 9% above buy 1 $0.00247 · cut $0.00154 is 43% below · fails the gate",
+   "tier": "plain",
+   "verdict": null,
+   "core": false,
+   "in_charts": true,
+   "px": 0.00271,
+   "score": 51,
+   "gate_pass": false,
+   "fair_value": 0.0127,
+   "fv_conf": "low",
+   "buy1": 0.00247,
+   "cut": 0.00154,
+   "parts": {
+    "max_buy": 0,
+    "score": 20.4,
+    "fair_value": 7.5,
+    "entry": 3.3,
+    "cut_room": 4.0,
+    "gate": -10
+   },
+   "flags": [
+    "fair value low-confidence (half weight)"
+   ],
+   "note": null,
+   "rank": null,
+   "pos": 24
+  },
+  {
+   "top_eligible": false,
+   "top_block": "house said no (Pass (watch))",
+   "entry": 0.5007,
+   "target": 0.701,
+   "target_src": "nearest prior weekly swing high",
+   "rr": {
+    "rr": 1.89,
+    "passes": false,
+    "qualifying_entry": 0.4715,
+    "qualifying_above_cut": true,
+    "qualifying_pct_below_entry": 5.8
+   },
+   "checks": [
+    {
+     "check": "Max Buy",
+     "grade": "miss",
+     "text": "No confirmed closed-week weekly Max Buy"
+    },
+    {
+     "check": "Score/gate",
+     "grade": "miss",
+     "text": "Score 58, fails the gate"
+    },
+    {
+     "check": "Fair value",
+     "grade": "pass",
+     "text": "33% below fair value $0.744 (low confidence)"
+    },
+    {
+     "check": "1% risk sizing",
+     "grade": "pass",
+     "text": "1R $5,474 = 5.179e+04 units ≈ $25,929 (5% of the book) to the $0.395 cut"
+    },
+    {
+     "check": "R:R vs 3:1",
+     "grade": "miss",
+     "text": "1.9:1 to $0.701 (nearest prior weekly swing high)"
+    },
+    {
+     "check": "Qualifying entry",
+     "grade": "near",
+     "text": "$0.4715 for 3:1 (6% under the $0.5007 entry, above the cut)"
+    }
+   ],
+   "house_call": "Wait — no confirmed weekly Max Buy (misses 3:1 (1.9:1), score 58, fails the gate); 3:1 at $0.4715",
+   "verdict_kind": "wait",
+   "weighed": 0.22,
+   "sizing": {
+    "units": 51785.525070955526,
+    "notional": 25929.012403027435,
+    "pct_book": 4.736994600794704
+   },
+   "t": "ASTER",
+   "points": 25.0,
+   "status": "wait",
+   "status_label": "Waiting for weekly Max Buy",
+   "hold": null,
+   "reason": "Not ranked: house said no (Pass (watch)) · score 58 · 33% under fair value (low conf.) · 5% above buy 1 $0.476 · cut $0.395 is 21% below · fails the gate",
+   "tier": "plain",
+   "verdict": null,
+   "core": false,
+   "in_charts": true,
+   "px": 0.5007,
+   "score": 58,
+   "gate_pass": false,
+   "fair_value": 0.744,
+   "fv_conf": "low",
+   "buy1": 0.476,
+   "cut": 0.395,
+   "parts": {
+    "max_buy": 0,
+    "score": 23.2,
+    "fair_value": 3.3,
+    "entry": 4.5,
+    "cut_room": 4.0,
+    "gate": -10
+   },
+   "flags": [
+    "fair value low-confidence (half weight)"
+   ],
+   "note": null,
+   "rank": null,
+   "pos": 25
+  },
+  {
+   "top_eligible": false,
+   "top_block": "fails gate",
+   "entry": 20.850000381469727,
+   "target": 31.459999084472656,
+   "target_src": "nearest prior weekly swing high",
+   "rr": {
+    "rr": 2.83,
+    "passes": false,
+    "qualifying_entry": 20.68999977,
+    "qualifying_above_cut": true,
+    "qualifying_pct_below_entry": 0.8
+   },
+   "checks": [
+    {
+     "check": "Max Buy",
+     "grade": "miss",
+     "text": "No confirmed closed-week weekly Max Buy"
+    },
+    {
+     "check": "Score/gate",
+     "grade": "miss",
+     "text": "Score 52, fails the gate"
+    },
+    {
+     "check": "Fair value",
+     "grade": "pass",
+     "text": "41% below fair value $35.33 (low confidence)"
+    },
+    {
+     "check": "1% risk sizing",
+     "grade": "pass",
+     "text": "1R $5,474 = 1,460 shares ≈ $30,434 (6% of the book) to the $17.10 cut"
+    },
+    {
+     "check": "R:R vs 3:1",
+     "grade": "near",
+     "text": "2.8:1 to $31.46 (nearest prior weekly swing high)"
+    },
+    {
+     "check": "Qualifying entry",
+     "grade": "near",
+     "text": "$20.69 for 3:1 (1% under the $20.85 entry, above the cut)"
+    }
+   ],
+   "house_call": "Wait — no confirmed weekly Max Buy (misses 3:1 (2.8:1), score 52, fails the gate); 3:1 at $20.69",
+   "verdict_kind": "wait",
+   "weighed": 0.33,
+   "sizing": {
+    "units": 1459.6611848489197,
+    "notional": 30433.93626091653,
+    "pct_book": 5.560003192873602
+   },
+   "t": "OKLO",
+   "points": 23.7,
+   "status": "wait",
+   "status_label": "Waiting for weekly Max Buy",
+   "hold": null,
+   "reason": "Not ranked: fails gate · score 52 · 41% under fair value (low conf.) · 4% above buy 1 $20.00 · cut $17.10 is 18% below · fails the gate",
+   "tier": "plain",
+   "verdict": null,
+   "core": false,
+   "in_charts": true,
+   "px": 20.850000381469727,
+   "score": 52,
+   "gate_pass": false,
+   "fair_value": 35.33,
+   "fv_conf": "low",
+   "buy1": 20.0,
+   "cut": 17.1,
+   "parts": {
+    "max_buy": 0,
+    "score": 20.8,
+    "fair_value": 4.1,
+    "entry": 4.8,
+    "cut_room": 4.0,
+    "gate": -10
+   },
+   "flags": [
+    "fair value low-confidence (half weight)"
+   ],
+   "note": null,
+   "rank": null,
+   "pos": 26
+  },
+  {
+   "top_eligible": false,
+   "top_block": "house said no (Pass (watch): peak-cycle NAND)",
+   "entry": 94.3949966430664,
+   "target": 97.19999694824219,
+   "target_src": "nearest prior weekly swing high",
+   "rr": {
+    "rr": 0.09,
+    "passes": false,
+    "qualifying_entry": 71.77499924,
+    "qualifying_above_cut": true,
+    "qualifying_pct_below_entry": 24.0
+   },
+   "checks": [
+    {
+     "check": "Max Buy",
+     "grade": "miss",
+     "text": "No confirmed closed-week weekly Max Buy"
+    },
+    {
+     "check": "Score/gate",
+     "grade": "miss",
+     "text": "Score 59, fails the gate"
+    },
+    {
+     "check": "Fair value",
+     "grade": "pass",
+     "text": "12% below fair value $107.13"
+    },
+    {
+     "check": "1% risk sizing",
+     "grade": "pass",
+     "text": "1R $5,474 = 176 shares ≈ $16,617 (3% of the book) to the $63.30 cut"
+    },
+    {
+     "check": "R:R vs 3:1",
+     "grade": "miss",
+     "text": "0.1:1 to $97.20 (nearest prior weekly swing high)"
+    },
+    {
+     "check": "Qualifying entry",
+     "grade": "miss",
+     "text": "$71.77 for 3:1 (24% under the $94.39 entry, above the cut)"
+    }
+   ],
+   "house_call": "Wait — no confirmed weekly Max Buy (misses 3:1 (0.1:1), score 59, fails the gate); 3:1 at $71.77",
+   "verdict_kind": "wait",
+   "weighed": 0.22,
+   "sizing": {
+    "units": 176.03250011028823,
+    "notional": 16616.587256981245,
+    "pct_book": 3.0356992737125563
+   },
+   "t": "SNDK",
+   "points": 23.5,
+   "status": "wait",
+   "status_label": "Waiting for weekly Max Buy",
+   "hold": null,
+   "reason": "Not ranked: house said no (Pass (watch): peak-cycle NAND) · score 59 · 12% under fair value · 8% above buy 1 $86.40 · cut $63.30 is 33% below · fails the gate",
+   "tier": "plain",
+   "verdict": null,
+   "core": false,
+   "in_charts": true,
+   "px": 94.3949966430664,
+   "score": 59,
+   "gate_pass": false,
+   "fair_value": 107.13,
+   "fv_conf": "medium",
+   "buy1": 86.4,
+   "cut": 63.3,
+   "parts": {
+    "max_buy": 0,
+    "score": 23.6,
+    "fair_value": 2.4,
+    "entry": 3.5,
+    "cut_room": 4.0,
+    "gate": -10
+   },
+   "flags": [],
+   "note": null,
+   "rank": null,
+   "pos": 27
+  },
+  {
+   "top_eligible": false,
+   "top_block": "fails gate",
+   "entry": 0.12422,
+   "target": 0.1845,
+   "target_src": "nearest prior weekly swing high",
+   "rr": {
+    "rr": 1.15,
+    "passes": false,
+    "qualifying_entry": 0.0999,
+    "qualifying_above_cut": true,
+    "qualifying_pct_below_entry": 19.6
+   },
+   "checks": [
+    {
+     "check": "Max Buy",
+     "grade": "miss",
+     "text": "No confirmed closed-week weekly Max Buy"
+    },
+    {
+     "check": "Score/gate",
+     "grade": "miss",
+     "text": "Score 41, fails the gate"
+    },
+    {
+     "check": "Fair value",
+     "grade": "pass",
+     "text": "82% below fair value $0.6898 (low confidence)"
+    },
+    {
+     "check": "1% risk sizing",
+     "grade": "pass",
+     "text": "1R $5,474 = 1.042e+05 units ≈ $12,946 (2% of the book) to the $0.0717 cut"
+    },
+    {
+     "check": "R:R vs 3:1",
+     "grade": "miss",
+     "text": "1.1:1 to $0.1845 (nearest prior weekly swing high)"
+    },
+    {
+     "check": "Qualifying entry",
+     "grade": "miss",
+     "text": "$0.0999 for 3:1 (20% under the $0.1242 entry, above the cut)"
+    }
+   ],
+   "house_call": "Wait — no confirmed weekly Max Buy (misses 3:1 (1.1:1), score 41, fails the gate); 3:1 at $0.0999",
+   "verdict_kind": "wait",
+   "weighed": 0.22,
+   "sizing": {
+    "units": 104221.82025894897,
+    "notional": 12946.43451256664,
+    "pct_book": 2.3651957672869144
+   },
+   "t": "FET",
+   "points": 22.6,
+   "status": "wait",
+   "status_label": "Waiting for weekly Max Buy",
+   "hold": null,
+   "reason": "Not ranked: fails gate · score 41 · 82% under fair value (low conf.) · 4% above buy 1 $0.119 · cut $0.0717 is 42% below · fails the gate",
+   "tier": "plain",
+   "verdict": null,
+   "core": false,
+   "in_charts": true,
+   "px": 0.12422,
+   "score": 41,
+   "gate_pass": false,
+   "fair_value": 0.6898,
+   "fv_conf": "low",
+   "buy1": 0.119,
+   "cut": 0.0717,
+   "parts": {
+    "max_buy": 0,
+    "score": 16.4,
+    "fair_value": 7.5,
+    "entry": 4.7,
+    "cut_room": 4.0,
+    "gate": -10
+   },
+   "flags": [
+    "fair value low-confidence (half weight)"
+   ],
+   "note": null,
+   "rank": null,
+   "pos": 28
+  },
+  {
+   "top_eligible": false,
+   "top_block": "house said no (Pass: own BTC directly)",
+   "entry": 81.62000274658203,
+   "target": 152.27000427246094,
+   "target_src": "nearest prior weekly swing high",
+   "rr": {
+    "rr": 1.83,
+    "passes": false,
+    "qualifying_entry": 70.31750107,
+    "qualifying_above_cut": true,
+    "qualifying_pct_below_entry": 13.8
+   },
+   "checks": [
+    {
+     "check": "Max Buy",
+     "grade": "miss",
+     "text": "No confirmed closed-week weekly Max Buy"
+    },
+    {
+     "check": "Score/gate",
+     "grade": "miss",
+     "text": "Score 45, fails the gate"
+    },
+    {
+     "check": "Fair value",
+     "grade": "pass",
+     "text": "52% below fair value $168.74 (low confidence)"
+    },
+    {
+     "check": "1% risk sizing",
+     "grade": "pass",
+     "text": "1R $5,474 = 141.7 shares ≈ $11,568 (2% of the book) to the $43.00 cut"
+    },
+    {
+     "check": "R:R vs 3:1",
+     "grade": "miss",
+     "text": "1.8:1 to $152.27 (nearest prior weekly swing high)"
+    },
+    {
+     "check": "Qualifying entry",
+     "grade": "miss",
+     "text": "$70.32 for 3:1 (14% under the $81.62 entry, above the cut)"
+    }
+   ],
+   "house_call": "Wait — no confirmed weekly Max Buy (misses 3:1 (1.8:1), score 45, fails the gate); 3:1 at $70.32",
+   "verdict_kind": "wait",
+   "weighed": 0.22,
+   "sizing": {
+    "units": 141.73302979592455,
+    "notional": 11568.250281224755,
+    "pct_book": 2.1134140502939194
+   },
+   "t": "MSTR",
+   "points": 20.0,
+   "status": "wait",
+   "status_label": "Waiting for weekly Max Buy",
+   "hold": null,
+   "reason": "Not ranked: house said no (Pass: own BTC directly) · score 45 · 52% under fair value (low conf.) · 11% above buy 1 $72.80 · cut $43.00 is 47% below · fails the gate",
+   "tier": "plain",
+   "verdict": null,
+   "core": false,
+   "in_charts": true,
+   "px": 81.62000274658203,
+   "score": 45,
+   "gate_pass": false,
+   "fair_value": 168.74,
+   "fv_conf": "low",
+   "buy1": 72.8,
+   "cut": 43.0,
+   "parts": {
+    "max_buy": 0,
+    "score": 18.0,
+    "fair_value": 5.2,
+    "entry": 2.8,
+    "cut_room": 4.0,
+    "gate": -10
+   },
+   "flags": [
+    "fair value low-confidence (half weight)"
+   ],
+   "note": null,
+   "rank": null,
+   "pos": 29
+  },
+  {
+   "top_eligible": false,
+   "top_block": "house said no (Pass)",
+   "entry": 0.2486,
+   "target": 0.2766,
+   "target_src": "nearest prior weekly swing high",
+   "rr": {
+    "rr": 0.32,
+    "passes": false,
+    "qualifying_entry": 0.1899,
+    "qualifying_above_cut": true,
+    "qualifying_pct_below_entry": 23.6
+   },
+   "checks": [
+    {
+     "check": "Max Buy",
+     "grade": "miss",
+     "text": "No confirmed closed-week weekly Max Buy"
+    },
+    {
+     "check": "Score/gate",
+     "grade": "miss",
+     "text": "Score 52, fails the gate"
+    },
+    {
+     "check": "Fair value",
+     "grade": "pass",
+     "text": "29% below fair value $0.3503 (low confidence)"
+    },
+    {
+     "check": "1% risk sizing",
+     "grade": "pass",
+     "text": "1R $5,474 = 6.249e+04 units ≈ $15,534 (3% of the book) to the $0.161 cut"
+    },
+    {
+     "check": "R:R vs 3:1",
+     "grade": "miss",
+     "text": "0.3:1 to $0.2766 (nearest prior weekly swing high)"
+    },
+    {
+     "check": "Qualifying entry",
+     "grade": "miss",
+     "text": "$0.1899 for 3:1 (24% under the $0.2486 entry, above the cut)"
+    }
+   ],
+   "house_call": "Wait — no confirmed weekly Max Buy (misses 3:1 (0.3:1), score 52, fails the gate); 3:1 at $0.1899",
+   "verdict_kind": "wait",
+   "weighed": 0.22,
+   "sizing": {
+    "units": 62485.50228310503,
+    "notional": 15533.89586757991,
+    "pct_book": 2.837901409829309
+   },
+   "t": "JUP",
+   "points": 19.3,
+   "status": "wait",
+   "status_label": "Waiting for weekly Max Buy",
+   "hold": null,
+   "reason": "Not ranked: house said no (Pass) · score 52 · 29% under fair value (low conf.) · 15% above buy 1 $0.212 · cut $0.161 is 35% below · fails the gate",
+   "tier": "plain",
+   "verdict": null,
+   "core": false,
+   "in_charts": true,
+   "px": 0.2486,
+   "score": 52,
+   "gate_pass": false,
+   "fair_value": 0.3503,
+   "fv_conf": "low",
+   "buy1": 0.212,
+   "cut": 0.161,
+   "parts": {
+    "max_buy": 0,
+    "score": 20.8,
+    "fair_value": 2.9,
+    "entry": 1.6,
+    "cut_room": 4.0,
+    "gate": -10
+   },
+   "flags": [
+    "fair value low-confidence (half weight)"
+   ],
+   "note": null,
+   "rank": null,
+   "pos": 30
+  },
+  {
+   "top_eligible": false,
+   "top_block": "house said no (Pass)",
+   "entry": 1.57,
+   "target": 1.648,
+   "target_src": "nearest prior weekly swing high",
+   "rr": {
+    "rr": 0.17,
+    "passes": false,
+    "qualifying_entry": 1.237,
+    "qualifying_above_cut": true,
+    "qualifying_pct_below_entry": 21.2
+   },
+   "checks": [
+    {
+     "check": "Max Buy",
+     "grade": "miss",
+     "text": "No confirmed closed-week weekly Max Buy"
+    },
+    {
+     "check": "Score/gate",
+     "grade": "miss",
+     "text": "Score 50, fails the gate"
+    },
+    {
+     "check": "Fair value",
+     "grade": "pass",
+     "text": "7% below fair value $1.68 (low confidence)"
+    },
+    {
+     "check": "1% risk sizing",
+     "grade": "pass",
+     "text": "1R $5,474 = 1.165e+04 units ≈ $18,285 (3% of the book) to the $1.10 cut"
+    },
+    {
+     "check": "R:R vs 3:1",
+     "grade": "miss",
+     "text": "0.2:1 to $1.65 (nearest prior weekly swing high)"
+    },
+    {
+     "check": "Qualifying entry",
+     "grade": "miss",
+     "text": "$1.24 for 3:1 (21% under the $1.57 entry, above the cut)"
+    }
+   ],
+   "house_call": "Wait — no confirmed weekly Max Buy (misses 3:1 (0.2:1), score 50, fails the gate); 3:1 at $1.24",
+   "verdict_kind": "wait",
+   "weighed": 0.22,
+   "sizing": {
+    "units": 11646.234042553191,
+    "notional": 18284.58744680851,
+    "pct_book": 3.3404277288701363
+   },
+   "t": "CAKE",
+   "points": 19.2,
+   "status": "wait",
+   "status_label": "Waiting for weekly Max Buy",
+   "hold": null,
+   "reason": "Not ranked: house said no (Pass) · score 50 · 7% under fair value (low conf.) · 5% above buy 1 $1.49 · cut $1.10 is 30% below · fails the gate",
+   "tier": "plain",
+   "verdict": null,
+   "core": false,
+   "in_charts": true,
+   "px": 1.57,
+   "score": 50,
+   "gate_pass": false,
+   "fair_value": 1.68,
+   "fv_conf": "low",
+   "buy1": 1.49,
+   "cut": 1.1,
+   "parts": {
+    "max_buy": 0,
+    "score": 20.0,
+    "fair_value": 0.7,
+    "entry": 4.5,
+    "cut_room": 4.0,
+    "gate": -10
+   },
+   "flags": [
+    "fair value low-confidence (half weight)"
+   ],
+   "note": null,
+   "rank": null,
+   "pos": 31
+  },
+  {
+   "top_eligible": false,
+   "top_block": "fails gate",
+   "entry": 1110000.0,
+   "target": null,
+   "target_src": null,
+   "rr": null,
+   "checks": [
+    {
+     "check": "Max Buy",
+     "grade": "miss",
+     "text": "No confirmed closed-week weekly Max Buy"
+    },
+    {
+     "check": "Score/gate",
+     "grade": "miss",
+     "text": "Score 66, fails the gate"
+    },
+    {
+     "check": "Fair value",
+     "grade": "miss",
+     "text": "126% above fair value $490,998 (low confidence)"
+    },
+    {
+     "check": "1% risk sizing",
+     "grade": "miss",
+     "text": "No weekly-close cut, so 1% risk can't be sized"
+    }
+   ],
+   "house_call": "Wait — no confirmed weekly Max Buy (126% above fair value, score 66, fails the gate)",
+   "verdict_kind": "wait",
+   "weighed": 0.0,
+   "sizing": null,
+   "t": "SKHY",
+   "points": 18.9,
+   "status": "wait",
+   "status_label": "Waiting for weekly Max Buy",
+   "hold": null,
+   "reason": "Not ranked: fails gate · score 66 · 126% over fair value (low conf.) · fails the gate",
+   "tier": "plain",
+   "verdict": null,
+   "core": false,
+   "in_charts": false,
+   "px": 1110000.0,
+   "score": 66,
+   "gate_pass": false,
+   "fair_value": 490998.08,
+   "fv_conf": "low",
+   "buy1": null,
+   "cut": null,
+   "parts": {
+    "max_buy": 0,
+    "score": 26.4,
+    "fair_value": -7.5,
+    "entry": 3.0,
+    "cut_room": 2.0,
+    "gate": -5
+   },
+   "flags": [
+    "fair value low-confidence (half weight)",
+    "no buy plan (neutral)",
+    "no weekly-close cut (neutral)"
+   ],
+   "note": null,
+   "rank": null,
+   "pos": 32
+  },
+  {
+   "top_eligible": false,
+   "top_block": "house said no (Pass (watch))",
+   "entry": 1.5563,
+   "target": 1.636,
+   "target_src": "nearest prior weekly swing high",
+   "rr": {
+    "rr": 0.13,
+    "passes": false,
+    "qualifying_entry": 1.12225,
+    "qualifying_above_cut": true,
+    "qualifying_pct_below_entry": 27.9
+   },
+   "checks": [
+    {
+     "check": "Max Buy",
+     "grade": "miss",
+     "text": "No confirmed closed-week weekly Max Buy"
+    },
+    {
+     "check": "Score/gate",
+     "grade": "miss",
+     "text": "Score 50, fails the gate"
+    },
+    {
+     "check": "Fair value",
+     "grade": "pass",
+     "text": "12% below fair value $1.77 (low confidence)"
+    },
+    {
+     "check": "1% risk sizing",
+     "grade": "pass",
+     "text": "1R $5,474 = 9,043 units ≈ $14,074 (3% of the book) to the $0.951 cut"
+    },
+    {
+     "check": "R:R vs 3:1",
+     "grade": "miss",
+     "text": "0.1:1 to $1.64 (nearest prior weekly swing high)"
+    },
+    {
+     "check": "Qualifying entry",
+     "grade": "miss",
+     "text": "$1.12 for 3:1 (28% under the $1.56 entry, above the cut)"
+    }
+   ],
+   "house_call": "Wait — no confirmed weekly Max Buy (misses 3:1 (0.1:1), score 50, fails the gate); 3:1 at $1.12",
+   "verdict_kind": "wait",
+   "weighed": 0.22,
+   "sizing": {
+    "units": 9043.003469354038,
+    "notional": 14073.62629935569,
+    "pct_book": 2.571123448800015
+   },
+   "t": "MORPHO",
+   "points": 18.8,
+   "status": "wait",
+   "status_label": "Waiting for weekly Max Buy",
+   "hold": null,
+   "reason": "Not ranked: house said no (Pass (watch)) · score 50 · 12% under fair value (low conf.) · 8% above buy 1 $1.43 · cut $0.951 is 39% below · fails the gate",
+   "tier": "plain",
+   "verdict": null,
+   "core": false,
+   "in_charts": true,
+   "px": 1.5563,
+   "score": 50,
+   "gate_pass": false,
+   "fair_value": 1.77,
+   "fv_conf": "low",
+   "buy1": 1.43,
+   "cut": 0.951,
+   "parts": {
+    "max_buy": 0,
+    "score": 20.0,
+    "fair_value": 1.2,
+    "entry": 3.6,
+    "cut_room": 4.0,
+    "gate": -10
+   },
+   "flags": [
+    "fair value low-confidence (half weight)"
+   ],
+   "note": null,
+   "rank": null,
+   "pos": 33
+  },
+  {
+   "top_eligible": false,
+   "top_block": "house said no (Pass (watch))",
+   "entry": 272.44000244140625,
+   "target": 327.8142346184234,
+   "target_src": "nearest prior weekly swing high",
+   "rr": {
+    "rr": 1.34,
+    "passes": false,
+    "qualifying_entry": 255.20355865,
+    "qualifying_above_cut": true,
+    "qualifying_pct_below_entry": 6.3
+   },
+   "checks": [
+    {
+     "check": "Max Buy",
+     "grade": "miss",
+     "text": "No confirmed closed-week weekly Max Buy"
+    },
+    {
+     "check": "Score/gate",
+     "grade": "miss",
+     "text": "Score 56, fails the gate"
+    },
+    {
+     "check": "Fair value",
+     "grade": "near",
+     "text": "13% above fair value $241.02"
+    },
+    {
+     "check": "1% risk sizing",
+     "grade": "pass",
+     "text": "1R $5,474 = 132.1 shares ≈ $35,986 (7% of the book) to the $231.00 cut"
+    },
+    {
+     "check": "R:R vs 3:1",
+     "grade": "miss",
+     "text": "1.3:1 to $327.81 (nearest prior weekly swing high)"
+    },
+    {
+     "check": "Qualifying entry",
+     "grade": "near",
+     "text": "$255.20 for 3:1 (6% under the $272.44 entry, above the cut)"
+    }
+   ],
+   "house_call": "Wait — no confirmed weekly Max Buy (misses 3:1 (1.3:1), score 56, fails the gate); 3:1 at $255.20",
+   "verdict_kind": "wait",
+   "weighed": 0.17,
+   "sizing": {
+    "units": 132.08807136871033,
+    "notional": 35986.07448617209,
+    "pct_book": 6.574328319766236
+   },
+   "t": "GOOG",
+   "points": 18.7,
+   "status": "wait",
+   "status_label": "Waiting for weekly Max Buy",
+   "hold": null,
+   "reason": "Not ranked: house said no (Pass (watch)) · score 56 · 13% over fair value · 4% above buy 1 $262.00 · cut $231.00 is 15% below · fails the gate",
+   "tier": "plain",
+   "verdict": null,
+   "core": false,
+   "in_charts": true,
+   "px": 272.44000244140625,
+   "score": 56,
+   "gate_pass": false,
+   "fair_value": 241.02,
+   "fv_conf": "medium",
+   "buy1": 262.0,
+   "cut": 231.0,
+   "parts": {
+    "max_buy": 0,
+    "score": 22.4,
+    "fair_value": -2.6,
+    "entry": 4.9,
+    "cut_room": 4.0,
+    "gate": -10
+   },
+   "flags": [],
+   "note": null,
+   "rank": null,
+   "pos": 34
+  },
+  {
+   "top_eligible": false,
+   "top_block": "house said no (Pass)",
+   "entry": 7.050000190734863,
+   "target": 14.529999732971191,
+   "target_src": "nearest prior weekly swing high",
+   "rr": {
+    "rr": 2.65,
+    "passes": false,
+    "qualifying_entry": 6.80499993,
+    "qualifying_above_cut": true,
+    "qualifying_pct_below_entry": 3.5
+   },
+   "checks": [
+    {
+     "check": "Max Buy",
+     "grade": "miss",
+     "text": "No confirmed closed-week weekly Max Buy"
+    },
+    {
+     "check": "Score/gate",
+     "grade": "miss",
+     "text": "Score 50, fails the gate"
+    },
+    {
+     "check": "Fair value",
+     "grade": "pass",
+     "text": "40% below fair value $11.73 (low confidence)"
+    },
+    {
+     "check": "1% risk sizing",
+     "grade": "pass",
+     "text": "1R $5,474 = 1,941 shares ≈ $13,684 (3% of the book) to the $4.23 cut"
+    },
+    {
+     "check": "R:R vs 3:1",
+     "grade": "near",
+     "text": "2.6:1 to $14.53 (nearest prior weekly swing high)"
+    },
+    {
+     "check": "Qualifying entry",
+     "grade": "near",
+     "text": "$6.80 for 3:1 (4% under the $7.05 entry, above the cut)"
+    }
+   ],
+   "house_call": "Wait — no confirmed weekly Max Buy (misses 3:1 (2.6:1), score 50, fails the gate); 3:1 at $6.80",
+   "verdict_kind": "wait",
+   "weighed": 0.33,
+   "sizing": {
+    "units": 1941.0388758071688,
+    "notional": 13684.324444664324,
+    "pct_book": 2.5000015427633215
+   },
+   "t": "INFQ",
+   "points": 18.0,
+   "status": "wait",
+   "status_label": "Waiting for weekly Max Buy",
+   "hold": null,
+   "reason": "Not ranked: house said no (Pass) · score 50 · 40% under fair value (low conf.) · 25% above buy 1 $5.28 · cut $4.23 is 40% below · fails the gate",
+   "tier": "plain",
+   "verdict": null,
+   "core": false,
+   "in_charts": true,
+   "px": 7.050000190734863,
+   "score": 50,
+   "gate_pass": false,
+   "fair_value": 11.73,
+   "fv_conf": "low",
+   "buy1": 5.28,
+   "cut": 4.23,
+   "parts": {
+    "max_buy": 0,
+    "score": 20.0,
+    "fair_value": 4.0,
+    "entry": 0.0,
+    "cut_room": 4.0,
+    "gate": -10
+   },
+   "flags": [
+    "fair value low-confidence (half weight)"
+   ],
+   "note": null,
+   "rank": null,
+   "pos": 35
+  },
+  {
+   "top_eligible": false,
+   "top_block": "fails gate",
+   "entry": 89.68000030517578,
+   "target": 111.16999816894531,
+   "target_src": "nearest prior weekly swing high",
+   "rr": {
+    "rr": 1.63,
+    "passes": false,
+    "qualifying_entry": 85.16749954,
+    "qualifying_above_cut": true,
+    "qualifying_pct_below_entry": 5.0
+   },
+   "checks": [
+    {
+     "check": "Max Buy",
+     "grade": "miss",
+     "text": "No confirmed closed-week weekly Max Buy"
+    },
+    {
+     "check": "Score/gate",
+     "grade": "miss",
+     "text": "Score 52, fails the gate"
+    },
+    {
+     "check": "Fair value",
+     "grade": "near",
+     "text": "12% above fair value $80.40"
+    },
+    {
+     "check": "1% risk sizing",
+     "grade": "pass",
+     "text": "1R $5,474 = 415.3 shares ≈ $37,245 (7% of the book) to the $76.50 cut"
+    },
+    {
+     "check": "R:R vs 3:1",
+     "grade": "miss",
+     "text": "1.6:1 to $111.17 (nearest prior weekly swing high)"
+    },
+    {
+     "check": "Qualifying entry",
+     "grade": "near",
+     "text": "$85.17 for 3:1 (5% under the $89.68 entry, above the cut)"
+    }
+   ],
+   "house_call": "Wait — no confirmed weekly Max Buy (misses 3:1 (1.6:1), score 52, fails the gate); 3:1 at $85.17",
+   "verdict_kind": "wait",
+   "weighed": 0.17,
+   "sizing": {
+    "units": 415.30575669641433,
+    "notional": 37244.620387275696,
+    "pct_book": 6.804253202585297
+   },
+   "t": "BABA",
+   "points": 17.2,
+   "status": "wait",
+   "status_label": "Waiting for weekly Max Buy",
+   "hold": null,
+   "reason": "Not ranked: fails gate · score 52 · 12% over fair value · 4% above buy 1 $86.10 · cut $76.50 is 15% below · fails the gate",
+   "tier": "plain",
+   "verdict": null,
+   "core": false,
+   "in_charts": true,
+   "px": 89.68000030517578,
+   "score": 52,
+   "gate_pass": false,
+   "fair_value": 80.4,
+   "fv_conf": "medium",
+   "buy1": 86.1,
+   "cut": 76.5,
+   "parts": {
+    "max_buy": 0,
+    "score": 20.8,
+    "fair_value": -2.3,
+    "entry": 4.8,
+    "cut_room": 3.9,
+    "gate": -10
+   },
+   "flags": [],
+   "note": null,
+   "rank": null,
+   "pos": 36
+  },
+  {
+   "top_eligible": false,
+   "top_block": "fails gate",
+   "entry": 346.0,
+   "target": 359.9805569052809,
+   "target_src": "nearest prior weekly swing high",
+   "rr": {
+    "rr": 0.26,
+    "passes": false,
+    "qualifying_entry": 309.74513923,
+    "qualifying_above_cut": true,
+    "qualifying_pct_below_entry": 10.5
+   },
+   "checks": [
+    {
+     "check": "Max Buy",
+     "grade": "miss",
+     "text": "No confirmed closed-week weekly Max Buy"
+    },
+    {
+     "check": "Score/gate",
+     "grade": "miss",
+     "text": "Score 57, fails the gate"
+    },
+    {
+     "check": "Fair value",
+     "grade": "miss",
+     "text": "31% above fair value $264.42"
+    },
+    {
+     "check": "1% risk sizing",
+     "grade": "pass",
+     "text": "1R $5,474 = 103.3 shares ≈ $35,734 (7% of the book) to the $293.00 cut"
+    },
+    {
+     "check": "R:R vs 3:1",
+     "grade": "miss",
+     "text": "0.3:1 to $359.98 (nearest prior weekly swing high)"
+    },
+    {
+     "check": "Qualifying entry",
+     "grade": "miss",
+     "text": "$309.75 for 3:1 (10% under the $346.00 entry, above the cut)"
+    }
+   ],
+   "house_call": "Wait — no confirmed weekly Max Buy (misses 3:1 (0.3:1), 31% above fair value, score 57, fails the gate); 3:1 at $309.75",
+   "verdict_kind": "wait",
+   "weighed": 0.11,
+   "sizing": {
+    "units": 103.27792452830188,
+    "notional": 35734.16188679245,
+    "pct_book": 6.528306180373292
+   },
+   "t": "ADI",
+   "points": 15.4,
+   "status": "wait",
+   "status_label": "Waiting for weekly Max Buy",
+   "hold": null,
+   "reason": "Not ranked: fails gate · score 57 · 31% over fair value · 4% above buy 1 $332.00 · cut $293.00 is 15% below · fails the gate",
+   "tier": "plain",
+   "verdict": null,
+   "core": false,
+   "in_charts": true,
+   "px": 346.0,
+   "score": 57,
+   "gate_pass": false,
+   "fair_value": 264.42,
+   "fv_conf": "medium",
+   "buy1": 332.0,
+   "cut": 293.0,
+   "parts": {
+    "max_buy": 0,
+    "score": 22.8,
+    "fair_value": -6.2,
+    "entry": 4.8,
+    "cut_room": 4.0,
+    "gate": -10
+   },
+   "flags": [],
+   "note": null,
+   "rank": null,
+   "pos": 37
+  },
+  {
+   "top_eligible": false,
+   "top_block": "house said no (Pass: own MRVL instead)",
+   "entry": 514.6300048828125,
+   "target": 960.0,
+   "target_src": "nearest prior weekly swing high",
+   "rr": {
+    "rr": 2.19,
+    "passes": false,
+    "qualifying_entry": 473.25,
+    "qualifying_above_cut": true,
+    "qualifying_pct_below_entry": 8.0
+   },
+   "checks": [
+    {
+     "check": "Max Buy",
+     "grade": "miss",
+     "text": "No confirmed closed-week weekly Max Buy"
+    },
+    {
+     "check": "Score/gate",
+     "grade": "miss",
+     "text": "Score 71, fails the gate"
+    },
+    {
+     "check": "Fair value",
+     "grade": "miss",
+     "text": "74% above fair value $295.20"
+    },
+    {
+     "check": "1% risk sizing",
+     "grade": "pass",
+     "text": "1R $5,474 = 26.88 shares ≈ $13,834 (3% of the book) to the $311.00 cut"
+    },
+    {
+     "check": "R:R vs 3:1",
+     "grade": "near",
+     "text": "2.2:1 to $960.00 (nearest prior weekly swing high)"
+    },
+    {
+     "check": "Qualifying entry",
+     "grade": "near",
+     "text": "$473.25 for 3:1 (8% under the $514.63 entry, above the cut)"
+    }
+   ],
+   "house_call": "Wait — no confirmed weekly Max Buy (misses 3:1 (2.2:1), 74% above fair value, score 71, fails the gate); 3:1 at $473.25",
+   "verdict_kind": "wait",
+   "weighed": 0.22,
+   "sizing": {
+    "units": 26.88076348645225,
+    "notional": 13833.64744428665,
+    "pct_book": 2.527281495890377
+   },
+   "t": "LITE",
+   "points": 13.6,
+   "status": "wait",
+   "status_label": "Waiting for weekly Max Buy",
+   "hold": null,
+   "reason": "Not ranked: house said no (Pass: own MRVL instead) · score 71 · 74% over fair value · 16% above buy 1 $430.00 · cut $311.00 is 40% below · fails the gate",
+   "tier": "plain",
+   "verdict": null,
+   "core": false,
+   "in_charts": true,
+   "px": 514.6300048828125,
+   "score": 71,
+   "gate_pass": false,
+   "fair_value": 295.2,
+   "fv_conf": "medium",
+   "buy1": 430.0,
+   "cut": 311.0,
+   "parts": {
+    "max_buy": 0,
+    "score": 28.4,
+    "fair_value": -14.9,
+    "entry": 1.1,
+    "cut_room": 4.0,
+    "gate": -5
+   },
+   "flags": [],
+   "note": null,
+   "rank": null,
+   "pos": 38
+  },
+  {
+   "top_eligible": false,
+   "top_block": "house said no (Pass)",
+   "entry": 322.9599914550781,
+   "target": 331.00984340709647,
+   "target_src": "nearest prior weekly swing high",
+   "rr": {
+    "rr": 0.15,
+    "passes": false,
+    "qualifying_entry": 285.25246085,
+    "qualifying_above_cut": true,
+    "qualifying_pct_below_entry": 11.7
+   },
+   "checks": [
+    {
+     "check": "Max Buy",
+     "grade": "miss",
+     "text": "No confirmed closed-week weekly Max Buy"
+    },
+    {
+     "check": "Score/gate",
+     "grade": "miss",
+     "text": "Score 40, fails the gate"
+    },
+    {
+     "check": "Fair value",
+     "grade": "near",
+     "text": "6% above fair value $303.96"
+    },
+    {
+     "check": "1% risk sizing",
+     "grade": "pass",
+     "text": "1R $5,474 = 103.4 shares ≈ $33,380 (6% of the book) to the $270.00 cut"
+    },
+    {
+     "check": "R:R vs 3:1",
+     "grade": "miss",
+     "text": "0.1:1 to $331.01 (nearest prior weekly swing high)"
+    },
+    {
+     "check": "Qualifying entry",
+     "grade": "miss",
+     "text": "$285.25 for 3:1 (12% under the $322.96 entry, above the cut)"
+    }
+   ],
+   "house_call": "Wait — no confirmed weekly Max Buy (misses 3:1 (0.1:1), score 40, fails the gate); 3:1 at $285.25",
+   "verdict_kind": "wait",
+   "weighed": 0.17,
+   "sizing": {
+    "units": 103.35594567916316,
+    "notional": 33379.83533337405,
+    "pct_book": 6.098192144454654
+   },
+   "t": "JPM",
+   "points": 13.5,
+   "status": "wait",
+   "status_label": "Waiting for weekly Max Buy",
+   "hold": null,
+   "reason": "Not ranked: house said no (Pass) · score 40 · 6% over fair value · 4% above buy 1 $310.00 · cut $270.00 is 16% below · fails the gate",
+   "tier": "plain",
+   "verdict": null,
+   "core": false,
+   "in_charts": true,
+   "px": 322.9599914550781,
+   "score": 40,
+   "gate_pass": false,
+   "fair_value": 303.96,
+   "fv_conf": "medium",
+   "buy1": 310.0,
+   "cut": 270.0,
+   "parts": {
+    "max_buy": 0,
+    "score": 16.0,
+    "fair_value": -1.3,
+    "entry": 4.8,
+    "cut_room": 4.0,
+    "gate": -10
+   },
+   "flags": [],
+   "note": null,
+   "rank": null,
+   "pos": 39
+  },
+  {
+   "top_eligible": false,
+   "top_block": "fails gate",
+   "entry": 26.850000381469727,
+   "target": 29.049999237060547,
+   "target_src": "nearest prior weekly swing high",
+   "rr": {
+    "rr": 0.45,
+    "passes": false,
+    "qualifying_entry": 23.76249981,
+    "qualifying_above_cut": true,
+    "qualifying_pct_below_entry": 11.5
+   },
+   "checks": [
+    {
+     "check": "Max Buy",
+     "grade": "miss",
+     "text": "No confirmed closed-week weekly Max Buy"
+    },
+    {
+     "check": "Score/gate",
+     "grade": "miss",
+     "text": "Score 56, fails the gate"
+    },
+    {
+     "check": "Fair value",
+     "grade": "near",
+     "text": "No fair value on file"
+    },
+    {
+     "check": "1% risk sizing",
+     "grade": "pass",
+     "text": "1R $5,474 = 1,129 shares ≈ $30,303 (6% of the book) to the $22.00 cut"
+    },
+    {
+     "check": "R:R vs 3:1",
+     "grade": "miss",
+     "text": "0.5:1 to $29.05 (nearest prior weekly swing high)"
+    },
+    {
+     "check": "Qualifying entry",
+     "grade": "miss",
+     "text": "$23.76 for 3:1 (12% under the $26.85 entry, above the cut)"
+    }
+   ],
+   "house_call": "Wait — no confirmed weekly Max Buy (misses 3:1 (0.5:1), score 56, fails the gate); 3:1 at $23.76",
+   "verdict_kind": "wait",
+   "weighed": 0.17,
+   "sizing": {
+    "units": 1128.6040349426241,
+    "notional": 30303.01876873773,
+    "pct_book": 5.536085758458393
+   },
+   "t": "ASTS",
+   "points": 13.1,
+   "status": "wait",
+   "status_label": "Waiting for weekly Max Buy",
+   "hold": null,
+   "reason": "Not ranked: fails gate · score 56 · conservative fair value is $0 (low conf.) · 6% above buy 1 $25.20 · cut $22.00 is 18% below · fails the gate",
+   "tier": "plain",
+   "verdict": null,
+   "core": false,
+   "in_charts": true,
+   "px": 26.850000381469727,
+   "score": 56,
+   "gate_pass": false,
+   "fair_value": 0.0,
+   "fv_conf": "low",
+   "buy1": 25.2,
+   "cut": 22.0,
+   "parts": {
+    "max_buy": 0,
+    "score": 22.4,
+    "fair_value": -7.5,
+    "entry": 4.2,
+    "cut_room": 4.0,
+    "gate": -10
+   },
+   "flags": [
+    "fair value low-confidence (half weight)"
+   ],
+   "note": null,
+   "rank": null,
+   "pos": 40
+  },
+  {
+   "top_eligible": false,
+   "top_block": "house said no (Pass)",
+   "entry": 278.739990234375,
+   "target": 317.0,
+   "target_src": "nearest prior weekly swing high",
+   "rr": {
+    "rr": 0.33,
+    "passes": false,
+    "qualifying_entry": 201.5,
+    "qualifying_above_cut": true,
+    "qualifying_pct_below_entry": 27.7
+   },
+   "checks": [
+    {
+     "check": "Max Buy",
+     "grade": "miss",
+     "text": "No confirmed closed-week weekly Max Buy"
+    },
+    {
+     "check": "Score/gate",
+     "grade": "miss",
+     "text": "Score 53, fails the gate"
+    },
+    {
+     "check": "Fair value",
+     "grade": "miss",
+     "text": "36% above fair value $205.28"
+    },
+    {
+     "check": "1% risk sizing",
+     "grade": "pass",
+     "text": "1R $5,474 = 47.29 shares ≈ $13,183 (2% of the book) to the $163.00 cut"
+    },
+    {
+     "check": "R:R vs 3:1",
+     "grade": "miss",
+     "text": "0.3:1 to $317.00 (nearest prior weekly swing high)"
+    },
+    {
+     "check": "Qualifying entry",
+     "grade": "miss",
+     "text": "$201.50 for 3:1 (28% under the $278.74 entry, above the cut)"
+    }
+   ],
+   "house_call": "Wait — no confirmed weekly Max Buy (misses 3:1 (0.3:1), 36% above fair value, score 53, fails the gate); 3:1 at $201.50",
+   "verdict_kind": "wait",
+   "weighed": 0.11,
+   "sizing": {
+    "units": 47.293333867711794,
+    "notional": 13182.543420437021,
+    "pct_book": 2.4083307160615517
+   },
+   "t": "KEYS",
+   "points": 12.6,
+   "status": "wait",
+   "status_label": "Waiting for weekly Max Buy",
+   "hold": null,
+   "reason": "Not ranked: house said no (Pass) · score 53 · 36% over fair value · 5% above buy 1 $266.00 · cut $163.00 is 42% below · fails the gate",
+   "tier": "plain",
+   "verdict": null,
+   "core": false,
+   "in_charts": true,
+   "px": 278.739990234375,
+   "score": 53,
+   "gate_pass": false,
+   "fair_value": 205.28,
+   "fv_conf": "medium",
+   "buy1": 266.0,
+   "cut": 163.0,
+   "parts": {
+    "max_buy": 0,
+    "score": 21.2,
+    "fair_value": -7.2,
+    "entry": 4.6,
+    "cut_room": 4.0,
+    "gate": -10
+   },
+   "flags": [],
+   "note": null,
+   "rank": null,
+   "pos": 41
+  },
+  {
+   "top_eligible": false,
+   "top_block": "house said no (Pass (watch))",
+   "entry": 0.10097,
+   "target": 0.1185,
+   "target_src": "nearest prior weekly swing high",
+   "rr": {
+    "rr": 0.54,
+    "passes": false,
+    "qualifying_entry": 0.080925,
+    "qualifying_above_cut": true,
+    "qualifying_pct_below_entry": 19.9
+   },
+   "checks": [
+    {
+     "check": "Max Buy",
+     "grade": "miss",
+     "text": "No confirmed closed-week weekly Max Buy"
+    },
+    {
+     "check": "Score/gate",
+     "grade": "miss",
+     "text": "Score 55, fails the gate"
+    },
+    {
+     "check": "Fair value",
+     "grade": "miss",
+     "text": "4638% above fair value $0.002131 (low confidence)"
+    },
+    {
+     "check": "1% risk sizing",
+     "grade": "pass",
+     "text": "1R $5,474 = 1.681e+05 units ≈ $16,969 (3% of the book) to the $0.0684 cut"
+    },
+    {
+     "check": "R:R vs 3:1",
+     "grade": "miss",
+     "text": "0.5:1 to $0.1185 (nearest prior weekly swing high)"
+    },
+    {
+     "check": "Qualifying entry",
+     "grade": "miss",
+     "text": "$0.08092 for 3:1 (20% under the $0.101 entry, above the cut)"
+    }
+   ],
+   "house_call": "Wait — no confirmed weekly Max Buy (misses 3:1 (0.5:1), 4638% above fair value, score 55, fails the gate); 3:1 at $0.08092",
+   "verdict_kind": "wait",
+   "weighed": 0.11,
+   "sizing": {
+    "units": 168060.48510899598,
+    "notional": 16969.067181455324,
+    "pct_book": 3.1000941481940574
+   },
+   "t": "ENA",
+   "points": 12.5,
+   "status": "wait",
+   "status_label": "Waiting for weekly Max Buy",
+   "hold": null,
+   "reason": "Not ranked: house said no (Pass (watch)) · score 55 · 4638% over fair value (low conf.) · 7% above buy 1 $0.0941 · cut $0.0684 is 32% below · fails the gate",
+   "tier": "plain",
+   "verdict": null,
+   "core": false,
+   "in_charts": true,
+   "px": 0.10097,
+   "score": 55,
+   "gate_pass": false,
+   "fair_value": 0.002131,
+   "fv_conf": "low",
+   "buy1": 0.0941,
+   "cut": 0.0684,
+   "parts": {
+    "max_buy": 0,
+    "score": 22.0,
+    "fair_value": -7.5,
+    "entry": 4.0,
+    "cut_room": 4.0,
+    "gate": -10
+   },
+   "flags": [
+    "fair value low-confidence (half weight)"
+   ],
+   "note": null,
    "rank": null,
    "pos": 42
   },
   {
+   "top_eligible": false,
+   "top_block": "house said no (Pass)",
    "entry": 24.969999313354492,
    "target": 27.829999923706055,
    "target_src": "nearest prior weekly swing high",
@@ -3662,7 +3749,7 @@
    "status": "wait",
    "status_label": "Waiting for weekly Max Buy",
    "hold": null,
-   "reason": "score 59 · 162% over fair value (low conf.) · 13% above buy 1 $21.60 · cut $18.40 is 26% below · fails the gate",
+   "reason": "Not ranked: house said no (Pass) · score 59 · 162% over fair value (low conf.) · 13% above buy 1 $21.60 · cut $18.40 is 26% below · fails the gate",
    "tier": "plain",
    "verdict": null,
    "core": false,
@@ -3690,6 +3777,8 @@
    "pos": 43
   },
   {
+   "top_eligible": false,
+   "top_block": "house said no (Pass)",
    "entry": 97.04000091552734,
    "target": 118.6500015258789,
    "target_src": "nearest prior weekly swing high",
@@ -3745,7 +3834,7 @@
    "status": "wait",
    "status_label": "Waiting for weekly Max Buy",
    "hold": null,
-   "reason": "score 53 · 32% over fair value · 10% above buy 1 $87.10 · cut $72.70 is 25% below · fails the gate",
+   "reason": "Not ranked: house said no (Pass) · score 53 · 32% over fair value · 10% above buy 1 $87.10 · cut $72.70 is 25% below · fails the gate",
    "tier": "plain",
    "verdict": null,
    "core": false,
@@ -3771,6 +3860,8 @@
    "pos": 44
   },
   {
+   "top_eligible": false,
+   "top_block": "house said no (Pass)",
    "entry": 0.03835,
    "target": 0.05098,
    "target_src": "nearest prior weekly swing high",
@@ -3826,7 +3917,7 @@
    "status": "wait",
    "status_label": "Waiting for weekly Max Buy",
    "hold": null,
-   "reason": "score 48 · 19% over fair value (low conf.) · 32% above buy 1 $0.0261 · cut $0.017 is 56% below · fails the gate",
+   "reason": "Not ranked: house said no (Pass) · score 48 · 19% over fair value (low conf.) · 32% above buy 1 $0.0261 · cut $0.017 is 56% below · fails the gate",
    "tier": "plain",
    "verdict": null,
    "core": false,
@@ -3854,6 +3945,8 @@
    "pos": 45
   },
   {
+   "top_eligible": false,
+   "top_block": "house said no (Pass)",
    "entry": 9.271,
    "target": 9.869,
    "target_src": "nearest prior weekly swing high",
@@ -3909,7 +4002,7 @@
    "status": "wait",
    "status_label": "Waiting for weekly Max Buy",
    "hold": null,
-   "reason": "score 52 · 577% over fair value (low conf.) · 8% above buy 1 $8.53 · cut $6.86 is 26% below · fails the gate",
+   "reason": "Not ranked: house said no (Pass) · score 52 · 577% over fair value (low conf.) · 8% above buy 1 $8.53 · cut $6.86 is 26% below · fails the gate",
    "tier": "plain",
    "verdict": null,
    "core": false,
@@ -3937,6 +4030,8 @@
    "pos": 46
   },
   {
+   "top_eligible": false,
+   "top_block": "house said no (Pass)",
    "entry": 0.37144808366658694,
    "target": 0.5636080817328379,
    "target_src": "nearest prior weekly swing high",
@@ -3992,7 +4087,7 @@
    "status": "wait",
    "status_label": "Waiting for weekly Max Buy",
    "hold": null,
-   "reason": "score 48 · 262% over fair value (low conf.) · 8% above buy 1 $0.341 · cut $0.223 is 40% below · fails the gate",
+   "reason": "Not ranked: house said no (Pass) · score 48 · 262% over fair value (low conf.) · 8% above buy 1 $0.341 · cut $0.223 is 40% below · fails the gate",
    "tier": "plain",
    "verdict": null,
    "core": false,
@@ -4020,6 +4115,8 @@
    "pos": 47
   },
   {
+   "top_eligible": false,
+   "top_block": "house said no (Pass)",
    "entry": 179.27000427246094,
    "target": 185.58999633789062,
    "target_src": "nearest prior weekly swing high",
@@ -4075,7 +4172,7 @@
    "status": "wait",
    "status_label": "Waiting for weekly Max Buy",
    "hold": null,
-   "reason": "score 55 · 65% over fair value · 5% above buy 1 $171.00 · cut $145.00 is 19% below · fails the gate",
+   "reason": "Not ranked: house said no (Pass) · score 55 · 65% over fair value · 5% above buy 1 $171.00 · cut $145.00 is 19% below · fails the gate",
    "tier": "plain",
    "verdict": null,
    "core": false,
@@ -4101,6 +4198,8 @@
    "pos": 48
   },
   {
+   "top_eligible": false,
+   "top_block": "house said no (Pass)",
    "entry": 107.04000091552734,
    "target": 176.47999572753906,
    "target_src": "nearest prior weekly swing high",
@@ -4156,7 +4255,7 @@
    "status": "wait",
    "status_label": "Waiting for weekly Max Buy",
    "hold": null,
-   "reason": "score 51 · 2207% over fair value (low conf.) · 18% above buy 1 $87.60 · cut $68.20 is 36% below · fails the gate",
+   "reason": "Not ranked: house said no (Pass) · score 51 · 2207% over fair value (low conf.) · 18% above buy 1 $87.60 · cut $68.20 is 36% below · fails the gate",
    "tier": "plain",
    "verdict": null,
    "core": false,
@@ -4184,6 +4283,8 @@
    "pos": 49
   },
   {
+   "top_eligible": false,
+   "top_block": "house said no (Pass (watch))",
    "entry": 366.760009765625,
    "target": 398.8800048828125,
    "target_src": "nearest prior weekly swing high",
@@ -4239,7 +4340,7 @@
    "status": "wait",
    "status_label": "Waiting for weekly Max Buy",
    "hold": null,
-   "reason": "score 57 · 1051% over fair value · 4% above buy 1 $352.00 · cut $315.00 is 14% below · fails the gate",
+   "reason": "Not ranked: house said no (Pass (watch)) · score 57 · 1051% over fair value · 4% above buy 1 $352.00 · cut $315.00 is 14% below · fails the gate",
    "tier": "plain",
    "verdict": null,
    "core": false,
@@ -4265,6 +4366,8 @@
    "pos": 50
   },
   {
+   "top_eligible": false,
+   "top_block": "house said no (Pass (watch))",
    "entry": 296.7900085449219,
    "target": 332.2200012207031,
    "target_src": "nearest prior weekly swing high",
@@ -4320,7 +4423,7 @@
    "status": "wait",
    "status_label": "Waiting for weekly Max Buy",
    "hold": null,
-   "reason": "score 57 · 10205% over fair value · 7% above buy 1 $277.00 · cut $229.00 is 23% below · fails the gate",
+   "reason": "Not ranked: house said no (Pass (watch)) · score 57 · 10205% over fair value · 7% above buy 1 $277.00 · cut $229.00 is 23% below · fails the gate",
    "tier": "plain",
    "verdict": null,
    "core": false,
@@ -4346,6 +4449,8 @@
    "pos": 51
   },
   {
+   "top_eligible": false,
+   "top_block": "fails gate",
    "entry": 0.4774,
    "target": 0.57,
    "target_src": "nearest prior weekly swing high",
@@ -4401,7 +4506,7 @@
    "status": "wait",
    "status_label": "Waiting for weekly Max Buy",
    "hold": null,
-   "reason": "score 38 · 71% over fair value (low conf.) · 8% above buy 1 $0.44 · cut $0.4 is 16% below · fails the gate",
+   "reason": "Not ranked: fails gate · score 38 · 71% over fair value (low conf.) · 8% above buy 1 $0.44 · cut $0.4 is 16% below · fails the gate",
    "tier": "gun",
    "verdict": "keep",
    "core": false,
@@ -4429,6 +4534,8 @@
    "pos": 52
   },
   {
+   "top_eligible": false,
+   "top_block": "house said no (Pass for conviction money (lottery rules only))",
    "entry": 0.0005149455194234021,
    "target": 0.0005499346278162677,
    "target_src": "nearest prior weekly swing high",
@@ -4484,7 +4591,7 @@
    "status": "wait",
    "status_label": "Waiting for weekly Max Buy",
    "hold": null,
-   "reason": "score 42 · 1656% over fair value (low conf.) · 16% above buy 1 $0.000433 · cut $0.000183 is 64% below · fails the gate",
+   "reason": "Not ranked: house said no (Pass for conviction money (lottery rules only)) · score 42 · 1656% over fair value (low conf.) · 16% above buy 1 $0.000433 · cut $0.000183 is 64% below · fails the gate",
    "tier": "plain",
    "verdict": null,
    "core": false,
@@ -4512,6 +4619,8 @@
    "pos": 53
   },
   {
+   "top_eligible": false,
+   "top_block": "fails gate",
    "entry": 0.002960098651587382,
    "target": 0.0031135125048420732,
    "target_src": "nearest prior weekly swing high",
@@ -4567,7 +4676,7 @@
    "status": "wait",
    "status_label": "Waiting for weekly Max Buy",
    "hold": null,
-   "reason": "score 36 · 2567% over fair value (low conf.) · cut $0.00185 is 38% below · fails the gate (needs house review) · Rescore action: Hold, no adds",
+   "reason": "Not ranked: fails gate · score 36 · 2567% over fair value (low conf.) · cut $0.00185 is 38% below · fails the gate (needs house review) · Rescore action: Hold, no adds",
    "tier": "plain",
    "verdict": "meme",
    "core": false,
@@ -4596,6 +4705,8 @@
    "pos": 54
   },
   {
+   "top_eligible": false,
+   "top_block": "house said no (Pass)",
    "entry": 32.06999969482422,
    "target": 32.74063527915082,
    "target_src": "nearest prior weekly swing high",
@@ -4651,7 +4762,7 @@
    "status": "wait",
    "status_label": "Waiting for weekly Max Buy",
    "hold": null,
-   "reason": "score 51 · 84% over fair value · 5% above buy 1 $30.40 · cut $24.80 is 23% below · fails the gate",
+   "reason": "Not ranked: house said no (Pass) · score 51 · 84% over fair value · 5% above buy 1 $30.40 · cut $24.80 is 23% below · fails the gate",
    "tier": "plain",
    "verdict": null,
    "core": false,
@@ -4677,6 +4788,8 @@
    "pos": 55
   },
   {
+   "top_eligible": false,
+   "top_block": "house said no (Pass)",
    "entry": 0.747559,
    "target": 1.0465826,
    "target_src": "+40% first-trim rule",
@@ -4732,7 +4845,7 @@
    "status": "wait",
    "status_label": "Waiting for weekly Max Buy",
    "hold": null,
-   "reason": "score 43 · 11967% over fair value (low conf.) · 32% above buy 1 $0.509 · cut $0.336 is 55% below · fails the gate",
+   "reason": "Not ranked: house said no (Pass) · score 43 · 11967% over fair value (low conf.) · 32% above buy 1 $0.509 · cut $0.336 is 55% below · fails the gate",
    "tier": "plain",
    "verdict": null,
    "core": false,
@@ -4760,6 +4873,8 @@
    "pos": 56
   },
   {
+   "top_eligible": false,
+   "top_block": "house said no (Pass for conviction money (lottery rules only))",
    "entry": 0.000678832,
    "target": 0.00095036,
    "target_src": "+40% first-trim rule",
@@ -4815,7 +4930,7 @@
    "status": "wait",
    "status_label": "Waiting for weekly Max Buy",
    "hold": null,
-   "reason": "score 43 · 645% over fair value (low conf.) · 29% above buy 1 $0.000483 · cut $0.000305 is 55% below · fails the gate",
+   "reason": "Not ranked: house said no (Pass for conviction money (lottery rules only)) · score 43 · 645% over fair value (low conf.) · 29% above buy 1 $0.000483 · cut $0.000305 is 55% below · fails the gate",
    "tier": "plain",
    "verdict": null,
    "core": false,
@@ -4843,6 +4958,8 @@
    "pos": 57
   },
   {
+   "top_eligible": false,
+   "top_block": "house said no (Pass for conviction money (lottery rules only))",
    "entry": 0.00879296,
    "target": 0.01231014,
    "target_src": "+40% first-trim rule",
@@ -4898,7 +5015,7 @@
    "status": "wait",
    "status_label": "Waiting for weekly Max Buy",
    "hold": null,
-   "reason": "score 40 · 2716% over fair value (low conf.) · 29% above buy 1 $0.00626 · cut $0.00396 is 55% below · fails the gate",
+   "reason": "Not ranked: house said no (Pass for conviction money (lottery rules only)) · score 40 · 2716% over fair value (low conf.) · 29% above buy 1 $0.00626 · cut $0.00396 is 55% below · fails the gate",
    "tier": "plain",
    "verdict": null,
    "core": false,
@@ -4926,6 +5043,8 @@
    "pos": 58
   },
   {
+   "top_eligible": false,
+   "top_block": "house said no (Pass for conviction money (lottery rules only))",
    "entry": 0.00126991113083488,
    "target": 0.00356908373364077,
    "target_src": "nearest prior weekly swing high",
@@ -4981,7 +5100,7 @@
    "status": "wait",
    "status_label": "Waiting for weekly Max Buy",
    "hold": null,
-   "reason": "score 31 · 2161% over fair value (low conf.) · cut $0.0009 is 29% below · fails the gate",
+   "reason": "Not ranked: house said no (Pass for conviction money (lottery rules only)) · score 31 · 2161% over fair value (low conf.) · cut $0.0009 is 29% below · fails the gate",
    "tier": "plain",
    "verdict": "meme",
    "core": false,
@@ -5010,6 +5129,8 @@
    "pos": 59
   },
   {
+   "top_eligible": false,
+   "top_block": "fails gate",
    "entry": 0.3553,
    "target": 0.6804,
    "target_src": "nearest prior weekly swing high",
@@ -5065,7 +5186,7 @@
    "status": "wait",
    "status_label": "Waiting for weekly Max Buy",
    "hold": null,
-   "reason": "score 38 · 3567% over fair value (low conf.) · 38% above buy 1 $0.221 · cut $0.158 is 56% below · fails the gate",
+   "reason": "Not ranked: fails gate · score 38 · 3567% over fair value (low conf.) · 38% above buy 1 $0.221 · cut $0.158 is 56% below · fails the gate",
    "tier": "plain",
    "verdict": null,
    "core": false,
@@ -5093,6 +5214,8 @@
    "pos": 60
   },
   {
+   "top_eligible": false,
+   "top_block": "house said no (Hold, no adds (lottery rules))",
    "entry": 0.0324416,
    "target": 0.04541824,
    "target_src": "+40% first-trim rule",
@@ -5148,7 +5271,7 @@
    "status": "wait",
    "status_label": "Waiting for weekly Max Buy",
    "hold": null,
-   "reason": "score 37 · 2557% over fair value (low conf.) · 29% above buy 1 $0.0231 · cut $0.0146 is 55% below · fails the gate · Rescore action: Hold, no adds",
+   "reason": "Not ranked: house said no (Hold, no adds (lottery rules)) · score 37 · 2557% over fair value (low conf.) · 29% above buy 1 $0.0231 · cut $0.0146 is 55% below · fails the gate · Rescore action: Hold, no adds",
    "tier": "plain",
    "verdict": null,
    "core": false,
@@ -5176,6 +5299,8 @@
    "pos": 61
   },
   {
+   "top_eligible": false,
+   "top_block": "house said no (Hold, no adds (lottery rules))",
    "entry": 0.0196356,
    "target": 0.02748984,
    "target_src": "+40% first-trim rule",
@@ -5231,7 +5356,7 @@
    "status": "wait",
    "status_label": "Waiting for weekly Max Buy",
    "hold": null,
-   "reason": "score 37 · 4832% over fair value (low conf.) · 28% above buy 1 $0.0141 · cut $0.00917 is 53% below · fails the gate · Rescore action: Hold, no adds",
+   "reason": "Not ranked: house said no (Hold, no adds (lottery rules)) · score 37 · 4832% over fair value (low conf.) · 28% above buy 1 $0.0141 · cut $0.00917 is 53% below · fails the gate · Rescore action: Hold, no adds",
    "tier": "plain",
    "verdict": null,
    "core": false,
@@ -5259,6 +5384,8 @@
    "pos": 62
   },
   {
+   "top_eligible": false,
+   "top_block": "house said no (Hold, no adds (lottery rules))",
    "entry": 0.2745,
    "target": 0.4834,
    "target_src": "first planned scale-out (plans.json)",
@@ -5314,7 +5441,7 @@
    "status": "wait",
    "status_label": "Waiting for weekly Max Buy",
    "hold": null,
-   "reason": "score 28 · 6256% over fair value (low conf.) · cut $0.22 is 20% below · fails the gate · Rescore action: Hold, no adds",
+   "reason": "Not ranked: house said no (Hold, no adds (lottery rules)) · score 28 · 6256% over fair value (low conf.) · cut $0.22 is 20% below · fails the gate · Rescore action: Hold, no adds",
    "tier": "plain",
    "verdict": "meme",
    "core": false,
