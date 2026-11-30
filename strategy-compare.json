@@ -1,0 +1,2995 @@
+{
+ "about": "Leveled strategy comparison per Charts name: every strategy sized to the same dollars at risk (1R), P&L precomputed at the same price scenarios. Built by strategy_compare.py from live Nasdaq option chains and the Hyperliquid API. Everything is PLANNED, NOT PLACED unless a line says OPEN ORDER (API).",
+ "rule": "1R = next planned buy $ \u00d7 (entry \u2212 weekly-close cut) \u00f7 entry. Shares/spot and perp risk the loss to the cut; a cash-secured put risks the loss if assigned and the price sits on the cut, net of premium; a long call risks its premium.",
+ "updated_et": "Nov 29, 2026 9:57 PM ET",
+ "names": {
+  "AAPL": {
+   "t": "AAPL",
+   "show": false,
+   "status": "Dropped",
+   "note": "AAPL is Dropped, so there are no buy strategies to compare."
+  },
+  "ADI": {
+   "t": "ADI",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "AKT": {
+   "t": "AKT",
+   "show": true,
+   "status": "wait",
+   "cls": "crypto",
+   "entry": 0.4806,
+   "now": 0.4806,
+   "cut": 0.4,
+   "drop_pct": 16.8,
+   "budget": 5962.78,
+   "budget_src": "no planned buy on file: $1,000 reference risk",
+   "R": 1000.0,
+   "rule": "No planned buy size is on file, so this uses a $1,000 reference risk (1R = $1,000, not a recommended seat). Every strategy below is sized to lose about $1,000 at the $0.4000 weekly-close cut.",
+   "horizon_days": 365,
+   "horizon": "365 days",
+   "first_target": 0.67284,
+   "scenarios": [
+    {
+     "key": "fv",
+     "label": "Fair value $0.2790",
+     "price": 0.279
+    },
+    {
+     "key": "buy",
+     "label": "Buy $0.3500",
+     "price": 0.35
+    },
+    {
+     "key": "cut",
+     "label": "Cut $0.4000",
+     "price": 0.4
+    },
+    {
+     "key": "buy",
+     "label": "Buy $0.4100",
+     "price": 0.41
+    },
+    {
+     "key": "buy",
+     "label": "Buy $0.4400",
+     "price": 0.44
+    },
+    {
+     "key": "now",
+     "label": "Now $0.4806",
+     "price": 0.4806
+    },
+    {
+     "key": "target",
+     "label": "+40% trim $0.6728",
+     "price": 0.67284
+    }
+   ],
+   "strategies": [
+    {
+     "id": "S",
+     "kind": "spot",
+     "title": "Spot",
+     "size": "12407 AKT at $0.4806",
+     "deployed": 5962.8,
+     "at_risk": 1000.0,
+     "at_risk_how": "loss at the cut",
+     "pnl": [
+      -2501.25,
+      -1620.35,
+      -1000.0,
+      -875.93,
+      -503.72,
+      0.0,
+      2385.12
+     ],
+     "rr": 2.39,
+     "horizon": "Any date (no carry cost)",
+     "venue": "Broker / exchange spot",
+     "risk_ratio": 1.0,
+     "leveled": true,
+     "status": "PLANNED, NOT PLACED"
+    }
+   ],
+   "open_orders": [],
+   "notes": [
+    "No closed-week weekly Max Buy yet, so this is not a buy. Sizes are pre-computed at today's price for when one prints.",
+    "No Hyperliquid perp lists this name, so C is omitted.",
+    "No listed options for this coin, so A and B are omitted."
+   ],
+   "pick": "",
+   "quotes": {
+    "options": null,
+    "hyperliquid": "Hyperliquid API Nov 29, 2026 9:57 PM ET",
+    "price": "Cockpit mark Nov 29, 2026 9:44 PM ET"
+   }
+  },
+  "ALAB": {
+   "t": "ALAB",
+   "show": true,
+   "status": "buy",
+   "cls": "stock",
+   "entry": 206.84,
+   "now": 206.84,
+   "cut": 110.0,
+   "drop_pct": 46.8,
+   "budget": 3200.0,
+   "budget_src": "next planned buy (ALAB-20261129-001, $3,200)",
+   "R": 1498.2,
+   "rule": "1R = $1,498: the $3,200 next planned buy would lose this much in plain shares if the week closed on the $110.00 cut (47% below the $206.84 entry). Every strategy below is sized to risk about the same $1,498.",
+   "horizon_days": 420,
+   "horizon": "420 days (to the long call's expiry)",
+   "first_target": 330.0,
+   "scenarios": [
+    {
+     "key": "fv",
+     "label": "Fair value $83.34",
+     "price": 83.34
+    },
+    {
+     "key": "cut",
+     "label": "Cut $110.00",
+     "price": 110.0
+    },
+    {
+     "key": "now",
+     "label": "Now $206.84",
+     "price": 206.84
+    },
+    {
+     "key": "target",
+     "label": "Target 1 $330.00",
+     "price": 330.0
+    },
+    {
+     "key": "target",
+     "label": "Target 2 $442.97",
+     "price": 442.97
+    },
+    {
+     "key": "target",
+     "label": "Target 3 $555.94",
+     "price": 555.94
+    }
+   ],
+   "strategies": [
+    {
+     "id": "S",
+     "kind": "spot",
+     "title": "Shares",
+     "size": "15 shares at $206.84",
+     "deployed": 3102.6,
+     "at_risk": 1452.6,
+     "at_risk_how": "loss at the cut",
+     "pnl": [
+      -1852.5,
+      -1452.6,
+      0.0,
+      1847.4,
+      3541.95,
+      5236.5
+     ],
+     "rr": 1.27,
+     "horizon": "Any date (no carry cost)",
+     "venue": "Broker / exchange spot",
+     "risk_ratio": 0.97,
+     "leveled": true,
+     "status": "PLANNED, NOT PLACED"
+    },
+    {
+     "id": "A",
+     "kind": "csp",
+     "title": "Cash-secured put",
+     "venue": "Broker (E*TRADE / Robinhood)",
+     "size": "Sell 1 \u00d7 Jan 15, 2027 $200.00 put at the $27.60 mid",
+     "contract": {
+      "exp": "2027-01-15",
+      "strike": 200.0,
+      "bid": 25.25,
+      "ask": 29.95,
+      "mid": 27.6,
+      "oi": 493,
+      "dte": 49
+     },
+     "deployed": 20000.0,
+     "deployed_how": "Cash held to secure the put",
+     "premium": 2760.0,
+     "at_risk": 6240.0,
+     "at_risk_how": "loss if assigned, then at the cut (net of premium)",
+     "pnl": [
+      -8906.0,
+      -6240.0,
+      2760.0,
+      2760.0,
+      2760.0,
+      2760.0
+     ],
+     "rr": 0.44,
+     "horizon": "At the put's expiry (49 days); above $200.00 you keep the premium and own nothing",
+     "risk_ratio": 4.16,
+     "leveled": false,
+     "level_note": "Smallest size is 1 contract, which risks 4.2R ($6,240), not 1R.",
+     "status": "PLANNED, NOT PLACED"
+    },
+    {
+     "id": "B",
+     "kind": "call",
+     "title": "Long call",
+     "venue": "Broker (E*TRADE / Robinhood)",
+     "size": "Buy 1 \u00d7 Jan 21, 2028 $230.00 call at the $70.55 mid",
+     "contract": {
+      "exp": "2028-01-21",
+      "strike": 230.0,
+      "bid": 67.0,
+      "ask": 74.1,
+      "mid": 70.55,
+      "oi": 288,
+      "dte": 420,
+      "iv": 87.3,
+      "delta": 0.66
+     },
+     "deployed": 7055.0,
+     "deployed_how": "Premium paid",
+     "at_risk": 7055.0,
+     "at_risk_how": "premium = max loss",
+     "pnl": [
+      -7055.0,
+      -7055.0,
+      -7055.0,
+      2945.0,
+      14242.0,
+      25539.0
+     ],
+     "pnl_today": [
+      -6135.95,
+      -5227.94,
+      0.0,
+      9203.19,
+      18875.91,
+      29154.97
+     ],
+     "rr": 0.42,
+     "rr_today": 1.3,
+     "horizon": "At expiry (420 days); second line = if the price got there today, same 87% implied vol",
+     "risk_ratio": 4.71,
+     "leveled": false,
+     "level_note": "Smallest size is 1 contract, which risks 4.7R ($7,055), not 1R.",
+     "status": "PLANNED, NOT PLACED"
+    }
+   ],
+   "open_orders": [],
+   "notes": [
+    "Covered calls are only allowed above the $325.68 basis; at $206.84 none are shown.",
+    "Confirmed closed-week weekly Max Buy: buy 1 at $206.84.",
+    "No Hyperliquid perp lists this name, so C is omitted."
+   ],
+   "pick": "B",
+   "quotes": {
+    "options": "Nasdaq option-chain API, last trade as of Nov 27, 2026 close",
+    "hyperliquid": "Hyperliquid API Nov 29, 2026 9:57 PM ET",
+    "price": "Nasdaq last trade Nov 27"
+   }
+  },
+  "AMD": {
+   "t": "AMD",
+   "show": false,
+   "status": "Dropped",
+   "note": "AMD is Dropped, so there are no buy strategies to compare."
+  },
+  "AMZN": {
+   "t": "AMZN",
+   "show": false,
+   "status": "Dropped",
+   "note": "AMZN is Dropped, so there are no buy strategies to compare."
+  },
+  "APP": {
+   "t": "APP",
+   "show": true,
+   "status": "wait",
+   "cls": "stock",
+   "entry": 399.21,
+   "now": 399.21,
+   "cut": 225.0,
+   "drop_pct": 43.6,
+   "budget": 1872.0,
+   "budget_src": "next planned buy (APP-20261125-001, $1,872)",
+   "R": 816.92,
+   "rule": "1R = $816.92: the $1,872 next planned buy would lose this much in plain shares if the week closed on the $225.00 cut (44% below the $399.21 entry). Every strategy below is sized to risk about the same $816.92.",
+   "horizon_days": 385,
+   "horizon": "385 days (to the long call's expiry)",
+   "first_target": 558.894,
+   "scenarios": [
+    {
+     "key": "cut",
+     "label": "Cut $225.00",
+     "price": 225.0
+    },
+    {
+     "key": "fv",
+     "label": "Fair value $359.28",
+     "price": 359.28
+    },
+    {
+     "key": "now",
+     "label": "Now $399.21",
+     "price": 399.21
+    },
+    {
+     "key": "target",
+     "label": "+40% trim $558.89",
+     "price": 558.894
+    }
+   ],
+   "strategies": [
+    {
+     "id": "S",
+     "kind": "spot",
+     "title": "Shares",
+     "size": "5 shares at $399.21",
+     "deployed": 1996.05,
+     "at_risk": 871.05,
+     "at_risk_how": "loss at the cut",
+     "pnl": [
+      -871.05,
+      -199.65,
+      0.0,
+      798.42
+     ],
+     "rr": 0.92,
+     "horizon": "Any date (no carry cost)",
+     "venue": "Broker / exchange spot",
+     "risk_ratio": 1.07,
+     "leveled": true,
+     "status": "PLANNED, NOT PLACED"
+    },
+    {
+     "id": "A",
+     "kind": "csp",
+     "title": "Cash-secured put",
+     "venue": "Broker (E*TRADE / Robinhood)",
+     "size": "Sell 1 \u00d7 Jan 15, 2027 $400.00 put at the $37.05 mid",
+     "contract": {
+      "exp": "2027-01-15",
+      "strike": 400.0,
+      "bid": 34.6,
+      "ask": 39.5,
+      "mid": 37.05,
+      "oi": 1504,
+      "dte": 49
+     },
+     "deployed": 40000.0,
+     "deployed_how": "Cash held to secure the put",
+     "premium": 3705.0,
+     "at_risk": 13795.0,
+     "at_risk_how": "loss if assigned, then at the cut (net of premium)",
+     "pnl": [
+      -13795.0,
+      -367.0,
+      3626.0,
+      3705.0
+     ],
+     "rr": 0.27,
+     "horizon": "At the put's expiry (49 days); above $400.00 you keep the premium and own nothing",
+     "risk_ratio": 16.89,
+     "leveled": false,
+     "level_note": "Smallest size is 1 contract, which risks 16.9R ($13,795), not 1R.",
+     "status": "PLANNED, NOT PLACED"
+    },
+    {
+     "id": "B",
+     "kind": "call",
+     "title": "Long call",
+     "venue": "Broker (E*TRADE / Robinhood)",
+     "size": "Buy 1 \u00d7 Dec 17, 2027 $410.00 call at the $109.90 mid",
+     "contract": {
+      "exp": "2027-12-17",
+      "strike": 410.0,
+      "bid": 104.2,
+      "ask": 115.6,
+      "mid": 109.9,
+      "oi": 127,
+      "dte": 385,
+      "iv": 67.1,
+      "delta": 0.64
+     },
+     "deployed": 10990.0,
+     "deployed_how": "Premium paid",
+     "at_risk": 10990.0,
+     "at_risk_how": "premium = max loss",
+     "pnl": [
+      -10990.0,
+      -10990.0,
+      -10990.0,
+      3899.4
+     ],
+     "pnl_today": [
+      -8650.48,
+      -2454.7,
+      0.0,
+      11688.54
+     ],
+     "rr": 0.35,
+     "rr_today": 1.06,
+     "horizon": "At expiry (385 days); second line = if the price got there today, same 67% implied vol",
+     "risk_ratio": 13.45,
+     "leveled": false,
+     "level_note": "Smallest size is 1 contract, which risks 13.4R ($10,990), not 1R.",
+     "status": "PLANNED, NOT PLACED"
+    }
+   ],
+   "open_orders": [],
+   "notes": [
+    "No closed-week weekly Max Buy yet, so this is not a buy. Sizes are pre-computed at today's price for when one prints.",
+    "No Hyperliquid perp lists this name, so C is omitted."
+   ],
+   "pick": "B",
+   "quotes": {
+    "options": "Nasdaq option-chain API, last trade as of Nov 27, 2026 close",
+    "hyperliquid": "Hyperliquid API Nov 29, 2026 9:57 PM ET",
+    "price": "Nasdaq last trade Nov 27"
+   }
+  },
+  "ARM": {
+   "t": "ARM",
+   "show": false,
+   "status": "Dropped",
+   "note": "ARM is Dropped, so there are no buy strategies to compare."
+  },
+  "ASML": {
+   "t": "ASML",
+   "show": true,
+   "status": "wait",
+   "cls": "stock",
+   "entry": 1325.82,
+   "now": 1325.82,
+   "cut": 1000.0,
+   "drop_pct": 24.6,
+   "budget": 6400.0,
+   "budget_src": "next planned buy (ASML-20261125-001, $6,400)",
+   "R": 1572.8,
+   "rule": "1R = $1,573: the $6,400 next planned buy would lose this much in plain shares if the week closed on the $1,000.00 cut (25% below the $1,325.82 entry). Every strategy below is sized to risk about the same $1,573.",
+   "horizon_days": 420,
+   "horizon": "420 days (to the long call's expiry)",
+   "first_target": 1856.148,
+   "scenarios": [
+    {
+     "key": "cut",
+     "label": "Cut $1,000.00",
+     "price": 1000.0
+    },
+    {
+     "key": "fv",
+     "label": "Fair value $1,052.46",
+     "price": 1052.46
+    },
+    {
+     "key": "now",
+     "label": "Now $1,325.82",
+     "price": 1325.82
+    },
+    {
+     "key": "target",
+     "label": "+40% trim $1,856.15",
+     "price": 1856.148
+    }
+   ],
+   "strategies": [
+    {
+     "id": "S",
+     "kind": "spot",
+     "title": "Shares",
+     "size": "5 shares at $1,325.82",
+     "deployed": 6629.1,
+     "at_risk": 1629.1,
+     "at_risk_how": "loss at the cut",
+     "pnl": [
+      -1629.1,
+      -1366.8,
+      0.0,
+      2651.64
+     ],
+     "rr": 1.63,
+     "horizon": "Any date (no carry cost)",
+     "venue": "Broker / exchange spot",
+     "risk_ratio": 1.04,
+     "leveled": true,
+     "status": "PLANNED, NOT PLACED"
+    },
+    {
+     "id": "C",
+     "kind": "perp",
+     "title": "Hyperliquid perp",
+     "venue": "Hyperliquid xyz:ASML (isolated)",
+     "size": "5 xyz:ASML long at $1,325.82, 3x isolated",
+     "deployed": 2209.7,
+     "notional": 6629.1,
+     "leverage": 3.0,
+     "liq": 930.4,
+     "liq_vs_cut": 7.0,
+     "at_risk": 1629.1,
+     "at_risk_how": "loss at the cut, same exposure as shares",
+     "funding": 432.83,
+     "funding_rate_h": 6.477453273809524e-06,
+     "funding_src": "14-day average of 336 hourly prints",
+     "funding_apr": 5.67,
+     "mark": 1341.4,
+     "pnl": [
+      -2061.93,
+      -1799.63,
+      -432.83,
+      2218.81
+     ],
+     "rr": 1.36,
+     "horizon": "Held 420 days, funding charged",
+     "risk_ratio": 1.04,
+     "leveled": true,
+     "status": "PLANNED, NOT PLACED"
+    },
+    {
+     "id": "A",
+     "kind": "csp",
+     "title": "Cash-secured put",
+     "venue": "Broker (E*TRADE / Robinhood)",
+     "size": "Sell 1 \u00d7 Jan 15, 2027 $1,320.00 put at the $93.75 mid",
+     "contract": {
+      "exp": "2027-01-15",
+      "strike": 1320.0,
+      "bid": 89.0,
+      "ask": 98.5,
+      "mid": 93.75,
+      "oi": 461,
+      "dte": 49
+     },
+     "deployed": 132000.0,
+     "deployed_how": "Cash held to secure the put",
+     "premium": 9375.0,
+     "at_risk": 22625.0,
+     "at_risk_how": "loss if assigned, then at the cut (net of premium)",
+     "pnl": [
+      -22625.0,
+      -17379.0,
+      9375.0,
+      9375.0
+     ],
+     "rr": 0.41,
+     "horizon": "At the put's expiry (49 days); above $1,320.00 you keep the premium and own nothing",
+     "risk_ratio": 14.39,
+     "leveled": false,
+     "level_note": "Smallest size is 1 contract, which risks 14.4R ($22,625), not 1R.",
+     "status": "PLANNED, NOT PLACED"
+    },
+    {
+     "id": "B",
+     "kind": "call",
+     "title": "Long call",
+     "venue": "Broker (E*TRADE / Robinhood)",
+     "size": "Buy 1 \u00d7 Jan 21, 2028 $1,500.00 call at the $231.30 mid",
+     "contract": {
+      "exp": "2028-01-21",
+      "strike": 1500.0,
+      "bid": 225.4,
+      "ask": 237.2,
+      "mid": 231.3,
+      "oi": 129,
+      "dte": 420,
+      "iv": 48.2,
+      "delta": 0.54
+     },
+     "deployed": 23130.0,
+     "deployed_how": "Premium paid",
+     "at_risk": 23130.0,
+     "at_risk_how": "premium = max loss",
+     "pnl": [
+      -23130.0,
+      -23130.0,
+      -23130.0,
+      12484.8
+     ],
+     "pnl_today": [
+      -14365.81,
+      -12530.77,
+      0.0,
+      35625.04
+     ],
+     "rr": 0.54,
+     "rr_today": 1.54,
+     "horizon": "At expiry (420 days); second line = if the price got there today, same 48% implied vol",
+     "risk_ratio": 14.71,
+     "leveled": false,
+     "level_note": "Smallest size is 1 contract, which risks 14.7R ($23,130), not 1R.",
+     "status": "PLANNED, NOT PLACED"
+    }
+   ],
+   "open_orders": [],
+   "notes": [
+    "No closed-week weekly Max Buy yet, so this is not a buy. Sizes are pre-computed at today's price for when one prints."
+   ],
+   "pick": "C",
+   "quotes": {
+    "options": "Nasdaq option-chain API, last trade as of Nov 27, 2026 close",
+    "hyperliquid": "Hyperliquid API Nov 29, 2026 9:57 PM ET",
+    "price": "Nasdaq last trade Nov 27"
+   }
+  },
+  "ASTER": {
+   "t": "ASTER",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "ASTS": {
+   "t": "ASTS",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "AVGO": {
+   "t": "AVGO",
+   "show": false,
+   "status": "hold",
+   "note": "Hold, no adds targeted, so there are no buy strategies to compare."
+  },
+  "BABA": {
+   "t": "BABA",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "BP": {
+   "t": "BP",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "BTC": {
+   "t": "BTC",
+   "show": true,
+   "status": "wait",
+   "cls": "crypto",
+   "entry": 60367.0,
+   "now": 60367.0,
+   "cut": 55000.0,
+   "drop_pct": 8.9,
+   "budget": 816.0,
+   "budget_src": "next planned buy (BTC-20261125-001, $816.00)",
+   "R": 72.55,
+   "rule": "1R = $72.55: the $816.00 next planned buy would lose this much in plain spot if the week closed on the $55,000 cut (9% below the $60,367 entry). Every strategy below is sized to risk about the same $72.55.",
+   "horizon_days": 365,
+   "horizon": "365 days",
+   "first_target": 74122.0,
+   "scenarios": [
+    {
+     "key": "cut",
+     "label": "Cut $55,000",
+     "price": 55000.0
+    },
+    {
+     "key": "now",
+     "label": "Now $60,367",
+     "price": 60367.0
+    },
+    {
+     "key": "fv",
+     "label": "Fair value $68,349",
+     "price": 68348.68
+    },
+    {
+     "key": "target",
+     "label": "Target 1 $74,122",
+     "price": 74122.0
+    },
+    {
+     "key": "target",
+     "label": "Target 2 $89,118",
+     "price": 89118.0
+    },
+    {
+     "key": "target",
+     "label": "Target 3 $104,114",
+     "price": 104114.0
+    }
+   ],
+   "strategies": [
+    {
+     "id": "S",
+     "kind": "spot",
+     "title": "Spot",
+     "size": "0.01352 BTC at $60,367",
+     "deployed": 816.16,
+     "at_risk": 72.56,
+     "at_risk_how": "loss at the cut",
+     "pnl": [
+      -72.56,
+      0.0,
+      107.91,
+      185.97,
+      388.71,
+      591.46
+     ],
+     "rr": 2.56,
+     "horizon": "Any date (no carry cost)",
+     "venue": "Broker / exchange spot",
+     "risk_ratio": 1.0,
+     "leveled": true,
+     "status": "PLANNED, NOT PLACED"
+    },
+    {
+     "id": "C",
+     "kind": "perp",
+     "title": "Hyperliquid perp",
+     "venue": "Hyperliquid BTC (isolated)",
+     "size": "0.01352 BTC long at $60,367, 8.8x isolated",
+     "deployed": 92.75,
+     "notional": 816.16,
+     "leverage": 8.8,
+     "liq": 54184.41887227,
+     "liq_vs_cut": 1.5,
+     "at_risk": 72.56,
+     "at_risk_how": "loss at the cut, same exposure as shares",
+     "funding": 33.93,
+     "funding_rate_h": 4.745579464285714e-06,
+     "funding_src": "14-day average of 336 hourly prints",
+     "funding_apr": 4.16,
+     "mark": 60446.0,
+     "pnl": [
+      -106.49,
+      -33.93,
+      73.98,
+      152.04,
+      354.78,
+      557.53
+     ],
+     "rr": 2.1,
+     "horizon": "Held 365 days, funding charged",
+     "risk_ratio": 1.0,
+     "leveled": true,
+     "status": "PLANNED, NOT PLACED"
+    }
+   ],
+   "open_orders": [],
+   "notes": [
+    "No closed-week weekly Max Buy yet, so this is not a buy. Sizes are pre-computed at today's price for when one prints.",
+    "No listed options for this coin, so A and B are omitted."
+   ],
+   "pick": "C",
+   "quotes": {
+    "options": null,
+    "hyperliquid": "Hyperliquid API Nov 29, 2026 9:57 PM ET",
+    "price": "Cockpit mark Nov 29, 2026 9:44 PM ET"
+   }
+  },
+  "CAKE": {
+   "t": "CAKE",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "CAT": {
+   "t": "CAT",
+   "show": false,
+   "status": "Dropped",
+   "note": "CAT is Dropped, so there are no buy strategies to compare."
+  },
+  "CBRS": {
+   "t": "CBRS",
+   "show": true,
+   "status": "wait",
+   "cls": "stock",
+   "entry": 94.24,
+   "now": 94.24,
+   "cut": 82.5,
+   "drop_pct": 12.5,
+   "budget": 1628.0,
+   "budget_src": "next planned buy (CBRS-20261125-001, $1,628)",
+   "R": 202.81,
+   "rule": "1R = $202.81: the $1,628 next planned buy would lose this much in plain shares if the week closed on the $82.50 cut (12% below the $94.24 entry). Every strategy below is sized to risk about the same $202.81.",
+   "horizon_days": 420,
+   "horizon": "420 days (to the long call's expiry)",
+   "first_target": 131.936,
+   "scenarios": [
+    {
+     "key": "fv",
+     "label": "Fair value $14.00",
+     "price": 14.0
+    },
+    {
+     "key": "cut",
+     "label": "Cut $82.50",
+     "price": 82.5
+    },
+    {
+     "key": "now",
+     "label": "Now $94.24",
+     "price": 94.24
+    },
+    {
+     "key": "target",
+     "label": "+40% trim $131.94",
+     "price": 131.936
+    }
+   ],
+   "strategies": [
+    {
+     "id": "S",
+     "kind": "spot",
+     "title": "Shares",
+     "size": "17 shares at $94.24",
+     "deployed": 1602.08,
+     "at_risk": 199.58,
+     "at_risk_how": "loss at the cut",
+     "pnl": [
+      -1364.08,
+      -199.58,
+      0.0,
+      640.83
+     ],
+     "rr": 3.21,
+     "horizon": "Any date (no carry cost)",
+     "venue": "Broker / exchange spot",
+     "risk_ratio": 0.98,
+     "leveled": true,
+     "status": "PLANNED, NOT PLACED"
+    },
+    {
+     "id": "C",
+     "kind": "perp",
+     "title": "Hyperliquid perp",
+     "venue": "Hyperliquid xyz:CBRS (isolated)",
+     "size": "17 xyz:CBRS long at $94.24, 5.1x isolated",
+     "deployed": 314.13,
+     "notional": 1602.08,
+     "leverage": 5.1,
+     "liq": 79.74901961,
+     "liq_vs_cut": 3.3,
+     "at_risk": 199.58,
+     "at_risk_how": "loss at the cut, same exposure as shares",
+     "funding": -35.6,
+     "funding_rate_h": -2.2045907738095237e-06,
+     "funding_src": "14-day average of 336 hourly prints",
+     "funding_apr": -1.93,
+     "mark": 95.714,
+     "pnl": [
+      -1328.48,
+      -163.98,
+      35.6,
+      676.43
+     ],
+     "rr": 3.39,
+     "horizon": "Held 420 days, funding charged",
+     "risk_ratio": 0.98,
+     "leveled": true,
+     "status": "PLANNED, NOT PLACED"
+    },
+    {
+     "id": "A",
+     "kind": "csp",
+     "title": "Cash-secured put",
+     "unavailable": true,
+     "why": "No 25\u201395 day put with a two-sided market, 50+ open interest and a strike between 15% under the entry and the entry."
+    },
+    {
+     "id": "B",
+     "kind": "call",
+     "title": "Long call",
+     "venue": "Broker (E*TRADE / Robinhood)",
+     "size": "Buy 1 \u00d7 Jan 21, 2028 $110.00 call at the $33.55 mid",
+     "contract": {
+      "exp": "2028-01-21",
+      "strike": 110.0,
+      "bid": 31.8,
+      "ask": 35.3,
+      "mid": 33.55,
+      "oi": 162,
+      "dte": 420,
+      "iv": 94.8,
+      "delta": 0.66
+     },
+     "deployed": 3355.0,
+     "deployed_how": "Premium paid",
+     "at_risk": 3355.0,
+     "at_risk_how": "premium = max loss",
+     "pnl": [
+      -3355.0,
+      -3355.0,
+      -3355.0,
+      -1161.4
+     ],
+     "pnl_today": [
+      -3323.56,
+      -742.14,
+      0.0,
+      2702.64
+     ],
+     "rr": -0.35,
+     "rr_today": 0.81,
+     "horizon": "At expiry (420 days); second line = if the price got there today, same 95% implied vol",
+     "risk_ratio": 16.54,
+     "leveled": false,
+     "level_note": "Smallest size is 1 contract, which risks 16.5R ($3,355), not 1R.",
+     "status": "PLANNED, NOT PLACED"
+    }
+   ],
+   "open_orders": [],
+   "notes": [
+    "No closed-week weekly Max Buy yet, so this is not a buy. Sizes are pre-computed at today's price for when one prints."
+   ],
+   "pick": "",
+   "quotes": {
+    "options": "Nasdaq option-chain API, last trade as of Nov 27, 2026 close",
+    "hyperliquid": "Hyperliquid API Nov 29, 2026 9:57 PM ET",
+    "price": "Nasdaq last trade Nov 27"
+   }
+  },
+  "CMI": {
+   "t": "CMI",
+   "show": false,
+   "status": "Dropped",
+   "note": "CMI is Dropped, so there are no buy strategies to compare."
+  },
+  "COIN": {
+   "t": "COIN",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "CRWV": {
+   "t": "CRWV",
+   "show": false,
+   "status": "Dropped",
+   "note": "CRWV is Dropped, so there are no buy strategies to compare."
+  },
+  "CSCO": {
+   "t": "CSCO",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "DJI6930": {
+   "t": "DJI6930",
+   "show": false,
+   "status": "meme",
+   "note": "Meme rules: hold what is already owned, no new money, so there are no buy strategies to compare."
+  },
+  "DRIFT": {
+   "t": "DRIFT",
+   "show": false,
+   "status": "Exiting",
+   "note": "DRIFT is Exiting, so there are no buy strategies to compare."
+  },
+  "DRV": {
+   "t": "DRV",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "ENA": {
+   "t": "ENA",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "ETH": {
+   "t": "ETH",
+   "show": false,
+   "status": "Exiting",
+   "note": "ETH is Exiting, so there are no buy strategies to compare."
+  },
+  "FET": {
+   "t": "FET",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "FONE": {
+   "t": "FONE",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "FORM": {
+   "t": "FORM",
+   "show": false,
+   "status": "Dropped",
+   "note": "FORM is Dropped, so there are no buy strategies to compare."
+  },
+  "GEV": {
+   "t": "GEV",
+   "show": false,
+   "status": "Dropped",
+   "note": "GEV is Dropped, so there are no buy strategies to compare."
+  },
+  "GOOG": {
+   "t": "GOOG",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "HOOD": {
+   "t": "HOOD",
+   "show": false,
+   "status": "Exiting",
+   "note": "HOOD is Exiting, so there are no buy strategies to compare."
+  },
+  "HYPE": {
+   "t": "HYPE",
+   "show": false,
+   "status": "Exiting",
+   "note": "HYPE is Exiting, so there are no buy strategies to compare."
+  },
+  "INFQ": {
+   "t": "INFQ",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "IONQ": {
+   "t": "IONQ",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "JPM": {
+   "t": "JPM",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "JUP": {
+   "t": "JUP",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "KEYS": {
+   "t": "KEYS",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "KMI": {
+   "t": "KMI",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "LAES": {
+   "t": "LAES",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "LEU": {
+   "t": "LEU",
+   "show": true,
+   "status": "wait",
+   "cls": "stock",
+   "entry": 85.77,
+   "now": 85.77,
+   "cut": 81.0,
+   "drop_pct": 5.6,
+   "budget": 6400.0,
+   "budget_src": "next planned buy (LEU-20261125-001, $6,400)",
+   "R": 355.93,
+   "rule": "1R = $355.93: the $6,400 next planned buy would lose this much in plain shares if the week closed on the $81.00 cut (6% below the $85.77 entry). Every strategy below is sized to risk about the same $355.93.",
+   "horizon_days": 420,
+   "horizon": "420 days (to the long call's expiry)",
+   "first_target": 120.078,
+   "scenarios": [
+    {
+     "key": "fv",
+     "label": "Fair value $26.40",
+     "price": 26.4
+    },
+    {
+     "key": "cut",
+     "label": "Cut $81.00",
+     "price": 81.0
+    },
+    {
+     "key": "now",
+     "label": "Now $85.77",
+     "price": 85.77
+    },
+    {
+     "key": "target",
+     "label": "+40% trim $120.08",
+     "price": 120.078
+    }
+   ],
+   "strategies": [
+    {
+     "id": "S",
+     "kind": "spot",
+     "title": "Shares",
+     "size": "75 shares at $85.77",
+     "deployed": 6432.75,
+     "at_risk": 357.75,
+     "at_risk_how": "loss at the cut",
+     "pnl": [
+      -4452.75,
+      -357.75,
+      0.0,
+      2573.1
+     ],
+     "rr": 7.19,
+     "horizon": "Any date (no carry cost)",
+     "venue": "Broker / exchange spot",
+     "risk_ratio": 1.01,
+     "leveled": true,
+     "status": "PLANNED, NOT PLACED"
+    },
+    {
+     "id": "A",
+     "kind": "csp",
+     "title": "Cash-secured put",
+     "unavailable": true,
+     "why": "No 25\u201395 day put with a two-sided market, 50+ open interest and a strike between 15% under the entry and the entry."
+    },
+    {
+     "id": "B",
+     "kind": "call",
+     "title": "Long call",
+     "venue": "Broker (E*TRADE / Robinhood)",
+     "size": "Buy 1 \u00d7 Jan 21, 2028 $100.00 call at the $27.75 mid",
+     "contract": {
+      "exp": "2028-01-21",
+      "strike": 100.0,
+      "bid": 26.6,
+      "ask": 28.9,
+      "mid": 27.75,
+      "oi": 286,
+      "dte": 420,
+      "iv": 86.6,
+      "delta": 0.64
+     },
+     "deployed": 2775.0,
+     "deployed_how": "Premium paid",
+     "at_risk": 2775.0,
+     "at_risk_how": "premium = max loss",
+     "pnl": [
+      -2775.0,
+      -2775.0,
+      -2775.0,
+      -767.2
+     ],
+     "pnl_today": [
+      -2610.94,
+      -298.03,
+      0.0,
+      2416.6
+     ],
+     "rr": -0.28,
+     "rr_today": 0.87,
+     "horizon": "At expiry (420 days); second line = if the price got there today, same 87% implied vol",
+     "risk_ratio": 7.8,
+     "leveled": false,
+     "level_note": "Smallest size is 1 contract, which risks 7.8R ($2,775), not 1R.",
+     "status": "PLANNED, NOT PLACED"
+    }
+   ],
+   "open_orders": [],
+   "notes": [
+    "No closed-week weekly Max Buy yet, so this is not a buy. Sizes are pre-computed at today's price for when one prints.",
+    "No Hyperliquid perp lists this name, so C is omitted."
+   ],
+   "pick": "B",
+   "quotes": {
+    "options": "Nasdaq option-chain API, last trade as of Nov 27, 2026 close",
+    "hyperliquid": "Hyperliquid API Nov 29, 2026 9:57 PM ET",
+    "price": "Nasdaq last trade Nov 27"
+   }
+  },
+  "LINK": {
+   "t": "LINK",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "LIT": {
+   "t": "LIT",
+   "show": false,
+   "status": "Dropped",
+   "note": "LIT is Dropped, so there are no buy strategies to compare."
+  },
+  "LITE": {
+   "t": "LITE",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "LLY": {
+   "t": "LLY",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "LRCX": {
+   "t": "LRCX",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "MORPHO": {
+   "t": "MORPHO",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "MRVL": {
+   "t": "MRVL",
+   "show": true,
+   "status": "buy",
+   "cls": "stock",
+   "entry": 140.54,
+   "now": 140.54,
+   "cut": 78.5,
+   "drop_pct": 44.1,
+   "budget": 6400.0,
+   "budget_src": "next planned buy (MRVL-20261129-009, $6,400)",
+   "R": 2825.22,
+   "rule": "1R = $2,825: the $6,400 next planned buy would lose this much in plain shares if the week closed on the $78.50 cut (44% below the $140.54 entry). Every strategy below is sized to risk about the same $2,825.",
+   "horizon_days": 385,
+   "horizon": "385 days (to the long call's expiry)",
+   "first_target": 196.756,
+   "scenarios": [
+    {
+     "key": "cut",
+     "label": "Cut $78.50",
+     "price": 78.5
+    },
+    {
+     "key": "fv",
+     "label": "Fair value $89.10",
+     "price": 89.1
+    },
+    {
+     "key": "order",
+     "label": "Open buy $125.00 (API)",
+     "price": 125.0
+    },
+    {
+     "key": "now",
+     "label": "Now $140.54",
+     "price": 140.54
+    },
+    {
+     "key": "target",
+     "label": "+40% trim $196.76",
+     "price": 196.756
+    }
+   ],
+   "strategies": [
+    {
+     "id": "S",
+     "kind": "spot",
+     "title": "Shares",
+     "size": "46 shares at $140.54",
+     "deployed": 6464.84,
+     "at_risk": 2853.84,
+     "at_risk_how": "loss at the cut",
+     "pnl": [
+      -2853.84,
+      -2366.24,
+      -714.84,
+      0.0,
+      2585.94
+     ],
+     "rr": 0.91,
+     "horizon": "Any date (no carry cost)",
+     "venue": "Broker / exchange spot",
+     "risk_ratio": 1.01,
+     "leveled": true,
+     "status": "PLANNED, NOT PLACED"
+    },
+    {
+     "id": "C",
+     "kind": "perp",
+     "title": "Hyperliquid perp",
+     "venue": "Hyperliquid xyz:MRVL (isolated)",
+     "size": "46 xyz:MRVL long at $140.54, 1.8x isolated",
+     "deployed": 3591.58,
+     "notional": 6464.84,
+     "leverage": 1.8,
+     "liq": 65.7497076,
+     "liq_vs_cut": 16.2,
+     "at_risk": 2853.84,
+     "at_risk_how": "loss at the cut, same exposure as shares",
+     "funding": 544.96,
+     "funding_rate_h": 9.12296488095238e-06,
+     "funding_src": "14-day average of 336 hourly prints",
+     "funding_apr": 7.99,
+     "mark": 143.98,
+     "pnl": [
+      -3398.8,
+      -2911.2,
+      -1259.8,
+      -544.96,
+      2040.97
+     ],
+     "rr": 0.72,
+     "horizon": "Held 385 days, funding charged",
+     "risk_ratio": 1.01,
+     "leveled": true,
+     "status": "PLANNED, NOT PLACED"
+    },
+    {
+     "id": "A",
+     "kind": "csp",
+     "title": "Cash-secured put",
+     "venue": "Broker (E*TRADE / Robinhood)",
+     "size": "Sell 1 \u00d7 Jan 15, 2027 $140.00 put at the $16.35 mid",
+     "contract": {
+      "exp": "2027-01-15",
+      "strike": 140.0,
+      "bid": 16.0,
+      "ask": 16.7,
+      "mid": 16.35,
+      "oi": 6196,
+      "dte": 49
+     },
+     "deployed": 14000.0,
+     "deployed_how": "Cash held to secure the put",
+     "premium": 1635.0,
+     "at_risk": 4515.0,
+     "at_risk_how": "loss if assigned, then at the cut (net of premium)",
+     "pnl": [
+      -4515.0,
+      -3455.0,
+      135.0,
+      1635.0,
+      1635.0
+     ],
+     "rr": 0.36,
+     "horizon": "At the put's expiry (49 days); above $140.00 you keep the premium and own nothing",
+     "risk_ratio": 1.6,
+     "leveled": false,
+     "level_note": "Smallest size is 1 contract, which risks 1.6R ($4,515), not 1R.",
+     "status": "PLANNED, NOT PLACED"
+    },
+    {
+     "id": "B",
+     "kind": "call",
+     "title": "Long call",
+     "venue": "Broker (E*TRADE / Robinhood)",
+     "size": "Buy 1 \u00d7 Dec 17, 2027 $145.00 call at the $40.65 mid",
+     "contract": {
+      "exp": "2027-12-17",
+      "strike": 145.0,
+      "bid": 39.0,
+      "ask": 42.3,
+      "mid": 40.65,
+      "oi": 448,
+      "dte": 385,
+      "iv": 71.2,
+      "delta": 0.65
+     },
+     "deployed": 4065.0,
+     "deployed_how": "Premium paid",
+     "at_risk": 4065.0,
+     "at_risk_how": "premium = max loss",
+     "pnl": [
+      -4065.0,
+      -4065.0,
+      -4065.0,
+      -4065.0,
+      1110.6
+     ],
+     "pnl_today": [
+      -3152.94,
+      -2758.85,
+      -961.22,
+      -0.0,
+      4113.64
+     ],
+     "rr": 0.27,
+     "rr_today": 1.01,
+     "horizon": "At expiry (385 days); second line = if the price got there today, same 71% implied vol",
+     "risk_ratio": 1.44,
+     "leveled": false,
+     "level_note": "Smallest size is 1 contract, which risks 1.4R ($4,065), not 1R.",
+     "status": "PLANNED, NOT PLACED"
+    }
+   ],
+   "open_orders": [
+    {
+     "text": "OPEN ORDER (API, Hyperliquid): buy 20 xyz:MRVL at $125.00 Gtc \u2014 risks $930.00 to the cut (0.33R) if filled.",
+     "at_risk": 930.0
+    }
+   ],
+   "notes": [
+    "Confirmed closed-week weekly Max Buy: buy 1 at $140.54."
+   ],
+   "pick": "C",
+   "quotes": {
+    "options": "Nasdaq option-chain API, last trade as of Nov 27, 2026 close",
+    "hyperliquid": "Hyperliquid API Nov 29, 2026 9:57 PM ET",
+    "price": "Nasdaq last trade Nov 27"
+   }
+  },
+  "MSTR": {
+   "t": "MSTR",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "MTZ": {
+   "t": "MTZ",
+   "show": false,
+   "status": "Dropped",
+   "note": "MTZ is Dropped, so there are no buy strategies to compare."
+  },
+  "MU": {
+   "t": "MU",
+   "show": true,
+   "status": "wait",
+   "cls": "stock",
+   "entry": 646.95,
+   "now": 646.95,
+   "cut": 355.0,
+   "drop_pct": 45.1,
+   "budget": 4000.0,
+   "budget_src": "next planned buy (MU-20261125-001, $4,000)",
+   "R": 1805.09,
+   "rule": "1R = $1,805: the $4,000 next planned buy would lose this much in plain shares if the week closed on the $355.00 cut (45% below the $646.95 entry). Every strategy below is sized to risk about the same $1,805.",
+   "horizon_days": 385,
+   "horizon": "385 days (to the long call's expiry)",
+   "first_target": 905.73,
+   "scenarios": [
+    {
+     "key": "cut",
+     "label": "Cut $355.00",
+     "price": 355.0
+    },
+    {
+     "key": "now",
+     "label": "Now $646.95",
+     "price": 646.95
+    },
+    {
+     "key": "fv",
+     "label": "Fair value $900.14",
+     "price": 900.14
+    },
+    {
+     "key": "target",
+     "label": "+40% trim $905.73",
+     "price": 905.73
+    }
+   ],
+   "strategies": [
+    {
+     "id": "S",
+     "kind": "spot",
+     "title": "Shares",
+     "size": "6 shares at $646.95",
+     "deployed": 3881.7,
+     "at_risk": 1751.7,
+     "at_risk_how": "loss at the cut",
+     "pnl": [
+      -1751.7,
+      0.0,
+      1519.14,
+      1552.68
+     ],
+     "rr": 0.89,
+     "horizon": "Any date (no carry cost)",
+     "venue": "Broker / exchange spot",
+     "risk_ratio": 0.97,
+     "leveled": true,
+     "status": "PLANNED, NOT PLACED"
+    },
+    {
+     "id": "C",
+     "kind": "perp",
+     "title": "Hyperliquid perp",
+     "venue": "Hyperliquid xyz:MU (isolated)",
+     "size": "6 xyz:MU long at $646.95, 1.7x isolated",
+     "deployed": 2283.35,
+     "notional": 3881.7,
+     "leverage": 1.7,
+     "liq": 280.41176471,
+     "liq_vs_cut": 21.0,
+     "at_risk": 1751.7,
+     "at_risk_how": "loss at the cut, same exposure as shares",
+     "funding": 463.88,
+     "funding_rate_h": 1.293334017857143e-05,
+     "funding_src": "14-day average of 336 hourly prints",
+     "funding_apr": 11.33,
+     "mark": 670.53,
+     "pnl": [
+      -2215.58,
+      -463.88,
+      1055.26,
+      1088.8
+     ],
+     "rr": 0.62,
+     "horizon": "Held 385 days, funding charged",
+     "risk_ratio": 0.97,
+     "leveled": true,
+     "status": "PLANNED, NOT PLACED"
+    },
+    {
+     "id": "A",
+     "kind": "csp",
+     "title": "Cash-secured put",
+     "venue": "Broker (E*TRADE / Robinhood)",
+     "size": "Sell 1 \u00d7 Jan 15, 2027 $650.00 put at the $73.50 mid",
+     "contract": {
+      "exp": "2027-01-15",
+      "strike": 650.0,
+      "bid": 70.75,
+      "ask": 76.25,
+      "mid": 73.5,
+      "oi": 5514,
+      "dte": 49
+     },
+     "deployed": 65000.0,
+     "deployed_how": "Cash held to secure the put",
+     "premium": 7350.0,
+     "at_risk": 22150.0,
+     "at_risk_how": "loss if assigned, then at the cut (net of premium)",
+     "pnl": [
+      -22150.0,
+      7045.0,
+      7350.0,
+      7350.0
+     ],
+     "rr": 0.33,
+     "horizon": "At the put's expiry (49 days); above $650.00 you keep the premium and own nothing",
+     "risk_ratio": 12.27,
+     "leveled": false,
+     "level_note": "Smallest size is 1 contract, which risks 12.3R ($22,150), not 1R.",
+     "status": "PLANNED, NOT PLACED"
+    },
+    {
+     "id": "B",
+     "kind": "call",
+     "title": "Long call",
+     "venue": "Broker (E*TRADE / Robinhood)",
+     "size": "Buy 1 \u00d7 Dec 17, 2027 $660.00 call at the $181.30 mid",
+     "contract": {
+      "exp": "2027-12-17",
+      "strike": 660.0,
+      "bid": 174.6,
+      "ask": 188.0,
+      "mid": 181.3,
+      "oi": 111,
+      "dte": 385,
+      "iv": 67.8,
+      "delta": 0.65
+     },
+     "deployed": 18130.0,
+     "deployed_how": "Premium paid",
+     "at_risk": 18130.0,
+     "at_risk_how": "premium = max loss",
+     "pnl": [
+      -18130.0,
+      -18130.0,
+      5884.0,
+      6443.0
+     ],
+     "pnl_today": [
+      -14507.4,
+      0.0,
+      18579.7,
+      19029.6
+     ],
+     "rr": 0.36,
+     "rr_today": 1.05,
+     "horizon": "At expiry (385 days); second line = if the price got there today, same 68% implied vol",
+     "risk_ratio": 10.04,
+     "leveled": false,
+     "level_note": "Smallest size is 1 contract, which risks 10.0R ($18,130), not 1R.",
+     "status": "PLANNED, NOT PLACED"
+    }
+   ],
+   "open_orders": [],
+   "notes": [
+    "No closed-week weekly Max Buy yet, so this is not a buy. Sizes are pre-computed at today's price for when one prints."
+   ],
+   "pick": "C",
+   "quotes": {
+    "options": "Nasdaq option-chain API, last trade as of Nov 27, 2026 close",
+    "hyperliquid": "Hyperliquid API Nov 29, 2026 9:57 PM ET",
+    "price": "Nasdaq last trade Nov 27"
+   }
+  },
+  "NEAR": {
+   "t": "NEAR",
+   "show": false,
+   "status": "Exiting",
+   "note": "NEAR is Exiting, so there are no buy strategies to compare."
+  },
+  "NET": {
+   "t": "NET",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "NRG": {
+   "t": "NRG",
+   "show": false,
+   "status": "Dropped",
+   "note": "NRG is Dropped, so there are no buy strategies to compare."
+  },
+  "NVDA": {
+   "t": "NVDA",
+   "show": true,
+   "status": "wait",
+   "cls": "stock",
+   "entry": 150.49,
+   "now": 150.49,
+   "cut": 125.0,
+   "drop_pct": 16.9,
+   "budget": 1216.0,
+   "budget_src": "next planned buy (NVDA-20261125-001, $1,216)",
+   "R": 205.97,
+   "rule": "1R = $205.97: the $1,216 next planned buy would lose this much in plain shares if the week closed on the $125.00 cut (17% below the $150.49 entry). Every strategy below is sized to risk about the same $205.97.",
+   "horizon_days": 420,
+   "horizon": "420 days (to the long call's expiry)",
+   "first_target": 210.686,
+   "scenarios": [
+    {
+     "key": "cut",
+     "label": "Cut $125.00",
+     "price": 125.0
+    },
+    {
+     "key": "now",
+     "label": "Now $150.49",
+     "price": 150.49
+    },
+    {
+     "key": "target",
+     "label": "+40% trim $210.69",
+     "price": 210.686
+    },
+    {
+     "key": "fv",
+     "label": "Fair value $220.86",
+     "price": 220.86
+    }
+   ],
+   "strategies": [
+    {
+     "id": "S",
+     "kind": "spot",
+     "title": "Shares",
+     "size": "8 shares at $150.49",
+     "deployed": 1203.92,
+     "at_risk": 203.92,
+     "at_risk_how": "loss at the cut",
+     "pnl": [
+      -203.92,
+      0.0,
+      481.57,
+      562.96
+     ],
+     "rr": 2.36,
+     "horizon": "Any date (no carry cost)",
+     "venue": "Broker / exchange spot",
+     "risk_ratio": 0.99,
+     "leveled": true,
+     "status": "PLANNED, NOT PLACED"
+    },
+    {
+     "id": "C",
+     "kind": "perp",
+     "title": "Hyperliquid perp",
+     "venue": "Hyperliquid xyz:NVDA (isolated)",
+     "size": "8 xyz:NVDA long at $150.49, 4.1x isolated",
+     "deployed": 293.64,
+     "notional": 1203.92,
+     "leverage": 4.1,
+     "liq": 119.77381258,
+     "liq_vs_cut": 4.2,
+     "at_risk": 203.92,
+     "at_risk_how": "loss at the cut, same exposure as shares",
+     "funding": 158.33,
+     "funding_rate_h": 1.3046827380952381e-05,
+     "funding_src": "14-day average of 336 hourly prints",
+     "funding_apr": 11.43,
+     "mark": 149.86,
+     "pnl": [
+      -362.25,
+      -158.33,
+      323.24,
+      404.63
+     ],
+     "rr": 1.59,
+     "horizon": "Held 420 days, funding charged",
+     "risk_ratio": 0.99,
+     "leveled": true,
+     "status": "PLANNED, NOT PLACED"
+    },
+    {
+     "id": "A",
+     "kind": "csp",
+     "title": "Cash-secured put",
+     "venue": "Broker (E*TRADE / Robinhood)",
+     "size": "Sell 1 \u00d7 Jan 15, 2027 $150.00 put at the $12.82 mid",
+     "contract": {
+      "exp": "2027-01-15",
+      "strike": 150.0,
+      "bid": 12.7,
+      "ask": 12.95,
+      "mid": 12.82,
+      "oi": 173163,
+      "dte": 49
+     },
+     "deployed": 15000.0,
+     "deployed_how": "Cash held to secure the put",
+     "premium": 1282.5,
+     "at_risk": 1217.5,
+     "at_risk_how": "loss if assigned, then at the cut (net of premium)",
+     "pnl": [
+      -1217.5,
+      1282.5,
+      1282.5,
+      1282.5
+     ],
+     "rr": 1.05,
+     "horizon": "At the put's expiry (49 days); above $150.00 you keep the premium and own nothing",
+     "risk_ratio": 5.91,
+     "leveled": false,
+     "level_note": "Smallest size is 1 contract, which risks 5.9R ($1,218), not 1R.",
+     "status": "PLANNED, NOT PLACED"
+    },
+    {
+     "id": "B",
+     "kind": "call",
+     "title": "Long call",
+     "venue": "Broker (E*TRADE / Robinhood)",
+     "size": "Buy 1 \u00d7 Jan 21, 2028 $150.00 call at the $34.75 mid",
+     "contract": {
+      "exp": "2028-01-21",
+      "strike": 150.0,
+      "bid": 34.5,
+      "ask": 35.0,
+      "mid": 34.75,
+      "oi": 14367,
+      "dte": 420,
+      "iv": 49.9,
+      "delta": 0.64
+     },
+     "deployed": 3475.0,
+     "deployed_how": "Premium paid",
+     "at_risk": 3475.0,
+     "at_risk_how": "premium = max loss",
+     "pnl": [
+      -3475.0,
+      -3426.0,
+      2593.6,
+      3611.0
+     ],
+     "pnl_today": [
+      -1467.45,
+      0.0,
+      4526.15,
+      5389.93
+     ],
+     "rr": 0.75,
+     "rr_today": 1.3,
+     "horizon": "At expiry (420 days); second line = if the price got there today, same 50% implied vol",
+     "risk_ratio": 16.87,
+     "leveled": false,
+     "level_note": "Smallest size is 1 contract, which risks 16.9R ($3,475), not 1R.",
+     "status": "PLANNED, NOT PLACED"
+    }
+   ],
+   "open_orders": [],
+   "notes": [
+    "No closed-week weekly Max Buy yet, so this is not a buy. Sizes are pre-computed at today's price for when one prints."
+   ],
+   "pick": "C",
+   "quotes": {
+    "options": "Nasdaq option-chain API, last trade as of Nov 27, 2026 close",
+    "hyperliquid": "Hyperliquid API Nov 29, 2026 9:57 PM ET",
+    "price": "Nasdaq last trade Nov 27"
+   }
+  },
+  "OKLO": {
+   "t": "OKLO",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "PANW": {
+   "t": "PANW",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "PENGO": {
+   "t": "PENGO",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "PLTR": {
+   "t": "PLTR",
+   "show": false,
+   "status": "Dropped",
+   "note": "PLTR is Dropped, so there are no buy strategies to compare."
+  },
+  "POWL": {
+   "t": "POWL",
+   "show": true,
+   "status": "wait",
+   "cls": "stock",
+   "entry": 158.57,
+   "now": 158.57,
+   "cut": 94.5,
+   "drop_pct": 40.4,
+   "budget": 3183.0,
+   "budget_src": "next planned buy (POWL-20261125-002, $3,183)",
+   "R": 1286.09,
+   "rule": "1R = $1,286: the $3,183 next planned buy would lose this much in plain shares if the week closed on the $94.50 cut (40% below the $158.57 entry). Every strategy below is sized to risk about the same $1,286.",
+   "horizon_days": 385,
+   "horizon": "385 days (to the long call's expiry)",
+   "first_target": 221.998,
+   "scenarios": [
+    {
+     "key": "cut",
+     "label": "Cut $94.50",
+     "price": 94.5
+    },
+    {
+     "key": "fv",
+     "label": "Fair value $116.00",
+     "price": 116.0
+    },
+    {
+     "key": "now",
+     "label": "Now $158.57",
+     "price": 158.57
+    },
+    {
+     "key": "target",
+     "label": "+40% trim $222.00",
+     "price": 221.998
+    }
+   ],
+   "strategies": [
+    {
+     "id": "S",
+     "kind": "spot",
+     "title": "Shares",
+     "size": "20 shares at $158.57",
+     "deployed": 3171.4,
+     "at_risk": 1281.4,
+     "at_risk_how": "loss at the cut",
+     "pnl": [
+      -1281.4,
+      -851.4,
+      0.0,
+      1268.56
+     ],
+     "rr": 0.99,
+     "horizon": "Any date (no carry cost)",
+     "venue": "Broker / exchange spot",
+     "risk_ratio": 1.0,
+     "leveled": true,
+     "status": "PLANNED, NOT PLACED"
+    },
+    {
+     "id": "A",
+     "kind": "csp",
+     "title": "Cash-secured put",
+     "venue": "Broker (E*TRADE / Robinhood)",
+     "size": "Sell 1 \u00d7 Feb 19, 2027 $150.00 put at the $18.95 mid",
+     "contract": {
+      "exp": "2027-02-19",
+      "strike": 150.0,
+      "bid": 15.9,
+      "ask": 22.0,
+      "mid": 18.95,
+      "oi": 80,
+      "dte": 84
+     },
+     "deployed": 15000.0,
+     "deployed_how": "Cash held to secure the put",
+     "premium": 1895.0,
+     "at_risk": 3655.0,
+     "at_risk_how": "loss if assigned, then at the cut (net of premium)",
+     "pnl": [
+      -3655.0,
+      -1505.0,
+      1895.0,
+      1895.0
+     ],
+     "rr": 0.52,
+     "horizon": "At the put's expiry (84 days); above $150.00 you keep the premium and own nothing",
+     "risk_ratio": 2.84,
+     "leveled": false,
+     "level_note": "Smallest size is 1 contract, which risks 2.8R ($3,655), not 1R.",
+     "status": "PLANNED, NOT PLACED"
+    },
+    {
+     "id": "B",
+     "kind": "call",
+     "title": "Long call",
+     "venue": "Broker (E*TRADE / Robinhood)",
+     "size": "Buy 1 \u00d7 Dec 17, 2027 $180.00 call at the $40.95 mid",
+     "contract": {
+      "exp": "2027-12-17",
+      "strike": 180.0,
+      "bid": 37.9,
+      "ask": 44.0,
+      "mid": 40.95,
+      "oi": 2958,
+      "dte": 385,
+      "iv": 71.8,
+      "delta": 0.6
+     },
+     "deployed": 4095.0,
+     "deployed_how": "Premium paid",
+     "at_risk": 4095.0,
+     "at_risk_how": "premium = max loss",
+     "pnl": [
+      -4095.0,
+      -4095.0,
+      -4095.0,
+      104.8
+     ],
+     "pnl_today": [
+      -3037.88,
+      -2218.57,
+      -0.0,
+      4365.35
+     ],
+     "rr": 0.03,
+     "rr_today": 1.07,
+     "horizon": "At expiry (385 days); second line = if the price got there today, same 72% implied vol",
+     "risk_ratio": 3.18,
+     "leveled": false,
+     "level_note": "Smallest size is 1 contract, which risks 3.2R ($4,095), not 1R.",
+     "status": "PLANNED, NOT PLACED"
+    }
+   ],
+   "open_orders": [],
+   "notes": [
+    "No closed-week weekly Max Buy yet, so this is not a buy. Sizes are pre-computed at today's price for when one prints.",
+    "No Hyperliquid perp lists this name, so C is omitted."
+   ],
+   "pick": "B",
+   "quotes": {
+    "options": "Nasdaq option-chain API, last trade as of Nov 27, 2026 close",
+    "hyperliquid": "Hyperliquid API Nov 29, 2026 9:57 PM ET",
+    "price": "Nasdaq last trade Nov 27"
+   }
+  },
+  "PUMP": {
+   "t": "PUMP",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "QCOM": {
+   "t": "QCOM",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "RENDER": {
+   "t": "RENDER",
+   "show": false,
+   "status": "Dropped",
+   "note": "RENDER is Dropped, so there are no buy strategies to compare."
+  },
+  "SAIL": {
+   "t": "SAIL",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "SEI": {
+   "t": "SEI",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "SI": {
+   "t": "SI",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "SKHY": {
+   "t": "SKHY",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "SN51+SN4": {
+   "t": "SN51+SN4",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "SNDK": {
+   "t": "SNDK",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "SOL": {
+   "t": "SOL",
+   "show": true,
+   "status": "wait",
+   "cls": "crypto",
+   "entry": 71.78,
+   "now": 71.78,
+   "cut": 66.0,
+   "drop_pct": 8.1,
+   "budget": 816.0,
+   "budget_src": "next planned buy (SOL-20261125-001, $816.00)",
+   "R": 65.71,
+   "rule": "1R = $65.71: the $816.00 next planned buy would lose this much in plain spot if the week closed on the $66.00 cut (8% below the $71.78 entry). Every strategy below is sized to risk about the same $65.71.",
+   "horizon_days": 365,
+   "horizon": "365 days",
+   "first_target": 97.0,
+   "scenarios": [
+    {
+     "key": "cut",
+     "label": "Cut $66.00",
+     "price": 66.0
+    },
+    {
+     "key": "now",
+     "label": "Now $71.78",
+     "price": 71.78
+    },
+    {
+     "key": "fv",
+     "label": "Fair value $75.50",
+     "price": 75.5
+    },
+    {
+     "key": "target",
+     "label": "Target 1 $97.00",
+     "price": 97.0
+    },
+    {
+     "key": "target",
+     "label": "Target 2 $110.00",
+     "price": 110.0
+    },
+    {
+     "key": "target",
+     "label": "Target 3 $295.00",
+     "price": 295.0
+    }
+   ],
+   "strategies": [
+    {
+     "id": "S",
+     "kind": "spot",
+     "title": "Spot",
+     "size": "11.37 SOL at $71.78",
+     "deployed": 816.14,
+     "at_risk": 65.72,
+     "at_risk_how": "loss at the cut",
+     "pnl": [
+      -65.72,
+      0.0,
+      42.3,
+      286.75,
+      434.56,
+      2538.01
+     ],
+     "rr": 4.36,
+     "horizon": "Any date (no carry cost)",
+     "venue": "Broker / exchange spot",
+     "risk_ratio": 1.0,
+     "leveled": true,
+     "status": "PLANNED, NOT PLACED"
+    },
+    {
+     "id": "C",
+     "kind": "perp",
+     "title": "Hyperliquid perp",
+     "venue": "Hyperliquid SOL (isolated)",
+     "size": "11.37 SOL long at $71.78, 8.5x isolated",
+     "deployed": 96.02,
+     "notional": 816.14,
+     "leverage": 8.5,
+     "liq": 64.95927602,
+     "liq_vs_cut": 1.6,
+     "at_risk": 65.72,
+     "at_risk_how": "loss at the cut, same exposure as shares",
+     "funding": -0.4,
+     "funding_rate_h": -5.551904761904751e-08,
+     "funding_src": "14-day average of 336 hourly prints",
+     "funding_apr": -0.05,
+     "mark": 71.931,
+     "pnl": [
+      -65.32,
+      0.4,
+      42.69,
+      287.15,
+      434.96,
+      2538.41
+     ],
+     "rr": 4.37,
+     "horizon": "Held 365 days, funding charged",
+     "risk_ratio": 1.0,
+     "leveled": true,
+     "status": "PLANNED, NOT PLACED"
+    }
+   ],
+   "open_orders": [],
+   "notes": [
+    "No closed-week weekly Max Buy yet, so this is not a buy. Sizes are pre-computed at today's price for when one prints.",
+    "No listed options for this coin, so A and B are omitted."
+   ],
+   "pick": "C",
+   "quotes": {
+    "options": null,
+    "hyperliquid": "Hyperliquid API Nov 29, 2026 9:57 PM ET",
+    "price": "Cockpit mark Nov 29, 2026 9:44 PM ET"
+   }
+  },
+  "SPCX": {
+   "t": "SPCX",
+   "show": true,
+   "status": "wait",
+   "cls": "stock",
+   "entry": 133.59,
+   "now": 133.59,
+   "cut": 105.0,
+   "drop_pct": 21.4,
+   "budget": 1624.0,
+   "budget_src": "next planned buy (SPCX-20261125-001, $1,624)",
+   "R": 347.56,
+   "rule": "1R = $347.56: the $1,624 next planned buy would lose this much in plain shares if the week closed on the $105.00 cut (21% below the $133.59 entry). Every strategy below is sized to risk about the same $347.56.",
+   "horizon_days": 385,
+   "horizon": "385 days (to the long call's expiry)",
+   "first_target": 187.026,
+   "scenarios": [
+    {
+     "key": "fv",
+     "label": "Fair value $13.94",
+     "price": 13.94
+    },
+    {
+     "key": "cut",
+     "label": "Cut $105.00",
+     "price": 105.0
+    },
+    {
+     "key": "now",
+     "label": "Now $133.59",
+     "price": 133.59
+    },
+    {
+     "key": "target",
+     "label": "+40% trim $187.03",
+     "price": 187.026
+    }
+   ],
+   "strategies": [
+    {
+     "id": "S",
+     "kind": "spot",
+     "title": "Shares",
+     "size": "12 shares at $133.59",
+     "deployed": 1603.08,
+     "at_risk": 343.08,
+     "at_risk_how": "loss at the cut",
+     "pnl": [
+      -1435.8,
+      -343.08,
+      0.0,
+      641.23
+     ],
+     "rr": 1.87,
+     "horizon": "Any date (no carry cost)",
+     "venue": "Broker / exchange spot",
+     "risk_ratio": 0.99,
+     "leveled": true,
+     "status": "PLANNED, NOT PLACED"
+    },
+    {
+     "id": "C",
+     "kind": "perp",
+     "title": "Hyperliquid perp",
+     "venue": "Hyperliquid xyz:SPCX (isolated)",
+     "size": "12 xyz:SPCX long at $133.59, 3.7x isolated",
+     "deployed": 433.26,
+     "notional": 1603.08,
+     "leverage": 3.7,
+     "liq": 99.98419958,
+     "liq_vs_cut": 4.8,
+     "at_risk": 343.08,
+     "at_risk_how": "loss at the cut, same exposure as shares",
+     "funding": 82.35,
+     "funding_rate_h": 5.559719047619048e-06,
+     "funding_src": "14-day average of 336 hourly prints",
+     "funding_apr": 4.87,
+     "mark": 133.35,
+     "pnl": [
+      -1518.15,
+      -425.43,
+      -82.35,
+      558.88
+     ],
+     "rr": 1.63,
+     "horizon": "Held 385 days, funding charged",
+     "risk_ratio": 0.99,
+     "leveled": true,
+     "status": "PLANNED, NOT PLACED"
+    },
+    {
+     "id": "A",
+     "kind": "csp",
+     "title": "Cash-secured put",
+     "venue": "Broker (E*TRADE / Robinhood)",
+     "size": "Sell 1 \u00d7 Jan 15, 2027 $130.00 put at the $9.00 mid",
+     "contract": {
+      "exp": "2027-01-15",
+      "strike": 130.0,
+      "bid": 8.85,
+      "ask": 9.15,
+      "mid": 9.0,
+      "oi": 18759,
+      "dte": 49
+     },
+     "deployed": 13000.0,
+     "deployed_how": "Cash held to secure the put",
+     "premium": 900.0,
+     "at_risk": 1600.0,
+     "at_risk_how": "loss if assigned, then at the cut (net of premium)",
+     "pnl": [
+      -10706.0,
+      -1600.0,
+      900.0,
+      900.0
+     ],
+     "rr": 0.56,
+     "horizon": "At the put's expiry (49 days); above $130.00 you keep the premium and own nothing",
+     "risk_ratio": 4.6,
+     "leveled": false,
+     "level_note": "Smallest size is 1 contract, which risks 4.6R ($1,600), not 1R.",
+     "status": "PLANNED, NOT PLACED"
+    },
+    {
+     "id": "B",
+     "kind": "call",
+     "title": "Long call",
+     "venue": "Broker (E*TRADE / Robinhood)",
+     "size": "Buy 1 \u00d7 Dec 17, 2027 $130.00 call at the $33.00 mid",
+     "contract": {
+      "exp": "2027-12-17",
+      "strike": 130.0,
+      "bid": 31.85,
+      "ask": 34.15,
+      "mid": 33.0,
+      "oi": 845,
+      "dte": 385,
+      "iv": 54.2,
+      "delta": 0.66
+     },
+     "deployed": 3300.0,
+     "deployed_how": "Premium paid",
+     "at_risk": 3300.0,
+     "at_risk_how": "premium = max loss",
+     "pnl": [
+      -3300.0,
+      -3300.0,
+      -2941.0,
+      2402.6
+     ],
+     "pnl_today": [
+      -3299.98,
+      -1649.32,
+      -0.0,
+      4069.73
+     ],
+     "rr": 0.73,
+     "rr_today": 1.23,
+     "horizon": "At expiry (385 days); second line = if the price got there today, same 54% implied vol",
+     "risk_ratio": 9.49,
+     "leveled": false,
+     "level_note": "Smallest size is 1 contract, which risks 9.5R ($3,300), not 1R.",
+     "status": "PLANNED, NOT PLACED"
+    }
+   ],
+   "open_orders": [],
+   "notes": [
+    "No closed-week weekly Max Buy yet, so this is not a buy. Sizes are pre-computed at today's price for when one prints."
+   ],
+   "pick": "C",
+   "quotes": {
+    "options": "Nasdaq option-chain API, last trade as of Nov 27, 2026 close",
+    "hyperliquid": "Hyperliquid API Nov 29, 2026 9:57 PM ET",
+    "price": "Nasdaq last trade Nov 27"
+   }
+  },
+  "SPX": {
+   "t": "SPX",
+   "show": false,
+   "status": "meme",
+   "note": "Meme rules: hold what is already owned, no new money, so there are no buy strategies to compare."
+  },
+  "STONK": {
+   "t": "STONK",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "SUI": {
+   "t": "SUI",
+   "show": false,
+   "status": "Exiting",
+   "note": "SUI is Exiting, so there are no buy strategies to compare."
+  },
+  "TAO": {
+   "t": "TAO",
+   "show": true,
+   "status": "wait",
+   "cls": "crypto",
+   "entry": 186.2,
+   "now": 186.2,
+   "cut": 160.0,
+   "drop_pct": 14.1,
+   "budget": 1628.0,
+   "budget_src": "next planned buy (TAO-20261125-001, $1,628)",
+   "R": 229.07,
+   "rule": "1R = $229.07: the $1,628 next planned buy would lose this much in plain spot if the week closed on the $160.00 cut (14% below the $186.20 entry). Every strategy below is sized to risk about the same $229.07.",
+   "horizon_days": 365,
+   "horizon": "365 days",
+   "first_target": 275.18,
+   "scenarios": [
+    {
+     "key": "cut",
+     "label": "Cut $160.00",
+     "price": 160.0
+    },
+    {
+     "key": "now",
+     "label": "Now $186.20",
+     "price": 186.2
+    },
+    {
+     "key": "target",
+     "label": "Target 1 $275.18",
+     "price": 275.18
+    },
+    {
+     "key": "fv",
+     "label": "Fair value $287.88",
+     "price": 287.88
+    },
+    {
+     "key": "target",
+     "label": "Target 2 $372.62",
+     "price": 372.62
+    },
+    {
+     "key": "target",
+     "label": "Target 3 $470.07",
+     "price": 470.07
+    }
+   ],
+   "strategies": [
+    {
+     "id": "S",
+     "kind": "spot",
+     "title": "Spot",
+     "size": "8.74 TAO at $186.20",
+     "deployed": 1627.39,
+     "at_risk": 228.99,
+     "at_risk_how": "loss at the cut",
+     "pnl": [
+      -228.99,
+      0.0,
+      777.69,
+      888.68,
+      1629.31,
+      2481.02
+     ],
+     "rr": 3.4,
+     "horizon": "Any date (no carry cost)",
+     "venue": "Broker / exchange spot",
+     "risk_ratio": 1.0,
+     "leveled": true,
+     "status": "PLANNED, NOT PLACED"
+    },
+    {
+     "id": "C",
+     "kind": "perp",
+     "title": "Hyperliquid perp",
+     "venue": "Hyperliquid TAO (isolated)",
+     "size": "8.74 TAO long at $186.20, 3.7x isolated",
+     "deployed": 439.83,
+     "notional": 1627.39,
+     "leverage": 3.7,
+     "liq": 150.97297297,
+     "liq_vs_cut": 5.6,
+     "at_risk": 228.99,
+     "at_risk_how": "loss at the cut, same exposure as shares",
+     "funding": -1.48,
+     "funding_rate_h": -1.036035714285712e-07,
+     "funding_src": "14-day average of 336 hourly prints",
+     "funding_apr": -0.09,
+     "mark": 186.127,
+     "pnl": [
+      -227.51,
+      1.48,
+      779.16,
+      890.16,
+      1630.79,
+      2482.5
+     ],
+     "rr": 3.4,
+     "horizon": "Held 365 days, funding charged",
+     "risk_ratio": 1.0,
+     "leveled": true,
+     "status": "PLANNED, NOT PLACED"
+    }
+   ],
+   "open_orders": [],
+   "notes": [
+    "No closed-week weekly Max Buy yet, so this is not a buy. Sizes are pre-computed at today's price for when one prints.",
+    "No listed options for this coin, so A and B are omitted."
+   ],
+   "pick": "C",
+   "quotes": {
+    "options": null,
+    "hyperliquid": "Hyperliquid API Nov 29, 2026 9:57 PM ET",
+    "price": "Cockpit mark Nov 29, 2026 9:44 PM ET"
+   }
+  },
+  "TEM": {
+   "t": "TEM",
+   "show": false,
+   "status": "Dropped",
+   "note": "TEM is Dropped, so there are no buy strategies to compare."
+  },
+  "TLN": {
+   "t": "TLN",
+   "show": true,
+   "status": "wait",
+   "cls": "stock",
+   "entry": 359.64,
+   "now": 359.64,
+   "cut": 325.0,
+   "drop_pct": 9.6,
+   "budget": 1872.0,
+   "budget_src": "next planned buy (TLN-20261125-001, $1,872)",
+   "R": 180.31,
+   "rule": "1R = $180.31: the $1,872 next planned buy would lose this much in plain shares if the week closed on the $325.00 cut (10% below the $359.64 entry). Every strategy below is sized to risk about the same $180.31.",
+   "horizon_days": 420,
+   "horizon": "420 days (to the long call's expiry)",
+   "first_target": 503.496,
+   "scenarios": [
+    {
+     "key": "fv",
+     "label": "Fair value $212.96",
+     "price": 212.96
+    },
+    {
+     "key": "cut",
+     "label": "Cut $325.00",
+     "price": 325.0
+    },
+    {
+     "key": "now",
+     "label": "Now $359.64",
+     "price": 359.64
+    },
+    {
+     "key": "target",
+     "label": "+40% trim $503.50",
+     "price": 503.496
+    }
+   ],
+   "strategies": [
+    {
+     "id": "S",
+     "kind": "spot",
+     "title": "Shares",
+     "size": "5 shares at $359.64",
+     "deployed": 1798.2,
+     "at_risk": 173.2,
+     "at_risk_how": "loss at the cut",
+     "pnl": [
+      -733.4,
+      -173.2,
+      0.0,
+      719.28
+     ],
+     "rr": 4.15,
+     "horizon": "Any date (no carry cost)",
+     "venue": "Broker / exchange spot",
+     "risk_ratio": 0.96,
+     "leveled": true,
+     "status": "PLANNED, NOT PLACED"
+    },
+    {
+     "id": "A",
+     "kind": "csp",
+     "title": "Cash-secured put",
+     "venue": "Broker (E*TRADE / Robinhood)",
+     "size": "Sell 1 \u00d7 Jan 15, 2027 $360.00 put at the $28.15 mid",
+     "contract": {
+      "exp": "2027-01-15",
+      "strike": 360.0,
+      "bid": 26.6,
+      "ask": 29.7,
+      "mid": 28.15,
+      "oi": 91,
+      "dte": 49
+     },
+     "deployed": 36000.0,
+     "deployed_how": "Cash held to secure the put",
+     "premium": 2815.0,
+     "at_risk": 685.0,
+     "at_risk_how": "loss if assigned, then at the cut (net of premium)",
+     "pnl": [
+      -11889.0,
+      -685.0,
+      2779.0,
+      2815.0
+     ],
+     "rr": 4.11,
+     "horizon": "At the put's expiry (49 days); above $360.00 you keep the premium and own nothing",
+     "risk_ratio": 3.8,
+     "leveled": false,
+     "level_note": "Smallest size is 1 contract, which risks 3.8R ($685.00), not 1R.",
+     "status": "PLANNED, NOT PLACED"
+    },
+    {
+     "id": "B",
+     "kind": "call",
+     "title": "Long call",
+     "venue": "Broker (E*TRADE / Robinhood)",
+     "size": "Buy 1 \u00d7 Jan 21, 2028 $350.00 call at the $93.60 mid",
+     "contract": {
+      "exp": "2028-01-21",
+      "strike": 350.0,
+      "bid": 90.0,
+      "ask": 97.2,
+      "mid": 93.6,
+      "oi": 153,
+      "dte": 420,
+      "iv": 54.9,
+      "delta": 0.66
+     },
+     "deployed": 9360.0,
+     "deployed_how": "Premium paid",
+     "at_risk": 9360.0,
+     "at_risk_how": "premium = max loss",
+     "pnl": [
+      -9360.0,
+      -9360.0,
+      -8396.0,
+      5989.6
+     ],
+     "pnl_today": [
+      -7406.02,
+      -2184.68,
+      0.0,
+      10953.6
+     ],
+     "rr": 0.64,
+     "rr_today": 1.17,
+     "horizon": "At expiry (420 days); second line = if the price got there today, same 55% implied vol",
+     "risk_ratio": 51.91,
+     "leveled": false,
+     "level_note": "Smallest size is 1 contract, which risks 51.9R ($9,360), not 1R.",
+     "status": "PLANNED, NOT PLACED"
+    }
+   ],
+   "open_orders": [],
+   "notes": [
+    "No closed-week weekly Max Buy yet, so this is not a buy. Sizes are pre-computed at today's price for when one prints.",
+    "No Hyperliquid perp lists this name, so C is omitted."
+   ],
+   "pick": "B",
+   "quotes": {
+    "options": "Nasdaq option-chain API, last trade as of Nov 27, 2026 close",
+    "hyperliquid": "Hyperliquid API Nov 29, 2026 9:57 PM ET",
+    "price": "Nasdaq last trade Nov 27"
+   }
+  },
+  "TSLA": {
+   "t": "TSLA",
+   "show": true,
+   "status": "wait",
+   "cls": "stock",
+   "entry": 400.0,
+   "now": 400.0,
+   "cut": 310.0,
+   "drop_pct": 22.5,
+   "budget": 4800.0,
+   "budget_src": "next planned buy (TSLA-20261125-001, $4,800)",
+   "R": 1080.0,
+   "rule": "1R = $1,080: the $4,800 next planned buy would lose this much in plain shares if the week closed on the $310.00 cut (22% below the $400.00 entry). Every strategy below is sized to risk about the same $1,080.",
+   "horizon_days": 385,
+   "horizon": "385 days (to the long call's expiry)",
+   "first_target": 454.29,
+   "scenarios": [
+    {
+     "key": "fv",
+     "label": "Fair value $40.69",
+     "price": 40.69
+    },
+    {
+     "key": "cut",
+     "label": "Cut $310.00",
+     "price": 310.0
+    },
+    {
+     "key": "now",
+     "label": "Now $400.00",
+     "price": 400.0
+    },
+    {
+     "key": "target",
+     "label": "Target 1 $454.29",
+     "price": 454.29
+    },
+    {
+     "key": "target",
+     "label": "Target 2 $523.90",
+     "price": 523.9
+    },
+    {
+     "key": "target",
+     "label": "Target 3 $593.51",
+     "price": 593.51
+    }
+   ],
+   "strategies": [
+    {
+     "id": "S",
+     "kind": "spot",
+     "title": "Shares",
+     "size": "12 shares at $400.00",
+     "deployed": 4800.0,
+     "at_risk": 1080.0,
+     "at_risk_how": "loss at the cut",
+     "pnl": [
+      -4311.72,
+      -1080.0,
+      0.0,
+      651.48,
+      1486.8,
+      2322.12
+     ],
+     "rr": 0.6,
+     "horizon": "Any date (no carry cost)",
+     "venue": "Broker / exchange spot",
+     "risk_ratio": 1.0,
+     "leveled": true,
+     "status": "PLANNED, NOT PLACED"
+    },
+    {
+     "id": "C",
+     "kind": "perp",
+     "title": "Hyperliquid perp",
+     "venue": "Hyperliquid xyz:TSLA (isolated)",
+     "size": "12 xyz:TSLA long at $400.00, 3.6x isolated",
+     "deployed": 1333.33,
+     "notional": 4800.0,
+     "leverage": 3.6,
+     "liq": 296.2962963,
+     "liq_vs_cut": 4.4,
+     "at_risk": 1080.0,
+     "at_risk_how": "loss at the cut, same exposure as shares",
+     "funding": 329.9,
+     "funding_rate_h": 7.4382693452380955e-06,
+     "funding_src": "14-day average of 336 hourly prints",
+     "funding_apr": 6.52,
+     "mark": 405.55,
+     "pnl": [
+      -4641.62,
+      -1409.9,
+      -329.9,
+      321.58,
+      1156.9,
+      1992.22
+     ],
+     "rr": 0.3,
+     "horizon": "Held 385 days, funding charged",
+     "risk_ratio": 1.0,
+     "leveled": true,
+     "status": "PLANNED, NOT PLACED"
+    },
+    {
+     "id": "A",
+     "kind": "csp",
+     "title": "Cash-secured put",
+     "venue": "Broker (E*TRADE / Robinhood)",
+     "size": "Sell 1 \u00d7 Jan 15, 2027 $400.00 put at the $26.85 mid",
+     "contract": {
+      "exp": "2027-01-15",
+      "strike": 400.0,
+      "bid": 26.5,
+      "ask": 27.2,
+      "mid": 26.85,
+      "oi": 11154,
+      "dte": 49
+     },
+     "deployed": 40000.0,
+     "deployed_how": "Cash held to secure the put",
+     "premium": 2685.0,
+     "at_risk": 6315.0,
+     "at_risk_how": "loss if assigned, then at the cut (net of premium)",
+     "pnl": [
+      -33246.0,
+      -6315.0,
+      2685.0,
+      2685.0,
+      2685.0,
+      2685.0
+     ],
+     "rr": 0.43,
+     "horizon": "At the put's expiry (49 days); above $400.00 you keep the premium and own nothing",
+     "risk_ratio": 5.85,
+     "leveled": false,
+     "level_note": "Smallest size is 1 contract, which risks 5.8R ($6,315), not 1R.",
+     "status": "PLANNED, NOT PLACED"
+    },
+    {
+     "id": "B",
+     "kind": "call",
+     "title": "Long call",
+     "venue": "Broker (E*TRADE / Robinhood)",
+     "size": "Buy 1 \u00d7 Dec 17, 2027 $390.00 call at the $91.57 mid",
+     "contract": {
+      "exp": "2027-12-17",
+      "strike": 390.0,
+      "bid": 89.85,
+      "ask": 93.3,
+      "mid": 91.57,
+      "oi": 1033,
+      "dte": 385,
+      "iv": 49.6,
+      "delta": 0.65
+     },
+     "deployed": 9157.5,
+     "deployed_how": "Premium paid",
+     "at_risk": 9157.5,
+     "at_risk_how": "premium = max loss",
+     "pnl": [
+      -9157.5,
+      -9157.5,
+      -8157.5,
+      -2728.5,
+      4232.5,
+      11193.5
+     ],
+     "pnl_today": [
+      -9157.49,
+      -5023.98,
+      -0.0,
+      3779.6,
+      9220.28,
+      15141.19
+     ],
+     "rr": -0.3,
+     "rr_today": 0.41,
+     "horizon": "At expiry (385 days); second line = if the price got there today, same 50% implied vol",
+     "risk_ratio": 8.48,
+     "leveled": false,
+     "level_note": "Smallest size is 1 contract, which risks 8.5R ($9,158), not 1R.",
+     "status": "PLANNED, NOT PLACED"
+    }
+   ],
+   "open_orders": [],
+   "notes": [
+    "No closed-week weekly Max Buy yet, so this is not a buy. Sizes are pre-computed at today's price for when one prints."
+   ],
+   "pick": "C",
+   "quotes": {
+    "options": "Nasdaq option-chain API, last trade as of Nov 27, 2026 close",
+    "hyperliquid": "Hyperliquid API Nov 29, 2026 9:57 PM ET",
+    "price": "Nasdaq last trade Nov 27"
+   }
+  },
+  "TSM": {
+   "t": "TSM",
+   "show": false,
+   "status": "Dropped",
+   "note": "TSM is Dropped, so there are no buy strategies to compare."
+  },
+  "U": {
+   "t": "U",
+   "show": false,
+   "status": "Dropped",
+   "note": "U is Dropped, so there are no buy strategies to compare."
+  },
+  "UMAC": {
+   "t": "UMAC",
+   "show": false,
+   "status": "Dropped",
+   "note": "UMAC is Dropped, so there are no buy strategies to compare."
+  },
+  "UNI": {
+   "t": "UNI",
+   "show": false,
+   "status": "Exiting",
+   "note": "UNI is Exiting, so there are no buy strategies to compare."
+  },
+  "URNM": {
+   "t": "URNM",
+   "show": false,
+   "status": "Dropped",
+   "note": "URNM is Dropped, so there are no buy strategies to compare."
+  },
+  "VIRTUAL": {
+   "t": "VIRTUAL",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "VRT": {
+   "t": "VRT",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "VVV": {
+   "t": "VVV",
+   "show": true,
+   "status": "wait",
+   "cls": "crypto",
+   "entry": 25.38,
+   "now": 25.38,
+   "cut": 20.0,
+   "drop_pct": 21.2,
+   "budget": 3744.0,
+   "budget_src": "next planned buy (VVV-20261125-001, $3,744)",
+   "R": 793.65,
+   "rule": "1R = $793.65: the $3,744 next planned buy would lose this much in plain spot if the week closed on the $20.00 cut (21% below the $25.38 entry). Every strategy below is sized to risk about the same $793.65.",
+   "horizon_days": 365,
+   "horizon": "365 days",
+   "first_target": 36.92,
+   "scenarios": [
+    {
+     "key": "fv",
+     "label": "Fair value $7.16",
+     "price": 7.16
+    },
+    {
+     "key": "cut",
+     "label": "Cut $20.00",
+     "price": 20.0
+    },
+    {
+     "key": "now",
+     "label": "Now $25.38",
+     "price": 25.38
+    },
+    {
+     "key": "target",
+     "label": "Target 1 $36.92",
+     "price": 36.92
+    },
+    {
+     "key": "target",
+     "label": "Target 2 $49.33",
+     "price": 49.33
+    },
+    {
+     "key": "target",
+     "label": "Target 3 $61.74",
+     "price": 61.74
+    }
+   ],
+   "strategies": [
+    {
+     "id": "S",
+     "kind": "spot",
+     "title": "Spot",
+     "size": "148 VVV at $25.38",
+     "deployed": 3756.24,
+     "at_risk": 796.24,
+     "at_risk_how": "loss at the cut",
+     "pnl": [
+      -2696.56,
+      -796.24,
+      0.0,
+      1707.92,
+      3544.6,
+      5381.28
+     ],
+     "rr": 2.14,
+     "horizon": "Any date (no carry cost)",
+     "venue": "Broker / exchange spot",
+     "risk_ratio": 1.0,
+     "leveled": true,
+     "status": "PLANNED, NOT PLACED"
+    },
+    {
+     "id": "C",
+     "kind": "perp",
+     "title": "Hyperliquid perp",
+     "venue": "Hyperliquid VVV (isolated)",
+     "size": "148 VVV long at $25.38, 2.3x isolated",
+     "deployed": 1633.15,
+     "notional": 3756.24,
+     "leverage": 2.3,
+     "liq": 17.21426087,
+     "liq_vs_cut": 13.9,
+     "at_risk": 796.24,
+     "at_risk_how": "loss at the cut, same exposure as shares",
+     "funding": 536.89,
+     "funding_rate_h": 1.6316559523809525e-05,
+     "funding_src": "14-day average of 336 hourly prints",
+     "funding_apr": 14.29,
+     "mark": 25.439,
+     "pnl": [
+      -3233.45,
+      -1333.13,
+      -536.89,
+      1171.03,
+      3007.71,
+      4844.39
+     ],
+     "rr": 1.47,
+     "horizon": "Held 365 days, funding charged",
+     "risk_ratio": 1.0,
+     "leveled": true,
+     "status": "PLANNED, NOT PLACED"
+    }
+   ],
+   "open_orders": [],
+   "notes": [
+    "No closed-week weekly Max Buy yet, so this is not a buy. Sizes are pre-computed at today's price for when one prints.",
+    "No listed options for this coin, so A and B are omitted."
+   ],
+   "pick": "C",
+   "quotes": {
+    "options": null,
+    "hyperliquid": "Hyperliquid API Nov 29, 2026 9:57 PM ET",
+    "price": "Cockpit mark Nov 29, 2026 9:44 PM ET"
+   }
+  },
+  "WMB": {
+   "t": "WMB",
+   "show": false,
+   "status": "Dropped",
+   "note": "WMB is Dropped, so there are no buy strategies to compare."
+  },
+  "WOOD": {
+   "t": "WOOD",
+   "show": false,
+   "status": "Dropped",
+   "note": "WOOD is Dropped, so there are no buy strategies to compare."
+  },
+  "XRP": {
+   "t": "XRP",
+   "show": false,
+   "status": "Exiting",
+   "note": "XRP is Exiting, so there are no buy strategies to compare."
+  },
+  "ZCAT": {
+   "t": "ZCAT",
+   "show": false,
+   "status": "no_cut",
+   "note": "No weekly-close cut line is on file for this name, so dollars at risk can't be defined yet. The sized comparison appears once the plan has a cut."
+  },
+  "ZCM": {
+   "t": "ZCM",
+   "show": false,
+   "status": "meme",
+   "note": "Meme rules: hold what is already owned, no new money, so there are no buy strategies to compare."
+  },
+  "ZEC": {
+   "t": "ZEC",
+   "show": false,
+   "status": "Dropped",
+   "note": "ZEC is Dropped, so there are no buy strategies to compare."
+  }
+ },
+ "open_order_notes": [
+  "Broker open orders from the 2026-11-29T15:01 ET API pull"
+ ]
+}
