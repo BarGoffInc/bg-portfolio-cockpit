@@ -129,12 +129,14 @@ def build(d=HERE, now=None):
         universe.add(t)
 
     # plan levels per ticker (house, active only)
-    rung1, cut = {}, {}
+    rung1, cut, hold = {}, {}, {}
     for e in P.get("entries") or []:
         t = e.get("ticker")
         if t not in universe or e.get("status") not in ACTIVE or is_perp(e) or e.get("chart") is False:
             continue
         price = e.get("price")
+        if e.get("kind") in ("buy_rung", "rebuy_rung") and isinstance(e.get("defer"), dict) and e["defer"].get("state") == "on_hold":
+            hold[t] = e["defer"]   # owner put the buy on hold (plans.py entry); the Max Buy itself stays valid
         if e.get("kind") in ("buy_rung", "rebuy_rung"):
             p = price if price not in (None, "") else e.get("mb_close")
             if p not in (None, ""):
@@ -143,7 +145,7 @@ def build(d=HERE, now=None):
                 rung1.setdefault(t, None)
         elif e.get("kind") == "kill_line" and price not in (None, ""):
             txt = f"{e.get('trigger') or ''} {e.get('notes') or ''}".lower()
-            if "weekly close" in txt or "weekly-close" in txt:
+            if "weekly close" in txt or "weekly-close" in txt or (e.get("close_basis") == "weekly" and "daily close" not in txt):
                 cut[t] = max(cut.get(t, 0), float(price))
 
     # confirmed Max Buy prints on the latest closed week
@@ -278,9 +280,14 @@ def build(d=HERE, now=None):
             bits.append(note)
 
         status = "buy" if live else "wait"
+        label = "Buy now: confirmed weekly Max Buy" if live else "Waiting for weekly Max Buy"
+        if live and t in hold:
+            status = "hold"
+            label = "Max Buy valid, buy on hold: " + (hold[t].get("short") or "owner hold")
+            bits.insert(0, "ON HOLD: " + (hold[t].get("short") or "owner hold"))
         rows.append({
             "t": t, "points": total, "status": status,
-            "status_label": "Buy now: confirmed weekly Max Buy" if live else "Waiting for weekly Max Buy",
+            "status_label": label, "hold": hold.get(t) if status == "hold" else None,
             "reason": " · ".join(bits),
             "tier": f.get("tier"), "verdict": v, "core": core, "in_charts": t in charts,
             "px": px, "score": score, "gate_pass": gate, "fair_value": fv, "fv_conf": conf or None,
@@ -295,7 +302,7 @@ def build(d=HERE, now=None):
         r["pos"] = i
 
     out = {
-        "about": "Top 25 'should make us money if we buy now' ranking for the Charts page. Built by buynow_rank.py from engine.json, ranking.json, plans.json, values.json, maxbuy-labels.json and focus.json only. A ranked name without a live confirmed weekly Max Buy is WAITING, not a buy. Nothing here places trades.",
+        "about": "Top 25 'should make us money if we buy now' ranking for the Charts page. Built by buynow_rank.py from engine.json, ranking.json, plans.json, values.json, maxbuy-labels.json and focus.json only. A ranked name without a live confirmed weekly Max Buy is WAITING, not a buy; a live Max Buy the owner put on hold (plans.py defer) is HOLD, not a buy. Nothing here places trades.",
         "as_of_et": fmt_et(now),
         "inputs": {
             "engine": E.get("as_of_et"), "ranking": R.get("as_of"), "values": V.get("updated_et"),

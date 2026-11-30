@@ -334,7 +334,8 @@ def build(d, max_age_h, only=None, log=print):
         r = rows.get(t) or {}
         b = board.get(t) or {}
         vd = r.get("verdict")
-        if vd == "meme":
+        seat = (b.get("seat") or "").lower()
+        if vd == "meme" or "meme/micro-cap" in seat:
             out[t] = dict(t=t, show=False, status="meme", note="Meme rules: hold what is already owned, no new money, so there are no buy strategies to compare.")
             continue
         if vd == "hold":
@@ -368,7 +369,7 @@ def build(d, max_age_h, only=None, log=print):
         now_px = float(now_px)
         status = r.get("status") or "wait"
         buy1 = r.get("buy1")
-        entry = float(buy1) if (status == "buy" and buy1) else now_px
+        entry = float(buy1) if (status in ("buy", "hold") and buy1) else now_px
         if cut >= entry:
             out[t] = dict(t=t, show=False, status="below_cut",
                           note=f"The price is at or below the {pxs(cut)} weekly-close cut, so no new buy is sized.")
@@ -550,7 +551,12 @@ def build(d, max_age_h, only=None, log=print):
         notes = []
         if t == "ALAB":
             notes.append(f"Covered calls are only allowed above the $325.68 basis; at {pxs(now_px)} none are shown.")
-        if status != "buy":
+        if "house: pass" in seat:
+            notes.insert(0, "House passed on this name (Nov 29). The table is reference only: nothing arms unless the verdict flips to own and a closed-week weekly Max Buy confirms.")
+        if status == "hold":
+            h = r.get("hold") or {}
+            notes.append(f"ON HOLD: {h.get('short') or 'owner hold'}. The confirmed weekly Max Buy stays valid, but this is not a buy today ({h.get('decided_by','owner')}).")
+        elif status != "buy":
             notes.append("No closed-week weekly Max Buy yet, so this is not a buy. Sizes are pre-computed at today's price for when one prints.")
         else:
             notes.append(f"Confirmed closed-week weekly Max Buy: buy 1 at {pxs(entry)}.")
