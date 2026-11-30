@@ -209,8 +209,8 @@ def build(d=HERE, now=None):
         fv = val.get("fair_value")
         conf = (val.get("confidence") or "").lower()
         disc = None
-        if fv and px:
-            disc = 1 - px / float(fv)          # +0.30 = 30% under fair value
+        if fv is not None and px:
+            disc = (1 - px / float(fv)) if float(fv) > 0 else -9.99   # +0.30 = 30% under fair value; a $0 value counts as max overvalued
             w = 0.5 if conf == "low" else 1.0
             p_fv = round(max(-15.0, min(15.0, disc * 20)) * w, 1)
             if conf == "low":
@@ -254,7 +254,9 @@ def build(d=HERE, now=None):
             bits.append(mb_note)
         if score is not None:
             bits.append(f"score {score}")
-        if disc is not None:
+        if disc is not None and float(fv) <= 0:
+            bits.append("conservative fair value is $0" + (" (low conf.)" if conf == "low" else ""))
+        elif disc is not None:
             bits.append(f"{pct(disc)} {'under' if disc >= 0 else 'over'} fair value" + (" (low conf.)" if conf == "low" else ""))
         if px and r1:
             g = (px - r1) / px

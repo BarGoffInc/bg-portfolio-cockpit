@@ -748,7 +748,8 @@ function fvMoney(v){
   if(!isFinite(n))return '—';
   if(Math.abs(n)>=1000)return '$'+Math.round(n).toLocaleString('en-US');
   if(Math.abs(n)>=100)return '$'+(n).toFixed(2).replace(/\.00$/,'');
-  return '$'+(n).toFixed(2);
+  if(Math.abs(n)>=1||n===0)return '$'+(n).toFixed(2);
+  return '$'+(+n.toPrecision(3)).toString().replace(/e-(\d+)$/,(m,d)=>'e-'+d);
 }
 function paintFairValue(t){
   const v=fairOf(t);
@@ -772,10 +773,15 @@ function paintFairValue(t){
   const pctAbs=pct==null?'':(Math.abs(pct)>=10?Math.abs(pct).toFixed(0):Math.abs(pct).toFixed(1));
   const side=pct==null?'':(pct===0?'in line with value':(above?'trading '+pctAbs+'% above':'trading '+pctAbs+'% below'));
   const range=(v.low!=null||v.base!=null)?`<p><b>Range.</b> Low ${fvMoney(v.low)} · base ${fvMoney(v.base)} (the headline is the base).</p>`:'';
+  const opt=v.optionality?`<div class="fvopt" style="margin-top:6px;font-size:12.5px;line-height:1.4;color:#33464f"><b>${esc(v.optionality.label||'Optionality')} (not in fair value):</b> ${fvMoney(v.optionality.low)}–${fvMoney(v.optionality.high)} per share</div>`:'';
+  const note=v.note?`<div class="fvnote" style="margin-top:4px;font-size:12px;color:#5b6e76">${esc(v.note)}</div>`:'';
+  const stale=v.stale?`<div class="fvnote" style="margin-top:4px;font-size:12px;color:#8a4b00">${esc(v.stale)}</div>`:'';
   return `<div class="fvbox ${cls}">
     <div class="fvline">Fair value ${fvMoney(v.fair_value)} · ${esc(side)} ${conf}</div>
+    ${opt}${note}${stale}
     <details class="fvdetails"><summary>Method and inputs</summary>
       ${range}
+      ${v.optionality&&v.optionality.text?`<p><b>Optionality.</b> ${esc(v.optionality.text)}</p>`:''}
       ${v.method?`<p><b>Method.</b> ${esc(v.method)}</p>`:''}
       ${inputs?`<ul class="fv-inputs">${inputs}</ul>`:''}
       ${v.source?`<p class="fv-src">${esc(v.source)}</p>`:''}

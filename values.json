@@ -1,8 +1,9 @@
 {
- "about": "Conservative fair-value estimates for every Charts profile, refreshed from live public data. Headline fair value is the base of a low/base range. Stocks use the low (not consensus) EPS of the next fiscal year ending at least six months out, times a conservative sector multiple; Street price targets are recorded as inputs and are never the fair value. Cash-box names (LAES) use cash per share minus indicated burn. Cyclical peak-EPS names (MU) use trailing EPS, not peak forward EPS. Crypto uses a stated method and is labeled low confidence where the method is soft (200-week MA for BTC; annualized fees or revenue multiples for SOL, AKT and VVV). If there is not enough public data for a conservative estimate, fair_value is null and the profile shows \u201cFair value not set \u2014 not enough data.\u201d Weekly rescore should rewrite this file (as_of, method, inputs, low, base). Nothing here is a trade.",
- "updated_et": "Nov 29, 2026 3:20 AM ET",
+ "about": "Conservative fair-value estimates for every Charts profile, built by fair_values.py from live public data (Nasdaq, SEC EDGAR, DefiLlama, CoinGecko, DexScreener, engine candles). Headline fair value is the base of a low/base range. One stated method per name: profitable stocks use the low (not consensus) EPS of the next fiscal year ending at least six months out × a conservative sector multiple; cyclical peak-EPS names use trailing EPS; cash-box names use cash minus burn; negative-EPS growth names use conservative EV/sales minus net debt; TSLA and SPCX use a sum of the parts from filed segment revenue, with robotaxi/Optimus and Starship/SI optionality shown as a separate range that is not in the value. Crypto: protocol revenue × multiple where real revenue exists, chain fees for L1s, the 200-week average for majors and tokens without revenue, and a DEX-liquidity floor for memes (no fundamental value). Street price targets are recorded as inputs and are never the fair value. Weekly rescore rebuilds values (--full); every refresh re-marks price and % vs value (--prices). Nothing here is a trade.",
+ "updated_et": "Nov 29, 2026 9:43 PM ET",
  "as_of_stocks": "Nov 27, 2026 close",
- "as_of_crypto": "Nov 29, 2026 ~3:00 AM ET",
+ "as_of_crypto": "Nov 29, 2026 9:43 PM ET",
+ "built_by": "fair_values.py --full",
  "names": {
   "AAPL": {
    "ticker": "AAPL",
@@ -13,7 +14,7 @@
    "base": 150.12,
    "pct_vs_value": 138.8,
    "confidence": "medium",
-   "method": "Low FYSep 2027 EPS of $8.34 \u00d7 18\u00d7 (base) and 14\u00d7 (low). The multiple is a conservative semis sector rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
+   "method": "Low FYSep 2027 EPS of $8.34 × 18× (base) and 14× (low). The multiple is a conservative large-cap tech rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
    "reason": null,
    "inputs": [
     {
@@ -22,23 +23,15 @@
     },
     {
      "label": "Last trade (Nasdaq)",
-     "value": "$358.54 as of the Nov 27, 2026 close"
+     "value": "$358.54 as of Nov 27, 2026 close"
     },
     {
      "label": "Market cap",
      "value": "$5,210,368,534,280"
     },
     {
-     "label": "Shares (market cap \u00f7 last)",
+     "label": "Shares (market cap ÷ last)",
      "value": "14,532,182,000"
-    },
-    {
-     "label": "Latest annual net income (9/26/2026)",
-     "value": "$132,175,000,000 (Nasdaq financials, $ thousands)"
-    },
-    {
-     "label": "Cash and cash equivalents (9/26/2026)",
-     "value": "$36,305,000,000"
     },
     {
      "label": "Street 1-year target (not used for fair value)",
@@ -70,53 +63,127 @@
     },
     {
      "label": "Base multiple",
-     "value": "18\u00d7"
+     "value": "18×"
     },
     {
      "label": "Low multiple",
-     "value": "14\u00d7"
+     "value": "14×"
     }
    ],
-   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull. Last trade is the Nov 27 close (markets shut)."
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
   },
-  "AKT": {
-   "ticker": "AKT",
-   "as_of": "Nov 29, 2026 ~3:00 AM ET",
-   "price": 0.4612,
-   "fair_value": 0.29,
-   "low": 0.17,
-   "base": 0.29,
-   "pct_vs_value": 59.7,
-   "confidence": "low",
-   "method": "DefiLlama Akash lease-fee total, last 30 days annualized, times a conservative 25\u00d7 (base) and 15\u00d7 (low) fees multiple, divided by circulating supply. Volumes are small and lumpy; this is a low-confidence estimate.",
+  "ADI": {
+   "ticker": "ADI",
+   "as_of": "Nov 27, 2026 close",
+   "price": 346.0,
+   "fair_value": 264.42,
+   "low": 205.66,
+   "base": 264.42,
+   "pct_vs_value": 30.9,
+   "confidence": "medium",
+   "method": "Low FYOct 2027 EPS of $14.69 × 18× (base) and 14× (low). The multiple is a conservative semis rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
    "reason": null,
    "inputs": [
     {
-     "label": "Engine / live mark",
-     "value": "$0.46"
+     "label": "Company",
+     "value": "Analog Devices, Inc. Common Stock"
     },
     {
-     "label": "DefiLlama Akash fees, last 30 days",
-     "value": "$288,332"
+     "label": "Last trade (Nasdaq)",
+     "value": "$346.00 as of Nov 27, 2026 close"
     },
     {
-     "label": "Annualized run-rate (30d \u00d7 12)",
-     "value": "$3,459,984"
+     "label": "Market cap",
+     "value": "$167,006,038,898"
+    },
+    {
+     "label": "Shares (market cap ÷ last)",
+     "value": "482,676,413"
+    },
+    {
+     "label": "Street 1-year target (not used for fair value)",
+     "value": "$450.00"
+    },
+    {
+     "label": "Street consensus target (not used)",
+     "value": "$435.06 (low $323.00, high $575.00)"
+    },
+    {
+     "label": "FY Oct 2027 EPS",
+     "value": "consensus 16.91, low 14.69, high 17.88 (13 estimates)"
+    },
+    {
+     "label": "FY Oct 2028 EPS",
+     "value": "consensus 20.01, low 19.37, high 20.85 (7 estimates)"
+    },
+    {
+     "label": "FY Oct 2029 EPS",
+     "value": "consensus 22.31, low 22.3, high 22.32 (2 estimates)"
+    },
+    {
+     "label": "FY Oct 2030 EPS",
+     "value": "consensus 25.63, low 25.63, high 25.63 (1 estimates)"
+    },
+    {
+     "label": "Year used",
+     "value": "FY Oct 2027 low EPS $14.69 (13 estimates)"
+    },
+    {
+     "label": "Base multiple",
+     "value": "18×"
+    },
+    {
+     "label": "Low multiple",
+     "value": "14×"
+    }
+   ],
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "AKT": {
+   "ticker": "AKT",
+   "as_of": "Nov 29, 2026 9:44 PM ET",
+   "price": 0.4806,
+   "fair_value": 0.279,
+   "low": 0.1674,
+   "base": 0.279,
+   "pct_vs_value": 72.3,
+   "confidence": "low",
+   "method": "DefiLlama Akash lease fees, last 30 days annualized, × 25× (base) and 15× (low), divided by circulating supply. Fees are gross lease payments, so the multiple is kept low-ish.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Live mark (CoinGecko)",
+     "value": "$0.4806"
+    },
+    {
+     "label": "DefiLlama Akash lease fees, last 30 days",
+     "value": "$279,351"
+    },
+    {
+     "label": "Annualized run-rate (30d × 12)",
+     "value": "$3,352,212"
     },
     {
      "label": "Circulating supply",
-     "value": "299,554,458 AKT"
+     "value": "300,353,796 AKT"
     },
     {
-     "label": "Market cap (CoinGecko)",
-     "value": "$138,154,516"
+     "label": "Market cap / FDV (CoinGecko)",
+     "value": "$144,186,615 / $144,187,400"
     },
     {
-     "label": "Implied fees multiple at the live mark",
-     "value": "39.9\u00d7"
+     "label": "Implied multiple at the live mark",
+     "value": "43.0×"
+    },
+    {
+     "label": "Base / low multiples",
+     "value": "25× / 15× annualized"
     }
    ],
-   "source": "DefiLlama fees overview (Akash) and CoinGecko / engine marks, Nov 29, 2026."
+   "source": "DefiLlama summary/fees/akash?dataType=dailyFees and CoinGecko markets, Nov 29, 2026.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
   },
   "ALAB": {
    "ticker": "ALAB",
@@ -127,7 +194,7 @@
    "base": 83.34,
    "pct_vs_value": 148.2,
    "confidence": "medium",
-   "method": "Low FYDec 2027 EPS of $4.63 \u00d7 18\u00d7 (base) and 14\u00d7 (low). The multiple is a conservative semis sector rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
+   "method": "Low FYDec 2027 EPS of $4.63 × 18× (base) and 14× (low). The multiple is a conservative semis rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
    "reason": null,
    "inputs": [
     {
@@ -136,23 +203,15 @@
     },
     {
      "label": "Last trade (Nasdaq)",
-     "value": "$206.84 as of the Nov 27, 2026 close"
+     "value": "$206.84 as of Nov 27, 2026 close"
     },
     {
      "label": "Market cap",
      "value": "$36,151,924,393"
     },
     {
-     "label": "Shares (market cap \u00f7 last)",
+     "label": "Shares (market cap ÷ last)",
      "value": "174,782,075"
-    },
-    {
-     "label": "Latest annual net income (12/31/2025)",
-     "value": "$219,134,000 (Nasdaq financials, $ thousands)"
-    },
-    {
-     "label": "Cash and cash equivalents (12/31/2025)",
-     "value": "$167,611,000"
     },
     {
      "label": "Street 1-year target (not used for fair value)",
@@ -180,14 +239,15 @@
     },
     {
      "label": "Base multiple",
-     "value": "18\u00d7"
+     "value": "18×"
     },
     {
      "label": "Low multiple",
-     "value": "14\u00d7"
+     "value": "14×"
     }
    ],
-   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull. Last trade is the Nov 27 close (markets shut)."
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
   },
   "AMD": {
    "ticker": "AMD",
@@ -198,7 +258,7 @@
    "base": 239.58,
    "pct_vs_value": 77.2,
    "confidence": "medium",
-   "method": "Low FYDec 2027 EPS of $13.31 \u00d7 18\u00d7 (base) and 14\u00d7 (low). The multiple is a conservative semis sector rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate. Note: the consensus path rises 2.3\u00d7 from the prior FY; the low estimate is used, not the consensus.",
+   "method": "Low FYDec 2027 EPS of $13.31 × 18× (base) and 14× (low). The multiple is a conservative semis rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
    "reason": null,
    "inputs": [
     {
@@ -207,23 +267,15 @@
     },
     {
      "label": "Last trade (Nasdaq)",
-     "value": "$424.54 as of the Nov 27, 2026 close"
+     "value": "$424.54 as of Nov 27, 2026 close"
     },
     {
      "label": "Market cap",
      "value": "$703,173,035,271"
     },
     {
-     "label": "Shares (market cap \u00f7 last)",
+     "label": "Shares (market cap ÷ last)",
      "value": "1,656,317,509"
-    },
-    {
-     "label": "Latest annual net income (12/27/2025)",
-     "value": "$4,335,000,000 (Nasdaq financials, $ thousands)"
-    },
-    {
-     "label": "Cash and cash equivalents (12/27/2025)",
-     "value": "$5,539,000,000"
     },
     {
      "label": "Street 1-year target (not used for fair value)",
@@ -255,14 +307,15 @@
     },
     {
      "label": "Base multiple",
-     "value": "18\u00d7"
+     "value": "18×"
     },
     {
      "label": "Low multiple",
-     "value": "14\u00d7"
+     "value": "14×"
     }
    ],
-   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull. Last trade is the Nov 27 close (markets shut)."
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
   },
   "AMZN": {
    "ticker": "AMZN",
@@ -273,7 +326,7 @@
    "base": 164.34,
    "pct_vs_value": 54.6,
    "confidence": "medium",
-   "method": "Low FYDec 2027 EPS of $9.13 \u00d7 18\u00d7 (base) and 14\u00d7 (low). The multiple is a conservative software sector rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
+   "method": "Low FYDec 2027 EPS of $9.13 × 18× (base) and 14× (low). The multiple is a conservative large-cap tech rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
    "reason": null,
    "inputs": [
     {
@@ -282,23 +335,15 @@
     },
     {
      "label": "Last trade (Nasdaq)",
-     "value": "$254.12 as of the Nov 27, 2026 close"
+     "value": "$254.12 as of Nov 27, 2026 close"
     },
     {
      "label": "Market cap",
      "value": "$2,747,834,706,321"
     },
     {
-     "label": "Shares (market cap \u00f7 last)",
+     "label": "Shares (market cap ÷ last)",
      "value": "10,813,138,306"
-    },
-    {
-     "label": "Latest annual net income (12/31/2025)",
-     "value": "$77,670,000,000 (Nasdaq financials, $ thousands)"
-    },
-    {
-     "label": "Cash and cash equivalents (12/31/2025)",
-     "value": "$86,810,000,000"
     },
     {
      "label": "Street 1-year target (not used for fair value)",
@@ -330,14 +375,15 @@
     },
     {
      "label": "Base multiple",
-     "value": "18\u00d7"
+     "value": "18×"
     },
     {
      "label": "Low multiple",
-     "value": "14\u00d7"
+     "value": "14×"
     }
    ],
-   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull. Last trade is the Nov 27 close (markets shut)."
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
   },
   "APP": {
    "ticker": "APP",
@@ -348,7 +394,7 @@
    "base": 359.28,
    "pct_vs_value": 11.1,
    "confidence": "medium",
-   "method": "Low FYDec 2027 EPS of $19.96 \u00d7 18\u00d7 (base) and 14\u00d7 (low). The multiple is a conservative software sector rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
+   "method": "Low FYDec 2027 EPS of $19.96 × 18× (base) and 14× (low). The multiple is a conservative software rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
    "reason": null,
    "inputs": [
     {
@@ -357,23 +403,15 @@
     },
     {
      "label": "Last trade (Nasdaq)",
-     "value": "$399.21 as of the Nov 27, 2026 close"
+     "value": "$399.21 as of Nov 27, 2026 close"
     },
     {
      "label": "Market cap",
      "value": "$132,267,082,766"
     },
     {
-     "label": "Shares (market cap \u00f7 last)",
+     "label": "Shares (market cap ÷ last)",
      "value": "331,322,068"
-    },
-    {
-     "label": "Latest annual net income (12/31/2025)",
-     "value": "$3,333,751,000 (Nasdaq financials, $ thousands)"
-    },
-    {
-     "label": "Cash and cash equivalents (12/31/2025)",
-     "value": "$2,487,096,000"
     },
     {
      "label": "Street 1-year target (not used for fair value)",
@@ -405,25 +443,26 @@
     },
     {
      "label": "Base multiple",
-     "value": "18\u00d7"
+     "value": "18×"
     },
     {
      "label": "Low multiple",
-     "value": "14\u00d7"
+     "value": "14×"
     }
    ],
-   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull. Last trade is the Nov 27 close (markets shut)."
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
   },
   "ARM": {
    "ticker": "ARM",
    "as_of": "Nov 27, 2026 close",
-   "price": 171.57,
+   "price": 171.55,
    "fair_value": 16.92,
    "low": 13.16,
    "base": 16.92,
-   "pct_vs_value": 914.0,
+   "pct_vs_value": 913.9,
    "confidence": "medium",
-   "method": "Low FYMar 2028 EPS of $0.94 \u00d7 18\u00d7 (base) and 14\u00d7 (low). The multiple is a conservative semis sector rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
+   "method": "Low FYMar 2028 EPS of $0.94 × 18× (base) and 14× (low). The multiple is a conservative semis rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
    "reason": null,
    "inputs": [
     {
@@ -432,23 +471,15 @@
     },
     {
      "label": "Last trade (Nasdaq)",
-     "value": "$171.57 as of the Nov 27, 2026 close"
+     "value": "$171.57 as of Nov 27, 2026 close"
     },
     {
      "label": "Market cap",
      "value": "$182,559,959,586"
     },
     {
-     "label": "Shares (market cap \u00f7 last)",
+     "label": "Shares (market cap ÷ last)",
      "value": "1,064,055,252"
-    },
-    {
-     "label": "Latest annual net income (3/31/2026)",
-     "value": "$904,000,000 (Nasdaq financials, $ thousands)"
-    },
-    {
-     "label": "Cash and cash equivalents (3/31/2026)",
-     "value": "$2,751,000,000"
     },
     {
      "label": "Street 1-year target (not used for fair value)",
@@ -480,14 +511,15 @@
     },
     {
      "label": "Base multiple",
-     "value": "18\u00d7"
+     "value": "18×"
     },
     {
      "label": "Low multiple",
-     "value": "14\u00d7"
+     "value": "14×"
     }
    ],
-   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull. Last trade is the Nov 27 close (markets shut)."
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
   },
   "ASML": {
    "ticker": "ASML",
@@ -498,7 +530,7 @@
    "base": 1052.46,
    "pct_vs_value": 26.0,
    "confidence": "medium",
-   "method": "Low FYDec 2027 EPS of $58.47 \u00d7 18\u00d7 (base) and 14\u00d7 (low). The multiple is a conservative semis sector rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
+   "method": "Low FYDec 2027 EPS of $58.47 × 18× (base) and 14× (low). The multiple is a conservative semis rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
    "reason": null,
    "inputs": [
     {
@@ -507,23 +539,15 @@
     },
     {
      "label": "Last trade (Nasdaq)",
-     "value": "$1,325.82 as of the Nov 27, 2026 close"
+     "value": "$1,326 as of Nov 27, 2026 close"
     },
     {
      "label": "Market cap",
      "value": "$510,994,448,610"
     },
     {
-     "label": "Shares (market cap \u00f7 last)",
+     "label": "Shares (market cap ÷ last)",
      "value": "385,417,665"
-    },
-    {
-     "label": "Latest annual net income (12/31/2025)",
-     "value": "$11,285,800,000 (Nasdaq financials, $ thousands)"
-    },
-    {
-     "label": "Cash and cash equivalents (12/31/2025)",
-     "value": "$15,169,200,000"
     },
     {
      "label": "Street 1-year target (not used for fair value)",
@@ -531,7 +555,7 @@
     },
     {
      "label": "Street consensus target (not used)",
-     "value": "$2,500.86 (low $2,100.00, high $2,745.28)"
+     "value": "$2,501 (low $2,100, high $2,745)"
     },
     {
      "label": "FY Dec 2026 EPS",
@@ -555,14 +579,140 @@
     },
     {
      "label": "Base multiple",
-     "value": "18\u00d7"
+     "value": "18×"
     },
     {
      "label": "Low multiple",
-     "value": "14\u00d7"
+     "value": "14×"
     }
    ],
-   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull. Last trade is the Nov 27 close (markets shut)."
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "ASTER": {
+   "ticker": "ASTER",
+   "as_of": "Nov 29, 2026 9:44 PM ET",
+   "price": 0.493,
+   "fair_value": 0.744,
+   "low": 0.744,
+   "base": 0.744,
+   "pct_vs_value": -33.7,
+   "confidence": "low",
+   "method": "60-week moving average of weekly closes (all candle history on file; fewer than 200 weeks). Aster: DefiLlama has no Aster revenue series, so a revenue multiple is not possible; the next stated method (long-run average) is used. This is a conservative cycle anchor (the price long-run holders have paid on average), not a cash-flow value.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Live mark",
+     "value": "$0.493"
+    },
+    {
+     "label": "60-week average of weekly closes",
+     "value": "$0.744"
+    },
+    {
+     "label": "Window",
+     "value": "60 weekly closes ending week of Nov 29, 2026 (the candle history on file has only 60 weekly closes, so all are used)"
+    },
+    {
+     "label": "Candles",
+     "value": "Binance ASTERUSDT"
+    },
+    {
+     "label": "Market cap (CoinGecko)",
+     "value": "$1,267,822,099"
+    }
+   ],
+   "source": "engine/data_live candles (Binance ASTERUSDT); CoinGecko mark, Nov 29, 2026.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "ASTS": {
+   "ticker": "ASTS",
+   "as_of": "Nov 27, 2026 close",
+   "price": 26.85,
+   "fair_value": 0.0,
+   "low": 0.0,
+   "base": 0.0,
+   "pct_vs_value": null,
+   "confidence": "low",
+   "method": "Earnings are negative, so this is a sales value: latest quarter annualized revenue × 5.0× (base) and trailing 12-month revenue × 3.0× (low), conservative peer EV/sales multiples, minus net debt, per share (floored at $0). Street targets are not used.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Company",
+     "value": "AST SpaceMobile, Inc. Class A Common Stock"
+    },
+    {
+     "label": "Last trade (Nasdaq)",
+     "value": "$26.85 as of Nov 27, 2026 close"
+    },
+    {
+     "label": "Market cap",
+     "value": "$10,740,734,777"
+    },
+    {
+     "label": "Shares (market cap ÷ last)",
+     "value": "400,027,366"
+    },
+    {
+     "label": "Street 1-year target (not used for fair value)",
+     "value": "$55.70"
+    },
+    {
+     "label": "Street consensus target (not used)",
+     "value": "$59.21 (low $30.00, high $108.00)"
+    },
+    {
+     "label": "FY Dec 2026 EPS",
+     "value": "consensus -1.95, low -2.05, high -1.84 (4 estimates)"
+    },
+    {
+     "label": "FY Dec 2027 EPS",
+     "value": "consensus -1.41, low -2.15, high -0.11 (8 estimates)"
+    },
+    {
+     "label": "FY Dec 2028 EPS",
+     "value": "consensus 0.21, low -0.2, high 1.0 (3 estimates)"
+    },
+    {
+     "label": "FY Dec 2029 EPS",
+     "value": "consensus 1.91, low 1.44, high 2.76 (3 estimates)"
+    },
+    {
+     "label": "Revenue, last 4 quarters (9/30/2026, 6/30/2026, 3/31/2026, 12/31/2025)",
+     "value": "$42,320,000, $31,520,000, $14,735,000, $54,305,000"
+    },
+    {
+     "label": "Trailing 12-month revenue",
+     "value": "$142,880,000"
+    },
+    {
+     "label": "Latest quarter annualized (9/30/2026 × 4)",
+     "value": "$169,280,000"
+    },
+    {
+     "label": "Cash + short-term investments (9/30/2026)",
+     "value": "$2,805,080,000"
+    },
+    {
+     "label": "Debt (short-term + long-term)",
+     "value": "$4,092,497,000"
+    },
+    {
+     "label": "Net debt",
+     "value": "$1,287,417,000"
+    },
+    {
+     "label": "Multiples",
+     "value": "5.0× annualized latest quarter (base), 3.0× trailing 12 months (low): pre-scale satellite-to-phone network; legacy satellite operators trade ~2-3x"
+    },
+    {
+     "label": "Implied EV/sales at today's price",
+     "value": "71.1× annualized, 84.2× trailing"
+    }
+   ],
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs (quarterly financials), Nov 29, 2026 pull.",
+   "note": "Net debt is larger than the conservative sales value even on annualized revenue, so the conservative equity value is $0 (trading entirely on future growth).",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
   },
   "AVGO": {
    "ticker": "AVGO",
@@ -573,7 +723,7 @@
    "base": 294.12,
    "pct_vs_value": 6.2,
    "confidence": "medium",
-   "method": "Low FYOct 2027 EPS of $16.34 \u00d7 18\u00d7 (base) and 14\u00d7 (low). The multiple is a conservative semis sector rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
+   "method": "Low FYOct 2027 EPS of $16.34 × 18× (base) and 14× (low). The multiple is a conservative semis rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
    "reason": null,
    "inputs": [
     {
@@ -582,23 +732,15 @@
     },
     {
      "label": "Last trade (Nasdaq)",
-     "value": "$312.34 as of the Nov 27, 2026 close"
+     "value": "$312.34 as of Nov 27, 2026 close"
     },
     {
      "label": "Market cap",
      "value": "$1,490,995,552,034"
     },
     {
-     "label": "Shares (market cap \u00f7 last)",
+     "label": "Shares (market cap ÷ last)",
      "value": "4,773,629,865"
-    },
-    {
-     "label": "Latest annual net income (11/2/2025)",
-     "value": "$23,126,000,000 (Nasdaq financials, $ thousands)"
-    },
-    {
-     "label": "Cash and cash equivalents (11/2/2025)",
-     "value": "$16,178,000,000"
     },
     {
      "label": "Street 1-year target (not used for fair value)",
@@ -626,60 +768,215 @@
     },
     {
      "label": "Base multiple",
-     "value": "18\u00d7"
+     "value": "18×"
     },
     {
      "label": "Low multiple",
-     "value": "14\u00d7"
+     "value": "14×"
     }
    ],
-   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull. Last trade is the Nov 27 close (markets shut)."
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
   },
-  "BTC": {
-   "ticker": "BTC",
-   "as_of": "Nov 29, 2026 ~3:00 AM ET",
-   "price": 59346.75,
-   "fair_value": 68260.0,
-   "low": 68260.0,
-   "base": 68260.0,
-   "pct_vs_value": -13.1,
-   "confidence": "low",
-   "method": "200-week moving average of the Bitcoin price (Blockchain.com daily market price, weekly closes, 200 weeks ending Nov 27, 2026). This is a conservative cycle anchor, not a DCF or a realized-cap model. Realized-price data was not available from a public API this turn.",
+  "BABA": {
+   "ticker": "BABA",
+   "as_of": "Nov 27, 2026 close",
+   "price": 89.68,
+   "fair_value": 80.4,
+   "low": 60.3,
+   "base": 80.4,
+   "pct_vs_value": 11.5,
+   "confidence": "medium",
+   "method": "Low FYMar 2028 EPS of $6.7 × 12× (base) and 9× (low). The multiple is a conservative China large-cap tech (country discount) rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
    "reason": null,
    "inputs": [
     {
-     "label": "Engine / live mark",
-     "value": "$59,347 (engine, Nov 29, 2026 2:55 AM ET)"
+     "label": "Company",
+     "value": "Alibaba Group Holding Limited American Depositary Shares each representing eight Ordinary share"
     },
     {
-     "label": "Blockchain.com last daily (Nov 27)",
-     "value": "$60,501"
+     "label": "Last trade (Nasdaq)",
+     "value": "$89.78 as of Nov 27, 2026 close"
     },
     {
-     "label": "200-week MA (200 weekly closes)",
-     "value": "$68,260"
+     "label": "Market cap",
+     "value": "$217,490,794,696"
+    },
+    {
+     "label": "Shares (market cap ÷ last)",
+     "value": "2,422,486,018"
+    },
+    {
+     "label": "Street 1-year target (not used for fair value)",
+     "value": "$167.50"
+    },
+    {
+     "label": "Street consensus target (not used)",
+     "value": "$172.13 (low $128.00, high $207.00)"
+    },
+    {
+     "label": "FY Mar 2027 EPS",
+     "value": "consensus 5.83, low 4.75, high 6.78 (6 estimates)"
+    },
+    {
+     "label": "FY Mar 2028 EPS",
+     "value": "consensus 8.19, low 6.7, high 10.79 (6 estimates)"
+    },
+    {
+     "label": "FY Mar 2029 EPS",
+     "value": "consensus 11.86, low 9.35, high 14.37 (2 estimates)"
+    },
+    {
+     "label": "Year used",
+     "value": "FY Mar 2028 low EPS $6.7 (6 estimates)"
+    },
+    {
+     "label": "Base multiple",
+     "value": "12×"
+    },
+    {
+     "label": "Low multiple",
+     "value": "9×"
+    }
+   ],
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "BP": {
+   "ticker": "BP",
+   "as_of": "Nov 29, 2026 9:44 PM ET",
+   "price": 0.7376,
+   "fair_value": 0.006195,
+   "low": 0.003097,
+   "base": 0.006195,
+   "pct_vs_value": 11806.1,
+   "confidence": "low",
+   "method": "Backpack: the exchange has real trading revenue, but DefiLlama has no Backpack revenue series and the token has only weeks of history. No fundamental value on public data. The number shown is a liquidity floor: the USD side of all DEX pools (about half of pooled liquidity) spread across the supply, i.e. roughly what holders could get out if everyone sold into the pools. Low is half of that (slippage).",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Live mark",
+     "value": "$0.7376"
+    },
+    {
+     "label": "DEX pools for this contract",
+     "value": "30 (top: meteora on solana)"
+    },
+    {
+     "label": "Total pooled liquidity (both sides)",
+     "value": "$3,097,355"
+    },
+    {
+     "label": "Quote-side liquidity (≈ half)",
+     "value": "$1,548,677"
+    },
+    {
+     "label": "Supply (market cap ÷ price)",
+     "value": "249,990,002"
+    },
+    {
+     "label": "Market cap",
+     "value": "$184,388,626"
+    },
+    {
+     "label": "24h volume (top pool)",
+     "value": "$395,545"
+    }
+   ],
+   "source": "DexScreener tokens API (contract BPxxfRCXkUVhig4HS1Lh7kZqV6SPJhzfEk4x6fVBjPCy); CoinGecko mark, Nov 29, 2026.",
+   "note": "No fundamental value. Liquidity floor only.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "BTC": {
+   "ticker": "BTC",
+   "as_of": "Nov 29, 2026 9:44 PM ET",
+   "price": 60367,
+   "fair_value": 68348.68,
+   "low": 68348.68,
+   "base": 68348.68,
+   "pct_vs_value": -11.7,
+   "confidence": "low",
+   "method": "200-week moving average of weekly closes. Bitcoin has no protocol cash flow to capitalize. This is a conservative cycle anchor (the price long-run holders have paid on average), not a cash-flow value.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Live mark",
+     "value": "$60,367"
+    },
+    {
+     "label": "200-week average of weekly closes",
+     "value": "$68,349"
     },
     {
      "label": "Window",
-     "value": "200 weekly closes; first close used is from the 200-week window ending Nov 27, 2026"
+     "value": "200 weekly closes ending week of Nov 29, 2026"
+    },
+    {
+     "label": "Candles",
+     "value": "Coinbase BTC-USD"
     },
     {
      "label": "Market cap (CoinGecko)",
-     "value": "$1,192,862,543,283"
+     "value": "$1,213,647,960,606"
     }
    ],
-   "source": "Blockchain.com market-price chart (200 weeks) and the cockpit engine mark. CoinMetrics realized-cap returned 403, so it is not used."
+   "source": "engine/data_live candles (Coinbase BTC-USD); CoinGecko mark, Nov 29, 2026.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "CAKE": {
+   "ticker": "CAKE",
+   "as_of": "Nov 29, 2026 9:44 PM ET",
+   "price": 1.55,
+   "fair_value": 1.68,
+   "low": 1.12,
+   "base": 1.68,
+   "pct_vs_value": -7.7,
+   "confidence": "low",
+   "method": "DefiLlama PancakeSwap protocol revenue, last 30 days annualized, × 15× (base) and 10× (low), divided by circulating supply. Protocol share of swap fees (burned).",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Live mark (CoinGecko)",
+     "value": "$1.55"
+    },
+    {
+     "label": "DefiLlama PancakeSwap protocol revenue, last 30 days",
+     "value": "$3,276,848"
+    },
+    {
+     "label": "Annualized run-rate (30d × 12)",
+     "value": "$39,322,180"
+    },
+    {
+     "label": "Circulating supply",
+     "value": "350,683,904 CAKE"
+    },
+    {
+     "label": "Market cap / FDV (CoinGecko)",
+     "value": "$544,185,020 / $562,047,640"
+    },
+    {
+     "label": "Implied multiple at the live mark",
+     "value": "13.8×"
+    },
+    {
+     "label": "Base / low multiples",
+     "value": "15× / 10× annualized"
+    }
+   ],
+   "source": "DefiLlama summary/fees/pancakeswap?dataType=dailyRevenue and CoinGecko markets, Nov 29, 2026.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
   },
   "CAT": {
    "ticker": "CAT",
    "as_of": "Nov 27, 2026 close",
-   "price": 563.13,
+   "price": 561.74,
    "fair_value": 494.56,
    "low": 370.92,
    "base": 494.56,
-   "pct_vs_value": 13.9,
+   "pct_vs_value": 13.6,
    "confidence": "medium",
-   "method": "Low FYDec 2027 EPS of $30.91 \u00d7 16\u00d7 (base) and 12\u00d7 (low). The multiple is a conservative industrial sector rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
+   "method": "Low FYDec 2027 EPS of $30.91 × 16× (base) and 12× (low). The multiple is a conservative industrial rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
    "reason": null,
    "inputs": [
     {
@@ -688,23 +985,15 @@
     },
     {
      "label": "Last trade (Nasdaq)",
-     "value": "$563.13 as of the Nov 27, 2026 close"
+     "value": "$563.13 as of Nov 27, 2026 close"
     },
     {
      "label": "Market cap",
      "value": "$257,685,007,205"
     },
     {
-     "label": "Shares (market cap \u00f7 last)",
+     "label": "Shares (market cap ÷ last)",
      "value": "457,594,174"
-    },
-    {
-     "label": "Latest annual net income (12/31/2025)",
-     "value": "$8,884,000,000 (Nasdaq financials, $ thousands)"
-    },
-    {
-     "label": "Cash and cash equivalents (12/31/2025)",
-     "value": "$9,980,000,000"
     },
     {
      "label": "Street 1-year target (not used for fair value)",
@@ -712,7 +1001,7 @@
     },
     {
      "label": "Street consensus target (not used)",
-     "value": "$813.50 (low $664.00, high $1,027.00)"
+     "value": "$813.50 (low $664.00, high $1,027)"
     },
     {
      "label": "FY Dec 2026 EPS",
@@ -736,14 +1025,15 @@
     },
     {
      "label": "Base multiple",
-     "value": "16\u00d7"
+     "value": "16×"
     },
     {
      "label": "Low multiple",
-     "value": "12\u00d7"
+     "value": "12×"
     }
    ],
-   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull. Last trade is the Nov 27 close (markets shut)."
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
   },
   "CBRS": {
    "ticker": "CBRS",
@@ -754,7 +1044,7 @@
    "base": 14.0,
    "pct_vs_value": 573.1,
    "confidence": "low",
-   "method": "Low FYDec 2027 EPS of $1 \u00d7 14\u00d7 (base) and 11\u00d7 (low). The multiple is a conservative semis sector rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate. Note: only 4 estimates on the year used; earnings path jumps 16.1\u00d7 from the prior FY, so the multiple was haircut to 14\u00d7 / 11\u00d7.",
+   "method": "Low FYDec 2027 EPS of $1 × 14× (base) and 11× (low). The multiple is a conservative semis (thin coverage) rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
    "reason": null,
    "inputs": [
     {
@@ -763,14 +1053,14 @@
     },
     {
      "label": "Last trade (Nasdaq)",
-     "value": "$94.24 as of the Nov 27, 2026 close"
+     "value": "$94.24 as of Nov 27, 2026 close"
     },
     {
      "label": "Market cap",
      "value": "$22,900,637,023"
     },
     {
-     "label": "Shares (market cap \u00f7 last)",
+     "label": "Shares (market cap ÷ last)",
      "value": "243,003,364"
     },
     {
@@ -799,25 +1089,26 @@
     },
     {
      "label": "Base multiple",
-     "value": "14\u00d7"
+     "value": "14×"
     },
     {
      "label": "Low multiple",
-     "value": "11\u00d7"
+     "value": "11×"
     }
    ],
-   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull. Last trade is the Nov 27 close (markets shut)."
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
   },
   "CMI": {
    "ticker": "CMI",
    "as_of": "Nov 27, 2026 close",
-   "price": 431.89,
+   "price": 431.16,
    "fair_value": 512.0,
    "low": 384.0,
    "base": 512.0,
-   "pct_vs_value": -15.6,
+   "pct_vs_value": -15.8,
    "confidence": "medium",
-   "method": "Low FYDec 2027 EPS of $32 \u00d7 16\u00d7 (base) and 12\u00d7 (low). The multiple is a conservative industrial sector rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
+   "method": "Low FYDec 2027 EPS of $32 × 16× (base) and 12× (low). The multiple is a conservative industrial rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
    "reason": null,
    "inputs": [
     {
@@ -826,23 +1117,15 @@
     },
     {
      "label": "Last trade (Nasdaq)",
-     "value": "$431.89 as of the Nov 27, 2026 close"
+     "value": "$431.89 as of Nov 27, 2026 close"
     },
     {
      "label": "Market cap",
      "value": "$59,202,569,912"
     },
     {
-     "label": "Shares (market cap \u00f7 last)",
+     "label": "Shares (market cap ÷ last)",
      "value": "137,077,890"
-    },
-    {
-     "label": "Latest annual net income (12/31/2025)",
-     "value": "$2,843,000,000 (Nasdaq financials, $ thousands)"
-    },
-    {
-     "label": "Cash and cash equivalents (12/31/2025)",
-     "value": "$2,845,000,000"
     },
     {
      "label": "Street 1-year target (not used for fair value)",
@@ -874,26 +1157,95 @@
     },
     {
      "label": "Base multiple",
-     "value": "16\u00d7"
+     "value": "16×"
     },
     {
      "label": "Low multiple",
-     "value": "12\u00d7"
+     "value": "12×"
     }
    ],
-   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull. Last trade is the Nov 27 close (markets shut)."
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "COIN": {
+   "ticker": "COIN",
+   "as_of": "Nov 27, 2026 close",
+   "price": 107.04,
+   "fair_value": 4.64,
+   "low": 3.48,
+   "base": 4.64,
+   "pct_vs_value": 2206.9,
+   "confidence": "low",
+   "method": "Low FYDec 2027 EPS of $0.29 × 16× (base) and 12× (low). The multiple is a conservative finance rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Company",
+     "value": "Coinbase Global, Inc. Class A Common Stock"
+    },
+    {
+     "label": "Last trade (Nasdaq)",
+     "value": "$107.04 as of Nov 27, 2026 close"
+    },
+    {
+     "label": "Market cap",
+     "value": "$28,340,276,263"
+    },
+    {
+     "label": "Shares (market cap ÷ last)",
+     "value": "264,763,418"
+    },
+    {
+     "label": "Street 1-year target (not used for fair value)",
+     "value": "$190.00"
+    },
+    {
+     "label": "Street consensus target (not used)",
+     "value": "$192.52 (low $100.00, high $330.00)"
+    },
+    {
+     "label": "FY Dec 2026 EPS",
+     "value": "consensus -0.43, low -0.83, high -0.21 (11 estimates)"
+    },
+    {
+     "label": "FY Dec 2027 EPS",
+     "value": "consensus 2.33, low 0.29, high 4.02 (13 estimates)"
+    },
+    {
+     "label": "FY Dec 2028 EPS",
+     "value": "consensus 3.91, low 2.71, high 5.87 (7 estimates)"
+    },
+    {
+     "label": "FY Dec 2029 EPS",
+     "value": "consensus 6.39, low 6.29, high 6.49 (2 estimates)"
+    },
+    {
+     "label": "Year used",
+     "value": "FY Dec 2027 low EPS $0.29 (13 estimates)"
+    },
+    {
+     "label": "Base multiple",
+     "value": "16×"
+    },
+    {
+     "label": "Low multiple",
+     "value": "12×"
+    }
+   ],
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
   },
   "CRWV": {
    "ticker": "CRWV",
    "as_of": "Nov 27, 2026 close",
    "price": 44.15,
-   "fair_value": null,
-   "low": null,
-   "base": null,
-   "pct_vs_value": null,
-   "confidence": null,
-   "method": null,
-   "reason": "Consensus EPS stays negative through FY2028 (FY2026 low \u2212$5.55, FY2028 low \u2212$5.73). No conservative earnings multiple is available, and a sales-based figure is not invented.",
+   "fair_value": 29.93,
+   "low": 0.0,
+   "base": 29.93,
+   "pct_vs_value": 47.5,
+   "confidence": "low",
+   "method": "Earnings are negative, so this is a sales value: latest quarter annualized revenue × 4.0× (base) and trailing 12-month revenue × 3.0× (low), conservative peer EV/sales multiples, minus net debt, per share (floored at $0). Street targets are not used.",
+   "reason": null,
    "inputs": [
     {
      "label": "Company",
@@ -901,23 +1253,15 @@
     },
     {
      "label": "Last trade (Nasdaq)",
-     "value": "$44.15 as of the Nov 27, 2026 close"
+     "value": "$44.15 as of Nov 27, 2026 close"
     },
     {
      "label": "Market cap",
      "value": "$24,552,950,715"
     },
     {
-     "label": "Shares (market cap \u00f7 last)",
+     "label": "Shares (market cap ÷ last)",
      "value": "556,125,724"
-    },
-    {
-     "label": "Latest annual net income (12/31/2025)",
-     "value": "$-1,167,000,000 (Nasdaq financials, $ thousands)"
-    },
-    {
-     "label": "Cash and cash equivalents (12/31/2025)",
-     "value": "$3,946,000,000"
     },
     {
      "label": "Street 1-year target (not used for fair value)",
@@ -942,9 +1286,402 @@
     {
      "label": "FY Dec 2029 EPS",
      "value": "consensus 4.79, low 4.79, high 4.79 (1 estimates)"
+    },
+    {
+     "label": "Revenue, last 4 quarters (9/30/2026, 6/30/2026, 3/31/2026, 12/31/2025)",
+     "value": "$3,661,000,000, $2,575,000,000, $2,078,000,000, $1,572,000,000"
+    },
+    {
+     "label": "Trailing 12-month revenue",
+     "value": "$9,886,000,000"
+    },
+    {
+     "label": "Latest quarter annualized (9/30/2026 × 4)",
+     "value": "$14,644,000,000"
+    },
+    {
+     "label": "Cash + short-term investments (9/30/2026)",
+     "value": "$5,589,000,000"
+    },
+    {
+     "label": "Debt (short-term + long-term)",
+     "value": "$47,522,000,000"
+    },
+    {
+     "label": "Net debt",
+     "value": "$41,933,000,000"
+    },
+    {
+     "label": "Multiples",
+     "value": "4.0× annualized latest quarter (base), 3.0× trailing 12 months (low): GPU-cloud / AI data-center operators; capital-heavy and debt-funded, so well under data-center REIT multiples (~10x)"
+    },
+    {
+     "label": "Implied EV/sales at today's price",
+     "value": "4.5× annualized, 6.7× trailing"
     }
    ],
-   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull. Last trade is the Nov 27 close (markets shut)."
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs (quarterly financials), Nov 29, 2026 pull.",
+   "note": "Debt exceeds the conservative sales value in the low case, so the low is $0.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "CSCO": {
+   "ticker": "CSCO",
+   "as_of": "Nov 27, 2026 close",
+   "price": 97.04,
+   "fair_value": 73.44,
+   "low": 55.08,
+   "base": 73.44,
+   "pct_vs_value": 32.1,
+   "confidence": "medium",
+   "method": "Low FYJul 2027 EPS of $4.59 × 16× (base) and 12× (low). The multiple is a conservative large-cap tech hardware rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Company",
+     "value": "Cisco Systems, Inc. Common Stock (DE)"
+    },
+    {
+     "label": "Last trade (Nasdaq)",
+     "value": "$97.04 as of Nov 27, 2026 close"
+    },
+    {
+     "label": "Market cap",
+     "value": "$382,575,171,775"
+    },
+    {
+     "label": "Shares (market cap ÷ last)",
+     "value": "3,942,448,184"
+    },
+    {
+     "label": "Street 1-year target (not used for fair value)",
+     "value": "$127.00"
+    },
+    {
+     "label": "Street consensus target (not used)",
+     "value": "$128.18 (low $109.00, high $150.00)"
+    },
+    {
+     "label": "FY Jul 2027 EPS",
+     "value": "consensus 4.78, low 4.59, high 4.94 (8 estimates)"
+    },
+    {
+     "label": "FY Jul 2028 EPS",
+     "value": "consensus 5.11, low 4.89, high 5.42 (9 estimates)"
+    },
+    {
+     "label": "FY Jul 2029 EPS",
+     "value": "consensus 5.58, low 5.21, high 6.17 (3 estimates)"
+    },
+    {
+     "label": "Year used",
+     "value": "FY Jul 2027 low EPS $4.59 (8 estimates)"
+    },
+    {
+     "label": "Base multiple",
+     "value": "16×"
+    },
+    {
+     "label": "Low multiple",
+     "value": "12×"
+    }
+   ],
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "DJI6930": {
+   "ticker": "DJI6930",
+   "as_of": "Nov 29, 2026 9:44 PM ET",
+   "price": 0.002877,
+   "fair_value": 0.000111,
+   "low": 5.55e-05,
+   "base": 0.000111,
+   "pct_vs_value": 2491.9,
+   "confidence": "low",
+   "method": "No fundamental value: meme / lottery token with no cash flows. The number shown is a liquidity floor: the USD side of all DEX pools (about half of pooled liquidity) spread across the supply, i.e. roughly what holders could get out if everyone sold into the pools. Low is half of that (slippage).",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Live mark",
+     "value": "$0.002877"
+    },
+    {
+     "label": "DEX pools for this contract",
+     "value": "3 (top: pumpswap on solana)"
+    },
+    {
+     "label": "Total pooled liquidity (both sides)",
+     "value": "$222,038"
+    },
+    {
+     "label": "Quote-side liquidity (≈ half)",
+     "value": "$111,019"
+    },
+    {
+     "label": "Supply (market cap ÷ price)",
+     "value": "1,000,213,764"
+    },
+    {
+     "label": "Market cap",
+     "value": "$2,877,615"
+    },
+    {
+     "label": "24h volume (top pool)",
+     "value": "$7,749"
+    }
+   ],
+   "source": "DexScreener tokens API (contract DQnkBM4eYYMnVE8Qy2K3BB7uts1fh2EwBVktEz6jpump), Nov 29, 2026.",
+   "note": "No fundamental value. Liquidity floor only.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "DRIFT": {
+   "ticker": "DRIFT",
+   "as_of": "Nov 29, 2026 9:44 PM ET",
+   "price": 0.00945,
+   "fair_value": 2.428e-05,
+   "low": 1.214e-05,
+   "base": 2.428e-05,
+   "pct_vs_value": 38819.9,
+   "confidence": "low",
+   "method": "Drift: DefiLlama's Drift Trade revenue series is empty (no 30-day total), and the token trades about 98% under its long-run average, so neither a revenue multiple nor a long-run average is a meaningful value. No fundamental value on public data. The number shown is a liquidity floor: the USD side of all DEX pools (about half of pooled liquidity) spread across the supply, i.e. roughly what holders could get out if everyone sold into the pools. Low is half of that (slippage).",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Live mark",
+     "value": "$0.00944975"
+    },
+    {
+     "label": "DEX pools for this contract",
+     "value": "21 (top: orca on solana)"
+    },
+    {
+     "label": "Total pooled liquidity (both sides)",
+     "value": "$35,645"
+    },
+    {
+     "label": "Quote-side liquidity (≈ half)",
+     "value": "$17,822"
+    },
+    {
+     "label": "Supply (market cap ÷ price)",
+     "value": "733,970,740"
+    },
+    {
+     "label": "Market cap",
+     "value": "$6,935,840"
+    },
+    {
+     "label": "24h volume (top pool)",
+     "value": "$23"
+    }
+   ],
+   "source": "DexScreener tokens API (contract DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7); CoinGecko mark, Nov 29, 2026.",
+   "note": "No fundamental value. Liquidity floor only.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "DRV": {
+   "ticker": "DRV",
+   "as_of": "Nov 29, 2026 9:44 PM ET",
+   "price": 0.3649,
+   "fair_value": 0.1026,
+   "low": 0.06838,
+   "base": 0.1026,
+   "pct_vs_value": 255.6,
+   "confidence": "low",
+   "method": "DefiLlama Derive protocol revenue, last 30 days annualized, × 15× (base) and 10× (low), divided by circulating supply. On-chain options venue; small and early.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Live mark (CoinGecko)",
+     "value": "$0.3649"
+    },
+    {
+     "label": "DefiLlama Derive protocol revenue, last 30 days",
+     "value": "$605,909"
+    },
+    {
+     "label": "Annualized run-rate (30d × 12)",
+     "value": "$7,270,908"
+    },
+    {
+     "label": "Circulating supply",
+     "value": "1,063,255,553 DRV"
+    },
+    {
+     "label": "Market cap / FDV (CoinGecko)",
+     "value": "$387,815,867 / $547,115,695"
+    },
+    {
+     "label": "Implied multiple at the live mark",
+     "value": "53.3×"
+    },
+    {
+     "label": "Base / low multiples",
+     "value": "15× / 10× annualized"
+    }
+   ],
+   "source": "DefiLlama summary/fees/derive?dataType=dailyRevenue and CoinGecko markets, Nov 29, 2026.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "ENA": {
+   "ticker": "ENA",
+   "as_of": "Nov 29, 2026 9:44 PM ET",
+   "price": 0.1006,
+   "fair_value": 0.002131,
+   "low": 0.001598,
+   "base": 0.002131,
+   "pct_vs_value": 4621.2,
+   "confidence": "low",
+   "method": "DefiLlama Ethena protocol revenue, last 30 days annualized, × 20× (base) and 15× (low), divided by circulating supply. Only protocol revenue counts, not the yield paid to sUSDe holders.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Live mark (CoinGecko)",
+     "value": "$0.1006"
+    },
+    {
+     "label": "DefiLlama Ethena protocol revenue, last 30 days",
+     "value": "$119,841"
+    },
+    {
+     "label": "Annualized run-rate (30d × 12)",
+     "value": "$1,438,091"
+    },
+    {
+     "label": "Circulating supply",
+     "value": "13,500,000,000 ENA"
+    },
+    {
+     "label": "Market cap / FDV (CoinGecko)",
+     "value": "$1,358,052,919 / $1,508,947,688"
+    },
+    {
+     "label": "Implied multiple at the live mark",
+     "value": "944.3×"
+    },
+    {
+     "label": "Base / low multiples",
+     "value": "20× / 15× annualized"
+    }
+   ],
+   "source": "DefiLlama summary/fees/ethena?dataType=dailyRevenue and CoinGecko markets, Nov 29, 2026.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "ETH": {
+   "ticker": "ETH",
+   "as_of": "Nov 29, 2026 9:44 PM ET",
+   "price": 1670.31,
+   "fair_value": 2559.77,
+   "low": 2559.77,
+   "base": 2559.77,
+   "pct_vs_value": -34.7,
+   "confidence": "low",
+   "method": "200-week moving average of weekly closes. Ether has no protocol cash flow to capitalize. This is a conservative cycle anchor (the price long-run holders have paid on average), not a cash-flow value.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Live mark",
+     "value": "$1,670"
+    },
+    {
+     "label": "200-week average of weekly closes",
+     "value": "$2,560"
+    },
+    {
+     "label": "Window",
+     "value": "200 weekly closes ending week of Nov 29, 2026"
+    },
+    {
+     "label": "Candles",
+     "value": "Coinbase ETH-USD"
+    },
+    {
+     "label": "Market cap (CoinGecko)",
+     "value": "$204,043,133,937"
+    }
+   ],
+   "source": "engine/data_live candles (Coinbase ETH-USD); CoinGecko mark, Nov 29, 2026.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "FET": {
+   "ticker": "FET",
+   "as_of": "Nov 29, 2026 9:44 PM ET",
+   "price": 0.1247,
+   "fair_value": 0.6898,
+   "low": 0.6898,
+   "base": 0.6898,
+   "pct_vs_value": -81.9,
+   "confidence": "low",
+   "method": "200-week moving average of weekly closes. Fetch.ai / ASI: DefiLlama has no revenue series, so the AI-token revenue method is not possible; the next stated method (long-run average) is used. This is a conservative cycle anchor (the price long-run holders have paid on average), not a cash-flow value.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Live mark",
+     "value": "$0.1247"
+    },
+    {
+     "label": "200-week average of weekly closes",
+     "value": "$0.6898"
+    },
+    {
+     "label": "Window",
+     "value": "200 weekly closes ending week of Nov 29, 2026"
+    },
+    {
+     "label": "Candles",
+     "value": "Coinbase FET-USD"
+    },
+    {
+     "label": "Market cap (CoinGecko)",
+     "value": "$288,049,606"
+    }
+   ],
+   "source": "engine/data_live candles (Coinbase FET-USD); CoinGecko mark, Nov 29, 2026.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "FONE": {
+   "ticker": "FONE",
+   "as_of": "Nov 29, 2026 9:44 PM ET",
+   "price": 0.0006952,
+   "fair_value": 9.107e-05,
+   "low": 4.554e-05,
+   "base": 9.107e-05,
+   "pct_vs_value": 663.4,
+   "confidence": "low",
+   "method": "No fundamental value: meme / lottery token with no cash flows. The number shown is a liquidity floor: the USD side of all DEX pools (about half of pooled liquidity) spread across the supply, i.e. roughly what holders could get out if everyone sold into the pools. Low is half of that (slippage).",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Live mark",
+     "value": "$0.0006952"
+    },
+    {
+     "label": "DEX pools for this contract",
+     "value": "5 (top: pumpswap on solana)"
+    },
+    {
+     "label": "Total pooled liquidity (both sides)",
+     "value": "$180,350"
+    },
+    {
+     "label": "Quote-side liquidity (≈ half)",
+     "value": "$90,175"
+    },
+    {
+     "label": "Supply (market cap ÷ price)",
+     "value": "990,142,405"
+    },
+    {
+     "label": "Market cap",
+     "value": "$688,347"
+    },
+    {
+     "label": "24h volume (top pool)",
+     "value": "$42,366"
+    }
+   ],
+   "source": "DexScreener tokens API (contract CTPoyCwkjMvoJwU4xvZZqoD8tiYk6yDchySiN5gGpump), Nov 29, 2026.",
+   "note": "No fundamental value. Liquidity floor only.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
   },
   "FORM": {
    "ticker": "FORM",
@@ -955,7 +1692,7 @@
    "base": 55.98,
    "pct_vs_value": 32.9,
    "confidence": "medium",
-   "method": "Low FYDec 2027 EPS of $3.11 \u00d7 18\u00d7 (base) and 14\u00d7 (low). The multiple is a conservative semis sector rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
+   "method": "Low FYDec 2027 EPS of $3.11 × 18× (base) and 14× (low). The multiple is a conservative semis rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
    "reason": null,
    "inputs": [
     {
@@ -964,23 +1701,15 @@
     },
     {
      "label": "Last trade (Nasdaq)",
-     "value": "$74.39 as of the Nov 27, 2026 close"
+     "value": "$74.39 as of Nov 27, 2026 close"
     },
     {
      "label": "Market cap",
      "value": "$5,819,927,017"
     },
     {
-     "label": "Shares (market cap \u00f7 last)",
+     "label": "Shares (market cap ÷ last)",
      "value": "78,235,341"
-    },
-    {
-     "label": "Latest annual net income (12/27/2025)",
-     "value": "$54,361,000 (Nasdaq financials, $ thousands)"
-    },
-    {
-     "label": "Cash and cash equivalents (12/27/2025)",
-     "value": "$104,393,000"
     },
     {
      "label": "Street 1-year target (not used for fair value)",
@@ -1008,25 +1737,26 @@
     },
     {
      "label": "Base multiple",
-     "value": "18\u00d7"
+     "value": "18×"
     },
     {
      "label": "Low multiple",
-     "value": "14\u00d7"
+     "value": "14×"
     }
    ],
-   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull. Last trade is the Nov 27 close (markets shut)."
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
   },
   "GEV": {
    "ticker": "GEV",
    "as_of": "Nov 27, 2026 close",
-   "price": 737.4,
+   "price": 735.31,
    "fair_value": 365.76,
    "low": 274.32,
    "base": 365.76,
-   "pct_vs_value": 101.6,
+   "pct_vs_value": 101.0,
    "confidence": "medium",
-   "method": "Low FYDec 2027 EPS of $22.86 \u00d7 16\u00d7 (base) and 12\u00d7 (low). The multiple is a conservative industrial sector rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
+   "method": "Low FYDec 2027 EPS of $22.86 × 16× (base) and 12× (low). The multiple is a conservative industrial rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
    "reason": null,
    "inputs": [
     {
@@ -1035,23 +1765,15 @@
     },
     {
      "label": "Last trade (Nasdaq)",
-     "value": "$737.40 as of the Nov 27, 2026 close"
+     "value": "$737.40 as of Nov 27, 2026 close"
     },
     {
      "label": "Market cap",
      "value": "$195,172,868,468"
     },
     {
-     "label": "Shares (market cap \u00f7 last)",
+     "label": "Shares (market cap ÷ last)",
      "value": "264,677,066"
-    },
-    {
-     "label": "Latest annual net income (12/31/2025)",
-     "value": "$4,884,000,000 (Nasdaq financials, $ thousands)"
-    },
-    {
-     "label": "Cash and cash equivalents (12/31/2025)",
-     "value": "$8,848,000,000"
     },
     {
      "label": "Street 1-year target (not used for fair value)",
@@ -1059,7 +1781,7 @@
     },
     {
      "label": "Street consensus target (not used)",
-     "value": "$1,146.63 (low $540.00, high $1,400.00)"
+     "value": "$1,147 (low $540.00, high $1,400)"
     },
     {
      "label": "FY Dec 2026 EPS",
@@ -1083,14 +1805,83 @@
     },
     {
      "label": "Base multiple",
-     "value": "16\u00d7"
+     "value": "16×"
     },
     {
      "label": "Low multiple",
-     "value": "12\u00d7"
+     "value": "12×"
     }
    ],
-   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull. Last trade is the Nov 27 close (markets shut)."
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "GOOG": {
+   "ticker": "GOOG",
+   "as_of": "Nov 27, 2026 close",
+   "price": 272.44,
+   "fair_value": 241.02,
+   "low": 187.46,
+   "base": 241.02,
+   "pct_vs_value": 13.0,
+   "confidence": "medium",
+   "method": "Low FYDec 2027 EPS of $13.39 × 18× (base) and 14× (low). The multiple is a conservative large-cap tech rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Company",
+     "value": "Alphabet Inc. Class C Capital Stock"
+    },
+    {
+     "label": "Last trade (Nasdaq)",
+     "value": "$272.44 as of Nov 27, 2026 close"
+    },
+    {
+     "label": "Market cap",
+     "value": "$3,349,377,360,000"
+    },
+    {
+     "label": "Shares (market cap ÷ last)",
+     "value": "12,294,000,000"
+    },
+    {
+     "label": "Street 1-year target (not used for fair value)",
+     "value": "$400.00"
+    },
+    {
+     "label": "Street consensus target (not used)",
+     "value": "$410.13 (low $320.00, high $475.00)"
+    },
+    {
+     "label": "FY Dec 2026 EPS",
+     "value": "consensus 19.74, low 18.89, high 22.0 (18 estimates)"
+    },
+    {
+     "label": "FY Dec 2027 EPS",
+     "value": "consensus 14.88, low 13.39, high 17.27 (18 estimates)"
+    },
+    {
+     "label": "FY Dec 2028 EPS",
+     "value": "consensus 18.37, low 17.0, high 21.99 (11 estimates)"
+    },
+    {
+     "label": "FY Dec 2029 EPS",
+     "value": "consensus 22.41, low 21.37, high 23.63 (5 estimates)"
+    },
+    {
+     "label": "Year used",
+     "value": "FY Dec 2027 low EPS $13.39 (18 estimates)"
+    },
+    {
+     "label": "Base multiple",
+     "value": "18×"
+    },
+    {
+     "label": "Low multiple",
+     "value": "14×"
+    }
+   ],
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
   },
   "HOOD": {
    "ticker": "HOOD",
@@ -1101,7 +1892,7 @@
    "base": 40.8,
    "pct_vs_value": 66.5,
    "confidence": "medium",
-   "method": "Low FYDec 2027 EPS of $2.55 \u00d7 16\u00d7 (base) and 12\u00d7 (low). The multiple is a conservative finance sector rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
+   "method": "Low FYDec 2027 EPS of $2.55 × 16× (base) and 12× (low). The multiple is a conservative finance rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
    "reason": null,
    "inputs": [
     {
@@ -1110,23 +1901,15 @@
     },
     {
      "label": "Last trade (Nasdaq)",
-     "value": "$67.92 as of the Nov 27, 2026 close"
+     "value": "$67.92 as of Nov 27, 2026 close"
     },
     {
      "label": "Market cap",
      "value": "$61,161,367,534"
     },
     {
-     "label": "Shares (market cap \u00f7 last)",
+     "label": "Shares (market cap ÷ last)",
      "value": "900,491,277"
-    },
-    {
-     "label": "Latest annual net income (12/31/2025)",
-     "value": "$1,883,000,000 (Nasdaq financials, $ thousands)"
-    },
-    {
-     "label": "Cash and cash equivalents (12/31/2025)",
-     "value": "$10,010,000,000"
     },
     {
      "label": "Street 1-year target (not used for fair value)",
@@ -1158,25 +1941,430 @@
     },
     {
      "label": "Base multiple",
-     "value": "16\u00d7"
+     "value": "16×"
     },
     {
      "label": "Low multiple",
-     "value": "12\u00d7"
+     "value": "12×"
     }
    ],
-   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull. Last trade is the Nov 27 close (markets shut)."
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "HYPE": {
+   "ticker": "HYPE",
+   "as_of": "Nov 29, 2026 9:44 PM ET",
+   "price": 66.05,
+   "fair_value": 55.83,
+   "low": 37.22,
+   "base": 55.83,
+   "pct_vs_value": 18.3,
+   "confidence": "medium",
+   "method": "DefiLlama Hyperliquid protocol revenue, last 30 days annualized, × 15× (base) and 10× (low), divided by circulating supply. Revenue is mostly spent on HYPE buybacks (Assistance Fund), so a revenue multiple is a real cash-flow anchor.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Live mark (CoinGecko)",
+     "value": "$66.05"
+    },
+    {
+     "label": "DefiLlama Hyperliquid protocol revenue, last 30 days",
+     "value": "$73,708,066"
+    },
+    {
+     "label": "Annualized run-rate (30d × 12)",
+     "value": "$884,496,792"
+    },
+    {
+     "label": "Circulating supply",
+     "value": "237,643,288 HYPE"
+    },
+    {
+     "label": "Market cap / FDV (CoinGecko)",
+     "value": "$15,689,856,303 / $62,706,712,336"
+    },
+    {
+     "label": "Implied multiple at the live mark",
+     "value": "17.7×"
+    },
+    {
+     "label": "Base / low multiples",
+     "value": "15× / 10× annualized"
+    }
+   ],
+   "source": "DefiLlama summary/fees/hyperliquid?dataType=dailyRevenue and CoinGecko markets, Nov 29, 2026.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "INFQ": {
+   "ticker": "INFQ",
+   "as_of": "Nov 27, 2026 close",
+   "price": 7.05,
+   "fair_value": 11.73,
+   "low": 11.73,
+   "base": 11.73,
+   "pct_vs_value": -39.9,
+   "confidence": "low",
+   "method": "41-week moving average of weekly closes (all candle history on file; fewer than 200 weeks). INFQ has too little revenue for a sales value (fewer than four reported quarters or none), so the stated fallback is the long-run average share price. This is a conservative cycle anchor (the price long-run holders have paid on average), not a cash-flow value.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Live mark",
+     "value": "$7.05"
+    },
+    {
+     "label": "41-week average of weekly closes",
+     "value": "$11.73"
+    },
+    {
+     "label": "Window",
+     "value": "41 weekly closes ending week of Nov 27, 2026 (the candle history on file has only 41 weekly closes, so all are used)"
+    },
+    {
+     "label": "Candles",
+     "value": "Yahoo v8 INFQ"
+    },
+    {
+     "label": "Methods tried first",
+     "value": "evs: fewer than four quarters of revenue on file"
+    }
+   ],
+   "source": "engine/data_live candles (Yahoo v8 INFQ); CoinGecko mark, Nov 29, 2026.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "IONQ": {
+   "ticker": "IONQ",
+   "as_of": "Nov 27, 2026 close",
+   "price": 24.97,
+   "fair_value": 9.52,
+   "low": 4.48,
+   "base": 9.52,
+   "pct_vs_value": 162.3,
+   "confidence": "low",
+   "method": "Earnings are negative, so this is a sales value: latest quarter annualized revenue × 5.0× (base) and trailing 12-month revenue × 3.0× (low), conservative peer EV/sales multiples, minus net debt, per share (floored at $0). Street targets are not used.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Company",
+     "value": "IonQ, Inc. Common Stock"
+    },
+    {
+     "label": "Last trade (Nasdaq)",
+     "value": "$24.98 as of Nov 27, 2026 close"
+    },
+    {
+     "label": "Market cap",
+     "value": "$11,564,039,543"
+    },
+    {
+     "label": "Shares (market cap ÷ last)",
+     "value": "462,881,896"
+    },
+    {
+     "label": "Street 1-year target (not used for fair value)",
+     "value": "$50.00"
+    },
+    {
+     "label": "Street consensus target (not used)",
+     "value": "$57.08 (low $40.00, high $70.00)"
+    },
+    {
+     "label": "FY Dec 2026 EPS",
+     "value": "consensus -2.85, low -2.98, high -2.65 (5 estimates)"
+    },
+    {
+     "label": "FY Dec 2027 EPS",
+     "value": "consensus -3.33, low -4.0, high -2.35 (5 estimates)"
+    },
+    {
+     "label": "FY Dec 2028 EPS",
+     "value": "consensus -3.56, low -4.02, high -3.1 (2 estimates)"
+    },
+    {
+     "label": "Revenue, last 4 quarters (9/30/2026, 6/30/2026, 3/31/2026, 12/31/2025)",
+     "value": "$173,831,000, $80,050,000, $64,668,000, $61,890,000"
+    },
+    {
+     "label": "Trailing 12-month revenue",
+     "value": "$380,439,000"
+    },
+    {
+     "label": "Latest quarter annualized (9/30/2026 × 4)",
+     "value": "$695,324,000"
+    },
+    {
+     "label": "Cash + short-term investments (9/30/2026)",
+     "value": "$997,912,000"
+    },
+    {
+     "label": "Debt (short-term + long-term)",
+     "value": "$65,610,000"
+    },
+    {
+     "label": "Net debt",
+     "value": "net cash $932,302,000"
+    },
+    {
+     "label": "Multiples",
+     "value": "5.0× annualized latest quarter (base), 3.0× trailing 12 months (low): early quantum-computing hardware; tiny revenue base, so the multiple is kept low"
+    },
+    {
+     "label": "Implied EV/sales at today's price",
+     "value": "15.3× annualized, 27.9× trailing"
+    }
+   ],
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs (quarterly financials), Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "JPM": {
+   "ticker": "JPM",
+   "as_of": "Nov 27, 2026 close",
+   "price": 322.96,
+   "fair_value": 303.96,
+   "low": 253.3,
+   "base": 303.96,
+   "pct_vs_value": 6.3,
+   "confidence": "medium",
+   "method": "Low FYDec 2027 EPS of $25.33 × 12× (base) and 10× (low). The multiple is a conservative bank rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Company",
+     "value": "JP Morgan Chase & Co. Common Stock"
+    },
+    {
+     "label": "Last trade (Nasdaq)",
+     "value": "$323.36 as of Nov 27, 2026 close"
+    },
+    {
+     "label": "Market cap",
+     "value": "$858,717,890,830"
+    },
+    {
+     "label": "Shares (market cap ÷ last)",
+     "value": "2,655,609,509"
+    },
+    {
+     "label": "Street 1-year target (not used for fair value)",
+     "value": "$370.00"
+    },
+    {
+     "label": "Street consensus target (not used)",
+     "value": "$376.25 (low $312.00, high $425.00)"
+    },
+    {
+     "label": "FY Dec 2026 EPS",
+     "value": "consensus 23.95, low 23.48, high 24.92 (7 estimates)"
+    },
+    {
+     "label": "FY Dec 2027 EPS",
+     "value": "consensus 25.87, low 25.33, high 27.14 (10 estimates)"
+    },
+    {
+     "label": "FY Dec 2028 EPS",
+     "value": "consensus 27.49, low 26.62, high 28.29 (3 estimates)"
+    },
+    {
+     "label": "FY Dec 2029 EPS",
+     "value": "consensus 28.25, low 28.25, high 28.25 (1 estimates)"
+    },
+    {
+     "label": "Year used",
+     "value": "FY Dec 2027 low EPS $25.33 (10 estimates)"
+    },
+    {
+     "label": "Base multiple",
+     "value": "12×"
+    },
+    {
+     "label": "Low multiple",
+     "value": "10×"
+    }
+   ],
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "JUP": {
+   "ticker": "JUP",
+   "as_of": "Nov 29, 2026 9:44 PM ET",
+   "price": 0.2489,
+   "fair_value": 0.3503,
+   "low": 0.2335,
+   "base": 0.3503,
+   "pct_vs_value": -29.0,
+   "confidence": "low",
+   "method": "DefiLlama Jupiter protocol revenue, last 30 days annualized, × 15× (base) and 10× (low), divided by circulating supply. Aggregator + perps revenue; part funds JUP buybacks.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Live mark (CoinGecko)",
+     "value": "$0.2489"
+    },
+    {
+     "label": "DefiLlama Jupiter protocol revenue, last 30 days",
+     "value": "$6,459,633"
+    },
+    {
+     "label": "Annualized run-rate (30d × 12)",
+     "value": "$77,515,599"
+    },
+    {
+     "label": "Circulating supply",
+     "value": "3,319,369,204 JUP"
+    },
+    {
+     "label": "Market cap / FDV (CoinGecko)",
+     "value": "$825,840,617 / $1,707,099,522"
+    },
+    {
+     "label": "Implied multiple at the live mark",
+     "value": "10.7×"
+    },
+    {
+     "label": "Base / low multiples",
+     "value": "15× / 10× annualized"
+    }
+   ],
+   "source": "DefiLlama summary/fees/jupiter?dataType=dailyRevenue and CoinGecko markets, Nov 29, 2026.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "KEYS": {
+   "ticker": "KEYS",
+   "as_of": "Nov 27, 2026 close",
+   "price": 278.74,
+   "fair_value": 205.28,
+   "low": 153.96,
+   "base": 205.28,
+   "pct_vs_value": 35.8,
+   "confidence": "medium",
+   "method": "Low FYOct 2027 EPS of $12.83 × 16× (base) and 12× (low). The multiple is a conservative industrial tech rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Company",
+     "value": "Keysight Technologies Inc. Common Stock"
+    },
+    {
+     "label": "Last trade (Nasdaq)",
+     "value": "$278.92 as of Nov 27, 2026 close"
+    },
+    {
+     "label": "Market cap",
+     "value": "$47,484,664,275"
+    },
+    {
+     "label": "Shares (market cap ÷ last)",
+     "value": "170,244,745"
+    },
+    {
+     "label": "Street 1-year target (not used for fair value)",
+     "value": "$377.50"
+    },
+    {
+     "label": "Street consensus target (not used)",
+     "value": "$390.30 (low $345.00, high $464.00)"
+    },
+    {
+     "label": "FY Oct 2027 EPS",
+     "value": "consensus 14.0, low 12.83, high 14.67 (4 estimates)"
+    },
+    {
+     "label": "FY Oct 2028 EPS",
+     "value": "consensus 16.66, low 15.56, high 18.04 (3 estimates)"
+    },
+    {
+     "label": "Year used",
+     "value": "FY Oct 2027 low EPS $12.83 (4 estimates)"
+    },
+    {
+     "label": "Base multiple",
+     "value": "16×"
+    },
+    {
+     "label": "Low multiple",
+     "value": "12×"
+    }
+   ],
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "KMI": {
+   "ticker": "KMI",
+   "as_of": "Nov 27, 2026 close",
+   "price": 32.07,
+   "fair_value": 17.44,
+   "low": 13.08,
+   "base": 17.44,
+   "pct_vs_value": 83.9,
+   "confidence": "medium",
+   "method": "Low FYDec 2027 EPS of $1.09 × 16× (base) and 12× (low). The multiple is a conservative midstream rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Company",
+     "value": "Kinder Morgan, Inc. Common Stock"
+    },
+    {
+     "label": "Last trade (Nasdaq)",
+     "value": "$32.08 as of Nov 27, 2026 close"
+    },
+    {
+     "label": "Market cap",
+     "value": "$71,465,104,546"
+    },
+    {
+     "label": "Shares (market cap ÷ last)",
+     "value": "2,227,715,229"
+    },
+    {
+     "label": "Street 1-year target (not used for fair value)",
+     "value": "$38.00"
+    },
+    {
+     "label": "Street consensus target (not used)",
+     "value": "$37.28 (low $34.00, high $43.00)"
+    },
+    {
+     "label": "FY Dec 2026 EPS",
+     "value": "consensus 1.57, low 1.46, high 1.63 (9 estimates)"
+    },
+    {
+     "label": "FY Dec 2027 EPS",
+     "value": "consensus 1.49, low 1.09, high 1.69 (10 estimates)"
+    },
+    {
+     "label": "FY Dec 2028 EPS",
+     "value": "consensus 1.52, low 1.08, high 1.67 (7 estimates)"
+    },
+    {
+     "label": "FY Dec 2029 EPS",
+     "value": "consensus 1.73, low 1.73, high 1.73 (1 estimates)"
+    },
+    {
+     "label": "Year used",
+     "value": "FY Dec 2027 low EPS $1.09 (10 estimates)"
+    },
+    {
+     "label": "Base multiple",
+     "value": "16×"
+    },
+    {
+     "label": "Low multiple",
+     "value": "12×"
+    }
+   ],
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
   },
   "LAES": {
    "ticker": "LAES",
    "as_of": "Nov 27, 2026 close",
    "price": 1.37,
-   "fair_value": 1.63,
-   "low": 1.39,
-   "base": 1.63,
-   "pct_vs_value": -16.2,
+   "fair_value": 1.68,
+   "low": 1.44,
+   "base": 1.68,
+   "pct_vs_value": -18.5,
    "confidence": "medium",
-   "method": "Cash per share minus one year of indicated burn (from the sole FY2026 EPS estimate of \u2212$0.24). A 2-year burn haircut is the low of the range. This is a conservative cash-box value, not a franchise multiple.",
+   "method": "Cash plus short-term investments per share minus one year of indicated burn (from the low FY Dec 2026 EPS estimate). Two years of burn is the low of the range. This is a conservative cash-box value, not a franchise multiple.",
    "reason": null,
    "inputs": [
     {
@@ -1185,23 +2373,15 @@
     },
     {
      "label": "Last trade (Nasdaq)",
-     "value": "$1.37 as of the Nov 27, 2026 close"
+     "value": "$1.37 as of Nov 27, 2026 close"
     },
     {
      "label": "Market cap",
      "value": "$305,200,379"
     },
     {
-     "label": "Shares (market cap \u00f7 last)",
+     "label": "Shares (market cap ÷ last)",
      "value": "222,773,999"
-    },
-    {
-     "label": "Latest annual net income (12/31/2025)",
-     "value": "$-34,194,000 (Nasdaq financials, $ thousands)"
-    },
-    {
-     "label": "Cash and cash equivalents (12/31/2025)",
-     "value": "$417,657,000"
     },
     {
      "label": "Street 1-year target (not used for fair value)",
@@ -1216,34 +2396,31 @@
      "value": "consensus -0.27, low -0.27, high -0.27 (1 estimates)"
     },
     {
+     "label": "Cash + short-term investments (12/31/2025)",
+     "value": "$427,689,000"
+    },
+    {
      "label": "Cash per share",
-     "value": "$1.87"
+     "value": "$1.92"
     },
     {
      "label": "Indicated annual burn",
-     "value": "$53,465,760 (\u2212$0.24 \u00d7 222,773,999 shares)"
-    },
-    {
-     "label": "Low (cash \u2212 2 years of burn) / share",
-     "value": "$1.39"
-    },
-    {
-     "label": "Base (cash \u2212 1 year of burn) / share",
-     "value": "$1.63"
+     "value": "$53,465,760 (−$0.24 low FY Dec 2026 EPS × 222,773,999 shares)"
     }
    ],
-   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull. Last trade is the Nov 27 close (markets shut)."
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
   },
   "LEU": {
    "ticker": "LEU",
    "as_of": "Nov 27, 2026 close",
-   "price": 85.77,
+   "price": 85.43,
    "fair_value": 26.4,
    "low": 19.8,
    "base": 26.4,
-   "pct_vs_value": 224.9,
+   "pct_vs_value": 223.6,
    "confidence": "medium",
-   "method": "Low FYDec 2027 EPS of $1.65 \u00d7 16\u00d7 (base) and 12\u00d7 (low). The multiple is a conservative industrial sector rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
+   "method": "Low FYDec 2027 EPS of $1.65 × 16× (base) and 12× (low). The multiple is a conservative industrial rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
    "reason": null,
    "inputs": [
     {
@@ -1252,23 +2429,15 @@
     },
     {
      "label": "Last trade (Nasdaq)",
-     "value": "$85.77 as of the Nov 27, 2026 close"
+     "value": "$85.77 as of Nov 27, 2026 close"
     },
     {
      "label": "Market cap",
      "value": "$1,768,444,457"
     },
     {
-     "label": "Shares (market cap \u00f7 last)",
+     "label": "Shares (market cap ÷ last)",
      "value": "20,618,450"
-    },
-    {
-     "label": "Latest annual net income (12/31/2025)",
-     "value": "$77,800,000 (Nasdaq financials, $ thousands)"
-    },
-    {
-     "label": "Cash and cash equivalents (12/31/2025)",
-     "value": "$1,957,200,000"
     },
     {
      "label": "Street 1-year target (not used for fair value)",
@@ -1300,37 +2469,339 @@
     },
     {
      "label": "Base multiple",
-     "value": "16\u00d7"
+     "value": "16×"
     },
     {
      "label": "Low multiple",
-     "value": "12\u00d7"
+     "value": "12×"
     }
    ],
-   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull. Last trade is the Nov 27 close (markets shut)."
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "LINK": {
+   "ticker": "LINK",
+   "as_of": "Nov 29, 2026 9:44 PM ET",
+   "price": 9.17,
+   "fair_value": 1.37,
+   "low": 1.03,
+   "base": 1.37,
+   "pct_vs_value": 569.3,
+   "confidence": "low",
+   "method": "DefiLlama Chainlink revenue, last 30 days annualized, × 20× (base) and 15× (low), divided by circulating supply. Oracle service revenue as tracked by DefiLlama.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Live mark (CoinGecko)",
+     "value": "$9.17"
+    },
+    {
+     "label": "DefiLlama Chainlink revenue, last 30 days",
+     "value": "$4,369,026"
+    },
+    {
+     "label": "Annualized run-rate (30d × 12)",
+     "value": "$52,428,312"
+    },
+    {
+     "label": "Circulating supply",
+     "value": "766,849,970 LINK"
+    },
+    {
+     "label": "Market cap / FDV (CoinGecko)",
+     "value": "$7,027,565,054 / $9,164,198,115"
+    },
+    {
+     "label": "Implied multiple at the live mark",
+     "value": "134.0×"
+    },
+    {
+     "label": "Base / low multiples",
+     "value": "20× / 15× annualized"
+    }
+   ],
+   "source": "DefiLlama summary/fees/chainlink?dataType=dailyRevenue and CoinGecko markets, Nov 29, 2026.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
   },
   "LIT": {
    "ticker": "LIT",
+   "as_of": "Nov 29, 2026 9:44 PM ET",
+   "price": 2.85,
+   "fair_value": 4.02,
+   "low": 2.68,
+   "base": 4.02,
+   "pct_vs_value": -29.1,
+   "confidence": "low",
+   "method": "DefiLlama Lighter protocol revenue, last 30 days annualized, × 15× (base) and 10× (low), divided by circulating supply. LIT here is Lighter (perp DEX). The engine's Coinbase LIT-USD candle feed is a delisted older token and is NOT used for this price.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Live mark (CoinGecko)",
+     "value": "$2.85"
+    },
+    {
+     "label": "DefiLlama Lighter protocol revenue, last 30 days",
+     "value": "$5,583,610"
+    },
+    {
+     "label": "Annualized run-rate (30d × 12)",
+     "value": "$67,003,320"
+    },
+    {
+     "label": "Circulating supply",
+     "value": "250,000,000 LIT"
+    },
+    {
+     "label": "Market cap / FDV (CoinGecko)",
+     "value": "$712,335,119 / $2,797,793,856"
+    },
+    {
+     "label": "Implied multiple at the live mark",
+     "value": "10.6×"
+    },
+    {
+     "label": "Base / low multiples",
+     "value": "15× / 10× annualized"
+    }
+   ],
+   "source": "DefiLlama summary/fees/lighter?dataType=dailyRevenue and CoinGecko markets, Nov 29, 2026.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "LITE": {
+   "ticker": "LITE",
    "as_of": "Nov 27, 2026 close",
-   "price": 55.36,
-   "fair_value": null,
-   "low": null,
-   "base": null,
-   "pct_vs_value": null,
-   "confidence": null,
-   "method": null,
-   "reason": "LIT is an ETF (Global X Lithium & Battery Tech). This page does not set a single-stock earnings fair value for a fund.",
+   "price": 514.63,
+   "fair_value": 295.2,
+   "low": 229.6,
+   "base": 295.2,
+   "pct_vs_value": 74.3,
+   "confidence": "medium",
+   "method": "Low FYJun 2027 EPS of $16.4 × 18× (base) and 14× (low). The multiple is a conservative semis / optical rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
+   "reason": null,
    "inputs": [
     {
      "label": "Company",
-     "value": "Global X Lithium & Battery Tech ETF"
+     "value": "Lumentum Holdings Inc. Common Stock"
     },
     {
      "label": "Last trade (Nasdaq)",
-     "value": "$55.36 as of the Nov 27, 2026 close"
+     "value": "$514.63 as of Nov 27, 2026 close"
+    },
+    {
+     "label": "Market cap",
+     "value": "$46,676,941,000"
+    },
+    {
+     "label": "Shares (market cap ÷ last)",
+     "value": "90,700,000"
+    },
+    {
+     "label": "Street 1-year target (not used for fair value)",
+     "value": "$1,066.00"
+    },
+    {
+     "label": "Street consensus target (not used)",
+     "value": "$1,018 (low $685.00, high $1,400)"
+    },
+    {
+     "label": "FY Jun 2027 EPS",
+     "value": "consensus 19.93, low 16.4, high 21.5 (8 estimates)"
+    },
+    {
+     "label": "FY Jun 2028 EPS",
+     "value": "consensus 34.32, low 27.37, high 37.59 (8 estimates)"
+    },
+    {
+     "label": "FY Jun 2029 EPS",
+     "value": "consensus 52.42, low 46.82, high 58.02 (2 estimates)"
+    },
+    {
+     "label": "Year used",
+     "value": "FY Jun 2027 low EPS $16.4 (8 estimates)"
+    },
+    {
+     "label": "Base multiple",
+     "value": "18×"
+    },
+    {
+     "label": "Low multiple",
+     "value": "14×"
     }
    ],
-   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull. Last trade is the Nov 27 close (markets shut)."
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "LLY": {
+   "ticker": "LLY",
+   "as_of": "Nov 27, 2026 close",
+   "price": 1392.38,
+   "fair_value": 710.4,
+   "low": 532.8,
+   "base": 710.4,
+   "pct_vs_value": 96.0,
+   "confidence": "medium",
+   "method": "Low FYDec 2027 EPS of $44.4 × 16× (base) and 12× (low). The multiple is a conservative pharma rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Company",
+     "value": "Eli Lilly and Company Common Stock"
+    },
+    {
+     "label": "Last trade (Nasdaq)",
+     "value": "$1,395 as of Nov 27, 2026 close"
+    },
+    {
+     "label": "Market cap",
+     "value": "$1,312,094,724,537"
+    },
+    {
+     "label": "Shares (market cap ÷ last)",
+     "value": "940,745,031"
+    },
+    {
+     "label": "Street 1-year target (not used for fair value)",
+     "value": "$1,587.50"
+    },
+    {
+     "label": "Street consensus target (not used)",
+     "value": "$1,522 (low $940.00, high $1,700)"
+    },
+    {
+     "label": "FY Dec 2026 EPS",
+     "value": "consensus 35.73, low 35.38, high 36.15 (8 estimates)"
+    },
+    {
+     "label": "FY Dec 2027 EPS",
+     "value": "consensus 51.33, low 44.4, high 59.81 (8 estimates)"
+    },
+    {
+     "label": "FY Dec 2028 EPS",
+     "value": "consensus 58.72, low 54.94, high 61.92 (3 estimates)"
+    },
+    {
+     "label": "FY Dec 2029 EPS",
+     "value": "consensus 59.82, low 59.82, high 59.82 (1 estimates)"
+    },
+    {
+     "label": "Year used",
+     "value": "FY Dec 2027 low EPS $44.4 (8 estimates)"
+    },
+    {
+     "label": "Base multiple",
+     "value": "16×"
+    },
+    {
+     "label": "Low multiple",
+     "value": "12×"
+    }
+   ],
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "LRCX": {
+   "ticker": "LRCX",
+   "as_of": "Nov 27, 2026 close",
+   "price": 192.69,
+   "fair_value": 166.68,
+   "low": 129.64,
+   "base": 166.68,
+   "pct_vs_value": 15.6,
+   "confidence": "medium",
+   "method": "Low FYJun 2027 EPS of $9.26 × 18× (base) and 14× (low). The multiple is a conservative semis rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Company",
+     "value": "Lam Research Corporation Common Stock"
+    },
+    {
+     "label": "Last trade (Nasdaq)",
+     "value": "$192.69 as of Nov 27, 2026 close"
+    },
+    {
+     "label": "Market cap",
+     "value": "$240,702,759,990"
+    },
+    {
+     "label": "Shares (market cap ÷ last)",
+     "value": "1,249,171,000"
+    },
+    {
+     "label": "Street 1-year target (not used for fair value)",
+     "value": "$352.50"
+    },
+    {
+     "label": "Street consensus target (not used)",
+     "value": "$378.57 (low $290.00, high $500.00)"
+    },
+    {
+     "label": "FY Jun 2027 EPS",
+     "value": "consensus 9.6, low 9.26, high 10.0 (15 estimates)"
+    },
+    {
+     "label": "FY Jun 2028 EPS",
+     "value": "consensus 11.88, low 10.6, high 12.95 (10 estimates)"
+    },
+    {
+     "label": "FY Jun 2029 EPS",
+     "value": "consensus 14.23, low 12.68, high 15.36 (5 estimates)"
+    },
+    {
+     "label": "FY Jun 2030 EPS",
+     "value": "consensus 16.44, low 15.38, high 17.51 (2 estimates)"
+    },
+    {
+     "label": "Year used",
+     "value": "FY Jun 2027 low EPS $9.26 (15 estimates)"
+    },
+    {
+     "label": "Base multiple",
+     "value": "18×"
+    },
+    {
+     "label": "Low multiple",
+     "value": "14×"
+    }
+   ],
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "MORPHO": {
+   "ticker": "MORPHO",
+   "as_of": "Nov 29, 2026 9:44 PM ET",
+   "price": 1.53,
+   "fair_value": 1.77,
+   "low": 1.77,
+   "base": 1.77,
+   "pct_vs_value": -13.6,
+   "confidence": "low",
+   "method": "92-week moving average of weekly closes (all candle history on file; fewer than 200 weeks). Morpho: DefiLlama shows $0 protocol revenue (interest goes to lenders), so a revenue multiple is not possible; the next stated method (long-run average) is used. This is a conservative cycle anchor (the price long-run holders have paid on average), not a cash-flow value.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Live mark",
+     "value": "$1.53"
+    },
+    {
+     "label": "92-week average of weekly closes",
+     "value": "$1.77"
+    },
+    {
+     "label": "Window",
+     "value": "92 weekly closes ending week of Nov 29, 2026 (the candle history on file has only 92 weekly closes, so all are used)"
+    },
+    {
+     "label": "Candles",
+     "value": "Coinbase MORPHO-USD"
+    },
+    {
+     "label": "Market cap (CoinGecko)",
+     "value": "$1,082,114,300"
+    }
+   ],
+   "source": "engine/data_live candles (Coinbase MORPHO-USD); CoinGecko mark, Nov 29, 2026.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
   },
   "MRVL": {
    "ticker": "MRVL",
@@ -1341,7 +2812,7 @@
    "base": 89.1,
    "pct_vs_value": 57.7,
    "confidence": "medium",
-   "method": "Low FYJan 2028 EPS of $4.95 \u00d7 18\u00d7 (base) and 14\u00d7 (low). The multiple is a conservative semis sector rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate. Note: the consensus path rises 2.0\u00d7 from the prior FY; the low estimate is used, not the consensus.",
+   "method": "Low FYJan 2028 EPS of $4.95 × 18× (base) and 14× (low). The multiple is a conservative semis rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
    "reason": null,
    "inputs": [
     {
@@ -1350,23 +2821,15 @@
     },
     {
      "label": "Last trade (Nasdaq)",
-     "value": "$140.54 as of the Nov 27, 2026 close"
+     "value": "$140.54 as of Nov 27, 2026 close"
     },
     {
      "label": "Market cap",
      "value": "$123,239,526,000"
     },
     {
-     "label": "Shares (market cap \u00f7 last)",
+     "label": "Shares (market cap ÷ last)",
      "value": "876,900,000"
-    },
-    {
-     "label": "Latest annual net income (1/31/2026)",
-     "value": "$2,670,100,000 (Nasdaq financials, $ thousands)"
-    },
-    {
-     "label": "Cash and cash equivalents (1/31/2026)",
-     "value": "$2,638,800,000"
     },
     {
      "label": "Street 1-year target (not used for fair value)",
@@ -1394,25 +2857,58 @@
     },
     {
      "label": "Base multiple",
-     "value": "18\u00d7"
+     "value": "18×"
     },
     {
      "label": "Low multiple",
-     "value": "14\u00d7"
+     "value": "14×"
     }
    ],
-   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull. Last trade is the Nov 27 close (markets shut)."
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "MSTR": {
+   "ticker": "MSTR",
+   "as_of": "Nov 27, 2026 close",
+   "price": 81.62,
+   "fair_value": 168.74,
+   "low": 168.74,
+   "base": 168.74,
+   "pct_vs_value": -51.6,
+   "confidence": "low",
+   "method": "200-week moving average of weekly closes. Strategy (bitcoin treasury): its value is bitcoin held minus debt and preferred, and those inputs are not in a public API this script uses, so the long-run average of the share price is used. This is a conservative cycle anchor (the price long-run holders have paid on average), not a cash-flow value.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Live mark",
+     "value": "$81.62"
+    },
+    {
+     "label": "200-week average of weekly closes",
+     "value": "$168.74"
+    },
+    {
+     "label": "Window",
+     "value": "200 weekly closes ending week of Nov 27, 2026"
+    },
+    {
+     "label": "Candles",
+     "value": "Yahoo v8 MSTR"
+    }
+   ],
+   "source": "engine/data_live candles (Yahoo v8 MSTR); CoinGecko mark, Nov 29, 2026.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
   },
   "MTZ": {
    "ticker": "MTZ",
    "as_of": "Nov 27, 2026 close",
-   "price": 157.71,
+   "price": 157.65,
    "fair_value": 169.28,
    "low": 126.96,
    "base": 169.28,
-   "pct_vs_value": -6.8,
+   "pct_vs_value": -6.9,
    "confidence": "medium",
-   "method": "Low FYDec 2027 EPS of $10.58 \u00d7 16\u00d7 (base) and 12\u00d7 (low). The multiple is a conservative industrial sector rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
+   "method": "Low FYDec 2027 EPS of $10.58 × 16× (base) and 12× (low). The multiple is a conservative industrial rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
    "reason": null,
    "inputs": [
     {
@@ -1421,23 +2917,15 @@
     },
     {
      "label": "Last trade (Nasdaq)",
-     "value": "$157.71 as of the Nov 27, 2026 close"
+     "value": "$157.71 as of Nov 27, 2026 close"
     },
     {
      "label": "Market cap",
      "value": "$12,664,244,372"
     },
     {
-     "label": "Shares (market cap \u00f7 last)",
+     "label": "Shares (market cap ÷ last)",
      "value": "80,300,833"
-    },
-    {
-     "label": "Latest annual net income (12/31/2025)",
-     "value": "$399,042,000 (Nasdaq financials, $ thousands)"
-    },
-    {
-     "label": "Cash and cash equivalents (12/31/2025)",
-     "value": "$396,030,000"
     },
     {
      "label": "Street 1-year target (not used for fair value)",
@@ -1469,14 +2957,15 @@
     },
     {
      "label": "Base multiple",
-     "value": "16\u00d7"
+     "value": "16×"
     },
     {
      "label": "Low multiple",
-     "value": "12\u00d7"
+     "value": "12×"
     }
    ],
-   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull. Last trade is the Nov 27 close (markets shut)."
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
   },
   "MU": {
    "ticker": "MU",
@@ -1487,7 +2976,7 @@
    "base": 900.14,
    "pct_vs_value": -28.1,
    "confidence": "medium",
-   "method": "Cyclical memory name: 12\u00d7 (base) and 10\u00d7 (low) trailing EPS from the FY ended 9/3/2026. Forward consensus ($175 FY2027) looks like peak-cycle earnings and is not capitalized.",
+   "method": "Cyclical memory name: 12× (base) and 10× (low) trailing EPS from the FY ended 9/3/2026. Forward consensus looks like peak-cycle earnings and is not capitalized.",
    "reason": null,
    "inputs": [
     {
@@ -1496,23 +2985,15 @@
     },
     {
      "label": "Last trade (Nasdaq)",
-     "value": "$646.95 as of the Nov 27, 2026 close"
+     "value": "$646.95 as of Nov 27, 2026 close"
     },
     {
      "label": "Market cap",
      "value": "$732,831,938,378"
     },
     {
-     "label": "Shares (market cap \u00f7 last)",
+     "label": "Shares (market cap ÷ last)",
      "value": "1,132,748,958"
-    },
-    {
-     "label": "Latest annual net income (9/3/2026)",
-     "value": "$84,969,000,000 (Nasdaq financials, $ thousands)"
-    },
-    {
-     "label": "Cash and cash equivalents (9/3/2026)",
-     "value": "$38,364,000,000"
     },
     {
      "label": "Street 1-year target (not used for fair value)",
@@ -1520,7 +3001,11 @@
     },
     {
      "label": "Street consensus target (not used)",
-     "value": "$1,573.52 (low $775.00, high $3,000.00)"
+     "value": "$1,574 (low $775.00, high $3,000)"
+    },
+    {
+     "label": "Latest annual net income (9/3/2026)",
+     "value": "$84,969,000,000 (Nasdaq financials, $ thousands)"
     },
     {
      "label": "FY Aug 2027 EPS",
@@ -1544,21 +3029,130 @@
     },
     {
      "label": "Base multiple",
-     "value": "12\u00d7 trailing EPS (peak forward EPS is not used)"
+     "value": "12× trailing EPS (peak forward EPS is not used)"
     }
    ],
-   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull. Last trade is the Nov 27 close (markets shut)."
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "NEAR": {
+   "ticker": "NEAR",
+   "as_of": "Nov 29, 2026 9:44 PM ET",
+   "price": 2.98,
+   "fair_value": 1.13,
+   "low": 0.7531,
+   "base": 1.13,
+   "pct_vs_value": 163.7,
+   "confidence": "low",
+   "method": "Network value vs usage: DefiLlama Near chain fees (all apps on the chain), last 30 days annualized, × 15× (base) and 10× (low), divided by circulating supply. Low confidence: fees are not all paid to token holders.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Live mark (CoinGecko)",
+     "value": "$2.98"
+    },
+    {
+     "label": "DefiLlama Near chain fees, last 30 days",
+     "value": "$8,240,390"
+    },
+    {
+     "label": "Annualized run-rate (30d × 12)",
+     "value": "$98,884,682"
+    },
+    {
+     "label": "Circulating supply",
+     "value": "1,313,059,756 NEAR"
+    },
+    {
+     "label": "Market cap (CoinGecko)",
+     "value": "$3,915,265,510"
+    },
+    {
+     "label": "Implied fees multiple at the live mark",
+     "value": "39.6×"
+    },
+    {
+     "label": "Base / low multiples",
+     "value": "15× / 10× annualized fees"
+    }
+   ],
+   "source": "DefiLlama overview/fees/near (dailyFees) and CoinGecko markets, Nov 29, 2026.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "NET": {
+   "ticker": "NET",
+   "as_of": "Nov 27, 2026 close",
+   "price": 296.79,
+   "fair_value": 2.88,
+   "low": 2.24,
+   "base": 2.88,
+   "pct_vs_value": 10205.2,
+   "confidence": "medium",
+   "method": "Low FYDec 2027 EPS of $0.16 × 18× (base) and 14× (low). The multiple is a conservative software rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Company",
+     "value": "Cloudflare, Inc. Class A Common Stock"
+    },
+    {
+     "label": "Last trade (Nasdaq)",
+     "value": "$296.85 as of Nov 27, 2026 close"
+    },
+    {
+     "label": "Market cap",
+     "value": "$106,386,948,935"
+    },
+    {
+     "label": "Shares (market cap ÷ last)",
+     "value": "358,392,255"
+    },
+    {
+     "label": "Street 1-year target (not used for fair value)",
+     "value": "$360.00"
+    },
+    {
+     "label": "Street consensus target (not used)",
+     "value": "$349.43 (low $190.00, high $430.00)"
+    },
+    {
+     "label": "FY Dec 2026 EPS",
+     "value": "consensus 0.05, low 0.03, high 0.06 (11 estimates)"
+    },
+    {
+     "label": "FY Dec 2027 EPS",
+     "value": "consensus 0.39, low 0.16, high 0.77 (12 estimates)"
+    },
+    {
+     "label": "FY Dec 2028 EPS",
+     "value": "consensus 0.68, low 0.36, high 1.18 (4 estimates)"
+    },
+    {
+     "label": "Year used",
+     "value": "FY Dec 2027 low EPS $0.16 (12 estimates)"
+    },
+    {
+     "label": "Base multiple",
+     "value": "18×"
+    },
+    {
+     "label": "Low multiple",
+     "value": "14×"
+    }
+   ],
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
   },
   "NRG": {
    "ticker": "NRG",
    "as_of": "Nov 27, 2026 close",
-   "price": 93.79,
+   "price": 93.83,
    "fair_value": 130.9,
    "low": 102.85,
    "base": 130.9,
    "pct_vs_value": -28.3,
    "confidence": "low",
-   "method": "Low FYDec 2027 EPS of $9.35 \u00d7 14\u00d7 (base) and 11\u00d7 (low). The multiple is a conservative utility sector rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate. Note: only 3 estimates on the year used.",
+   "method": "Low FYDec 2027 EPS of $9.35 × 14× (base) and 11× (low). The multiple is a conservative utility rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
    "reason": null,
    "inputs": [
     {
@@ -1567,23 +3161,15 @@
     },
     {
      "label": "Last trade (Nasdaq)",
-     "value": "$93.79 as of the Nov 27, 2026 close"
+     "value": "$93.79 as of Nov 27, 2026 close"
     },
     {
      "label": "Market cap",
      "value": "$19,697,895,851"
     },
     {
-     "label": "Shares (market cap \u00f7 last)",
+     "label": "Shares (market cap ÷ last)",
      "value": "210,021,280"
-    },
-    {
-     "label": "Latest annual net income (12/31/2025)",
-     "value": "$864,000,000 (Nasdaq financials, $ thousands)"
-    },
-    {
-     "label": "Cash and cash equivalents (12/31/2025)",
-     "value": "$4,738,000,000"
     },
     {
      "label": "Street 1-year target (not used for fair value)",
@@ -1615,14 +3201,15 @@
     },
     {
      "label": "Base multiple",
-     "value": "14\u00d7"
+     "value": "14×"
     },
     {
      "label": "Low multiple",
-     "value": "11\u00d7"
+     "value": "11×"
     }
    ],
-   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull. Last trade is the Nov 27 close (markets shut)."
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
   },
   "NVDA": {
    "ticker": "NVDA",
@@ -1633,7 +3220,7 @@
    "base": 220.86,
    "pct_vs_value": -31.9,
    "confidence": "medium",
-   "method": "Low FYJan 2028 EPS of $12.27 \u00d7 18\u00d7 (base) and 14\u00d7 (low). The multiple is a conservative semis sector rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
+   "method": "Low FYJan 2028 EPS of $12.27 × 18× (base) and 14× (low). The multiple is a conservative semis rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
    "reason": null,
    "inputs": [
     {
@@ -1642,23 +3229,15 @@
     },
     {
      "label": "Last trade (Nasdaq)",
-     "value": "$150.49 as of the Nov 27, 2026 close"
+     "value": "$150.49 as of Nov 27, 2026 close"
     },
     {
      "label": "Market cap",
      "value": "$3,626,809,000,000"
     },
     {
-     "label": "Shares (market cap \u00f7 last)",
+     "label": "Shares (market cap ÷ last)",
      "value": "24,100,000,000"
-    },
-    {
-     "label": "Latest annual net income (1/25/2026)",
-     "value": "$120,067,000,000 (Nasdaq financials, $ thousands)"
-    },
-    {
-     "label": "Cash and cash equivalents (1/25/2026)",
-     "value": "$10,605,000,000"
     },
     {
      "label": "Street 1-year target (not used for fair value)",
@@ -1690,14 +3269,164 @@
     },
     {
      "label": "Base multiple",
-     "value": "18\u00d7"
+     "value": "18×"
     },
     {
      "label": "Low multiple",
-     "value": "14\u00d7"
+     "value": "14×"
     }
    ],
-   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull. Last trade is the Nov 27 close (markets shut)."
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "OKLO": {
+   "ticker": "OKLO",
+   "as_of": "Nov 27, 2026 close",
+   "price": 20.85,
+   "fair_value": 35.33,
+   "low": 35.33,
+   "base": 35.33,
+   "pct_vs_value": -41.0,
+   "confidence": "low",
+   "method": "200-week moving average of weekly closes. OKLO has too little revenue for a sales value (fewer than four reported quarters or none), so the stated fallback is the long-run average share price. This is a conservative cycle anchor (the price long-run holders have paid on average), not a cash-flow value.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Live mark",
+     "value": "$20.85"
+    },
+    {
+     "label": "200-week average of weekly closes",
+     "value": "$35.33"
+    },
+    {
+     "label": "Window",
+     "value": "200 weekly closes ending week of Nov 27, 2026"
+    },
+    {
+     "label": "Candles",
+     "value": "Yahoo v8 OKLO"
+    },
+    {
+     "label": "Methods tried first",
+     "value": "evs: fewer than four quarters of revenue on file"
+    }
+   ],
+   "source": "engine/data_live candles (Yahoo v8 OKLO); CoinGecko mark, Nov 29, 2026.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "PANW": {
+   "ticker": "PANW",
+   "as_of": "Nov 27, 2026 close",
+   "price": 366.76,
+   "fair_value": 31.86,
+   "low": 24.78,
+   "base": 31.86,
+   "pct_vs_value": 1051.2,
+   "confidence": "medium",
+   "method": "Low FYJul 2027 EPS of $1.77 × 18× (base) and 14× (low). The multiple is a conservative software rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Company",
+     "value": "Palo Alto Networks, Inc. Common Stock"
+    },
+    {
+     "label": "Last trade (Nasdaq)",
+     "value": "$366.76 as of Nov 27, 2026 close"
+    },
+    {
+     "label": "Market cap",
+     "value": "$301,109,960,000"
+    },
+    {
+     "label": "Shares (market cap ÷ last)",
+     "value": "821,000,000"
+    },
+    {
+     "label": "Street 1-year target (not used for fair value)",
+     "value": "$421.50"
+    },
+    {
+     "label": "Street consensus target (not used)",
+     "value": "$427.79 (low $300.00, high $510.00)"
+    },
+    {
+     "label": "FY Jul 2027 EPS",
+     "value": "consensus 2.15, low 1.77, high 2.47 (21 estimates)"
+    },
+    {
+     "label": "FY Jul 2028 EPS",
+     "value": "consensus 2.64, low 2.04, high 3.3 (19 estimates)"
+    },
+    {
+     "label": "FY Jul 2029 EPS",
+     "value": "consensus 3.56, low 2.67, high 4.18 (5 estimates)"
+    },
+    {
+     "label": "FY Jul 2030 EPS",
+     "value": "consensus 4.79, low 4.79, high 4.79 (1 estimates)"
+    },
+    {
+     "label": "Year used",
+     "value": "FY Jul 2027 low EPS $1.77 (21 estimates)"
+    },
+    {
+     "label": "Base multiple",
+     "value": "18×"
+    },
+    {
+     "label": "Low multiple",
+     "value": "14×"
+    }
+   ],
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "PENGO": {
+   "ticker": "PENGO",
+   "as_of": "Nov 29, 2026 9:44 PM ET",
+   "price": 0.0004859,
+   "fair_value": 2.933e-05,
+   "low": 1.467e-05,
+   "base": 2.933e-05,
+   "pct_vs_value": 1556.7,
+   "confidence": "low",
+   "method": "No fundamental value: meme / lottery token with no cash flows. The number shown is a liquidity floor: the USD side of all DEX pools (about half of pooled liquidity) spread across the supply, i.e. roughly what holders could get out if everyone sold into the pools. Low is half of that (slippage).",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Live mark",
+     "value": "$0.0004859"
+    },
+    {
+     "label": "DEX pools for this contract",
+     "value": "1 (top: pumpswap on solana)"
+    },
+    {
+     "label": "Total pooled liquidity (both sides)",
+     "value": "$58,675"
+    },
+    {
+     "label": "Quote-side liquidity (≈ half)",
+     "value": "$29,338"
+    },
+    {
+     "label": "Supply (market cap ÷ price)",
+     "value": "1,000,191,397"
+    },
+    {
+     "label": "Market cap",
+     "value": "$485,993"
+    },
+    {
+     "label": "24h volume (top pool)",
+     "value": "$3,836"
+    }
+   ],
+   "source": "DexScreener tokens API (contract F2k82EcxLtzekq1bfoGVdgp6EXZ5dLT1jE7g3LvQpump), Nov 29, 2026.",
+   "note": "No fundamental value. Liquidity floor only.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
   },
   "PLTR": {
    "ticker": "PLTR",
@@ -1708,7 +3437,7 @@
    "base": 28.44,
    "pct_vs_value": 505.4,
    "confidence": "medium",
-   "method": "Low FYDec 2027 EPS of $1.58 \u00d7 18\u00d7 (base) and 14\u00d7 (low). The multiple is a conservative software sector rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
+   "method": "Low FYDec 2027 EPS of $1.58 × 18× (base) and 14× (low). The multiple is a conservative software rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
    "reason": null,
    "inputs": [
     {
@@ -1717,23 +3446,15 @@
     },
     {
      "label": "Last trade (Nasdaq)",
-     "value": "$172.17 as of the Nov 27, 2026 close"
+     "value": "$172.17 as of Nov 27, 2026 close"
     },
     {
      "label": "Market cap",
      "value": "$414,843,180,099"
     },
     {
-     "label": "Shares (market cap \u00f7 last)",
+     "label": "Shares (market cap ÷ last)",
      "value": "2,409,497,474"
-    },
-    {
-     "label": "Latest annual net income (12/31/2025)",
-     "value": "$1,625,033,000 (Nasdaq financials, $ thousands)"
-    },
-    {
-     "label": "Cash and cash equivalents (12/31/2025)",
-     "value": "$1,423,796,000"
     },
     {
      "label": "Street 1-year target (not used for fair value)",
@@ -1765,14 +3486,15 @@
     },
     {
      "label": "Base multiple",
-     "value": "18\u00d7"
+     "value": "18×"
     },
     {
      "label": "Low multiple",
-     "value": "14\u00d7"
+     "value": "14×"
     }
    ],
-   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull. Last trade is the Nov 27 close (markets shut)."
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
   },
   "POWL": {
    "ticker": "POWL",
@@ -1783,7 +3505,7 @@
    "base": 116.0,
    "pct_vs_value": 36.7,
    "confidence": "low",
-   "method": "Low FYSep 2027 EPS of $7.25 \u00d7 16\u00d7 (base) and 12\u00d7 (low). The multiple is a conservative energy eq sector rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate. Note: only 4 estimates on the year used.",
+   "method": "Low FYSep 2027 EPS of $7.25 × 16× (base) and 12× (low). The multiple is a conservative energy equipment rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
    "reason": null,
    "inputs": [
     {
@@ -1792,23 +3514,15 @@
     },
     {
      "label": "Last trade (Nasdaq)",
-     "value": "$158.57 as of the Nov 27, 2026 close"
+     "value": "$158.57 as of Nov 27, 2026 close"
     },
     {
      "label": "Market cap",
      "value": "$5,781,220,222"
     },
     {
-     "label": "Shares (market cap \u00f7 last)",
+     "label": "Shares (market cap ÷ last)",
      "value": "36,458,474"
-    },
-    {
-     "label": "Latest annual net income (9/30/2026)",
-     "value": "$220,985,000 (Nasdaq financials, $ thousands)"
-    },
-    {
-     "label": "Cash and cash equivalents (9/30/2026)",
-     "value": "$860,825,000"
     },
     {
      "label": "Street 1-year target (not used for fair value)",
@@ -1832,69 +3546,483 @@
     },
     {
      "label": "Base multiple",
-     "value": "16\u00d7"
+     "value": "16×"
     },
     {
      "label": "Low multiple",
-     "value": "12\u00d7"
+     "value": "12×"
     }
    ],
-   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull. Last trade is the Nov 27 close (markets shut)."
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
   },
-  "SOL": {
-   "ticker": "SOL",
-   "as_of": "Nov 29, 2026 ~3:00 AM ET",
-   "price": 70.72,
-   "fair_value": 78.09,
-   "low": 52.06,
-   "base": 78.09,
-   "pct_vs_value": -9.4,
+  "PUMP": {
+   "ticker": "PUMP",
+   "as_of": "Nov 29, 2026 9:44 PM ET",
+   "price": 0.002688,
+   "fair_value": 0.0127,
+   "low": 0.008888,
+   "base": 0.0127,
+   "pct_vs_value": -78.8,
    "confidence": "low",
-   "method": "DefiLlama Solana chain fees, last 30 days annualized, times a conservative 15\u00d7 (base) and 10\u00d7 (low) fees multiple, divided by circulating supply (CoinGecko market cap \u00f7 price). Fee multiples for L1s are loose; this is a low-confidence estimate, not a DCF.",
+   "method": "DefiLlama Pump protocol revenue, last 30 days annualized, × 10× (base) and 7× (low), divided by circulating supply. Memecoin-launchpad revenue is highly cyclical, so the multiple is low.",
    "reason": null,
    "inputs": [
     {
-     "label": "Engine / live mark",
-     "value": "$70.72 (engine, Nov 29, 2026 2:55 AM ET)"
+     "label": "Live mark (CoinGecko)",
+     "value": "$0.00268764"
     },
     {
-     "label": "DefiLlama Solana chain fees, last 30 days",
-     "value": "$257,287,664"
+     "label": "DefiLlama Pump protocol revenue, last 30 days",
+     "value": "$37,222,420"
     },
     {
-     "label": "Annualized run-rate (30d \u00d7 12)",
-     "value": "$3,087,451,970"
+     "label": "Annualized run-rate (30d × 12)",
+     "value": "$446,669,038"
     },
     {
      "label": "Circulating supply",
-     "value": "593,077,802 SOL"
+     "value": "351,782,797,614 PUMP"
     },
     {
-     "label": "Market cap (CoinGecko)",
-     "value": "$41,942,462,148"
+     "label": "Market cap / FDV (CoinGecko)",
+     "value": "$945,383,493 / $2,202,712,377"
     },
     {
-     "label": "Implied fees multiple at the live mark",
-     "value": "13.6\u00d7"
+     "label": "Implied multiple at the live mark",
+     "value": "2.1×"
     },
     {
      "label": "Base / low multiples",
-     "value": "15\u00d7 / 10\u00d7 annualized fees"
+     "value": "10× / 7× annualized"
     }
    ],
-   "source": "DefiLlama overview/fees/Solana (dailyFees) and CoinGecko / engine marks, Nov 29, 2026."
+   "source": "DefiLlama summary/fees/pump?dataType=dailyRevenue and CoinGecko markets, Nov 29, 2026.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
   },
-  "SPCX": {
-   "ticker": "SPCX",
+  "QCOM": {
+   "ticker": "QCOM",
    "as_of": "Nov 27, 2026 close",
-   "price": 133.59,
+   "price": 179.27,
+   "fair_value": 108.36,
+   "low": 84.28,
+   "base": 108.36,
+   "pct_vs_value": 65.4,
+   "confidence": "medium",
+   "method": "Low FYSep 2027 EPS of $6.02 × 18× (base) and 14× (low). The multiple is a conservative semis rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Company",
+     "value": "QUALCOMM Incorporated Common Stock"
+    },
+    {
+     "label": "Last trade (Nasdaq)",
+     "value": "$179.27 as of Nov 27, 2026 close"
+    },
+    {
+     "label": "Market cap",
+     "value": "$191,818,900,000"
+    },
+    {
+     "label": "Shares (market cap ÷ last)",
+     "value": "1,070,000,000"
+    },
+    {
+     "label": "Street 1-year target (not used for fair value)",
+     "value": "$185.00"
+    },
+    {
+     "label": "Street consensus target (not used)",
+     "value": "$191.00 (low $150.00, high $300.00)"
+    },
+    {
+     "label": "FY Sep 2027 EPS",
+     "value": "consensus 6.75, low 6.02, high 7.28 (13 estimates)"
+    },
+    {
+     "label": "FY Sep 2028 EPS",
+     "value": "consensus 9.06, low 8.25, high 10.46 (9 estimates)"
+    },
+    {
+     "label": "FY Sep 2029 EPS",
+     "value": "consensus 12.15, low 12.15, high 12.15 (1 estimates)"
+    },
+    {
+     "label": "Year used",
+     "value": "FY Sep 2027 low EPS $6.02 (13 estimates)"
+    },
+    {
+     "label": "Base multiple",
+     "value": "18×"
+    },
+    {
+     "label": "Low multiple",
+     "value": "14×"
+    }
+   ],
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "RENDER": {
+   "ticker": "RENDER",
+   "as_of": "Nov 29, 2026 9:44 PM ET",
+   "price": 1.31,
+   "fair_value": 0.1197,
+   "low": 0.07182,
+   "base": 0.1197,
+   "pct_vs_value": 994.4,
+   "confidence": "low",
+   "method": "DefiLlama Render Network burn-mint revenue, last 30 days annualized, × 25× (base) and 15× (low), divided by circulating supply. AI/DePIN token: revenue is the USD value of RENDER burned for jobs; emissions are not netted, so this is generous, not stingy.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Live mark (CoinGecko)",
+     "value": "$1.31"
+    },
+    {
+     "label": "DefiLlama Render Network burn-mint revenue, last 30 days",
+     "value": "$222,187"
+    },
+    {
+     "label": "Annualized run-rate (30d × 12)",
+     "value": "$2,666,244"
+    },
+    {
+     "label": "Circulating supply",
+     "value": "556,872,171 RENDER"
+    },
+    {
+     "label": "Market cap / FDV (CoinGecko)",
+     "value": "$730,465,539 / $738,178,526"
+    },
+    {
+     "label": "Implied multiple at the live mark",
+     "value": "274.0×"
+    },
+    {
+     "label": "Base / low multiples",
+     "value": "25× / 15× annualized"
+    }
+   ],
+   "source": "DefiLlama summary/fees/render-network-bme?dataType=dailyRevenue and CoinGecko markets, Nov 29, 2026.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "SAIL": {
+   "ticker": "SAIL",
+   "as_of": "Nov 27, 2026 close",
+   "price": 23.52,
+   "fair_value": 6.84,
+   "low": 5.32,
+   "base": 6.84,
+   "pct_vs_value": 243.9,
+   "confidence": "medium",
+   "method": "Low FYJan 2028 EPS of $0.38 × 18× (base) and 14× (low). The multiple is a conservative software rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Company",
+     "value": "SailPoint, Inc. Common Stock"
+    },
+    {
+     "label": "Last trade (Nasdaq)",
+     "value": "$23.52 as of Nov 27, 2026 close"
+    },
+    {
+     "label": "Market cap",
+     "value": "$13,427,841,608"
+    },
+    {
+     "label": "Shares (market cap ÷ last)",
+     "value": "570,911,633"
+    },
+    {
+     "label": "Street 1-year target (not used for fair value)",
+     "value": "$22.00"
+    },
+    {
+     "label": "Street consensus target (not used)",
+     "value": "$22.72 (low $17.00, high $30.00)"
+    },
+    {
+     "label": "FY Jan 2027 EPS",
+     "value": "consensus 0.33, low 0.32, high 0.34 (10 estimates)"
+    },
+    {
+     "label": "FY Jan 2028 EPS",
+     "value": "consensus 0.41, low 0.38, high 0.44 (8 estimates)"
+    },
+    {
+     "label": "FY Jan 2029 EPS",
+     "value": "consensus 0.52, low 0.5, high 0.55 (4 estimates)"
+    },
+    {
+     "label": "Year used",
+     "value": "FY Jan 2028 low EPS $0.38 (8 estimates)"
+    },
+    {
+     "label": "Base multiple",
+     "value": "18×"
+    },
+    {
+     "label": "Low multiple",
+     "value": "14×"
+    }
+   ],
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "SEI": {
+   "ticker": "SEI",
+   "as_of": "Nov 29, 2026 9:44 PM ET",
+   "price": 0.03692,
+   "fair_value": 0.03227,
+   "low": 0.02151,
+   "base": 0.03227,
+   "pct_vs_value": 14.4,
+   "confidence": "low",
+   "method": "Network value vs usage: DefiLlama Sei chain fees (all apps on the chain), last 30 days annualized, × 15× (base) and 10× (low), divided by circulating supply. Low confidence: fees are not all paid to token holders.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Live mark (CoinGecko)",
+     "value": "$0.0369"
+    },
+    {
+     "label": "DefiLlama Sei chain fees, last 30 days",
+     "value": "$1,207,171"
+    },
+    {
+     "label": "Annualized run-rate (30d × 12)",
+     "value": "$14,486,055"
+    },
+    {
+     "label": "Circulating supply",
+     "value": "6,733,333,333 SEI"
+    },
+    {
+     "label": "Market cap (CoinGecko)",
+     "value": "$248,407,052"
+    },
+    {
+     "label": "Implied fees multiple at the live mark",
+     "value": "17.1×"
+    },
+    {
+     "label": "Base / low multiples",
+     "value": "15× / 10× annualized fees"
+    }
+   ],
+   "source": "DefiLlama overview/fees/sei (dailyFees) and CoinGecko markets, Nov 29, 2026.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "SI": {
+   "ticker": "SI",
+   "as_of": "Nov 29, 2026 9:44 PM ET",
+   "price": 0.008737,
+   "fair_value": 0.0003123,
+   "low": 0.0001562,
+   "base": 0.0003123,
+   "pct_vs_value": 2697.6,
+   "confidence": "low",
+   "method": "No fundamental value: meme / lottery token with no cash flows. The number shown is a liquidity floor: the USD side of all DEX pools (about half of pooled liquidity) spread across the supply, i.e. roughly what holders could get out if everyone sold into the pools. Low is half of that (slippage).",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Live mark",
+     "value": "$0.008737"
+    },
+    {
+     "label": "DEX pools for this contract",
+     "value": "25 (top: raydium on solana)"
+    },
+    {
+     "label": "Total pooled liquidity (both sides)",
+     "value": "$624,652"
+    },
+    {
+     "label": "Quote-side liquidity (≈ half)",
+     "value": "$312,326"
+    },
+    {
+     "label": "Supply (market cap ÷ price)",
+     "value": "1,000,023,692"
+    },
+    {
+     "label": "Market cap",
+     "value": "$8,737,207"
+    },
+    {
+     "label": "24h volume (top pool)",
+     "value": "$358,922"
+    }
+   ],
+   "source": "DexScreener tokens API (contract DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP), Nov 29, 2026.",
+   "note": "No fundamental value. Liquidity floor only.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "SKHY": {
+   "ticker": "SKHY",
+   "as_of": "Nov 30, 2026 close",
+   "price": 1181000.0,
+   "fair_value": 490998.08,
+   "low": 490998.08,
+   "base": 490998.08,
+   "pct_vs_value": 140.5,
+   "confidence": "low",
+   "method": "200-week moving average of weekly closes. SK Hynix (Korean listing): no Nasdaq earnings-forecast data, so the next stated method (long-run average of the share price) is used. This is a conservative cycle anchor (the price long-run holders have paid on average), not a cash-flow value.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Live mark",
+     "value": "$1,181,000"
+    },
+    {
+     "label": "200-week average of weekly closes",
+     "value": "$490,998"
+    },
+    {
+     "label": "Window",
+     "value": "200 weekly closes ending week of Nov 27, 2026"
+    },
+    {
+     "label": "Candles",
+     "value": "Yahoo v8 000660.KS"
+    }
+   ],
+   "source": "engine/data_live candles (Yahoo v8 000660.KS); CoinGecko mark, Nov 29, 2026.",
+   "note": "Korean won (KRW) price and value, from the KRX listing.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "SN51+SN4": {
+   "ticker": "SN51+SN4",
+   "as_of": "Nov 29, 2026 9:43 PM ET",
+   "price": null,
    "fair_value": null,
    "low": null,
    "base": null,
    "pct_vs_value": null,
    "confidence": "low",
    "method": null,
-   "reason": "FY2026 consensus EPS is $0.23 (low \u2212$0.73). The FY2027\u20132028 range is too wide to hang a conservative multiple on (FY2027 low $0.51 vs consensus $4.12, 12 estimates). Nasdaq has no annual financials on file yet. No Street target is used as a substitute.",
+   "reason": "No method produced a number: Bittensor subnet alpha tokens (SN51 + SN4) held as a basket: no public price, revenue or liquidity feed is wired for subnet tokens, so no method can produce a number yet",
+   "inputs": [],
+   "source": null
+  },
+  "SNDK": {
+   "ticker": "SNDK",
+   "as_of": "Nov 19, 2026 close",
+   "price": 94.39,
+   "fair_value": 107.13,
+   "low": 89.28,
+   "base": 107.13,
+   "pct_vs_value": -11.9,
+   "confidence": "medium",
+   "method": "Cyclical memory (NAND) name: 12× (base) and 10× (low) trailing EPS from the FY ended 7/3/2026. Forward consensus looks like peak-cycle earnings and is not capitalized.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Company",
+     "value": "Sandisk Corporation Common Stock"
+    },
+    {
+     "label": "Last trade (Nasdaq)",
+     "value": "$85.36 as of Nov 27, 2026 close"
+    },
+    {
+     "label": "Market cap",
+     "value": "$109,312,491,114"
+    },
+    {
+     "label": "Shares (market cap ÷ last)",
+     "value": "1,280,605,566"
+    },
+    {
+     "label": "Street 1-year target (not used for fair value)",
+     "value": "$253.12"
+    },
+    {
+     "label": "Street consensus target (not used)",
+     "value": "$252.10 (low $162.50, high $375.00)"
+    },
+    {
+     "label": "Latest annual net income (7/3/2026)",
+     "value": "$11,433,000,000 (Nasdaq financials, $ thousands)"
+    },
+    {
+     "label": "FY Jun 2027 EPS",
+     "value": "consensus 28.52, low 27.37, high 30.54 (8 estimates)"
+    },
+    {
+     "label": "FY Jun 2028 EPS",
+     "value": "consensus 34.85, low 30.19, high 39.49 (7 estimates)"
+    },
+    {
+     "label": "Trailing EPS (FY ended 7/3/2026)",
+     "value": "$8.93"
+    },
+    {
+     "label": "Base multiple",
+     "value": "12× trailing EPS (peak forward EPS is not used)"
+    }
+   ],
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "SOL": {
+   "ticker": "SOL",
+   "as_of": "Nov 29, 2026 9:44 PM ET",
+   "price": 71.78,
+   "fair_value": 75.5,
+   "low": 50.34,
+   "base": 75.5,
+   "pct_vs_value": -4.9,
+   "confidence": "low",
+   "method": "Network value vs usage: DefiLlama Solana chain fees (all apps on the chain), last 30 days annualized, × 15× (base) and 10× (low), divided by circulating supply. Low confidence: fees are not all paid to token holders.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Live mark (CoinGecko)",
+     "value": "$71.78"
+    },
+    {
+     "label": "DefiLlama Solana chain fees, last 30 days",
+     "value": "$248,523,508"
+    },
+    {
+     "label": "Annualized run-rate (30d × 12)",
+     "value": "$2,982,282,098"
+    },
+    {
+     "label": "Circulating supply",
+     "value": "592,485,296 SOL"
+    },
+    {
+     "label": "Market cap (CoinGecko)",
+     "value": "$42,500,884,452"
+    },
+    {
+     "label": "Implied fees multiple at the live mark",
+     "value": "14.3×"
+    },
+    {
+     "label": "Base / low multiples",
+     "value": "15× / 10× annualized fees"
+    }
+   ],
+   "source": "DefiLlama overview/fees/solana (dailyFees) and CoinGecko markets, Nov 29, 2026.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "SPCX": {
+   "ticker": "SPCX",
+   "as_of": "Nov 27, 2026 close",
+   "price": 133.59,
+   "fair_value": 13.94,
+   "low": 10.4,
+   "base": 13.94,
+   "pct_vs_value": 858.3,
+   "confidence": "low",
+   "method": "Sum of the parts from filed segment revenue (trailing 12 months): Connectivity $16.0B × 6.0×; Space $4.2B × 3.0×; SI $11.9B × 2.5× (base; low multiples in the inputs), plus $51.0B net cash and investments, divided by shares. Revenue multiples are deliberately conservative and use only businesses that report revenue today. The earnings-multiple method is not used because near-term EPS is too thin and dispersed. Optionality is shown separately and is not in the fair value. Street price targets are not used.",
+   "reason": null,
    "inputs": [
     {
      "label": "Company",
@@ -1902,77 +4030,271 @@
     },
     {
      "label": "Last trade (Nasdaq)",
-     "value": "$133.59 as of the Nov 27, 2026 close"
+     "value": "$133.59 as of Nov 27, 2026 close"
     },
     {
      "label": "Market cap",
      "value": "$1,814,294,300,885"
     },
     {
-     "label": "Shares (market cap \u00f7 last)",
-     "value": "13,581,063,709"
-    },
-    {
      "label": "Street 1-year target (not used for fair value)",
      "value": "$250.00"
     },
     {
-     "label": "FY Dec 2026 EPS",
+     "label": "Shares",
+     "value": "8,246,541,218 Class A + 5,334,522,491 Class B shares outstanding Oct 15, 2026 (10-Q cover)"
+    },
+    {
+     "label": "Connectivity (Starlink consumer, enterprise and government): trailing 12-month revenue",
+     "value": "$16.0B (FY2025 $11.4B − 9M 2025 $8.2B + 9M 2026 $12.8B)"
+    },
+    {
+     "label": "Connectivity (Starlink consumer, enterprise and government): multiple",
+     "value": "6.0× base / 4.0× low revenue: fast-growing satellite broadband with high margins; well under the market's multiple, above legacy satellite operators (~2-3x) → $96.1B / $64.1B"
+    },
+    {
+     "label": "Space (launch services, launch and development): trailing 12-month revenue",
+     "value": "$4.2B (FY2025 $4.1B − 9M 2025 $3.3B + 9M 2026 $3.3B)"
+    },
+    {
+     "label": "Space (launch services, launch and development): multiple",
+     "value": "3.0× base / 2.0× low revenue: defense / launch contractors trade ~1.5-3x sales → $12.5B / $8.3B"
+    },
+    {
+     "label": "SI (X advertising, Grok, SI solutions and infrastructure, Cursor): trailing 12-month revenue",
+     "value": "$11.9B (FY2025 $3.2B − 9M 2025 $2.3B + 9M 2026 $10.9B)"
+    },
+    {
+     "label": "SI (X advertising, Grok, SI solutions and infrastructure, Cursor): multiple",
+     "value": "2.5× base / 1.5× low revenue: mix of advertising (~2x) and low-margin AI infrastructure solutions; recent merger revenue is only in part of the window → $29.7B / $17.8B"
+    },
+    {
+     "label": "Cash and cash equivalents (Sep 30, 2026)",
+     "value": "$51.3B"
+    },
+    {
+     "label": "Marketable securities",
+     "value": "$38.6B"
+    },
+    {
+     "label": "Total debt and finance leases (net)",
+     "value": "−$38.8B"
+    },
+    {
+     "label": "Net cash and investments",
+     "value": "$51.0B"
+    },
+    {
+     "label": "Equity value (base / low)",
+     "value": "$189.3B / $141.2B → $13.94 / $10.40 per share"
+    },
+    {
+     "label": "FY Dec 2026 EPS (context only)",
      "value": "consensus 0.23, low -0.73, high 0.95 (9 estimates)"
     },
     {
-     "label": "FY Dec 2027 EPS",
+     "label": "FY Dec 2027 EPS (context only)",
      "value": "consensus 4.12, low 0.51, high 13.49 (12 estimates)"
     },
     {
-     "label": "FY Dec 2028 EPS",
+     "label": "FY Dec 2028 EPS (context only)",
      "value": "consensus 9.7, low 2.18, high 25.41 (9 estimates)"
     },
     {
-     "label": "FY Dec 2029 EPS",
+     "label": "FY Dec 2029 EPS (context only)",
      "value": "consensus 13.21, low 5.44, high 26.01 (5 estimates)"
     }
    ],
-   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull. Last trade is the Nov 27 close (markets shut)."
+   "source": "SEC EDGAR: SpaceX 424B4 prospectus (Jun 12, 2026, acc 0001628280-26-042639; FY2025 and 9M 2025 by segment) and 10-Q Q3 2026 (filed Oct 22, 2026, acc 0001628280-26-066880); Nasdaq quote and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "optionality": {
+    "label": "Optionality: Starship, orbital data centers, frontier SI/xAI upside",
+    "low": 0,
+    "high": 119.65,
+    "text": "Optionality: Starship, orbital data centers, frontier SI/xAI upside: $0 to $119.65 per share on top of the $13.94 fair value. Not in the fair value. Bear case is $0. The top of the range is what today's price already pays above the existing businesses."
+   },
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
   },
-  "TAO": {
-   "ticker": "TAO",
-   "as_of": "Nov 29, 2026 ~3:00 AM ET",
-   "price": 180.42,
-   "fair_value": null,
-   "low": null,
-   "base": null,
-   "pct_vs_value": null,
+  "SPX": {
+   "ticker": "SPX",
+   "as_of": "Nov 29, 2026 9:44 PM ET",
+   "price": 0.2714,
+   "fair_value": 0.004319,
+   "low": 0.00216,
+   "base": 0.004319,
+   "pct_vs_value": 6183.4,
    "confidence": "low",
-   "method": null,
-   "reason": "No conservative fundamental anchor is on file. DefiLlama has no Bittensor fee or revenue series, and a market-cap or emission figure is not a fair value. CoinGecko market cap is $2,113,348,163 at $180.42.",
+   "method": "No fundamental value: meme / lottery token with no cash flows. The number shown is a liquidity floor: the USD side of all DEX pools (about half of pooled liquidity) spread across the supply, i.e. roughly what holders could get out if everyone sold into the pools. Low is half of that (slippage).",
+   "reason": null,
    "inputs": [
     {
-     "label": "Engine / live mark",
-     "value": "$180.42"
+     "label": "Live mark",
+     "value": "$0.2714"
+    },
+    {
+     "label": "DEX pools for this contract",
+     "value": "10 (top: uniswap on ethereum)"
+    },
+    {
+     "label": "Total pooled liquidity (both sides)",
+     "value": "$8,036,209"
+    },
+    {
+     "label": "Quote-side liquidity (≈ half)",
+     "value": "$4,018,104"
+    },
+    {
+     "label": "Supply (market cap ÷ price)",
+     "value": "930,298,499"
+    },
+    {
+     "label": "Market cap",
+     "value": "$252,465,337"
+    },
+    {
+     "label": "24h volume (top pool)",
+     "value": "$287,852"
+    }
+   ],
+   "source": "DexScreener tokens API (contract 0xe0f63a424a4439cbe457d80e4f4b51ad25b2c56c); CoinGecko mark, Nov 29, 2026.",
+   "note": "No fundamental value. Liquidity floor only.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "STONK": {
+   "ticker": "STONK",
+   "as_of": "Nov 29, 2026 9:44 PM ET",
+   "price": 0.03283,
+   "fair_value": 0.001221,
+   "low": 0.0006105,
+   "base": 0.001221,
+   "pct_vs_value": 2588.8,
+   "confidence": "low",
+   "method": "No fundamental value: meme / lottery token with no cash flows. The number shown is a liquidity floor: the USD side of all DEX pools (about half of pooled liquidity) spread across the supply, i.e. roughly what holders could get out if everyone sold into the pools. Low is half of that (slippage).",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Live mark",
+     "value": "$0.0328"
+    },
+    {
+     "label": "DEX pools for this contract",
+     "value": "30 (top: meteora on solana)"
+    },
+    {
+     "label": "Total pooled liquidity (both sides)",
+     "value": "$2,442,641"
+    },
+    {
+     "label": "Quote-side liquidity (≈ half)",
+     "value": "$1,221,320"
+    },
+    {
+     "label": "Supply (market cap ÷ price)",
+     "value": "1,000,267,316"
+    },
+    {
+     "label": "Market cap",
+     "value": "$32,838,776"
+    },
+    {
+     "label": "24h volume (top pool)",
+     "value": "$514,464"
+    }
+   ],
+   "source": "DexScreener tokens API (contract 6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx), Nov 29, 2026.",
+   "note": "No fundamental value. Liquidity floor only.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "SUI": {
+   "ticker": "SUI",
+   "as_of": "Nov 29, 2026 9:44 PM ET",
+   "price": 0.6582,
+   "fair_value": 0.1293,
+   "low": 0.08619,
+   "base": 0.1293,
+   "pct_vs_value": 409.1,
+   "confidence": "low",
+   "method": "Network value vs usage: DefiLlama Sui chain fees (all apps on the chain), last 30 days annualized, × 15× (base) and 10× (low), divided by circulating supply. Low confidence: fees are not all paid to token holders.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Live mark (CoinGecko)",
+     "value": "$0.6582"
+    },
+    {
+     "label": "DefiLlama Sui chain fees, last 30 days",
+     "value": "$2,972,755"
+    },
+    {
+     "label": "Annualized run-rate (30d × 12)",
+     "value": "$35,673,061"
+    },
+    {
+     "label": "Circulating supply",
+     "value": "4,139,043,544 SUI"
     },
     {
      "label": "Market cap (CoinGecko)",
-     "value": "$2,113,348,163"
+     "value": "$2,723,787,055"
     },
     {
-     "label": "What was tried",
-     "value": "DefiLlama fees/revenue for Bittensor (no series); no public realized-cap or cash-flow model used."
+     "label": "Implied fees multiple at the live mark",
+     "value": "76.4×"
+    },
+    {
+     "label": "Base / low multiples",
+     "value": "15× / 10× annualized fees"
     }
    ],
-   "source": "CoinGecko / engine marks, Nov 29, 2026. No fair value set."
+   "source": "DefiLlama overview/fees/sui (dailyFees) and CoinGecko markets, Nov 29, 2026.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "TAO": {
+   "ticker": "TAO",
+   "as_of": "Nov 29, 2026 9:44 PM ET",
+   "price": 186.2,
+   "fair_value": 287.88,
+   "low": 287.88,
+   "base": 287.88,
+   "pct_vs_value": -35.3,
+   "confidence": "low",
+   "method": "93-week moving average of weekly closes (all candle history on file; fewer than 200 weeks). Bittensor: DefiLlama has no Bittensor fee or revenue series, so the emissions-adjusted revenue method is not possible; the next stated method (200-week average) is used.. This is a conservative cycle anchor (the price long-run holders have paid on average), not a cash-flow value.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Live mark",
+     "value": "$186.20"
+    },
+    {
+     "label": "93-week average of weekly closes",
+     "value": "$287.88"
+    },
+    {
+     "label": "Window",
+     "value": "93 weekly closes ending week of Nov 29, 2026 (the candle history on file has only 93 weekly closes, so all are used)"
+    },
+    {
+     "label": "Candles",
+     "value": "Coinbase TAO-USD"
+    },
+    {
+     "label": "Market cap (CoinGecko)",
+     "value": "$2,183,821,570"
+    }
+   ],
+   "source": "engine/data_live candles (Coinbase TAO-USD); CoinGecko mark, Nov 29, 2026.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
   },
   "TEM": {
    "ticker": "TEM",
    "as_of": "Nov 27, 2026 close",
    "price": 55.91,
-   "fair_value": null,
-   "low": null,
-   "base": null,
-   "pct_vs_value": null,
-   "confidence": null,
-   "method": null,
-   "reason": "Consensus EPS is negative through FY2027, and the sole FY2028 estimate is $0.01. Not enough earnings-power data for a conservative multiple.",
+   "fair_value": 23.16,
+   "low": 12.64,
+   "base": 23.16,
+   "pct_vs_value": 141.4,
+   "confidence": "low",
+   "method": "Earnings are negative, so this is a sales value: latest quarter annualized revenue × 3.0× (base) and trailing 12-month revenue × 2.0× (low), conservative peer EV/sales multiples, minus net debt, per share (floored at $0). Street targets are not used.",
+   "reason": null,
    "inputs": [
     {
      "label": "Company",
@@ -1980,23 +4302,15 @@
     },
     {
      "label": "Last trade (Nasdaq)",
-     "value": "$55.91 as of the Nov 27, 2026 close"
+     "value": "$55.91 as of Nov 27, 2026 close"
     },
     {
      "label": "Market cap",
      "value": "$10,198,075,525"
     },
     {
-     "label": "Shares (market cap \u00f7 last)",
+     "label": "Shares (market cap ÷ last)",
      "value": "182,401,637"
-    },
-    {
-     "label": "Latest annual net income (12/31/2025)",
-     "value": "$-245,028,000 (Nasdaq financials, $ thousands)"
-    },
-    {
-     "label": "Cash and cash equivalents (12/31/2025)",
-     "value": "$604,787,000"
     },
     {
      "label": "Street 1-year target (not used for fair value)",
@@ -2017,9 +4331,42 @@
     {
      "label": "FY Dec 2028 EPS",
      "value": "consensus 0.01, low 0.01, high 0.01 (1 estimates)"
+    },
+    {
+     "label": "Revenue, last 4 quarters (9/30/2026, 6/30/2026, 3/31/2026, 12/31/2025)",
+     "value": "$411,537,000, $382,486,000, $348,116,000, $367,211,000"
+    },
+    {
+     "label": "Trailing 12-month revenue",
+     "value": "$1,509,350,000"
+    },
+    {
+     "label": "Latest quarter annualized (9/30/2026 × 4)",
+     "value": "$1,646,148,000"
+    },
+    {
+     "label": "Cash + short-term investments (9/30/2026)",
+     "value": "$637,353,000"
+    },
+    {
+     "label": "Debt (short-term + long-term)",
+     "value": "$1,350,844,000"
+    },
+    {
+     "label": "Net debt",
+     "value": "$713,491,000"
+    },
+    {
+     "label": "Multiples",
+     "value": "3.0× annualized latest quarter (base), 2.0× trailing 12 months (low): diagnostics / health-data peers (Guardant, Natera trade higher; 3x is the conservative end)"
+    },
+    {
+     "label": "Implied EV/sales at today's price",
+     "value": "6.6× annualized, 7.2× trailing"
     }
    ],
-   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull. Last trade is the Nov 27 close (markets shut)."
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs (quarterly financials), Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
   },
   "TLN": {
    "ticker": "TLN",
@@ -2030,7 +4377,7 @@
    "base": 212.96,
    "pct_vs_value": 68.9,
    "confidence": "low",
-   "method": "Low FYDec 2027 EPS of $19.36 \u00d7 11\u00d7 (base) and 8\u00d7 (low). The multiple is a conservative utility sector rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate. Note: earnings path jumps 3.6\u00d7 from the prior FY, so the multiple was haircut to 11\u00d7 / 8\u00d7.",
+   "method": "Low FYDec 2027 EPS of $19.36 × 11× (base) and 8× (low). The multiple is a conservative utility rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
    "reason": null,
    "inputs": [
     {
@@ -2039,23 +4386,15 @@
     },
     {
      "label": "Last trade (Nasdaq)",
-     "value": "$359.64 as of the Nov 27, 2026 close"
+     "value": "$359.64 as of Nov 27, 2026 close"
     },
     {
      "label": "Market cap",
      "value": "$15,646,250,408"
     },
     {
-     "label": "Shares (market cap \u00f7 last)",
+     "label": "Shares (market cap ÷ last)",
      "value": "43,505,312"
-    },
-    {
-     "label": "Latest annual net income (12/31/2025)",
-     "value": "$-219,000,000 (Nasdaq financials, $ thousands)"
-    },
-    {
-     "label": "Cash and cash equivalents (12/31/2025)",
-     "value": "$752,000,000"
     },
     {
      "label": "Street 1-year target (not used for fair value)",
@@ -2087,26 +4426,27 @@
     },
     {
      "label": "Base multiple",
-     "value": "11\u00d7"
+     "value": "11×"
     },
     {
      "label": "Low multiple",
-     "value": "8\u00d7"
+     "value": "8×"
     }
    ],
-   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull. Last trade is the Nov 27 close (markets shut)."
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
   },
   "TSLA": {
    "ticker": "TSLA",
    "as_of": "Nov 27, 2026 close",
    "price": 400.0,
-   "fair_value": null,
-   "low": null,
-   "base": null,
-   "pct_vs_value": null,
+   "fair_value": 40.69,
+   "low": 28.35,
+   "base": 40.69,
+   "pct_vs_value": 883.0,
    "confidence": "low",
-   "method": null,
-   "reason": "Consensus FY2026\u20132028 EPS ($0.67 / $1.06 / $1.36) is too thin and too widely dispersed (FY2027 low $0.06 vs high $2.19, 14 estimates) to support a conservative earnings multiple. The Street 1-year target of $430 is not used as fair value.",
+   "method": "Sum of the parts from filed segment revenue (trailing 12 months): Automotive $75.0B × 1.0×; Energy generation and storage $12.3B × 2.5×; Services and other $16.3B × 1.0× (base; low multiples in the inputs), plus $38.9B net cash and investments, divided by shares. Revenue multiples are deliberately conservative and use only businesses that report revenue today. The earnings-multiple method is not used because near-term EPS is too thin and dispersed. Optionality is shown separately and is not in the fair value. Street price targets are not used.",
+   "reason": null,
    "inputs": [
     {
      "label": "Company",
@@ -2114,23 +4454,11 @@
     },
     {
      "label": "Last trade (Nasdaq)",
-     "value": "$400.00 as of the Nov 27, 2026 close"
+     "value": "$400.00 as of Nov 27, 2026 close"
     },
     {
      "label": "Market cap",
      "value": "$1,581,103,178,400"
-    },
-    {
-     "label": "Shares (market cap \u00f7 last)",
-     "value": "3,952,757,946"
-    },
-    {
-     "label": "Latest annual net income (12/31/2025)",
-     "value": "$3,794,000,000 (Nasdaq financials, $ thousands)"
-    },
-    {
-     "label": "Cash and cash equivalents (12/31/2025)",
-     "value": "$16,513,000,000"
     },
     {
      "label": "Street 1-year target (not used for fair value)",
@@ -2141,30 +4469,97 @@
      "value": "$410.49 (low $24.86, high $550.00)"
     },
     {
-     "label": "FY Dec 2026 EPS",
+     "label": "Shares",
+     "value": "3,952,757,946 shares outstanding Oct 15, 2026 (10-Q cover)"
+    },
+    {
+     "label": "Automotive (sales, leasing, credits): trailing 12-month revenue",
+     "value": "$75.0B (FY2025 $69.5B − 9M 2025 $51.8B + 9M 2026 $57.3B)"
+    },
+    {
+     "label": "Automotive (sales, leasing, credits): multiple",
+     "value": "1.0× base / 0.6× low revenue: legacy automakers trade ~0.3-0.9x sales; Tesla's higher margin earns the top of that, not a tech multiple → $75.0B / $45.0B"
+    },
+    {
+     "label": "Energy generation and storage: trailing 12-month revenue",
+     "value": "$12.3B (FY2025 $12.8B − 9M 2025 $8.9B + 9M 2026 $8.4B)"
+    },
+    {
+     "label": "Energy generation and storage: multiple",
+     "value": "2.5× base / 1.5× low revenue: ~30% gross-margin storage business; between Fluence (<1x) and premium energy-tech names → $30.7B / $18.4B"
+    },
+    {
+     "label": "Services and other: trailing 12-month revenue",
+     "value": "$16.3B (FY2025 $12.5B − 9M 2025 $9.2B + 9M 2026 $12.9B)"
+    },
+    {
+     "label": "Services and other: multiple",
+     "value": "1.0× base / 0.6× low revenue: service, used cars, Supercharging, insurance: low-margin, valued like the auto business → $16.3B / $9.8B"
+    },
+    {
+     "label": "Cash and cash equivalents (Sep 30, 2026)",
+     "value": "$17.9B"
+    },
+    {
+     "label": "Short-term investments",
+     "value": "$27.6B"
+    },
+    {
+     "label": "SpaceX equity investment (at cost, 9M 2026 cash flow)",
+     "value": "$2.0B"
+    },
+    {
+     "label": "Digital assets (Sep 30, 2026)",
+     "value": "$962M"
+    },
+    {
+     "label": "Current debt and finance leases",
+     "value": "−$1.4B"
+    },
+    {
+     "label": "Debt and finance leases, net of current",
+     "value": "−$8.1B"
+    },
+    {
+     "label": "Net cash and investments",
+     "value": "$38.9B"
+    },
+    {
+     "label": "Equity value (base / low)",
+     "value": "$160.9B / $112.1B → $40.69 / $28.35 per share"
+    },
+    {
+     "label": "FY Dec 2026 EPS (context only)",
      "value": "consensus 0.67, low 0.38, high 1.22 (14 estimates)"
     },
     {
-     "label": "FY Dec 2027 EPS",
+     "label": "FY Dec 2027 EPS (context only)",
      "value": "consensus 1.06, low 0.06, high 2.19 (14 estimates)"
     },
     {
-     "label": "FY Dec 2028 EPS",
+     "label": "FY Dec 2028 EPS (context only)",
      "value": "consensus 1.36, low 0.07, high 2.51 (6 estimates)"
     }
    ],
-   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull. Last trade is the Nov 27 close (markets shut)."
+   "source": "SEC EDGAR: Tesla 10-K FY2025 (filed Jan 29, 2026, acc 0001628280-26-003952) and 10-Q Q3 2026 (filed Oct 22, 2026, acc 0001628280-26-066775); Nasdaq quote and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "optionality": {
+    "label": "Optionality: robotaxi, Optimus, FSD software",
+    "low": 0,
+    "high": 359.31,
+    "text": "Optionality: robotaxi, Optimus, FSD software: $0 to $359.31 per share on top of the $40.69 fair value. Not in the fair value. Bear case is $0 (none of it earns money). The top of the range is what today's price already pays above the existing businesses, so buying at the market price means paying for the full optionality case."
+   },
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
   },
   "TSM": {
    "ticker": "TSM",
    "as_of": "Nov 27, 2026 close",
-   "price": 353.67,
+   "price": 353.34,
    "fair_value": 386.1,
    "low": 300.3,
    "base": 386.1,
-   "pct_vs_value": -8.4,
+   "pct_vs_value": -8.5,
    "confidence": "medium",
-   "method": "Low FYDec 2027 EPS of $21.45 \u00d7 18\u00d7 (base) and 14\u00d7 (low). The multiple is a conservative semis sector rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
+   "method": "Low FYDec 2027 EPS of $21.45 × 18× (base) and 14× (low). The multiple is a conservative semis rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
    "reason": null,
    "inputs": [
     {
@@ -2173,23 +4568,15 @@
     },
     {
      "label": "Last trade (Nasdaq)",
-     "value": "$353.67 as of the Nov 27, 2026 close"
+     "value": "$353.67 as of Nov 27, 2026 close"
     },
     {
      "label": "Market cap",
      "value": "$1,834,311,189,398"
     },
     {
-     "label": "Shares (market cap \u00f7 last)",
+     "label": "Shares (market cap ÷ last)",
      "value": "5,186,504,904"
-    },
-    {
-     "label": "Latest annual net income (12/31/2025)",
-     "value": "$53,949,600,000 (Nasdaq financials, $ thousands)"
-    },
-    {
-     "label": "Cash and cash equivalents (12/31/2025)",
-     "value": "$88,090,800,000"
     },
     {
      "label": "Street 1-year target (not used for fair value)",
@@ -2221,25 +4608,26 @@
     },
     {
      "label": "Base multiple",
-     "value": "18\u00d7"
+     "value": "18×"
     },
     {
      "label": "Low multiple",
-     "value": "14\u00d7"
+     "value": "14×"
     }
    ],
-   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull. Last trade is the Nov 27 close (markets shut)."
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
   },
   "U": {
    "ticker": "U",
    "as_of": "Nov 27, 2026 close",
-   "price": 50.33,
+   "price": 50.3,
    "fair_value": 26.82,
    "low": 20.86,
    "base": 26.82,
-   "pct_vs_value": 87.7,
+   "pct_vs_value": 87.5,
    "confidence": "medium",
-   "method": "Low FYDec 2027 EPS of $1.49 \u00d7 18\u00d7 (base) and 14\u00d7 (low). The multiple is a conservative software sector rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate. Note: the consensus path rises 2.3\u00d7 from the prior FY; the low estimate is used, not the consensus.",
+   "method": "Low FYDec 2027 EPS of $1.49 × 18× (base) and 14× (low). The multiple is a conservative software rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
    "reason": null,
    "inputs": [
     {
@@ -2248,23 +4636,15 @@
     },
     {
      "label": "Last trade (Nasdaq)",
-     "value": "$50.33 as of the Nov 27, 2026 close"
+     "value": "$50.33 as of Nov 27, 2026 close"
     },
     {
      "label": "Market cap",
      "value": "$22,337,898,924"
     },
     {
-     "label": "Shares (market cap \u00f7 last)",
+     "label": "Shares (market cap ÷ last)",
      "value": "443,828,709"
-    },
-    {
-     "label": "Latest annual net income (12/31/2025)",
-     "value": "$-402,765,000 (Nasdaq financials, $ thousands)"
-    },
-    {
-     "label": "Cash and cash equivalents (12/31/2025)",
-     "value": "$2,055,840,000"
     },
     {
      "label": "Street 1-year target (not used for fair value)",
@@ -2292,26 +4672,27 @@
     },
     {
      "label": "Base multiple",
-     "value": "18\u00d7"
+     "value": "18×"
     },
     {
      "label": "Low multiple",
-     "value": "14\u00d7"
+     "value": "14×"
     }
    ],
-   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull. Last trade is the Nov 27 close (markets shut)."
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
   },
   "UMAC": {
    "ticker": "UMAC",
    "as_of": "Nov 27, 2026 close",
-   "price": 9.565,
-   "fair_value": null,
-   "low": null,
-   "base": null,
-   "pct_vs_value": null,
-   "confidence": null,
-   "method": null,
-   "reason": "Consensus EPS is negative through FY2027 (FY2026 low \u2212$0.41). Not enough earnings-power data for a conservative multiple.",
+   "price": 9.57,
+   "fair_value": 7.16,
+   "low": 6.28,
+   "base": 7.16,
+   "pct_vs_value": 33.7,
+   "confidence": "low",
+   "method": "Earnings are negative, so this is a sales value: latest quarter annualized revenue × 2.0× (base) and trailing 12-month revenue × 1.5× (low), conservative peer EV/sales multiples, minus net debt, per share (floored at $0). Street targets are not used.",
+   "reason": null,
    "inputs": [
     {
      "label": "Company",
@@ -2319,23 +4700,15 @@
     },
     {
      "label": "Last trade (Nasdaq)",
-     "value": "$9.56 as of the Nov 27, 2026 close"
+     "value": "$9.56 as of Nov 27, 2026 close"
     },
     {
      "label": "Market cap",
      "value": "$496,535,430"
     },
     {
-     "label": "Shares (market cap \u00f7 last)",
+     "label": "Shares (market cap ÷ last)",
      "value": "51,911,702"
-    },
-    {
-     "label": "Latest annual net income (12/31/2025)",
-     "value": "$-19,194,000 (Nasdaq financials, $ thousands)"
-    },
-    {
-     "label": "Cash and cash equivalents (12/31/2025)",
-     "value": "$103,261,000"
     },
     {
      "label": "Street 1-year target (not used for fair value)",
@@ -2352,82 +4725,285 @@
     {
      "label": "FY Dec 2027 EPS",
      "value": "consensus -0.29, low -0.37, high -0.18 (4 estimates)"
+    },
+    {
+     "label": "Revenue, last 4 quarters (9/30/2026, 6/30/2026, 3/31/2026, 12/31/2025)",
+     "value": "$13,903,000, $16,722,000, $8,096,000, $4,898,000"
+    },
+    {
+     "label": "Trailing 12-month revenue",
+     "value": "$43,619,000"
+    },
+    {
+     "label": "Latest quarter annualized (9/30/2026 × 4)",
+     "value": "$55,612,000"
+    },
+    {
+     "label": "Cash + short-term investments (9/30/2026)",
+     "value": "$260,358,000"
+    },
+    {
+     "label": "Debt (short-term + long-term)",
+     "value": "$0"
+    },
+    {
+     "label": "Net debt",
+     "value": "net cash $260,358,000"
+    },
+    {
+     "label": "Multiples",
+     "value": "2.0× annualized latest quarter (base), 1.5× trailing 12 months (low): small drone-components / hardware distributors"
+    },
+    {
+     "label": "Implied EV/sales at today's price",
+     "value": "4.2× annualized, 5.4× trailing"
     }
    ],
-   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull. Last trade is the Nov 27 close (markets shut)."
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs (quarterly financials), Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "UNI": {
+   "ticker": "UNI",
+   "as_of": "Nov 29, 2026 9:44 PM ET",
+   "price": 4.67,
+   "fair_value": 2.52,
+   "low": 1.89,
+   "base": 2.52,
+   "pct_vs_value": 85.3,
+   "confidence": "low",
+   "method": "DefiLlama Uniswap protocol revenue (fee switch), last 30 days annualized, × 20× (base) and 15× (low), divided by circulating supply. Only the protocol share of swap fees counts, not LP fees.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Live mark (CoinGecko)",
+     "value": "$4.67"
+    },
+    {
+     "label": "DefiLlama Uniswap protocol revenue (fee switch), last 30 days",
+     "value": "$6,369,524"
+    },
+    {
+     "label": "Annualized run-rate (30d × 12)",
+     "value": "$76,434,288"
+    },
+    {
+     "label": "Circulating supply",
+     "value": "606,979,896 UNI"
+    },
+    {
+     "label": "Market cap / FDV (CoinGecko)",
+     "value": "$2,828,159,689 / $4,124,685,652"
+    },
+    {
+     "label": "Implied multiple at the live mark",
+     "value": "37.0×"
+    },
+    {
+     "label": "Base / low multiples",
+     "value": "20× / 15× annualized"
+    }
+   ],
+   "source": "DefiLlama summary/fees/uniswap?dataType=dailyRevenue and CoinGecko markets, Nov 29, 2026.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
   },
   "URNM": {
    "ticker": "URNM",
    "as_of": "Nov 27, 2026 close",
-   "price": 37.26,
-   "fair_value": null,
-   "low": null,
-   "base": null,
-   "pct_vs_value": null,
-   "confidence": null,
-   "method": null,
-   "reason": "No usable positive low EPS estimate on a fiscal year ending at least six months out, and no conservative cash-box method applies.",
-   "inputs": [
-    {
-     "label": "Company",
-     "value": "Sprott Uranium Miners ETF"
-    },
-    {
-     "label": "Last trade (Nasdaq)",
-     "value": "$37.26 as of the Nov 27, 2026 close"
-    }
-   ],
-   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull. Last trade is the Nov 27 close (markets shut)."
-  },
-  "VVV": {
-   "ticker": "VVV",
-   "as_of": "Nov 29, 2026 ~3:00 AM ET",
-   "price": 25.44,
-   "fair_value": 7.17,
-   "low": 5.73,
-   "base": 7.17,
-   "pct_vs_value": 255.0,
+   "price": 37.27,
+   "fair_value": 45.38,
+   "low": 45.38,
+   "base": 45.38,
+   "pct_vs_value": -17.9,
    "confidence": "low",
-   "method": "DefiLlama Venice protocol revenue, last 30 days annualized, times a conservative 25\u00d7 (base) and 20\u00d7 (low) revenue multiple, divided by circulating supply. Early protocol, short history; low confidence.",
+   "method": "200-week moving average of weekly closes. URNM is an ETF (Sprott Uranium Miners); there is no single-company earnings base, so the 200-week average of the fund price is used as the conservative anchor.. This is a conservative cycle anchor (the price long-run holders have paid on average), not a cash-flow value.",
    "reason": null,
    "inputs": [
     {
-     "label": "Engine / live mark",
-     "value": "$25.44"
+     "label": "Live mark",
+     "value": "$37.27"
     },
     {
-     "label": "DefiLlama Venice revenue, last 30 days",
-     "value": "$1,173,170"
+     "label": "200-week average of weekly closes",
+     "value": "$45.38"
     },
     {
-     "label": "Annualized run-rate (30d \u00d7 12)",
-     "value": "$14,078,040"
+     "label": "Window",
+     "value": "200 weekly closes ending week of Nov 27, 2026"
+    },
+    {
+     "label": "Candles",
+     "value": "Yahoo v8 URNM"
+    }
+   ],
+   "source": "engine/data_live candles (Yahoo v8 URNM); CoinGecko mark, Nov 29, 2026.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "VIRTUAL": {
+   "ticker": "VIRTUAL",
+   "as_of": "Nov 29, 2026 9:44 PM ET",
+   "price": 0.3502,
+   "fair_value": 0.009688,
+   "low": 0.007266,
+   "base": 0.009688,
+   "pct_vs_value": 3515.1,
+   "confidence": "low",
+   "method": "DefiLlama Virtuals Protocol revenue, last 30 days annualized, × 20× (base) and 15× (low), divided by circulating supply. AI-agent launchpad; revenue is small.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Live mark (CoinGecko)",
+     "value": "$0.3502"
+    },
+    {
+     "label": "DefiLlama Virtuals Protocol revenue, last 30 days",
+     "value": "$26,578"
+    },
+    {
+     "label": "Annualized run-rate (30d × 12)",
+     "value": "$318,936"
     },
     {
      "label": "Circulating supply",
-     "value": "49,107,286 VVV"
+     "value": "658,385,842 VIRTUAL"
     },
     {
      "label": "Market cap / FDV (CoinGecko)",
-     "value": "$1,249,259,892 / $2,059,334,118"
+     "value": "$230,542,358 / $350,162,995"
     },
     {
-     "label": "Implied revenue multiple at the live mark",
-     "value": "88.7\u00d7"
+     "label": "Implied multiple at the live mark",
+     "value": "722.8×"
+    },
+    {
+     "label": "Base / low multiples",
+     "value": "20× / 15× annualized"
     }
    ],
-   "source": "DefiLlama summary/fees/venice?dataType=dailyRevenue and CoinGecko / engine marks, Nov 29, 2026."
+   "source": "DefiLlama summary/fees/virtuals-protocol?dataType=dailyRevenue and CoinGecko markets, Nov 29, 2026.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "VRT": {
+   "ticker": "VRT",
+   "as_of": "Nov 27, 2026 close",
+   "price": 178.71,
+   "fair_value": 146.56,
+   "low": 109.92,
+   "base": 146.56,
+   "pct_vs_value": 21.9,
+   "confidence": "medium",
+   "method": "Low FYDec 2027 EPS of $9.16 × 16× (base) and 12× (low). The multiple is a conservative industrial rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Company",
+     "value": "Vertiv Holdings, LLC Class A Common Stock"
+    },
+    {
+     "label": "Last trade (Nasdaq)",
+     "value": "$178.93 as of Nov 27, 2026 close"
+    },
+    {
+     "label": "Market cap",
+     "value": "$68,898,861,130"
+    },
+    {
+     "label": "Shares (market cap ÷ last)",
+     "value": "385,060,421"
+    },
+    {
+     "label": "Street 1-year target (not used for fair value)",
+     "value": "$327.50"
+    },
+    {
+     "label": "Street consensus target (not used)",
+     "value": "$306.24 (low $187.00, high $376.00)"
+    },
+    {
+     "label": "FY Dec 2026 EPS",
+     "value": "consensus 7.18, low 7.13, high 7.24 (9 estimates)"
+    },
+    {
+     "label": "FY Dec 2027 EPS",
+     "value": "consensus 9.76, low 9.16, high 10.31 (9 estimates)"
+    },
+    {
+     "label": "FY Dec 2028 EPS",
+     "value": "consensus 12.8, low 11.58, high 13.33 (7 estimates)"
+    },
+    {
+     "label": "FY Dec 2029 EPS",
+     "value": "consensus 15.66, low 14.89, high 16.42 (2 estimates)"
+    },
+    {
+     "label": "Year used",
+     "value": "FY Dec 2027 low EPS $9.16 (9 estimates)"
+    },
+    {
+     "label": "Base multiple",
+     "value": "16×"
+    },
+    {
+     "label": "Low multiple",
+     "value": "12×"
+    }
+   ],
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "VVV": {
+   "ticker": "VVV",
+   "as_of": "Nov 29, 2026 9:44 PM ET",
+   "price": 25.38,
+   "fair_value": 7.16,
+   "low": 5.72,
+   "base": 7.16,
+   "pct_vs_value": 254.5,
+   "confidence": "low",
+   "method": "DefiLlama Venice protocol revenue, last 30 days annualized, × 25× (base) and 20× (low), divided by circulating supply. Early protocol, short history.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Live mark (CoinGecko)",
+     "value": "$25.38"
+    },
+    {
+     "label": "DefiLlama Venice protocol revenue, last 30 days",
+     "value": "$1,176,641"
+    },
+    {
+     "label": "Annualized run-rate (30d × 12)",
+     "value": "$14,119,692"
+    },
+    {
+     "label": "Circulating supply",
+     "value": "49,332,035 VVV"
+    },
+    {
+     "label": "Market cap / FDV (CoinGecko)",
+     "value": "$1,252,309,043 / $2,064,175,210"
+    },
+    {
+     "label": "Implied multiple at the live mark",
+     "value": "88.7×"
+    },
+    {
+     "label": "Base / low multiples",
+     "value": "25× / 20× annualized"
+    }
+   ],
+   "source": "DefiLlama summary/fees/venice?dataType=dailyRevenue and CoinGecko markets, Nov 29, 2026.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
   },
   "WMB": {
    "ticker": "WMB",
    "as_of": "Nov 27, 2026 close",
-   "price": 67.23,
+   "price": 67.13,
    "fair_value": 36.48,
    "low": 27.36,
    "base": 36.48,
-   "pct_vs_value": 84.3,
+   "pct_vs_value": 84.0,
    "confidence": "medium",
-   "method": "Low FYDec 2027 EPS of $2.28 \u00d7 16\u00d7 (base) and 12\u00d7 (low). The multiple is a conservative default sector rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
+   "method": "Low FYDec 2027 EPS of $2.28 × 16× (base) and 12× (low). The multiple is a conservative midstream rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Nov 29, 2026 with a positive low estimate.",
    "reason": null,
    "inputs": [
     {
@@ -2436,23 +5012,15 @@
     },
     {
      "label": "Last trade (Nasdaq)",
-     "value": "$67.23 as of the Nov 27, 2026 close"
+     "value": "$67.23 as of Nov 27, 2026 close"
     },
     {
      "label": "Market cap",
      "value": "$170,747,596,005"
     },
     {
-     "label": "Shares (market cap \u00f7 last)",
+     "label": "Shares (market cap ÷ last)",
      "value": "2,539,753,027"
-    },
-    {
-     "label": "Latest annual net income (12/31/2025)",
-     "value": "$2,618,000,000 (Nasdaq financials, $ thousands)"
-    },
-    {
-     "label": "Cash and cash equivalents (12/31/2025)",
-     "value": "$63,000,000"
     },
     {
      "label": "Street 1-year target (not used for fair value)",
@@ -2484,14 +5052,228 @@
     },
     {
      "label": "Base multiple",
-     "value": "16\u00d7"
+     "value": "16×"
     },
     {
      "label": "Low multiple",
-     "value": "12\u00d7"
+     "value": "12×"
     }
    ],
-   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull. Last trade is the Nov 27 close (markets shut)."
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Nov 29, 2026 pull.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "WOOD": {
+   "ticker": "WOOD",
+   "as_of": "Nov 29, 2026 9:44 PM ET",
+   "price": 3.448e-05,
+   "fair_value": 1.95e-05,
+   "low": 9.75e-06,
+   "base": 1.95e-05,
+   "pct_vs_value": 76.8,
+   "confidence": "low",
+   "method": "No fundamental value: meme / lottery token with no cash flows. The number shown is a liquidity floor: the USD side of all DEX pools (about half of pooled liquidity) spread across the supply, i.e. roughly what holders could get out if everyone sold into the pools. Low is half of that (slippage).",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Live mark",
+     "value": "$0.00003448"
+    },
+    {
+     "label": "DEX pools for this contract",
+     "value": "2 (top: uniswap on robinhood)"
+    },
+    {
+     "label": "Total pooled liquidity (both sides)",
+     "value": "$39,005"
+    },
+    {
+     "label": "Quote-side liquidity (≈ half)",
+     "value": "$19,503"
+    },
+    {
+     "label": "Supply (market cap ÷ price)",
+     "value": "1,000,116,009"
+    },
+    {
+     "label": "Market cap",
+     "value": "$34,484"
+    },
+    {
+     "label": "24h volume (top pool)",
+     "value": "$23"
+    }
+   ],
+   "source": "DexScreener tokens API (contract 0xf8bc08092c06db6148114dcf82af881f1085f92b), Nov 29, 2026.",
+   "note": "No fundamental value. Liquidity floor only.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "XRP": {
+   "ticker": "XRP",
+   "as_of": "Nov 29, 2026 9:44 PM ET",
+   "price": 0.9423,
+   "fair_value": 1.4,
+   "low": 1.4,
+   "base": 1.4,
+   "pct_vs_value": -32.7,
+   "confidence": "low",
+   "method": "177-week moving average of weekly closes (all candle history on file; fewer than 200 weeks). XRP has no protocol cash flow to capitalize. This is a conservative cycle anchor (the price long-run holders have paid on average), not a cash-flow value.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Live mark",
+     "value": "$0.9423"
+    },
+    {
+     "label": "177-week average of weekly closes",
+     "value": "$1.40"
+    },
+    {
+     "label": "Window",
+     "value": "177 weekly closes ending week of Nov 29, 2026 (the candle history on file has only 177 weekly closes, so all are used)"
+    },
+    {
+     "label": "Candles",
+     "value": "Coinbase XRP-USD"
+    },
+    {
+     "label": "Market cap (CoinGecko)",
+     "value": "$59,817,354,942"
+    }
+   ],
+   "source": "engine/data_live candles (Coinbase XRP-USD); CoinGecko mark, Nov 29, 2026.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "ZCAT": {
+   "ticker": "ZCAT",
+   "as_of": "Nov 29, 2026 9:44 PM ET",
+   "price": 0.01988,
+   "fair_value": 0.0003981,
+   "low": 0.000199,
+   "base": 0.0003981,
+   "pct_vs_value": 4893.7,
+   "confidence": "low",
+   "method": "No fundamental value: meme / lottery token with no cash flows. The number shown is a liquidity floor: the USD side of all DEX pools (about half of pooled liquidity) spread across the supply, i.e. roughly what holders could get out if everyone sold into the pools. Low is half of that (slippage).",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Live mark",
+     "value": "$0.0199"
+    },
+    {
+     "label": "DEX pools for this contract",
+     "value": "21 (top: raydium on solana)"
+    },
+    {
+     "label": "Total pooled liquidity (both sides)",
+     "value": "$796,135"
+    },
+    {
+     "label": "Quote-side liquidity (≈ half)",
+     "value": "$398,067"
+    },
+    {
+     "label": "Supply (market cap ÷ price)",
+     "value": "1,000,000,402"
+    },
+    {
+     "label": "Market cap",
+     "value": "$19,880,008"
+    },
+    {
+     "label": "24h volume (top pool)",
+     "value": "$122,743"
+    }
+   ],
+   "source": "DexScreener tokens API (contract HcRLc9VDgjLeK154xDawfb1dmVJ98DoSqcwTHGqiDeJR), Nov 29, 2026.",
+   "note": "No fundamental value. Liquidity floor only.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "ZCM": {
+   "ticker": "ZCM",
+   "as_of": "Nov 29, 2026 9:44 PM ET",
+   "price": 0.001236,
+   "fair_value": 5.617e-05,
+   "low": 2.808e-05,
+   "base": 5.617e-05,
+   "pct_vs_value": 2100.5,
+   "confidence": "low",
+   "method": "No fundamental value: meme / lottery token with no cash flows. The number shown is a liquidity floor: the USD side of all DEX pools (about half of pooled liquidity) spread across the supply, i.e. roughly what holders could get out if everyone sold into the pools. Low is half of that (slippage).",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Live mark",
+     "value": "$0.001236"
+    },
+    {
+     "label": "DEX pools for this contract",
+     "value": "1 (top: pancakeswap on bsc)"
+    },
+    {
+     "label": "Total pooled liquidity (both sides)",
+     "value": "$112,405"
+    },
+    {
+     "label": "Quote-side liquidity (≈ half)",
+     "value": "$56,203"
+    },
+    {
+     "label": "Supply (market cap ÷ price)",
+     "value": "1,000,645,631"
+    },
+    {
+     "label": "Market cap",
+     "value": "$1,236,798"
+    },
+    {
+     "label": "24h volume (top pool)",
+     "value": "$4,942"
+    }
+   ],
+   "source": "DexScreener tokens API (contract 0x975fAEd559B45fEB8A5c5CeB940e614302947777), Nov 29, 2026.",
+   "note": "No fundamental value. Liquidity floor only.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
+  },
+  "ZEC": {
+   "ticker": "ZEC",
+   "as_of": "Nov 29, 2026 9:44 PM ET",
+   "price": 766.81,
+   "fair_value": 201.42,
+   "low": 201.42,
+   "base": 201.42,
+   "pct_vs_value": 280.7,
+   "confidence": "low",
+   "method": "200-week moving average of weekly closes. Zcash has no protocol cash flow to capitalize. This is a conservative cycle anchor (the price long-run holders have paid on average), not a cash-flow value.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Live mark",
+     "value": "$766.81"
+    },
+    {
+     "label": "200-week average of weekly closes",
+     "value": "$201.42"
+    },
+    {
+     "label": "Window",
+     "value": "200 weekly closes ending week of Nov 29, 2026"
+    },
+    {
+     "label": "Candles",
+     "value": "Coinbase ZEC-USD"
+    },
+    {
+     "label": "Market cap (CoinGecko)",
+     "value": "$13,081,320,879"
+    }
+   ],
+   "source": "engine/data_live candles (Coinbase ZEC-USD); CoinGecko mark, Nov 29, 2026.",
+   "value_as_of": "Nov 29, 2026 9:43 PM ET"
   }
- }
+ },
+ "problems": {
+  "SN51+SN4": [
+   "Bittensor subnet alpha tokens (SN51 + SN4) held as a basket: no public price, revenue or liquidity feed is wired for subnet tokens, so no method can produce a number yet"
+  ]
+ },
+ "prices_marked_et": "Nov 29, 2026 9:44 PM ET"
 }
