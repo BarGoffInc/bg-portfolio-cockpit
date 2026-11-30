@@ -38,6 +38,14 @@ python3 plans.py list --ticker VVV --active
 
 Kinds: `buy_rung`, `rebuy_rung`, `strength_add`, `sell_target`, `runner`, `kill_line`, `option`.
 
+
+## Scorecard (accountability)
+
+`scorecard.html` (linked from Charts) is how we later measure whether the Top 25 “should make us money if we buy now” ranks, quality scores, and fair-value calls actually made money.
+
+- Each weekly rescore (`ranking/publish.py`) and the nightly EOD archive (`cockpit/build_eod_daily.py`) write an append-only snapshot to `accountability/snapshots/YYYY-MM-DD.json` and rebuild `accountability/scorecard.json`. Weekly is the official starting point; daily will not overwrite a weekly file for the same date. Failures are logged and never break those jobs.
+- The first baseline is **November 29, 2026**. Until a window (1w / 4w / 13w / 26w / 52w) has actually elapsed, the page says so in plain English. Numbers are never invented.
+
 ## Watchlist adds (from the Score a ticker page)
 
 The official watchlist the cockpit shows is `watchlist.json`, published from the box file `journal/cockpit-watchlist.json` by `journal/scripts/build_watchlist.py`. The old Overview page renders it. The weekly rescore should also read it: after each publish, `ranking/watchlist-to-score.json` lists watchlist names that are not yet on the ranking board.

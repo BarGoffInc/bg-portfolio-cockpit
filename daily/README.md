@@ -83,3 +83,11 @@ Once nightly EOD is live, rebuild the 60-day report by concatenating the last 60
 ## Backfill
 
 Initial seed (2026-07-23 → 2026-09-21, 61 days) from `activity-60d-2026-09-21.*`. Empty days have zero totals and empty `lines`. Only `2026-09-21` carries slim `book.json` + NAV in `summary.json`.
+
+## Accountability snapshot (since 2026-11-29)
+
+After writing the day folder, `build_eod_daily.py` runs
+`cockpit-deploy/accountability/run_hook.py --kind daily` (fail-soft: log, never abort the EOD).
+That appends a lightweight snapshot under `cockpit-deploy/accountability/snapshots/` when no
+weekly snapshot already exists for the date, and rebuilds the Scorecard. Include
+`accountability/` in the EOD cockpit-deploy commit along with `daily/`.

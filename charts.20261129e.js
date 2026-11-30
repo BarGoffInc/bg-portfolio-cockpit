@@ -340,6 +340,7 @@ function paintTop25(){const el=$('#top25');if(!el)return;
   el.innerHTML=`<details class="t25" ${(el.dataset.open||(window.innerWidth<760?'0':'1'))==='0'?'':'open'}><summary><h2>Top 25: should make us money if we buy now</h2><span class="muted">Built ${esc(BN.as_of_et||'')} · ${BN.top.filter(r=>r.status==='buy').length} buy now, the rest waiting</span></summary>
    <p class="t25warn">Only a green “Buy now” row has a confirmed closed-week weekly Max Buy. Every other name is <b>waiting for its weekly Max Buy</b>; a rank is not a buy signal. Nothing here places trades.</p>
    <ol class="t25l">${rows}</ol>
+   <p class="t25acct"><a href="scorecard.html">Scorecard — did these ranks actually make money?</a> We save each week’s list, scores and fair values, then measure the results later. Windows that have not matured yet say so; numbers are never invented.</p>
    <details class="t25how"><summary>How this is ranked</summary><ul>${f}</ul><p class="muted">Exiting and Dropped names are left out. Points and flags per name are in buynow-rank.json.</p></details></details>`;}
 function paintPicker(){const list=tickers().map(x=>Object.assign(x,{f:focusOf(x.t)}));
   list.sort((a,b)=>(TIER_RANK[a.f.tier]??4)-(TIER_RANK[b.f.tier]??4));
