@@ -31,6 +31,8 @@ ET = ZoneInfo("America/New_York")
 HERE = os.path.dirname(os.path.abspath(__file__))
 ACTIVE = {"planned", "armed", "partially filled"}
 TOP_N = 25
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import rr_rule  # 1% risk + 3:1 guideposts (Pablo t1806u/t1807u)
 ALIAS = {"SPX6900": "SPX"}          # board ticker -> Charts ticker
 
 
@@ -140,7 +142,7 @@ def build(d=HERE, now=None):
         if e.get("kind") in ("buy_rung", "rebuy_rung"):
             p = price if price not in (None, "") else e.get("mb_close")
             if p not in (None, ""):
-                rung1[t] = max(rung1.get(t, 0), float(p))
+                rung1[t] = max(rung1.get(t) or 0, float(p))
             else:
                 rung1.setdefault(t, None)
         elif e.get("kind") == "kill_line" and price not in (None, ""):
@@ -165,6 +167,10 @@ def build(d=HERE, now=None):
             if t not in fresh or we > fresh[t]["we"]:
                 fresh[t] = {"we": we, "close": p.get("close")}
 
+    risk = rr_rule.book_risk(d)
+    pe_by = {}
+    for e in P.get("entries") or []:
+        pe_by.setdefault(e.get("ticker"), []).append(e)
     rows = []
     for t in sorted(universe):
         b = board.get(t) or {}
@@ -285,7 +291,16 @@ def build(d=HERE, now=None):
             status = "hold"
             label = "Max Buy valid, buy on hold: " + (hold[t].get("short") or "owner hold")
             bits.insert(0, "ON HOLD: " + (hold[t].get("short") or "owner hold"))
+        cls_ = b.get("cls") or (en.get("cls")) or "stock"
+        entry = float(r1) if (live and r1) else px
+        tgt, tsrc = (None, None)
+        if entry and c and entry > c:
+            tgt, tsrc = rr_rule.first_target(t, entry, pe_by.get(t, []), fv, d, cls_ == "crypto")
+        gp = rr_rule.guideposts(live, mb_note, score, gate, core, px, fv, conf, entry, c, tgt, tsrc, risk,
+                                hold=hold.get(t) if live else None, cls=cls_)
         rows.append({
+            "entry": entry, "target": tgt, "target_src": tsrc, "rr": gp["rr"], "checks": gp["checks"],
+            "house_call": gp["verdict"], "verdict_kind": gp["verdict_kind"], "weighed": gp["weighed"], "sizing": gp["sizing"],
             "t": t, "points": total, "status": status,
             "status_label": label, "hold": hold.get(t) if status == "hold" else None,
             "reason": " · ".join(bits),
@@ -315,6 +330,8 @@ def build(d=HERE, now=None):
             "Fair value adds or takes away up to 15 points (20 points per 100% under or over values.json fair value); low-confidence values, mostly crypto, count half.",
             "Up to 10 more for price sitting at the planned buy 1 with room above the weekly-close cut; names outside the core lose 5 each for failing the gate, for a score under 60, and for having no score at all. Missing inputs score neutral and are flagged.",
         ],
+        "risk_unit": risk,
+        "guideposts": "Pablo t1806u/t1807u: 1R = 1% of the latest good book total and a 3:1 reward-to-risk to the first expected target are GUIDEPOSTS, not hard blocks. Each name shows Max Buy, score/gate, fair value, 1% risk sizing, R:R vs 3:1 and the qualifying entry as pass/near/miss, then one weighed house call. Cut lines are never moved to make 3:1.",
         "top_n": TOP_N,
         "universe": len(rows),
         "excluded": excluded,

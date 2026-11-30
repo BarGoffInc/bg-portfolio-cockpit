@@ -4,10 +4,10 @@
 Pablo, Nov 29: "level out your trade recommendations so that the dollars in play/at risk are
 comparable ... precalculate our profit projections per strategy so it's all apples to apples."
 
-Risk budget (1R), one per name:
-  R = next planned buy (newest active buy rung in plans.json, $) x (entry - weekly-close cut) / entry
-  i.e. what that buy would lose in plain shares/spot if the week closed on the cut line.
-  No planned buy on file -> a $1,000 reference R (labelled). No weekly-close cut -> no table.
+Risk budget (1R), house rule Pablo t1806u (Nov 29 10:18 PM ET): 1R = 1% of the latest good book
+  total (book.json totals.book_usd; rr_rule.book_risk keeps the last good figure if a pull is bad).
+  The weekly-close cut stays the stop. No weekly-close cut -> no table.
+  3:1 reward-to-risk to the first expected target is a guidepost (t1807u), graded pass/near/miss.
 Every strategy is sized to that same R:
   Shares/spot : units x (entry - cut)
   C perp      : same units as spot (same exposure); loss to the cut. Leverage = the house
@@ -26,6 +26,8 @@ frontendOpenOrders (public wallet address from book.json, read-only). Nothing is
 Usage: python3 strategy_compare.py [--dir DEPLOY] [--max-chain-age-h 3] [--only MRVL,TAO]
 """
 import argparse, datetime as dt, json, math, os, re, sys, time, urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import rr_rule  # 1R = 1% of the book, 3:1 guidepost (Pablo t1806u/t1807u)
 from zoneinfo import ZoneInfo
 
 ET = ZoneInfo("America/New_York")
@@ -251,6 +253,15 @@ def units_for(notional, px, cls):
     return float(f"{raw:.4g}")
 
 
+def rr_rule_contracts(R, per):
+    """Whole contracts nearest 1R without going over 1.25R; 1 contract (flagged) if even one is over."""
+    mx = int(math.floor(1.25 * R / per)) if per > 0 else 0
+    if mx < 1:
+        return 1, False
+    n = min(range(1, mx + 1), key=lambda k: abs(k * per - R))
+    return n, True
+
+
 def build(d, max_age_h, only=None, log=print):
     now = dt.datetime.now(ET)
     P = load(d, "plans.json") or {}
@@ -320,6 +331,7 @@ def build(d, max_age_h, only=None, log=print):
         s = " ".join(str(e.get(k) or "") for k in ("set_label", "set")).lower()
         return "perp desk" in s or "hl isolated" in s
 
+    risk_unit = rr_rule.book_risk(d)
     out = {}
     universe = sorted(set(rows) | set(excluded) | set(ST))
     if only:
@@ -374,27 +386,13 @@ def build(d, max_age_h, only=None, log=print):
             out[t] = dict(t=t, show=False, status="below_cut",
                           note=f"The price is at or below the {pxs(cut)} weekly-close cut, so no new buy is sized.")
             continue
-        # budget = newest active buy rung
-        buys = [e for e in my if e["kind"] in ("buy_rung", "rebuy_rung", "strength_add") and e.get("size_usd")]
-        budget, budget_src = None, None
-        if buys:
-            newest = max(e["created_at"] for e in buys)
-            cand = [e for e in buys if e["created_at"] == newest and e.get("status") != "armed"] or [e for e in buys if e["created_at"] == newest]
-            e1 = max(cand, key=lambda e: (e.get("size_usd") or 0))
-            budget = float(e1["size_usd"])
-            budget_src = f"next planned buy ({e1['id']}, {money(budget)})"
         drop = (entry - cut) / entry
-        if budget:
-            Rb = budget * drop
-            rule = (f"1R = {money(Rb)}: the {money(budget)} next planned buy would lose this much in plain "
-                    f"{'shares' if cls=='stock' else 'spot'} if the week closed on the {pxs(cut)} cut ({drop*100:.0f}% below the {pxs(entry)} entry). Every strategy below is sized to risk about the same {money(Rb)}.")
-        else:
-            Rb = REF_R
-            budget = Rb / drop
-            budget_src = "no planned buy on file: $1,000 reference risk"
-            rule = (f"No planned buy size is on file, so this uses a $1,000 reference risk (1R = $1,000, not a recommended seat). "
-                    f"Every strategy below is sized to lose about $1,000 at the {pxs(cut)} weekly-close cut.")
-
+        Rb = float(risk_unit["R"]) if risk_unit else REF_R
+        budget = Rb / drop
+        budget_src = (f"1% of the {money(risk_unit['book_usd'])} book ({risk_unit.get('as_of_et','')})" if risk_unit else "no usable book total: $1,000 reference risk")
+        rule = (f"1R = {money(Rb)} = 1% of the {money(risk_unit['book_usd'])} book (as of {risk_unit.get('as_of_et','')}). "
+                f"The stop is a weekly close under the {pxs(cut)} cut ({drop*100:.0f}% below the {pxs(entry)} entry), so 1R buys about {money(budget)} of exposure ({budget / risk_unit['book_usd'] * 100:.0f}% of the book). Every strategy is sized to about {money(Rb)} at risk."
+                if risk_unit else f"No usable book total, so a $1,000 reference risk is used. Every strategy is sized to lose about $1,000 at the {pxs(cut)} cut.")
         # ---- scenarios ----
         sc = [("cut", f"Cut {pxs(cut)}", cut), ("now", f"Now {pxs(now_px)}", now_px)]
         if abs(entry - now_px) / now_px > 0.002:
@@ -410,12 +408,13 @@ def build(d, max_age_h, only=None, log=print):
         if fv:
             sc.append(("fv", f"Fair value {pxs(fv)}", float(fv)))
         tg = sorted({float(e["price"]) for e in my if e["kind"] in ("sell_target", "runner") and e.get("price") and float(e["price"]) > entry})
-        if not tg:
-            tg = [round(entry * 1.4, 6)]
-            sc.append(("target", f"+40% trim {pxs(tg[0])}", tg[0]))
-        else:
-            for i, p in enumerate(tg):
-                sc.append(("target", f"Target {i+1} {pxs(p)}", p))
+        T1, T1src = (r.get("target"), r.get("target_src")) if r.get("target") and r.get("entry") and abs(float(r["entry"]) - entry) / entry < 0.005 else (None, None)
+        if not T1:
+            T1, T1src = rr_rule.first_target(t, entry, my, fv, d, cls == "crypto")
+        sc.append(("target", f"1st target {pxs(T1)}", float(T1)))
+        for i, p in enumerate([x for x in tg if x > T1 * 1.003][:3]):
+            sc.append(("target", f"Target {i+2} {pxs(p)}", p))
+        tg = [float(T1)]
         # dedupe within 0.3%
         ded = []
         for k, lab, p in sorted(sc, key=lambda x: x[2]):
@@ -498,7 +497,7 @@ def build(d, max_age_h, only=None, log=print):
                 pr, pm, pd = put
                 K = pr["k"]
                 per = (K - pm - cut) * 100
-                n = max(1, int(round(Rb / per)))
+                n, fits = rr_rule_contracts(Rb, per)
                 prem = pm * 100 * n
                 ar = per * n
                 strat.append(dict(id="A", kind="csp", title="Cash-secured put", venue="Broker (E*TRADE / Robinhood)",
@@ -517,7 +516,7 @@ def build(d, max_age_h, only=None, log=print):
             if call:
                 cr, cm, cd, civ, cde = call
                 K = cr["k"]
-                n = max(1, int(round(Rb / (cm * 100))))
+                n, fits = rr_rule_contracts(Rb, cm * 100)
                 debit = cm * 100 * n
                 T = cd / 365
                 strat.append(dict(id="B", kind="call", title="Long call", venue="Broker (E*TRADE / Robinhood)",
@@ -537,17 +536,23 @@ def build(d, max_age_h, only=None, log=print):
             if s.get("unavailable"):
                 continue
             s["risk_ratio"] = round(s["at_risk"] / Rb, 2)
-            s["leveled"] = 0.8 <= s["risk_ratio"] <= 1.25
-            if not s["leveled"]:
-                s["level_note"] = (f"Smallest size is 1 contract, which risks {s['risk_ratio']:.1f}R ({money(s['at_risk'])}), not 1R."
-                                   if s["kind"] in ("csp", "call") else f"Rounding: risks {s['risk_ratio']:.2f}R.")
-            s["status"] = "PLANNED, NOT PLACED"
+            s["leveled"] = s["risk_ratio"] <= 1.25 and (s["risk_ratio"] >= 0.75 or s["kind"] not in ("csp", "call"))
+            if s["risk_ratio"] > 1.25:
+                s["level_note"] = f"Not possible within 1.25R: 1 contract risks {s['risk_ratio']:.1f}R ({money(s['at_risk'])})."
+            elif not s["leveled"]:
+                s["level_note"] = f"Whole contracts land at {s['risk_ratio']:.2f}R (nearest to 1R without going over 1.25R)."
+            s["rr_grade"] = None if s.get("rr") is None else ("pass" if s["rr"] >= rr_rule.MIN_RR else ("near" if s["rr"] >= 2 else "miss"))
+            s["status"] = "PLANNED, NOT PLACED" + ("" if s["rr_grade"] == "pass" else f" · misses 3:1 ({s['rr']:.1f}:1)" if s.get("rr") is not None else "")
+            if s.get("notional") or s["kind"] == "spot":
+                s["pct_book"] = round((s.get("notional") or s["deployed"]) / risk_unit["book_usd"] * 100, 1) if risk_unit else None
         order_lines = []
         for o in my_oo:
             if o.get("px") and o.get("sz"):
                 lr = o["sz"] * (o["px"] - cut) if o["side"] == "buy" else None
+                oa = rr_rule.assess(o["px"], cut, T1) if o["side"] == "buy" else None
                 order_lines.append(dict(text=f"OPEN ORDER (API, {o['venue']}): {o['side']} {o['sz']:g} {o.get('coin') or t} at {pxs(o['px'])} {o.get('tif') or ''}".strip()
-                                         + (f" — risks {money(lr)} to the cut ({lr/Rb:.2f}R) if filled." if lr else ""), at_risk=round(lr, 2) if lr else None))
+                                         + (f" — if filled it risks {money(lr)} to the cut ({lr/Rb:.2f}R); R:R {oa['rr']:.1f}:1 to the {pxs(T1)} first target ({'passes' if oa['passes'] else 'misses'} 3:1)." if lr and oa else ""),
+                                        at_risk=round(lr, 2) if lr else None, rr=oa["rr"] if oa else None, passes=oa["passes"] if oa else None, px=o["px"], sz=o["sz"]))
         notes = []
         if t == "ALAB":
             notes.append(f"Covered calls are only allowed above the $325.68 basis; at {pxs(now_px)} none are shown.")
@@ -565,9 +570,17 @@ def build(d, max_age_h, only=None, log=print):
         if opt_note:
             notes.append(opt_note)
         pk = (ST.get(t) or {}).get("pick")
-        out[t] = dict(t=t, show=True, status=status, cls=cls, entry=entry, now=now_px, cut=cut, drop_pct=round(drop * 100, 1),
+        setup = rr_rule.assess(entry, cut, float(T1))
+        gp = rr_rule.guideposts(status in ("buy", "hold"), None, r.get("score"), r.get("gate_pass"), r.get("core"), now_px, fv, r.get("fv_conf"),
+                                entry, cut, float(T1), T1src, risk_unit, hold=r.get("hold") if status == "hold" else None, cls=cls)
+        avail = [x for x in strat if not x.get("unavailable") and x.get("leveled") and x.get("rr") is not None]
+        best = max(avail, key=lambda x: x["rr"]) if avail else None
+        out[t] = dict(t=t, show=True, status=status, cls=cls, entry=entry, first_target=float(T1), first_target_src=T1src,
+                      setup=setup, checks=r.get("checks") or gp["checks"], house_call=r.get("house_call") or gp["verdict"], verdict_kind=r.get("verdict_kind") or gp["verdict_kind"],
+                      best=dict(id=best["id"], title=best["title"], size=best["size"], deployed=best["deployed"], at_risk=best["at_risk"], rr=best["rr"]) if best else None,
+                      risk_unit=risk_unit, core=bool(r.get("core")), now=now_px, cut=cut, drop_pct=round(drop * 100, 1),
                       budget=round(budget, 2), budget_src=budget_src, R=round(Rb, 2), rule=rule,
-                      horizon_days=H, horizon=H_label, first_target=first_target,
+                      horizon_days=H, horizon=H_label,
                       scenarios=scen, strategies=strat, open_orders=order_lines, notes=notes, pick=pk,
                       quotes=dict(options=(f"Nasdaq option-chain API, last trade as of {chain_asof.strftime('%b %-d, %Y')} close" if chain_asof else None),
                                   hyperliquid=(f"Hyperliquid API {hl_at}" if hl and not hl_err else None),
@@ -576,7 +589,7 @@ def build(d, max_age_h, only=None, log=print):
     doc = dict(about=("Leveled strategy comparison per Charts name: every strategy sized to the same dollars at risk (1R), "
                       "P&L precomputed at the same price scenarios. Built by strategy_compare.py from live Nasdaq option chains and the Hyperliquid API. "
                       "Everything is PLANNED, NOT PLACED unless a line says OPEN ORDER (API)."),
-               rule=("1R = next planned buy $ × (entry − weekly-close cut) ÷ entry. Shares/spot and perp risk the loss to the cut; "
+               rule=("1R = 1% of the latest good book total (house rule, Pablo t1806u); 3:1 to the first expected target is a guidepost (t1807u). Shares/spot and perp risk the loss to the cut; "
                      "a cash-secured put risks the loss if assigned and the price sits on the cut, net of premium; a long call risks its premium."),
                updated_et=now.strftime("%b %-d, %Y %-I:%M %p ET"), names=out, open_order_notes=oo_notes)
     json.dump(doc, open(os.path.join(d, "strategy-compare.json"), "w"), indent=1, allow_nan=False)
