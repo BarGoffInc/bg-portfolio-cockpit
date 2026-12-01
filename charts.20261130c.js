@@ -352,7 +352,10 @@ function focusBadge(f){
 function bnOf(t){if(!BN)return null;return (BN.top||[]).find(x=>x.t===t)||(BN.rest||[]).find(x=>x.t===t)||null;}
 function bnBadge(t,big){const r=bnOf(t);
   if(!BN)return '';
-  if(!r||!r.rank)return big?`<span class="bnr bnr-none" title="Not in the Top 25 buy-now ranking">—</span>`:'';
+  if(!r||!r.rank){const k=rankOf(t);if(!k)return big?`<span class="bnr bnr-none" title="Not in the Top 25 buy-now ranking">—</span>`:'';
+    const sc=k.row.score, low=sc<60, why=(r&&r.top_block)?r.top_block:(low?'below the 60 gate':'not in the Top 25');
+    const tip=`Score ${sc}/100 · overall rank #${k.rank} of ${k.n} (board, by score) · not in the Top 25 buy-now list${r&&r.top_block?': '+r.top_block:''}.`;
+    return `<span class="bnr bnr-none bnr-all" title="${esc(tip)}">#${k.rank}/${k.n} · ${sc}</span>`+(low?`<span class="bnr-gate" title="${esc(tip)}">below 60 gate, not in Top 25</span>`:(big?`<span class="bnr-gate" title="${esc(tip)}">not in Top 25: ${esc(why)}</span>`:''));}
   const tip=`Top 25 buy-now rank #${r.rank}: ${r.status==='buy'?'confirmed weekly Max Buy (buy now)':r.status==='hold'?(r.status_label||'Max Buy valid, on hold'):'waiting for weekly Max Buy'}. ${r.reason||''}`;
   return `<span class="bnr bnr-${r.status}" title="${esc(tip)}">#${r.rank}</span>`;}
 function paintTop25(){const el=$('#top25');if(!el)return;
@@ -387,7 +390,8 @@ function paintPicker(){const list=tickers().map(x=>Object.assign(x,{f:focusOf(x.
     const tier=x.f.tier||'plain';const head=tier!==prev?`<span class="tkgrp g-${tier}">${TIER_HEAD[tier]||''}</span>`:'';prev=tier;
     const n=showPerp()?(x.house+x.perp):x.house;
     const sm=n?`<small>${n}</small>`:(x.perp?`<small class="perp">perp</small>`:'');
-    const tag=tier==='buy'?'<em class="ftag">Buy now</em>':tier==='exit'?'<em class="ftag">Exit</em>':'';
+    const _ws=((boardOf(x.t)||{}).weekly_signals)||{};
+    const tag=(tier==='buy'?'<em class="ftag">Buy now</em>':tier==='exit'?'<em class="ftag">Exit</em>':'')+(_ws.start_shopping?'<em class="ftag ftag-shop" title="Closed-week Gemini weekly Buy in the last 4 weeks. Only a weekly Max Buy starts a position.">Start shopping - weekly Buy</em>':'');
     return head+`<button data-tk="${esc(x.t)}" class="tk-${tier}${x.t===TK?' on':''}" title="${esc(x.f.why||x.f.label||'')}">${bnBadge(x.t)}${esc(x.t)}${tag}${sm}</button>`;
   }).join('');
   paintTop25();}
@@ -1019,7 +1023,11 @@ function paintStrategies(t){
     ${cmp}${detail}`;
 }
 
-function bnLine(t){const r=bnOf(t);if(!BN)return '';const hc=r&&r.house_call?`<p class="bnline hc v-${esc(r.verdict_kind||'')}"><b>House call:</b> ${esc(r.house_call)}</p>`:'';
+function wkSigLine(t){const ws=((boardOf(t)||{}).weekly_signals);if(!ws)return '';
+  const f=(p,k)=>p?`${k} week of ${esc(p.week_start)}${p.close!=null?' (close $'+nfmt(p.close)+')':''} <span class="muted">[${/REPLICA/.test(p.src||'')?'replica, not read on TradingView':'TradingView label'}]</span>`:`${k}: none on file`;
+  return `<p class="bnline wksig"><b>Gemini weekly (closed weeks):</b> ${f(ws.latest_maxbuy,'Max Buy')} · ${f(ws.latest_buy,'Buy')}${ws.start_shopping?' · <b class="shop">Start shopping - weekly Buy</b> (Max Buy still required to start)':''}</p>`;}
+function bnLine(t){return bnLine0(t)+wkSigLine(t);}
+function bnLine0(t){const r=bnOf(t);if(!BN)return '';const hc=r&&r.house_call?`<p class="bnline hc v-${esc(r.verdict_kind||'')}"><b>House call:</b> ${esc(r.house_call)}</p>`:'';
   if(!r)return `<p class="bnline muted">Not in the buy-now ranking (Exiting, Dropped or not on the board).</p>`;
   if(!r.rank&&r.top_block)return `<p class="bnline muted"><b>Not ranked in the Top 25: ${esc(r.top_block)}.</b> House "no" names and non-core names that fail the gate without a Max Buy are kept out.</p>`+hc;
   if(!r.rank)return `<p class="bnline muted">Buy-now rank: outside the Top 25 (#${r.pos} of ${BN.universe}).</p>`+hc;

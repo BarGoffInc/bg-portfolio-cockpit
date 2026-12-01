@@ -375,7 +375,7 @@
     h += '<div><h4>Score pillars (1–5)</h4>' +
       kv('Business strength · ' + R.weights.business + '%', p.business + pill(p.business)) + kv('Market size & runway · ' + R.weights.tam + '%', p.tam + pill(p.tam)) +
       kv('Crowd cycle (early beats crowded) · ' + R.weights.crowd + '%', p.crowd + pill(p.crowd)) + kv('Chart (technicals) · ' + R.weights.tech + '%', p.tech.toFixed(1) + pill(p.tech)) + kv('Fits today\'s market · ' + R.weights.regime + '%', p.regime + pill(p.regime)) + '</div>';
-    h += '<div><h4>Chart signals · ' + esc(t.src) + '</h4>' + kv('Gemini daily (buy/sell signal)', esc(t.gD)) + kv('Gemini weekly', esc(t.gW)) + (t.gWhist ? kv('Last weekly Buy / Max Buy (26 wks)', esc(t.gWhist)) : '') + kv('Money Line daily (trend)', ml(t.mlD)) + kv('Money Line weekly', ml(t.mlW)) +
+    h += '<div><h4>Chart signals · ' + esc(t.src) + '</h4>' + kv('Gemini daily (buy/sell signal)', esc(t.gD)) + kv('Gemini weekly', esc(t.gW)) + (t.gWhist ? kv('Last weekly Max Buy / Buy (closed weeks)', esc(t.gWhist)) : '') + kv('Money Line daily (trend)', ml(t.mlD)) + kv('Money Line weekly', ml(t.mlW)) +
       kv('RSI18 vs its signal line', t.rsi == null ? 'not read' : t.rsi.toFixed(1) + ' vs ' + t.sig.toFixed(1) + (t.rsi > t.sig ? ' (momentum turning up)' : ' (momentum still down)')) + '</div>';
     h += '<div><h4>Size</h4>' + kv('Price', px(n.px)) + (n.gate ? kv('Buy gate', esc(n.gate)) : '') +
       (s ? kv('Size from score', Math.round(s.tier * 100) + '% of a ' + s.seatPct.toFixed(1) + '% seat = ' + usd(s.target)) + kv('After market regime', usd(s.now) + ' · held ' + usd(s.held)) : kv('Size from score', 'Not a barbell seat')) +
