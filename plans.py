@@ -31,7 +31,7 @@ STATUSES = ["planned", "armed", "filled", "partially filled", "missed", "cancell
 ACTIVE = {"planned", "armed", "partially filled"}
 BUY_KINDS = {"buy_rung", "rebuy_rung", "strength_add"}
 SELL_KINDS = {"sell_target", "runner", "kill_line"}
-CB_PRODUCT = {}  # ticker -> Coinbase product override, e.g. {"JUPSOL": "SOL-USD"}
+CB_PRODUCT = {"JUP": "JUPITER-USD"}  # ticker -> Coinbase product override
 
 
 def now_et():
@@ -202,9 +202,18 @@ def kind_word(k):
 
 # ---------- candles ----------
 def _get(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 bg-cockpit"})
-    with urllib.request.urlopen(req, timeout=20) as r:
-        return json.loads(r.read())
+    last = None
+    for i in range(3):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; bg-cockpit/1.0)"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return json.loads(r.read())
+        except Exception as ex:
+            last = ex
+            if i < 2:
+                import time as _time
+                _time.sleep(1.5 * (i + 1))
+    raise last
 
 
 def review(db, tickers, note="", at=None):
@@ -229,7 +238,20 @@ def bake(db, only=None):
     for e in db["entries"]:
         if want and e["ticker"] not in want:
             continue
-        tickers.setdefault(e["ticker"], e["asset_type"])
+        tickers.setdefault(e["ticker"], e.get("asset_type") or "stock")
+    # Also refresh any already-published candle file, even if it has no live plan.
+    if not want and os.path.isdir(CANDLES):
+        for fn in os.listdir(CANDLES):
+            if not fn.endswith(".json"):
+                continue
+            t = fn[:-5].upper()
+            if t in tickers:
+                continue
+            try:
+                old = json.load(open(os.path.join(CANDLES, fn)))
+                tickers[t] = old.get("asset_type") or "stock"
+            except Exception:
+                tickers[t] = "stock"
     os.makedirs(CANDLES, exist_ok=True)
     done = []
     for t, at in sorted(tickers.items()):
@@ -241,13 +263,31 @@ def bake(db, only=None):
                 for _ in range(3):  # ~900 days
                     start = end - dt.timedelta(days=299)
                     data = _get(f"https://api.exchange.coinbase.com/products/{prod}/candles?granularity=86400"
-                                f"&start={start:%Y-%m-%dT00:00:00Z}&end={end:%Y-%m-%dT23:59:59Z}")
+                                f"&start={start:%Y-%m-%dT00:00:00Z}&end={end:%Y-%m-%dT23:59:59Z}") or []
                     for ts, lo, hi, op, cl, vol in data:
                         rows[dt.datetime.fromtimestamp(ts, dt.timezone.utc).strftime("%Y-%m-%d")] = [op, hi, lo, cl, vol]
                     if len(data) < 250:
                         break
                     end = start - dt.timedelta(days=1)
                 src = f"Coinbase Exchange {prod} daily (UTC days)"
+                if not rows:
+                    # Delisted or empty Coinbase book (LIT, old JUP-USD, etc.): Hyperliquid daily.
+                    end_ms = int(dt.datetime.now(dt.timezone.utc).timestamp() * 1000)
+                    start_ms = end_ms - 900 * 86400 * 1000
+                    payload = json.dumps({"type": "candleSnapshot",
+                                         "req": {"coin": t, "interval": "1d", "startTime": start_ms, "endTime": end_ms}}).encode()
+                    req = urllib.request.Request("https://api.hyperliquid.xyz/info", data=payload,
+                                                 headers={"Content-Type": "application/json",
+                                                          "User-Agent": "Mozilla/5.0 (compatible; bg-cockpit/1.0)"})
+                    with urllib.request.urlopen(req, timeout=20) as r:
+                        data = json.loads(r.read()) or []
+                    for bar in data:
+                        ts = int(bar["t"]) / 1000
+                        d = dt.datetime.fromtimestamp(ts, dt.timezone.utc).strftime("%Y-%m-%d")
+                        rows[d] = [float(bar["o"]), float(bar["h"]), float(bar["l"]), float(bar["c"]), float(bar.get("v") or 0)]
+                    src = f"Hyperliquid {t} perp daily (UTC days)"
+                    if not rows:
+                        raise RuntimeError(f"no Coinbase or Hyperliquid bars for {t}")
             else:
                 j = _get(f"https://query1.finance.yahoo.com/v8/finance/chart/{t}?range=2y&interval=1d")
                 r = j["chart"]["result"][0]
@@ -260,8 +300,11 @@ def bake(db, only=None):
                     rows[dt.datetime.fromtimestamp(ts, ET).strftime("%Y-%m-%d")] = [o, h, l, c, v or 0]
                 src = "Yahoo Finance daily"
             bars = [[d] + [round(x, 6) for x in rows[d]] for d in sorted(rows)]
+            if not bars:
+                raise RuntimeError("no bars returned")
+            dest = os.path.join(CANDLES, f"{t}.json")
             out = {"ticker": t, "asset_type": at, "source": src, "baked_at": now_et().isoformat(), "bars": bars}
-            with open(os.path.join(CANDLES, f"{t}.json"), "w") as f:
+            with open(dest, "w") as f:
                 json.dump(out, f, separators=(",", ":"))
             done.append(f"{t}:{len(bars)}")
         except Exception as ex:  # keep the old file
