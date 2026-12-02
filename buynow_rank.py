@@ -298,11 +298,21 @@ def build(d=HERE, now=None):
             tgt, tsrc = rr_rule.first_target(t, entry, pe_by.get(t, []), fv, d, cls_ == "crypto")
         gp = rr_rule.guideposts(live, mb_note, score, gate, core, px, fv, conf, entry, c, tgt, tsrc, risk,
                                 hold=hold.get(t) if live else None, cls=cls_)
-        # Top 25 eligibility (Pablo t1814u): the house's own "no" and a failed gate without a Max Buy keep a name out
+        # Top 25 eligibility (Pablo t1814u / t1914u): house "no" names are left out
+        # entirely; a failed gate without a Max Buy keeps non-core names out; scores
+        # under 60 are out even for core names.
         hv = b.get("house") or {}
         house_no = (not core) and ("house: pass" in (b.get("seat") or "").lower() or hv.get("own") is False)
         gate_no = (not core) and gate is False and not live
-        top_block = ("house said no" + (f" ({hv.get('verdict')})" if hv.get("verdict") else "")) if house_no else ("fails gate" if gate_no else None)
+        score_no = score is not None and score < 60
+        if house_no:
+            top_block = "house said no" + (f" ({hv.get('verdict')})" if hv.get("verdict") else "")
+        elif gate_no:
+            top_block = "fails gate"
+        elif score_no:
+            top_block = "below the 60 gate"
+        else:
+            top_block = None
         rows.append({
             "top_eligible": top_block is None, "top_block": top_block,
             "entry": entry, "target": tgt, "target_src": tsrc, "rr": gp["rr"], "checks": gp["checks"],
@@ -340,8 +350,8 @@ def build(d=HERE, now=None):
             "A confirmed Gemini weekly Max Buy on a closed week is worth 30 points, and only those names count as a buy now (house rule: only a Max Buy starts a position). Every other ranked name is waiting for its weekly Max Buy.",
             "The Conviction score adds up to 40 points (score × 0.4).",
             "Fair value adds or takes away up to 15 points (20 points per 100% under or over values.json fair value); low-confidence values, mostly crypto, count half.",
-            "Names the house said no to (seat 'house: pass' or house.own false) and non-core names that fail the gate without a Max Buy are never ranked in the Top 25; they stay in the rest list with the reason. Core names stay eligible.",
-            "Up to 10 more for price sitting at the planned buy 1 with room above the weekly-close cut; names outside the core lose 5 each for failing the gate, for a score under 60, and for having no score at all. Missing inputs score neutral and are flagged.",
+            "Names the house said no to (seat 'house: pass' or house.own false) are never ranked in the Top 25 — they stay in the rest list with the reason, not just down-ranked. Non-core names that fail the gate without a Max Buy are also left out.",
+            "Only names scoring 60 or higher can appear in the Top 25, including core names. A score under 60 is a hard exclusion, not a points penalty. Up to 10 more points for price sitting at the planned buy 1 with room above the weekly-close cut; names outside the core also lose 5 each for failing the gate, for a score under 60, and for having no score at all. Missing inputs score neutral and are flagged.",
         ],
         "risk_unit": risk,
         "guideposts": "Pablo t1806u/t1807u: 1R = 1% of the latest good book total and a 3:1 reward-to-risk to the first expected target are GUIDEPOSTS, not hard blocks. Each name shows Max Buy, score/gate, fair value, 1% risk sizing, R:R vs 3:1 and the qualifying entry as pass/near/miss, then one weighed house call. Cut lines are never moved to make 3:1.",
