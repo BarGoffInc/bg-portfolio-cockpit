@@ -272,12 +272,14 @@ button { font-family: inherit; cursor: pointer; }
 }
 .chips {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   margin-top: 20px;
 }
-@media (min-width: 640px) { .chips { grid-template-columns: repeat(3, 1fr); } }
-@media (min-width: 960px) { .chips { grid-template-columns: repeat(4, 1fr); } }
+.chips > * { min-width: 0; overflow-wrap: anywhere; } /* 2026-12-01: no sideways scroll on phones */
+.holdings-grid { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .chips { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .chips { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .chip {
   border: 0;
   border-radius: 10px;
@@ -468,7 +470,7 @@ table.data tr:first-child td { border-top: 0; }
   gap: 20px;
 }
 @media (min-width: 720px) {
-  .holdings-grid { grid-template-columns: 180px 1fr; align-items: start; }
+  .holdings-grid { grid-template-columns: 180px minmax(0, 1fr); align-items: start; }
 }
 .donut-wrap {
   width: 180px;
