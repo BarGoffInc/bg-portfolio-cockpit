@@ -30,7 +30,7 @@ STALE = {
     "book.json": ("as_of", 7),                 # 3-hourly book refresh
     "engine.json": ("as_of", 7),
     "plan-pnl.json": ("as_of_iso", 7),
-    "perps.json": ("generated_at_et", 16),     # Perp Desk hourly 6:50 AM-10:50 PM, quiet overnight
+    "perps.json": ("generated_at_et", 16),     # snapshot of the Perp Desk feed, exported each 3h refresh; feed is quiet overnight
     "buynow-rank.json": ("as_of_et", 8 * 24),  # weekly rescore + intraday rebuilds
     "values.json": ("updated_et", 8 * 24),
     "accountability/scorecard.json": ("updated_et", 8 * 24),
