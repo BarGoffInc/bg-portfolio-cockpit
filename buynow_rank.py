@@ -83,7 +83,11 @@ def money(v):
         return f"${v:,.0f}"
     if v >= 1:
         return f"${v:,.2f}"
-    return f"${v:.4g}"
+    if v >= 0.01:
+        return f"${v:.4g}"
+    if v <= 0:
+        return f"${v:.2f}"
+    return "$" + f"{v:.10f}".rstrip("0")[:10 + 1].rstrip(".")  # no 1e-05 notation
 
 
 def build(d=HERE, now=None):
@@ -316,6 +320,8 @@ def build(d=HERE, now=None):
             top_block = "fails gate"
         elif score_no:
             top_block = "below the 60 gate"
+        elif score is None:
+            top_block = "not scored (60+ needed)"
         else:
             top_block = None
         rows.append({

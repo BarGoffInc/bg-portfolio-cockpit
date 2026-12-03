@@ -121,7 +121,10 @@ def _money(x):
     if x is None:
         return "—"
     a = abs(x)
-    return f"${x:,.0f}" if a >= 1000 else (f"${x:,.2f}" if a >= 1 else f"${x:.4g}")
+    if a >= 1000: return f"${x:,.0f}"
+    if a >= 1: return f"${x:,.2f}"
+    if a >= 0.01: return f"${x:.4g}"
+    return "$" + (f"{x:.10f}".rstrip("0").rstrip(".") if a else "0")  # never 1e-05 notation
 
 
 def guideposts(mb_live, mb_note, score, gate_pass, core, px, fv, fv_conf, entry, cut, target, target_src, risk, hold=None, cls="stock"):
