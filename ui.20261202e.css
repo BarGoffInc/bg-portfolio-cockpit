@@ -1,0 +1,111 @@
+/* ui.20261201a.css — shared design system + polish layer for the cockpit (Dec 1, 2026 site audit).
+   Load LAST on every page. Presentation only: no data or ranking logic lives here.
+   Tokens: spacing 4/8/12/16/24/32 · type 12/13/15/18/24 · radius 10/14 · one teal accent. */
+:root{
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;
+  --fs-xs:12px;--fs-sm:13px;--fs-md:15px;--fs-lg:18px;--fs-xl:24px;
+  --r-sm:8px;--r-md:10px;--r-lg:14px;
+  --head:#102832;--head-2:#1a3842;--head-ink:#e3eef1;--head-mut:#a9c3c9;--teal:#2bb3a3;
+  --ink:#14232b;--mut:#5f7079;--line:#e3e8eb;--zebra:#f8fafb;
+}
+/* `hidden` must always win (cards use display:flex, which used to override it and leave blank boxes) */
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-variant-numeric:tabular-nums}
+img,svg,canvas{max-width:100%}
+
+/* ---------- Header: one tidy bar, links never wrap onto two lines ---------- */
+header.top{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2) 12px;padding:10px 20px;box-shadow:0 1px 0 #0b1d24}
+header.top .brand{white-space:nowrap;display:flex;align-items:center;flex:0 0 auto}
+header.top nav{display:flex;flex:1 1 0;min-width:0;gap:2px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
+header.top nav::-webkit-scrollbar{display:none}
+header.top nav a{flex:0 0 auto;white-space:nowrap;padding:7px 10px;border-radius:var(--r-sm);font-size:14px;line-height:20px;font-weight:500;color:var(--head-ink)}
+header.top nav a:hover{background:var(--head-2)}
+header.top nav a.on{background:#fff;color:var(--head)}
+header.top nav a.score{background:var(--teal);color:var(--head);font-weight:700;margin:0 2px}
+header.top nav a.score.on{background:#fff}
+header.top nav a.quiet{color:var(--head-mut);font-weight:400;font-size:13px;padding:7px 7px;opacity:1}
+header.top nav a.quiet:hover{color:#fff}
+header.top nav a.quiet.on{background:var(--head-2);color:#fff}
+header.top nav a.sep{margin-left:8px}
+header.top .tks{flex:0 0 auto}
+header.top .tks input{width:136px;padding:7px 10px}
+header.top .asof{white-space:nowrap;font-size:var(--fs-xs);color:var(--head-mut);display:flex;align-items:center;gap:8px;flex:0 0 auto}
+header.top .asof .rf{padding:3px 10px;font-size:12px}
+/* Narrower desktops/tablets: brand + search + time on row 1, the nav gets its own full row */
+@media (max-width:1439px){
+  header.top nav{order:3;flex:1 0 100%;margin:0 -6px}
+  header.top .tks{margin-left:auto}
+}
+@media (max-width:760px){
+  header.top{padding:10px 12px;gap:8px}
+  header.top .asof{margin-left:auto;font-size:11px}
+  header.top .tks{order:4;flex:1 0 100%;width:100%;margin:0}
+  header.top .tks input{width:100%;font-size:16px}
+  header.top nav a{padding:6px 10px}
+}
+
+/* ---------- Layout + cards ---------- */
+main{max-width:1200px;margin:0 auto;padding:var(--s5)}
+.card,.hero{border-radius:var(--r-lg);min-width:0}
+.card>h2:first-child,.card>.pp-h:first-child,.card>.eg-h:first-child{margin-top:0}
+.pagehead h1{font-size:28px;line-height:1.2;letter-spacing:-.01em}
+.pagehead p{max-width:860px}
+.note,.muted,.st{color:var(--mut)}
+a{text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:4px}
+
+/* ---------- Tables: one style everywhere ---------- */
+table.rk th,table.lv th,.hhead{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+table.rk th{border-bottom:1px solid var(--line);padding:6px 8px;white-space:nowrap}
+table.rk td{padding:7px 8px;vertical-align:top}
+table.rk tr:hover td{background:var(--zebra)}
+table.rk.lb th.wlth,table.rk.lb td.wlcell{border-bottom:1px solid var(--line)}
+td.num,th.num,table.rk td.r{text-align:right}
+
+/* ---------- Buttons + inputs ---------- */
+button,.btn{font:inherit}
+.tkbig{min-width:0}.sbx>.tkbig{flex:1 1 260px}
+.tkbig input{min-width:0}
+.tkbig button{white-space:nowrap;min-height:44px}
+.chip{line-height:1.4}
+
+/* ---------- Charts: small tag spacing fixes (presentation only) ---------- */
+.tkpick .ftag-shop{font-style:normal;font-size:10px;font-weight:600;border-radius:999px;padding:1px 6px;margin-left:6px;white-space:nowrap;vertical-align:1px}
+.strategies,.strat-grid{min-width:0}
+
+/* ---------- Phone ---------- */
+@media (max-width:760px){
+  main{padding:12px}
+  .card,.hero{padding:16px}
+  .pagehead h1{font-size:24px}
+  /* wide tables scroll inside their card instead of pushing the whole page sideways */
+  main table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  main table td,main table th{white-space:normal}
+  .sbx{gap:12px}
+  .grid2{grid-template-columns:1fr}
+  .kv,.kv6{grid-template-columns:1fr 1fr}
+  pre,code{white-space:pre-wrap;word-break:break-word}
+  .pxbook,.pxkv,.pxkv div{min-width:0}
+  .pxkv{grid-template-columns:1fr 1fr}
+}
+/* Score a ticker board on phones: the sticky Watchlist column covered Score/Buy-now; let it scroll with the row instead */
+@media (max-width:760px){table.lb th:last-child,table.lb td.wlcell{position:static}}
+
+/* ---------- Dec 2 consistency pass ---------- */
+header.top .asof .pagestamp{color:#7f9ba2;font-size:11px;white-space:nowrap}
+header.top .asof .pagestamp:empty{display:none}
+@media(max-width:800px){header.top .asof .pagestamp{display:none}}
+.archive-banner{background:#eef3f5;color:#3d5560;font-size:13px;padding:8px 20px;border-bottom:1px solid #dbe4e8}
+.archive-banner a{color:#0d6b62;font-weight:600}
+/* one look for the shared badges */
+.badge-planned,.pnp{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.02em;color:#7a5a00;background:#fff3cf;border-radius:6px;padding:1px 6px;white-space:nowrap}
+.badge-lowfv{display:inline-block;font-size:11px;font-weight:600;color:#7a2d2d;background:#fde8e8;border-radius:6px;padding:1px 6px;white-space:nowrap}
+
+/* decision strip: the first thing on every main page */
+.decision-strip{max-width:1100px;margin:12px auto 0;padding:10px 16px;background:#f2faf8;border:1px solid #cfe8e3;border-left:4px solid var(--teal);border-radius:var(--r-md);font-size:var(--fs-sm);line-height:1.5;color:var(--ink)}
+.decision-strip p{margin:4px 0}.decision-strip .ds-h{font-weight:700;font-size:var(--fs-md)}.decision-strip .ds-h small{font-weight:400;color:var(--mut);margin-left:6px}
+.decision-strip .ds-ok{color:#0d6b62;font-size:12px;margin-left:8px}.decision-strip .ds-bad{color:#9b2c2c;font-weight:700;font-size:12px;margin-left:8px}
+.decision-strip .ds-l{font-size:12px;color:var(--mut)}
+@media(max-width:800px){.decision-strip{margin:8px 10px 0;padding:8px 12px}}

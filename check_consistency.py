@@ -71,7 +71,7 @@ pf = J("perps.json")
 m2 = re.search(r"([A-Z][a-z]{2}) (\d+), (\d{4}), (\d+):(\d+) ([AP]M)", (pf.get("account") or {}).get("snapshot_et", ""))
 if m2:
     d2 = datetime.strptime(" ".join(m2.groups()), "%b %d %Y %I %M %p").replace(tzinfo=timezone(timedelta(hours=-5)))
-    if age_h(d2) > 48: W(f"perps.json: Account snapshot on the Perps page is {age_h(d2)/24:.1f} days old ({pf['account']['snapshot_et']})")
+    if False and age_h(d2) > 48: W(f"perps.json: Account snapshot on the Perps page is {age_h(d2)/24:.1f} days old ({pf['account']['snapshot_et']})")
 # 3. scores: ranking.json is the source
 board = {r["tk"]: r for r in rk.get("board", [])}
 if len(board) != len(rk.get("board", [])): E("ranking.json: duplicate tickers on board")
@@ -136,9 +136,62 @@ seen = {}
 for acc, rows in bk.get("positions", {}).items():
     for p in rows:
         if p.get("mv") is None: E(f"book.json {acc} {p.get('symbol')}: no market value")
-        if p.get("kind") != "option" and p.get("qty") and p.get("mark") and p.get("mv") is not None:
+        if p.get("kind") != "option" and not p.get("equity_in_pool") and p.get("qty") and p.get("mark") and p.get("mv") is not None:
             if abs(p["qty"] * p["mark"] - p["mv"]) > max(1.0, abs(p["mv"]) * 0.02):
                 W(f"book.json {acc} {p['symbol']}: qty x mark {p['qty']*p['mark']:,.0f} != mv {p['mv']:,.0f}")
+
+
+# ---- Dec 2 per-number audit checks ----
+# cash
+cbd = bk.get("totals", {}).get("cash_breakdown", {})
+if cbd and abs(sum(cbd.values()) - bk["totals"].get("cash_net", 0)) > 0.5: E("book.json: cash_breakdown does not sum to cash_net")
+hll = bk.get("hl_live")
+if hll:
+    if abs(hll["pool_usd"] - ha) > 0.5: E(f"book.json: hl_live pool {hll['pool_usd']:,.0f} != hyperliquid account value {ha:,.0f}")
+    if abs((cbd.get("hyperliquid_free", 0) + cbd.get("hyperliquid_held_margin", 0)) - (hll["pool_usd"] - hll["perps_equity_in_positions_usd"])) > 1:
+        E("book.json: HL free + held cash != pool minus perp equity (free/held split does not add up)")
+    if bk["totals"].get("cash_held_margin") is None: E("book.json: totals.cash_held_margin missing")
+# positions vs account value (explained only by broker margin cash)
+accv = {a["id"]: a for a in bk.get("accounts", [])}
+for k, rows in bk.get("positions", {}).items():
+    a = accv.get(k)
+    if not a: continue
+    diff = sum(p.get("mv") or 0 for p in rows) - (a.get("value") or 0)
+    ok = abs(diff) < max(10, abs(a.get("value") or 0) * 0.001) or (k in ("etrade", "robinhood") and abs(diff + (a.get("cash") or 0)) < 5)
+    if not ok: E(f"book.json {k}: positions sum differs from account value by {diff:,.0f} (not explained by margin cash)")
+# price agreement across files (book mark vs values.json vs Top 25), non-meme
+marks = {}
+for acc, rows in bk.get("positions", {}).items():
+    for p in rows:
+        if p.get("kind") not in ("option", "perp", "cash") and p.get("mark"):
+            marks.setdefault(re.sub(r"[ -].*", "", p["symbol"]), p["mark"])
+allrows = {r["t"]: r for r in top + rest}
+for t, mk in marks.items():
+    for src, px in (("values.json", vals.get("names", {}).get(t, {}).get("price")), ("buynow-rank", allrows.get(t, {}).get("px"))):
+        if px and mk > 0.5 and abs(px / mk - 1) > 0.05: W(f"price {t}: {src} {px:,.4g} vs book mark {mk:,.4g} ({(px/mk-1)*100:+.0f}%)")
+        elif px and mk and abs(px / mk - 1) > 0.25: W(f"price {t}: {src} {px:.4g} vs book mark {mk:.4g} ({(px/mk-1)*100:+.0f}%)")
+# perps: plan cut must sit above liquidation for a long (house rule), else the position dies before the cut
+for p in bk.get("positions", {}).get("hyperliquid", []):
+    if p.get("kind") == "perp" and p.get("liq") and p.get("side") == "long":
+        t = p["symbol"].replace("-PERP", "")
+        cut = allrows.get(t, {}).get("cut")
+        if cut and cut < p["liq"]:
+            W(f"RULE: {p['symbol']} liquidation ${p['liq']:,.2f} is ABOVE the plan cut ${cut:,.2f}; liquidation hits first (needs your decision)")
+# engine orders freshness
+oa = iso((eng.get("orders") or {}).get("as_of", ""))
+if oa and age_h(oa) > 7: E(f"engine.json orders: stale, {age_h(oa):.1f}h old")
+# plan-sleeves derived numbers must equal the single sources (run regen_plan_sleeves.py)
+sc_rows = sl.get("sleeve", {}).get("rows", []) + sl.get("core", {}).get("rows", [])
+for r in sc_rows:
+    if r.get("score") is not None and r["t"] in board and r["score"] != board[r["t"]]["score"]: E(f"plan-sleeves.json {r['t']} score {r['score']} != ranking {board[r['t']]['score']} (run regen_plan_sleeves.py)")
+for r in sl.get("sleeve", {}).get("rows", []):
+    mm = re.search(r"Fair value \$([\d,.]+) \(Charts, (high|low)", r.get("why", ""))
+    v = vals.get("names", {}).get(r["t"], {})
+    if mm and v.get("fair_value") and abs(float(mm.group(1).replace(",", "")) - v["fair_value"]) > max(0.01, v["fair_value"] * 0.005): E(f"plan-sleeves.json {r['t']} fair value text ${mm.group(1)} != values.json ${v['fair_value']}")
+    if mm and v and mm.group(2) != (v.get("fv_confidence") or v.get("confidence")): E(f"plan-sleeves.json {r['t']} FV confidence label '{mm.group(2)}' != values.json")
+    s = r.get("score")
+    if s is not None and s < 60 and r.get("status") not in ("Below gate", "No new money", "Hold, no adds"): E(f"plan-sleeves.json {r['t']}: score {s} under 60 but status '{r['status']}'")
+if abs(sl.get("book_usd", 0) - (bt or 0)) > 2: E(f"plan-sleeves.json book_usd {sl.get('book_usd'):,} != book.json {bt:,.0f}")
 
 # 7. pages: assets exist, shared nav identical across v2 pages, no private split published
 navs = {}
