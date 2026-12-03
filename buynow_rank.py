@@ -33,7 +33,7 @@ ACTIVE = {"planned", "armed", "partially filled"}
 TOP_N = 25
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rr_rule  # 1% risk + 3:1 guideposts (Pablo t1806u/t1807u)
-ALIAS = {"SPX6900": "SPX"}          # board ticker -> Charts ticker
+ALIAS = {"SPX": "SPX6900"}          # values/feeds ticker -> board ticker SPX6900
 
 
 def load(d, name):
@@ -101,8 +101,11 @@ def build(d=HERE, now=None):
     enames = {n["t"]: n for n in (E.get("names") or [])}
     board = {}
     for b in R.get("board") or []:
-        board[ALIAS.get(b["tk"], b["tk"])] = b
+        board[b["tk"]] = b
     vals = V.get("names") or {}
+    # values.json stores the meme as SPX; the board ticker is SPX6900
+    if "SPX6900" not in vals and "SPX" in vals:
+        vals["SPX6900"] = vals["SPX"]
     if "SPX" not in vals and "SPX6900" in vals:
         vals["SPX"] = vals["SPX6900"]
 
@@ -110,6 +113,8 @@ def build(d=HERE, now=None):
         f = efocus.get(t) or (enames.get(t) or {}).get("focus")
         if not f and t == "SPX":
             f = efocus.get("SPX6900")
+        if not f and t == "SPX6900":
+            f = efocus.get("SPX")
         return f or {"tier": "plain", "verdict": verdicts.get(t)}
 
     def verdict(t):
@@ -160,7 +165,7 @@ def build(d=HERE, now=None):
             we = datetime.strptime(p["week_end"], "%Y-%m-%d").date()
         except Exception:
             continue
-        t = ALIAS.get(p["t"], p["t"])
+        t = "SPX6900" if p["t"] in ("SPX", "SPX6900") else p["t"]
         cls = (board.get(t) or {}).get("cls") or (enames.get(t) or {}).get("cls") or "stock"
         latest = crypto_wk if cls == "crypto" else stock_wk
         if latest - timedelta(days=6) <= we <= latest:
