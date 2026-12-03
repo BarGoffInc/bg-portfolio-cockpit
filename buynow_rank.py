@@ -273,6 +273,8 @@ def build(d=HERE, now=None):
             bits.append(f"score {score}")
         if disc is not None and float(fv) <= 0:
             bits.append("conservative fair value is $0" + (" (low conf.)" if conf == "low" else ""))
+        elif disc is not None and conf == "low" and disc < -2:
+            bits.append(f"model fair value ${float(fv):,.2f} is {px/float(fv):.1f}x under price: doesn't fit this name (low conf.)")
         elif disc is not None:
             bits.append(f"{pct(disc)} {'under' if disc >= 0 else 'over'} fair value" + (" (low conf.)" if conf == "low" else ""))
         if px and r1:

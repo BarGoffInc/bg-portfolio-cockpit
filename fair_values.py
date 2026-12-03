@@ -268,6 +268,13 @@ def attach_fv_confidence(t, e, cls=None):
     if not isinstance(e, dict):
         return e
     conf, why = fv_confidence_of(t, e, cls)
+    # Honesty guard: an earnings/SOTP value far from the market price means the flat conservative multiple does
+    # not fit this name (growth / priced for perfection). Do not label that "high".
+    px, fv = e.get("price"), e.get("fair_value")
+    if conf == "high" and px and fv and (px / fv > 2.0 or px / fv < 0.4):
+        conf = "low"
+        why = (f"Low-confidence fair value: price is {px/fv:.1f}x this value, so the flat conservative multiple "
+               "(low EPS x 14-18, or filed-segment SOTP) does not fit this name. Read it as a floor, not a fair price.")
     e["fv_confidence"] = conf
     e["fv_confidence_why"] = why
     return e

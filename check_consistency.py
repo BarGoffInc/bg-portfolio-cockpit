@@ -63,6 +63,15 @@ if bk.get("totals", {}).get("cash_usd") != bk.get("totals", {}).get("cash_net"):
     W("book.json: cash_usd != cash_net")
 if abs(ru.get("R", 0) - (bt or 0) * ru.get("risk_pct", 1) / 100) > 1: E("risk-unit R != book x risk %")
 
+# HL unified-account guard: spot USDC already contains perps margin+PnL (verified Dec 2 vs api.hyperliquid.xyz)
+hs, ha = bk.get("hl_spot_usdc"), bk.get("hl_account_value")
+if hs and ha and ha > hs * 1.03:
+    E(f"book.json: Hyperliquid value ${ha:,.0f} exceeds spot USDC pool ${hs:,.0f} by {ha-hs:,.0f}: probable perps double count (unified account)")
+pf = J("perps.json")
+m2 = re.search(r"([A-Z][a-z]{2}) (\d+), (\d{4}), (\d+):(\d+) ([AP]M)", (pf.get("account") or {}).get("snapshot_et", ""))
+if m2:
+    d2 = datetime.strptime(" ".join(m2.groups()), "%b %d %Y %I %M %p").replace(tzinfo=timezone(timedelta(hours=-5)))
+    if age_h(d2) > 48: W(f"perps.json: Account snapshot on the Perps page is {age_h(d2)/24:.1f} days old ({pf['account']['snapshot_et']})")
 # 3. scores: ranking.json is the source
 board = {r["tk"]: r for r in rk.get("board", [])}
 if len(board) != len(rk.get("board", [])): E("ranking.json: duplicate tickers on board")

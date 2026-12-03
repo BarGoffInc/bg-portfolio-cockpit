@@ -158,6 +158,9 @@ def parse_chain(d):
         out.append(dict(exp=exp, k=k,
                         c=(num(r.get("c_Bid")), num(r.get("c_Ask")), num(r.get("c_Last")), int(num(r.get("c_Openinterest")) or 0)),
                         p=(num(r.get("p_Bid")), num(r.get("p_Ask")), num(r.get("p_Last")), int(num(r.get("p_Openinterest")) or 0))))
+    if asof is None and out:
+        # lastTrade text missing/unparseable: fall back to today so day-count filters cannot raise TypeError
+        asof = dt.datetime.now(dt.timezone(dt.timedelta(hours=-5))).date()
     return spot, asof, out
 
 
@@ -170,6 +173,8 @@ def mid(q):
 
 def pick_put(rows, entry, cut, asof):
     best = None
+    if asof is None:
+        return None
     for r in rows:
         d = (r["exp"] - asof).days
         if not (25 <= d <= 95):
@@ -187,6 +192,8 @@ def pick_put(rows, entry, cut, asof):
 
 def pick_call(rows, spot, asof, min_oi=100):
     best = None
+    if asof is None:
+        return None
     for r in rows:
         d = (r["exp"] - asof).days
         if not (300 <= d <= 760):
