@@ -61,7 +61,7 @@ EPS = {
     "SAIL": (18, 14, "software", "medium"), "LRCX": (18, 14, "semis", "medium"), "VRT": (16, 12, "industrial", "medium"),
     "LLY": (16, 12, "pharma", "medium"), "LITE": (18, 14, "semis / optical", "medium"), "ADI": (18, 14, "semis", "medium"),
     "NET": (18, 14, "software", "medium"), "PANW": (18, 14, "software", "medium"), "GOOG": (18, 14, "large-cap tech", "medium"),
-    "QCOM": (18, 14, "semis", "medium"), "CSCO": (16, 12, "large-cap tech hardware", "medium"), "KEYS": (16, 12, "industrial tech", "medium"),
+    "QCOM": (18, 14, "semis", "medium"), "CSCO": (16, 12, "large-cap tech hardware", "medium"), "UI": (16, 12, "networking hardware", "medium"), "KEYS": (16, 12, "industrial tech", "medium"),
     "BABA": (12, 9, "China large-cap tech (country discount)", "medium"), "COIN": (16, 12, "finance", "low"),
     "KMI": (16, 12, "midstream", "medium"), "JPM": (12, 10, "bank", "medium"),
 }

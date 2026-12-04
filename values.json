@@ -1,6 +1,6 @@
 {
  "about": "Conservative fair-value estimates for every Charts profile, built by fair_values.py from live public data (Nasdaq, SEC EDGAR, DefiLlama, CoinGecko, DexScreener, engine candles). Headline fair value is the base of a low/base range. One stated method per name: profitable stocks use the low (not consensus) EPS of the next fiscal year ending at least six months out × a conservative sector multiple; cyclical peak-EPS names use trailing EPS; cash-box names use cash minus burn; negative-EPS growth names use conservative EV/sales minus net debt; TSLA and SPCX use a sum of the parts from filed segment revenue, with robotaxi/Optimus and Starship/SI optionality shown as a separate range that is not in the value. Crypto: protocol revenue × multiple where real revenue exists, chain fees for L1s, the 200-week average for majors and tokens without revenue, and a DEX-liquidity floor for memes (no fundamental value). Street price targets are recorded as inputs and are never the fair value. Weekly rescore rebuilds values (--full); every refresh re-marks price and % vs value (--prices). fv_confidence is high when the value is earnings or filed cash-flow / sum-of-the-parts based, and low for crypto, pre-profit names, mechanical analyst-target haircuts, or missing financials. Nothing here is a trade.",
- "updated_et": "Dec 1, 2026 12:05 AM ET",
+ "updated_et": "Dec 4, 2026 11:15 AM ET (UI house review added; other values unchanged, prices still marked Dec 4, 2026 8:52 AM ET)",
  "as_of_stocks": "Nov 30, 2026 close",
  "as_of_crypto": "Dec 1, 2026 12:05 AM ET",
  "built_by": "fair_values.py --full",
@@ -5454,6 +5454,72 @@
    "fv_confidence": "low",
    "fv_confidence_why": "Low-confidence fair value: crypto cycle average (200-week or shorter history), not a cash-flow value.",
    "value_as_of": "Dec 1, 2026 12:05 AM ET"
+  },
+  "UI": {
+   "ticker": "UI",
+   "as_of": "Dec 4, 2026 11:15 AM ET close",
+   "price": 757.48,
+   "fair_value": 294.72,
+   "low": 221.04,
+   "base": 294.72,
+   "pct_vs_value": 157.0,
+   "confidence": "medium",
+   "method": "Low FYJun 2027 EPS of $18.42 × 16× (base) and 12× (low). The multiple is a conservative networking hardware rate. The low estimate is used, not the consensus, and Street price targets are not used. The year is the earliest fiscal year ending at least six months from Dec 4, 2026 with a positive low estimate.",
+   "reason": null,
+   "inputs": [
+    {
+     "label": "Company",
+     "value": "Ubiquiti Inc. Common Stock"
+    },
+    {
+     "label": "Last trade (Nasdaq)",
+     "value": "$757.48 as of Dec 4, 2026 11:15 AM ET close"
+    },
+    {
+     "label": "Market cap",
+     "value": "$45,811,697,900"
+    },
+    {
+     "label": "Shares (market cap ÷ last)",
+     "value": "60,479,485"
+    },
+    {
+     "label": "Street 1-year target (not used for fair value)",
+     "value": "$767.00"
+    },
+    {
+     "label": "Street consensus target (not used)",
+     "value": "$758.50 (low $537.00, high $980.00)"
+    },
+    {
+     "label": "FY Jun 2027 EPS",
+     "value": "consensus 18.42, low 18.42, high 18.42 (1 estimates)"
+    },
+    {
+     "label": "FY Jun 2028 EPS",
+     "value": "consensus 19.85, low 19.85, high 19.85 (1 estimates)"
+    },
+    {
+     "label": "FY Jun 2029 EPS",
+     "value": "consensus 21.7, low 21.7, high 21.7 (1 estimates)"
+    },
+    {
+     "label": "Year used",
+     "value": "FY Jun 2027 low EPS $18.42 (1 estimates)"
+    },
+    {
+     "label": "Base multiple",
+     "value": "16×"
+    },
+    {
+     "label": "Low multiple",
+     "value": "12×"
+    }
+   ],
+   "source": "Nasdaq info, summary, financials and earnings-forecast APIs, Dec 4, 2026 pull.",
+   "fv_confidence": "low",
+   "fv_confidence_why": "Low-confidence fair value: price is 2.6x this value, so the flat conservative multiple (low EPS x 14-18, or filed-segment SOTP) does not fit this name. Read it as a floor, not a fair price.",
+   "value_as_of": "Dec 4, 2026 11:15 AM ET"
   }
  },
  "problems": {
