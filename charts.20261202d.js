@@ -55,7 +55,7 @@ const bp=e=>e.price==null?Infinity:+e.price;
 const KW={buy_rung:'Buy',rebuy_rung:'Re-buy',strength_add:'Add',sell_target:'Sell',runner:'Rest',kill_line:'Exit',option:'Option'};
 const colorOf=e=>({buy_rung:C.buy,rebuy_rung:C.rebuy,strength_add:C.add,sell_target:C.sell,runner:C.runner,kill_line:C.kill,option:C.opt})[e.kind]||C.old;
 const etDay=iso=>new Date(iso).toLocaleDateString('en-CA',{timeZone:'America/New_York'});
-const utcDay=iso=>new Date(iso).toISOString().slice(0,10);
+const utcDay=iso=>{const d=new Date(iso);return isNaN(d)?'':d.toISOString().slice(0,10);};
 const short=iso=>new Date(iso).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric'});
 const shortT=iso=>new Date(iso).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' ET';
 function underlying(sym){const s=String(sym||'').trim().toUpperCase();const m=s.match(/^([A-Z.]+)\s+\d{6}[CP]\d{8}$/);
@@ -278,8 +278,8 @@ function groupPlans(ents,last,assetType,opts){
   });}
 
 function minDay(items,at){
-  const ds=items.map(e=>dayFor(e.created_at,at)).sort();
-  return ds[0];}
+  const ds=items.map(e=>dayFor(e.created_at,at)).filter(Boolean).sort();
+  return ds[0]||null;}
 
 function addDays(ymd,n){
   const d=new Date(ymd+'T00:00:00Z');
@@ -872,7 +872,13 @@ function openOrderEntry(t,o,i){
     size_note:qtyTxt0?`${qtyTxt0} ${mkt}`:'',
     status:'armed',_open_order:true,_always_show:true,_oo:o,display_name:(side==='sell'?'Sell':'Buy')+' (open)',
     set:'open-orders',set_label:'Open orders (API)',asset_type:'open_order',
-    notes:note,trigger:typ+(tif?' '+tif:''),chart:true};}
+    notes:note,trigger:typ+(tif?' '+tif:''),chart:true,created_at:orderPlacedIso(o)};}
+function orderPlacedIso(o){
+  const p=o&&o.placed;
+  if(p==null||p==='')return null;
+  const n=Number(p);
+  const d=Number.isFinite(n)?new Date(n<1e12?n*1000:n):new Date(p);
+  return isNaN(d.getTime())?null:d.toISOString();}
 function withOpenOrders(t,ents){
   const oo=openOrdersFor(t).filter(o=>o&&o.price!=null&&+o.price>0);
   const used=new Set();
