@@ -154,7 +154,8 @@ def build(d=HERE, now=None):
                 rung1[t] = max(rung1.get(t) or 0, float(p))
             else:
                 rung1.setdefault(t, None)
-        elif e.get("kind") == "kill_line" and price not in (None, ""):
+        elif e.get("kind") == "kill_line" and price not in (None, "") and e.get("cut_mode") != "last_resort":
+            # 2026-12-09: F80 last-resort lines (80% under average cost) are not kill lines; they do not set the cut/R:R
             txt = f"{e.get('trigger') or ''} {e.get('notes') or ''}".lower()
             if "weekly close" in txt or "weekly-close" in txt or (e.get("close_basis") == "weekly" and "daily close" not in txt):
                 cut[t] = max(cut.get(t, 0), float(price))
@@ -175,6 +176,19 @@ def build(d=HERE, now=None):
         if latest - timedelta(days=6) <= we <= latest:
             if t not in fresh or we > fresh[t]["we"]:
                 fresh[t] = {"we": we, "close": p.get("close")}
+
+    # 2026-12-09 playbook fix: a Gemini weekly Max Buy stays live until Gemini prints an exit label (Pablo Dec 8, playbook
+    # adopted Dec 9). Before this, only a print on the latest closed week counted, so a live run like POWL (Max Buy Nov 6, no
+    # exit label) scored 0 Max Buy points. Carry exact-dated live Max Buys from the label log (maxbuy-labels.json live_max_buy).
+    for t0, lm in (L.get("live_max_buy") or {}).items():
+        t = "SPX6900" if t0 in ("SPX", "SPX6900") else t0
+        if t in fresh or lm.get("confidence") != "exact" or not lm.get("latest_max_buy_week_end") or lm.get("latest_max_buy_price") in (None, ""):
+            continue
+        try:
+            we = datetime.strptime(lm["latest_max_buy_week_end"], "%Y-%m-%d").date()
+        except Exception:
+            continue
+        fresh[t] = {"we": we, "close": lm.get("latest_max_buy_price"), "carried": True}
 
     risk = rr_rule.book_risk(d)
     pe_by = {}
@@ -209,7 +223,7 @@ def build(d=HERE, now=None):
             wk = f"{fr['we'].strftime('%b')} {fr['we'].day}"
             if gate_ok and not (px and cut.get(t) and px < cut[t]):
                 live = True
-                mb_note = f"Max Buy live (week of {wk}, close {money(fr['close'])})"
+                mb_note = f"Max Buy live (week of {wk}, close {money(fr['close'])}" + ("; still live, no Gemini exit label since)" if fr.get("carried") else ")")
             else:
                 mb_note = f"Max Buy printed week of {wk} but blocked by the gate"
         p_mb = 30 if live else 0
