@@ -68,3 +68,7 @@ Until a name is merged into `watchlist.json`, the weekly rescore will not see it
 - The 3-hourly book refresh (`build_v2_data.py`) runs `perps.py` and, with `--push`, commits `perps.json`.
 - The page Refresh button reloads `perps.json`. It does not place trades.
 
+
+## Top 10 strip
+
+"Top 10 right now" is pinned under the header on every page that loads shell.js. It is drawn at load time from the first 10 rows of buynow-rank.json (same order, scores and statuses as the Top 25) and held-state from book.json, so it updates whenever the 3-hourly book + engine refresh rewrites buynow-rank.json (engine/run_all.py runs buynow_rank.py). Code: shell.*.js, styles: top10.*.css.
