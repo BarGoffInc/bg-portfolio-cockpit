@@ -1,0 +1,46 @@
+/* pace.20261210a.css: Goal pace page */
+.pagehead{margin:0 0 16px}.pagehead h1{font-size:26px;margin:0 0 4px}.pagehead p{margin:0;color:var(--mut)}
+.pc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pc-seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.pc-seg button{font:inherit;font-size:13px;border:0;background:transparent;padding:6px 12px;cursor:pointer;color:var(--ink)}
+.pc-seg button.on{background:var(--head,#102832);color:#fff}
+.pc-chart{position:relative;margin-top:10px}
+.pc-svg{width:100%;height:auto;display:block;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.pc-svg .pc-hit{fill:transparent;pointer-events:all}
+.pc-grid{stroke:#e8edef;stroke-width:1}
+.pc-ax{font-size:12px;fill:var(--mut)}
+.pc-today{stroke:#9aa;stroke-dasharray:3 4}
+.pc-path{fill:none;stroke-width:2;stroke-dasharray:7 5}
+.pc-act{fill:none;stroke:#14232b;stroke-width:2.8}
+.pc-est{stroke:#14232b;stroke-width:2;stroke-dasharray:2 4;opacity:.45}
+.pc-in{fill:none;stroke:#8a9aa3;stroke-width:1.6;stroke-dasharray:2 3}
+.pc-now{fill:#14232b;stroke:#fff;stroke-width:2}
+.pc-lab{font-size:12px;font-weight:700}
+.pc-xh{stroke:#14232b;stroke-width:1;stroke-dasharray:3 3;opacity:.45;display:none}
+.pc-svg.scrub .pc-xh{display:block}
+.pc-tip{position:absolute;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 4px 14px #0002;padding:8px 10px;font-size:13px;line-height:1.45;pointer-events:none;min-width:170px}
+.pc-tip span{display:block}.pc-tip .mut{color:var(--mut);font-size:12px;padding-left:14px}
+.pc-tip .dot,.pc-legend i{display:inline-block}
+.pc-tip .dot{width:9px;height:9px;border-radius:50%;margin-right:5px}
+.pc-tip .dot.act{background:#14232b}
+.pc-legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;margin-top:8px;color:var(--ink)}
+.pc-legend i.ln{width:22px;height:0;border-top:2px dashed #888;vertical-align:middle;margin-right:6px}
+.pc-legend i.ln.act{border-top:3px solid #14232b}
+.pc-legend i.ln.in{border-top:2px dotted #8a9aa3}
+.pc-tablewrap{overflow-x:auto}
+table.pc-table{width:100%;border-collapse:collapse;font-size:14px}
+table.pc-table th,table.pc-table td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+table.pc-table th:first-child,table.pc-table td:first-child{text-align:left}
+table.pc-table td small,table.pc-table td:first-child small{display:block;color:var(--mut);font-size:12px;font-weight:400}
+table.pc-table i.sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+table.pc-table tr.pc-note td{text-align:left;padding-top:0;color:var(--mut);font-size:12px}
+.pc-basis li{margin:4px 0}
+@media(max-width:700px){
+ table.pc-table thead,table.pc-table tr:first-child{display:none}
+ table.pc-table tr{display:block;border:1px solid var(--line);border-radius:10px;margin:0 0 10px;padding:6px 8px}
+ table.pc-table td{display:flex;justify-content:space-between;gap:10px;border:0;text-align:right;padding:4px 0}
+ table.pc-table td:first-child{display:block;text-align:left;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:4px}
+ table.pc-table td[data-l]::before{content:attr(data-l);color:var(--mut);text-align:left}
+ table.pc-table tr.pc-note{border-style:dashed}
+ table.pc-table tr.pc-note td{display:block;text-align:left}
+}
