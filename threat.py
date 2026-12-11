@@ -4,7 +4,7 @@
 Read-only on everything except threat.json and one small cache file. Places no orders, holds no keys.
 
 Sources (all real, nothing invented):
-  - tier history + 26 indicators + streak/confirmed : /workspace/conviction/calamity-watch/state/{calamity-state,last-macro}.json
+  - tier history + 28 indicators + streak/confirmed : /workspace/conviction/calamity-watch/state/{calamity-state,last-macro}.json
   - what each tier calls for                         : /workspace/conviction/calamity-watch/PLAYBOOK.md (parsed)
   - portfolio NAV                                    : book.json totals.book_usd, read from every git commit of book.json
                                                        since the threat record started (cached by commit in state/threat-nav-cache.json)
@@ -27,6 +27,7 @@ SHORT = {
     "hy_oas": "High-yield credit spread", "hy_oas_1m": "HY spread 1-month jump", "ig_oas": "Investment-grade spread",
     "vix": "VIX", "vix_term": "VIX term structure", "move": "MOVE (bond vol)",
     "curve_t10y3m": "Yield curve 10y-3m", "curve_t10y2y": "Yield curve 10y-2y", "bill_collapse": "T-bill panic cut",
+    "us10y_spike": "10-year Treasury yield", "real10y": "10-year real yield (TIPS)",
     "sahm": "Sahm rule (jobs)", "claims": "Jobless claims", "spx": "S&P 500 vs 200-day", "ndx": "Nasdaq vs 200-day",
     "stlfsi": "St. Louis Fed stress", "nfci": "Chicago Fed conditions", "kre": "Regional banks (KRE)",
     "sofr_iorb": "Funding stress (SOFR-IORB)", "discount_window": "Fed discount window", "dxy": "US dollar spike",
@@ -35,7 +36,7 @@ SHORT = {
 }
 # unit for the value column, so the page can print "-31.8%" instead of a bare number
 UNIT = {"hy_oas": "%", "hy_oas_1m": " pts", "ig_oas": "%", "vix": "", "vix_term": "", "move": "", "curve_t10y3m": "%",
-        "curve_t10y2y": "%", "bill_collapse": " pts", "sahm": " pts", "claims": "%", "spx": "% down from high",
+        "curve_t10y2y": "%", "bill_collapse": " pts", "us10y_spike": "%", "real10y": "%", "sahm": " pts", "claims": "%", "spx": "% down from high",
         "ndx": "% down from high", "stlfsi": "", "nfci": "", "kre": "% down", "sofr_iorb": " bp", "discount_window": " bn",
         "dxy": "%", "oil": "%", "btc_200w": "% vs 200W", "btc_dd": "% down from high", "peg_usdt": "% off $1",
         "peg_usdc": "% off $1", "supply_usdt": "% (30d)", "supply_usdc": "% (30d)"}
