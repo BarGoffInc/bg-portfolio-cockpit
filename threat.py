@@ -10,6 +10,7 @@ Sources (all real, nothing invented):
                                                        since the threat record started (cached by commit in state/threat-nav-cache.json)
   - owner deposits (removed from the portfolio line) : daily/nav-series.json external_flows
   - S&P 500 (^GSPC), QQQ, BTC-USD                    : Yahoo Finance chart API, 30-minute bars (1-hour if the record is older than ~55 days)
+  - turnaround (offense) block                      : turnaround.py (FRED, Yahoo, DefiLlama via last-macro.json, Hyperliquid)
 Threat history started Dec 9, 2026 and grows by itself: every refresh appends whatever calamity-state.json has recorded since.
 """
 import json, os, re, subprocess, sys, time, urllib.request, urllib.parse
@@ -207,6 +208,12 @@ def main():
         dep = sum(float(f.get("amount_usd") or 0) for f in flows if f["day"] < dt.strftime("%Y-%m-%d") or (f["day"] == dt.strftime("%Y-%m-%d")))
         nav_out.append({"ts": iso(dt), "usd": usd, "usd_adj": round(usd - dep, 2)})
     pb = parse_playbook()
+    try:   # offense side: 7 live turnaround signals (turnaround.py); never allowed to break the threat build
+        import turnaround
+        ta = turnaround.build(old.get("turnaround"))
+    except Exception as e:
+        print("threat.py: turnaround failed:", e, file=sys.stderr)
+        ta = old.get("turnaround")
     out = {
         "generated_et": iso(now),
         "updated_et": mac.get("generated_et") or st.get("updated"),
@@ -227,6 +234,7 @@ def main():
         "drivers": [{"key": i["key"], "short": i["short"], "rating": i["rating"], "value": i["value"], "unit": i["unit"], "note": i.get("note", "")} for i in drivers],
         "groups": groups,
         "indicators": [{k: i.get(k) for k in ("key", "short", "name", "category", "value", "unit", "rating", "note", "thresholds", "as_of", "systemic")} for i in inds],
+        "turnaround": ta,
         "playbook": {"source": "calamity-watch/PLAYBOOK.md", "tiers": pb,
                      "tao_at_orange": "TAO is a conviction seat: it is held at ORANGE and cut only on a thesis break, its own exit label, or at RED."},
         "series": {"tier": tier_pts, "nav": trim(nav_out, first_dt), "spx": trim(prices["spx"], first_dt), "qqq": trim(prices["qqq"], first_dt), "btc": trim(prices["btc"], first_dt)},
