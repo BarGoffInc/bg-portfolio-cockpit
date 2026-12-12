@@ -22,7 +22,7 @@ from urllib.parse import urljoin, urlparse
 
 LIVE = "https://bargoffinc.github.io/bg-portfolio-cockpit/"
 # Main pages (top nav) first, then the archive pages linked from the footer.
-PAGES = ["index", "holdings", "plan", "charts", "returns", "ticker", "perps", "engine", "pnl-plans", "scorecard",
+PAGES = ["index", "holdings", "plan", "charts", "returns", "ticker", "perps", "engine", "pnl-plans", "scorecard", "sleeves", "pace", "threat",
          "overview", "consolidated", "pnl", "history", "daily", "ranking", "barometer", "returns-classic"]
 VIEWPORTS = {"desktop": (1440, 900), "phone": (390, 844)}
 # data file -> (json key, max age in hours). Keys hold an ISO time or "Mon D, YYYY h:mm PM ET" text.

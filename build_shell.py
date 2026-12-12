@@ -4,7 +4,7 @@ and adds the archive banner to legacy pages. Idempotent. Run after editing NAV b
 import re
 from pathlib import Path
 D = Path(__file__).resolve().parent
-NAV = [("index", "Home", ""), ("holdings", "What I own", ""), ("plan", "The plan", ""), ("charts", "Charts", ""),
+NAV = [("index", "Home", ""), ("holdings", "What I own", ""), ("plan", "The plan", ""), ("sleeves", "Sleeves", ""), ("charts", "Charts", ""),
        ("returns", "Returns", ""), ("ticker", "Score a ticker", "score"), ("perps", "Perps", "quiet sep"),
        ("engine", "Engine", "quiet"), ("pnl-plans", "Levels P&amp;L", "quiet"), ("scorecard", "Scorecard", "quiet")]
 V2 = [n for n, _, _ in NAV]
