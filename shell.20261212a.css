@@ -1,0 +1,47 @@
+/* shell.20261212a.css: action card + calmer Top 10 strip + shared de-densify pass (Dec 12, 2026) */
+.ac{max-width:1100px;margin:14px auto 0;padding:14px 18px;background:#fff;border:1px solid var(--line,#e3e8eb);border-left:6px solid var(--acc-c,#2bb3a3);border-radius:var(--r-lg,14px);display:grid;grid-template-columns:1fr auto;gap:8px 18px;align-items:center;color:var(--ink,#14232b)}
+.ac[data-p=wait]{--acc-c:#d9a406}.ac[data-p=buy]{--acc-c:#1e8a4c}.ac[data-p=defend]{--acc-c:#c62828}
+.ac-head{grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ac-k{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut,#5f7079)}
+.ac-p{font-size:15px;font-weight:800;padding:3px 12px;border-radius:999px;background:#fff6d9;color:#5a4200}
+.ac[data-p=buy] .ac-p{background:#e6f6ec;color:#14532d}.ac[data-p=defend] .ac-p{background:#fde3e3;color:#7f1d1d}
+.ac-ok,.ac-warn{font-size:11px;border-radius:999px;padding:2px 9px;margin-left:auto;cursor:help}
+.ac-ok{color:#0d6b62;background:#e7f5f2}.ac-warn{color:#8a4b00;background:#fdf0dc}
+.ac-body p{margin:0;line-height:1.5}.ac-1{font-size:15px}.ac-2{font-size:13px;color:var(--mut,#5f7079);margin-top:4px!important}
+.ac-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.ac-btn{display:inline-block;font-size:13px;font-weight:600;border:1px solid var(--line,#e3e8eb);border-radius:999px;padding:8px 14px;color:var(--ink,#14232b)!important;text-decoration:none;white-space:nowrap;background:#fff}
+.ac-btn:hover{border-color:var(--teal,#2bb3a3)}
+.ac-btn.pri{background:var(--head,#102832);border-color:var(--head,#102832);color:#fff!important}
+.ac-more{grid-column:1/-1;font-size:13px;border:0!important;margin:0;padding:0}
+.ac-more>summary{cursor:pointer;color:var(--mut,#5f7079);font-size:12px;font-weight:600;display:inline-block}
+.ac-more ul{margin:6px 0 4px;padding-left:18px;line-height:1.55}.ac-more li{margin:2px 0}
+.ac-li-warn{color:#8a4b00}.ac-asof{margin:4px 0 0;color:var(--mut,#5f7079);font-size:12px}
+body.report-focus #action-card{display:none!important}
+@media(max-width:800px){.ac{margin:10px 10px 0;padding:12px 14px;grid-template-columns:1fr}.ac-btns{justify-content:flex-start}.ac-ok,.ac-warn{margin-left:0}}
+
+/* Top 10: calmer */
+.top10-strip{padding:12px 16px 8px!important;margin-top:12px!important}
+.t10-h{margin-bottom:10px!important}
+.t10-leg{font-size:11px;color:var(--mut,#5f7079);white-space:nowrap}.t10-leg .t10-dot{margin:0 3px 0 8px}
+.t10-chip{padding:7px 12px!important;background:#fff!important}
+.t10-buy{background:#f1faf5!important}
+@media(max-width:800px){.t10-leg{display:none}}
+
+/* Shared calmer rhythm */
+.card h2{letter-spacing:-.01em}
+.card .note{line-height:1.55}
+details>summary{cursor:pointer}
+.pagehead p{max-width:760px}
+.calm-d{margin-top:10px;border-top:1px solid var(--line,#e3e8eb);padding-top:8px}
+.calm-d>summary{color:var(--acc,#0f6e6e);font-weight:600;font-size:14px}
+/* Home: collapsible holding groups */
+details.slv{border:0;margin:0;padding:0}
+details.slv>summary{list-style:none;display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line,#e3e8eb)}
+details.slv>summary::-webkit-details-marker{display:none}
+details.slv>summary .slv-t{font-weight:700;font-size:14px}
+details.slv>summary .slv-t::before{content:"▸";display:inline-block;width:14px;color:var(--mut,#5f7079);transition:transform .15s}
+details.slv[open]>summary .slv-t::before{transform:rotate(90deg)}
+details.slv>summary .slv-n{font-size:12px;color:var(--mut,#5f7079)}
+details.slv>summary b{font-size:14px;text-align:right}
+details.slv[open]{padding-bottom:6px}
+.ac-body a{color:var(--acc,#0f6e6e);text-decoration:underline;text-underline-offset:2px}
