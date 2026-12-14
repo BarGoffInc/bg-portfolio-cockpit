@@ -10,6 +10,7 @@ refresh; safe to run by hand. Does not edit Perp Desk files.
 from __future__ import annotations
 
 import json
+import re
 import os
 import sys
 from datetime import datetime
@@ -890,6 +891,32 @@ def empty_payload(error: str) -> dict:
     }
 
 
+_TARGET_RE = re.compile(r"\s*\([^()]*of the \$10,000 target\)")
+
+def drop_weekly_target(payload: dict) -> dict:
+    """Pablo removed the $10k/week profit target on 2026-12-07 (max compounding, low frequency). The Perp Desk feed
+    still carries it, so strip it here and keep the plain week P&L."""
+    wk = payload.get("week") or {}
+    wk["target_usd"] = None; wk["target_usd_display"] = None
+    for sec in ("paper", "actual"):
+        d = payload.get(sec) or {}
+        d["week_progress_pct"] = None; d["week_progress_display"] = None
+        if "remaining_to_target_usd" in d: d["remaining_to_target_usd"] = None
+    a = payload.get("actual") or {}
+    if "week_vs_target" in a: a["week_vs_target"] = f"{a.get('week_pnl_display')} this week"
+    def walk(o):
+        if isinstance(o, dict):
+            for k, v in list(o.items()):
+                o[k] = walk(v)
+            return o
+        if isinstance(o, list):
+            return [walk(x) for x in o]
+        if isinstance(o, str):
+            return _TARGET_RE.sub("", o)
+        return o
+    return walk(payload)
+
+
 def main() -> int:
     dest = Path(sys.argv[1]) if len(sys.argv) > 1 and not sys.argv[1].startswith("-") else DEST
     if not DATA.is_file():
@@ -915,6 +942,7 @@ def main() -> int:
     except Exception as e:
         print(f"perps.py: book.json skipped: {e}", file=sys.stderr)
     payload = build(data, plans, book)
+    payload = drop_weekly_target(payload)
     dest.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
     c = payload["cta_counts"]
     act = payload["actual"]

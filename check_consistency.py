@@ -265,7 +265,7 @@ if _core:
 _bk_usd = (bk.get("totals") or {}).get("book_usd")
 for _n, _v in (("engine.json book", eng.get("book")), ("plan-pnl.json book_usd", J("plan-pnl.json").get("book_usd"))):
     if _v is not None and _bk_usd is not None and abs(_v - _bk_usd) > 1: E(f"{_n} {_v:,.0f} != book.json {_bk_usd:,.0f} (engine run did not finish after the last book refresh)")
-_STALE = [r"Move cash in first", r"move cash in first", r"Pay off the margin debits", r"of \$10,000", r"Core \(TSLA, SPCX, BTC, SOL\)", r"plan-sleeves\.json", r"Prime 8"]
+_STALE = [r"Move cash in first", r"move cash in first", r"Pay off the margin debits", r"of \$10,000", r"Core \(TSLA, SPCX, BTC, SOL\)", r"plan-sleeves\.json"]
 _cur_js = set()
 for _f in D.glob("*.html"):
     if "archive-banner" in _f.read_text(errors="ignore"): continue

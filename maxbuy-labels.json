@@ -118,15 +118,6 @@
    "src": "TradingView Opulence 1W label scan Dec 6, 2026 ~9 PM ET (weekly Max Buy scan routine); AMEX:UMAC, moderate confidence; score 57 under 60 = no new money"
   },
   {
-   "t": "ZEC",
-   "week_start": "2026-11-30",
-   "week_end": "2026-12-06",
-   "close": 817.45,
-   "confirmed": true,
-   "label": "Max Buy",
-   "src": "TradingView Opulence 1W label scan Dec 6, 2026 ~9 PM ET (weekly Max Buy scan routine); Coinbase close; score 46 under 60"
-  },
-  {
    "t": "VIRTUAL",
    "week_start": "2026-11-30",
    "week_end": "2026-12-06",
@@ -199,17 +190,27 @@
    "confirmed": true,
    "label": "Buy",
    "src": "TradingView Opulence 1W label scan Dec 6, 2026 ~9 PM ET (weekly Max Buy scan routine); COINBASE:SPXUSD; crypto Buy does not count (crypto waits for Max Buy)"
+  },
+  {
+   "t": "ZEC",
+   "week_start": "2026-11-30",
+   "week_end": "2026-12-06",
+   "close": 817.45,
+   "confirmed": true,
+   "label": "Buy",
+   "src": "TradingView Opulence 1W label scan Dec 6, 2026 ~9 PM ET first read as Max Buy; corrected to Buy after Pablo checked the weekly chart Dec 14, 2026; Coinbase close; score 49 under 60; crypto Buy does not count (crypto waits for a Max Buy)",
+   "note": "Pablo checked the ZEC weekly chart on Dec 14, 2026: the week of Nov 30 shows a Buy, not a Max Buy. Corrected from Max Buy. ZEC stays watch-only (Pablo: wait for a better time)."
   }
  ],
  "buy_prints_about": "Closed-week weekly Gemini BUY labels (not Max Buy). Kept separate so recipe/engine readers of prints[] never treat a Buy as a Max Buy. Core TSLA/SPCX/AVGO Buys count as signals per the Dec 1 start rule; others are discretionary only.",
- "label_log_updated_et": "Dec 8, 2026 9:15 PM ET",
+ "label_log_updated_et": "Dec 14, 2026",
  "label_log_about": "Every real Gemini Accumulator weekly label on file (Buy, Max Buy, Trim/Trim +/Trim X/TOP EXIT) per name. week_end = the week-close date (Fri stocks / Sun crypto); price = that signal week close; status live = no exit label on or after it in the sources; exited = a later exit label printed (exit_week). Separate from prints[] (the recipe/alarm feed), which is untouched. Exits after each name's last source are not systematically read (see label_log_unresolved).",
  "label_log_counts": {
   "total": 1723,
   "by_label": {
    "Trim": 1031,
-   "Buy": 516,
-   "Max Buy": 150,
+   "Buy": 517,
+   "Max Buy": 149,
    "TOP EXIT": 15,
    "Trim X": 6,
    "Trim +": 3,
@@ -217,14 +218,14 @@
    "Exit (type unread)": 1
   },
   "names": 50,
-  "live_max_buy_names": 26,
+  "live_max_buy_names": 25,
   "entries_live": 94
  },
  "label_log_sources_counts": {
   "csv": 1457,
   "sigW": 242,
-  "prints": 11,
-  "buyprints": 1,
+  "prints": 10,
+  "buyprints": 2,
   "laes": 8
  },
  "live_max_buy": {
@@ -417,15 +418,6 @@
    "latest_label_on_file": "2026-06-21",
    "confidence": "exact"
   },
-  "ZEC": {
-   "first_live_max_buy_week_end": "2026-12-06",
-   "latest_max_buy_week_end": "2026-12-06",
-   "latest_max_buy_price": 817.45,
-   "live_max_buy_labels": 1,
-   "later_live_buys": 0,
-   "latest_label_on_file": "2026-12-06",
-   "confidence": "exact"
-  },
   "LITE": {
    "first_live_max_buy_week_end": "2026-11-27",
    "latest_max_buy_week_end": "2026-11-27",
@@ -496,7 +488,7 @@
   },
   {
    "ticker": "ZEC",
-   "issue": "Dec 6 scan: Max Buy also ~Nov 23 per chart (only Nov 30 in prints[])",
+   "issue": "Dec 6 scan read Max Buy on Nov 30 and also ~Nov 23; Pablo's Dec 14 chart check shows the Nov 30 week is a Buy. Nov 23 bar still unconfirmed; do not treat as Max Buy.",
    "action": "confirm Nov 23 bar"
   },
   {
@@ -21770,15 +21762,16 @@
   },
   {
    "ticker": "ZEC",
-   "label": "Max Buy",
+   "label": "Buy",
    "kind": "entry",
    "week_start": "2026-11-30",
    "week_end": "2026-12-06",
    "price": 817.45,
-   "price_basis": "weekly close (as recorded in prints[])",
-   "source": "maxbuy-labels.json prints[] (weekly TradingView scan, closed week)",
+   "price_basis": "weekly close (as recorded in buy_prints[])",
+   "source": "maxbuy-labels.json buy_prints[] (corrected by Pablo chart check Dec 14, 2026)",
    "confidence": "exact",
-   "status": "live"
+   "status": "live",
+   "note": "Pablo checked the ZEC weekly chart on Dec 14, 2026: the week of Nov 30 shows a Buy, not a Max Buy. Corrected from Max Buy. ZEC stays watch-only (Pablo: wait for a better time)."
   }
  ]
 }
