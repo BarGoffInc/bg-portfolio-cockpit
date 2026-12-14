@@ -23,7 +23,7 @@ def J(n):
         E(f"{n}: cannot read ({e})"); return {}
 
 rk, vals, bk, eng = J("ranking.json"), J("values.json"), J("book.json"), J("engine.json")
-bn, ru, sl, v2 = J("buynow-rank.json"), J("risk-unit.json"), J("plan-sleeves.json"), J("v2data.json")
+bn, ru, sl, v2 = J("buynow-rank.json"), J("risk-unit.json"), {}, J("v2data.json")  # plan-sleeves.json retired 2026-12-14: plan.html now reads plan-now.json
 
 def iso(s):
     try:
@@ -191,7 +191,16 @@ for r in sl.get("sleeve", {}).get("rows", []):
     if mm and v and mm.group(2) != (v.get("fv_confidence") or v.get("confidence")): E(f"plan-sleeves.json {r['t']} FV confidence label '{mm.group(2)}' != values.json")
     s = r.get("score")
     if s is not None and s < 60 and r.get("status") not in ("Below gate", "No new money", "Hold, no adds"): E(f"plan-sleeves.json {r['t']}: score {s} under 60 but status '{r['status']}'")
-if abs(sl.get("book_usd", 0) - (bt or 0)) > 2: E(f"plan-sleeves.json book_usd {sl.get('book_usd'):,} != book.json {bt:,.0f}")
+
+# plan.html data (plan-now.json): fresh, same book as book.json, decisions not stale (regen_plan_page.py)
+pn = J("plan-now.json")
+_g = iso(pn.get("generated_iso", ""))
+if _g is None: E("plan-now.json: no parsable generated time (run regen_plan_page.py)")
+elif age_h(_g) > 7: E(f"plan-now.json: stale, {age_h(_g):.1f}h old (run regen_plan_page.py)")
+if pn.get("book_usd") is not None and bt is not None and abs(pn["book_usd"] - bt) > 1: E(f"plan-now.json book_usd {pn['book_usd']:,} != book.json {bt:,.0f}")
+if (pn.get("decisions_age_days") or 0) > 7: W(f"plan.html decisions in plan-config.json are {pn['decisions_age_days']} days old: review and bump decisions_as_of")
+for _r in pn.get("core", {}).get("rows", []):
+    if _r.get("score") is not None and _r["t"] in board and _r["score"] != board[_r["t"]]["score"]: E(f"plan-now.json {_r['t']} score {_r['score']} != ranking {board[_r['t']]['score']}")
 
 # 7. pages: assets exist, shared nav identical across v2 pages, no private split published
 navs = {}

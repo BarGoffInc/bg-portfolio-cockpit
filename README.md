@@ -72,3 +72,11 @@ Until a name is merged into `watchlist.json`, the weekly rescore will not see it
 ## Top 10 strip
 
 "Top 10 right now" is pinned under the header on every page that loads shell.js. It is drawn at load time from the first 10 rows of buynow-rank.json (same order, scores and statuses as the Top 25) and held-state from book.json, so it updates whenever the 3-hourly book + engine refresh rewrites buynow-rank.json (engine/run_all.py runs buynow_rank.py). Code: shell.*.js, styles: top10.*.css.
+
+## The plan page
+
+`plan.html` is rebuilt from `plan-now.json` on every refresh (`regen_plan_page.py`, run by both `refresh_orch.py` and `build_v2_data.py`). Live parts, never typed in: book value and cash (`book.json`), scores and Friday-close prices (`ranking.json`), holdings, open perps and short puts (`book.json`), Hyperliquid resting orders (public read-only info API), 2x/5x targets (`pace-anchor.json`), the Oct 2028 model (`projections-2028.json`), and the CRWV short idea text (`plans.json`).
+
+What Pablo has decided (goal, the two speeds, put-sleeve rules, five proposed sleeve weights, new names and their levels, rules) lives in `plan-config.json`, hand-edited with a `decisions_as_of` date. Update that file when a decision changes. If it goes more than 7 days untouched the page shows a "Check freshness" badge and `check_consistency.py` warns. `check_consistency.py` also errors if `plan-now.json` is more than 7 hours old or its book total differs from `book.json`.
+
+The old Nov 23 `plan-sleeves.json` write-up and its loader scripts were retired on Dec 14, 2026 (still in git history). Nothing on this page places or changes an order.

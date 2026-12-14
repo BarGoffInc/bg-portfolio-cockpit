@@ -1,0 +1,192 @@
+{
+ "_about": "Hand-edited DECISIONS for plan.html. Everything numeric that can be live (book, scores, prices, puts, resting orders) is pulled by regen_plan_page.py on every refresh. Edit this file when Pablo decides something, and bump decisions_as_of_et. If it goes more than 7 days without a bump the page shows an amber 'decisions may be stale' badge and check_consistency.py warns.",
+ "decisions_as_of_et": "Dec 14, 2026",
+ "decisions_as_of_date": "2026-12-14",
+ "goal": {
+  "headline": "Turn the book into 5× by the end of 2028.",
+  "sub": "A 2× in two years is still a big win. The month-by-month pace tracker lives on the Pace page."
+ },
+ "core_names": [
+  "TSLA",
+  "BTC",
+  "SOL",
+  "SPCX",
+  "AVGO",
+  "TAO",
+  "HYPE"
+ ],
+ "core_rule": "Held patiently for the big run. Never sold on a kill line. The only price exit is a weekly close more than 80% below average cost, as a last resort.",
+ "core_notes": {
+  "TAO": "Adds only on a closed-week weekly Max Buy while price is above $160. $160 is an add gate, not a sell line (Dec 4 and Dec 9 playbook).",
+  "AVGO": "Entry is the short put (assignment) or closing the put and buying shares when the chart and the desk's signals line up before a big run (Pablo, Dec 13).",
+  "SPCX": "Priority build. Adds on dips or a weekly buy signal. Weekly close under $112 on the Hyperliquid perp is the watch line for that perp only.",
+  "HYPE": "Now a core name, held patiently. The older Nov 25 exit ladder in the plan log no longer applies.",
+  "BTC": "Adds only on a weekly Max Buy on a closed week. Never a daily signal.",
+  "SOL": "No SOL sells before a new all-time high or the $97 / $110 targets.",
+  "TSLA": "Held patiently. Any tax-loss harvest on the Robinhood lot goes through Adriano first."
+ },
+ "active": {
+  "intro": "The small positions where we hit singles and doubles, so the book makes money in any market. Size every trade so the planned win is $2,500 to $5,000, big enough to move the book.",
+  "profit_target_usd": "$2,500–$5,000",
+  "stops_note": "Stops are mental levels only. Nothing rests in the market for makers to hunt. Pablo places every order himself.",
+  "shorts_rule": "Short only into fake strength (a weak bounce that fades) on names that are truly failing. Pablo is new to shorting, so start at one-third size.",
+  "shorts": [
+   {
+    "t": "CRWV",
+    "plan_ids": [
+     "CRWV-20261213-003",
+     "CRWV-20261213-004"
+    ],
+    "venue": "Hyperliquid xyz perp"
+   },
+   {
+    "t": "ORCL",
+    "note": "Short levels are not drafted yet. Needs a levels pass before there is a ticket."
+   },
+   {
+    "t": "NBIS",
+    "note": "Short levels are not drafted yet. Needs a levels pass before there is a ticket."
+   }
+  ]
+ },
+ "puts": {
+  "intro": "Cash-secured puts that pay us to wait for prices we like. Assignment at the strike has to be fine with us.",
+  "rules": [
+   "6 to 10 names, about 5% of the book or less per name.",
+   "About $50,000 to $60,000 of total cash backing.",
+   "Strikes at or below each name's buy or kill level, 30 to 100 days out.",
+   "Buy back at 50% to 80% of max profit, then sell the next one.",
+   "Small margin debits are fine (Dec 13). Move cash to E*TRADE only if a put gets close to its strike."
+  ],
+  "n_min": 6,
+  "n_max": 10,
+  "coll_lo": 50000,
+  "coll_hi": 60000,
+  "notes": {
+   "AVGO": "Keep it and keep rolling for credit to new strikes and dates. Take the shares when signals line up (Pablo, Dec 13). Talk the roll through this week.",
+   "CBRS": "Rolled on Dec 10 from the Dec 24 $110 put to Mar 19, 2027 $95 for a $4.20 net credit, not closed."
+  }
+ },
+ "sleeves": [
+  {
+   "key": "Core",
+   "name": "Core",
+   "target": "~55%",
+   "what": "Long-term holds"
+  },
+  {
+   "key": "Board",
+   "name": "Conviction board",
+   "target": "17–20%",
+   "what": "Quarter-seat starters and buy runs"
+  },
+  {
+   "key": "Puts",
+   "name": "Put sleeve",
+   "target": "~11%",
+   "what": "Get paid to wait"
+  },
+  {
+   "key": "Perp",
+   "name": "Active perps and shorts",
+   "target": "8–9%",
+   "what": "Two-way trades on Hyperliquid"
+  },
+  {
+   "key": "Tail",
+   "name": "Tail-risk and family prep",
+   "target": "5–7%",
+   "what": "Pays in a crisis; gains fund real-world family prep"
+  }
+ ],
+ "sleeves_note": "Weights are Conviction's proposal, not locked by Pablo. Sleeve 5 gains in a systemic crisis get swept into real-world family resilience; the Ark bot handles the real-world prep.",
+ "book_size": {
+  "target_lo": 15,
+  "target_hi": 18,
+  "note": "Pablo agreed on Dec 14 to work toward about 15–18 names. The cut list is not set, and nothing Adriano bought can be sold until Pablo and Adriano talk."
+ },
+ "new_names": [
+  {
+   "t": "CRDO",
+   "kind": "synthetic",
+   "headline": "Synthetic long on Robinhood",
+   "lines": [
+    "Sell June 17, 2027 $85 puts and buy January 21, 2028 $100 calls.",
+    "2 pairs now. A third pair on a daily close above $96.25 or a weekly close above $102.25.",
+    "Early warning: a daily close under $85. Cut: a weekly close under $70."
+   ],
+   "orders_note": "Pablo says the limit orders are resting. Robinhood resting orders are not visible to us, so this stays PLANNED until the position shows in the account.",
+   "double_bottom": "Price is at the March 2026 double-bottom area (52-week low $85.03)."
+  },
+  {
+   "t": "CLS",
+   "kind": "stock",
+   "headline": "Buy 18 @ $198",
+   "lines": [
+    "E*TRADE, good-til-canceled limit. Cut on a weekly close under $160."
+   ],
+   "fv": "~$268"
+  },
+  {
+   "t": "NU",
+   "kind": "stock",
+   "headline": "Buy 300 @ $11.50",
+   "lines": [
+    "Good-til-canceled limit, or on a weekly Max Buy. Cut on a weekly close under $10."
+   ],
+   "fv": "~$15.50"
+  },
+  {
+   "t": "FIX",
+   "kind": "stock",
+   "headline": "Buy 3 @ $1,040",
+   "lines": [
+    "Good-til-canceled limit, or on a weekly Max Buy. Cut on a weekly close under $900."
+   ],
+   "fv": "~$1,400"
+  },
+  {
+   "t": "KTOS",
+   "kind": "pass",
+   "headline": "Pass",
+   "lines": [
+    "House says pass: price is about 8% over fair value."
+   ],
+   "fv": "~$30"
+  },
+  {
+   "t": "CEG",
+   "kind": "watch",
+   "headline": "Watch near $200",
+   "lines": [
+    "Needs a price near $200 and a score of 60 or better. Cut under $170 if ever bought."
+   ],
+   "fv": "~$270"
+  }
+ ],
+ "new_names_source": "House reviews of Dec 13 and the Dec 14 CRDO write-up. Fair values are the house's own, not Street targets.",
+ "adriano": {
+  "keep": {
+   "PONS": "Adriano wants to keep PONS."
+  },
+  "note": "Anything Adriano bought is off limits until Pablo has the proper conversation with him, backed by documents, the week of Dec 14. Every tax-harvest closeout goes through Adriano too."
+ },
+ "dated_items": [
+  {
+   "from": "2026-12-14",
+   "until": "2026-12-21",
+   "text": "Adriano conversation, week of Dec 14: tax-harvest closeouts and the Adriano-bought alts. Review pack Fri Dec 18, follow-up Mon Dec 21 (SUI, DRIFT, XRP, ETH).",
+   "tag": "adriano"
+  }
+ ],
+ "rules": [
+  "Pablo places every order himself. Nothing on this site places or changes an order.",
+  "Every level is PLANNED, NOT PLACED until the account shows the order or fill.",
+  "Fills and positions count only when an account (Hyperliquid, Robinhood, E*TRADE, Coinbase) shows them.",
+  "Stops are mental. Cut lines are judged on a weekly close by hand.",
+  "Only positions Pablo bought himself can be sold. Anything Adriano bought waits for the conversation.",
+  "ALAB is never closed at a loss.",
+  "Round share counts. Size active trades so the planned win is $2,500 to $5,000.",
+  "A name scoring 60 or more that sits 25% or more under fair value, with a catalyst, can get a quarter-seat starter right away; the rest waits for a weekly Max Buy or dips."
+ ]
+}
