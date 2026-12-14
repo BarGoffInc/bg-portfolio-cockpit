@@ -275,6 +275,48 @@ for _fn in sorted(_cur_js | {"engine.json", "perps.json", "threat.json", "plan-n
     for _pat in _STALE:
         if re.search(_pat, _tx) and _fn != "v2data.json": E(f"{_fn}: stale wording /{_pat}/ still present")
 
+
+# ---- Dec 14 follow-up checks (Pablo) ----
+import datetime as _dt
+_pcfg = J("plan-config.json") or {}
+_intent = {k for k, v in ((_pcfg.get("intentional_levels") or {}).items()) if isinstance(v, dict) and v.get("intentional")}
+# ETH higher sell targets are intentional (Pablo, Dec 14): never flag them. Drop any warning/error that calls them stale/unreachable.
+if "ETH" in _intent:
+    def _eth_flag(msg):
+        return "ETH" in msg and re.search(r"1,?875|1,?950|sell target|exit band|stale|out of reach|far below", msg, re.I)
+    warns[:] = [w for w in warns if not _eth_flag(w)]
+    errs[:] = [e for e in errs if not _eth_flag(e)]
+# TAO: home next moves must describe the crypto Max Buy add rule, not the old ladder buy.
+_home_js = [j for j in _cur_js if j.startswith("v2.")]
+_home_uses = set(re.findall(r'src="([^"?#:]+.js)"', (D / "index.html").read_text(errors="ignore")))
+for _j in sorted(_home_uses):
+    if _j.startswith("v2."):
+        _t = (D / _j).read_text(errors="ignore")
+        if "TAO_ADD" not in _t: E(f"{_j} (home): TAO next-moves line is not the crypto Max Buy add wording")
+        if "scorebox" in _t: E(f"{_j} (home): 'Score any ticker' box is back on the home page")
+_tao = next((e for e in (J("ranking.json").get("board") or []) if e.get("tk") == "TAO"), {})
+if "weekly Max Buy" not in (_tao.get("gate") or ""): E("ranking.json TAO gate does not state the weekly Max Buy add rule")
+# Home order script must be loaded by index.html
+if "home-order." not in (D / "index.html").read_text(errors="ignore"): E("index.html: home-order script missing (home section order would revert)")
+# Perps: stale Place-now tickets must be handled by the page script
+_pjs = [j for j in set(re.findall(r'src="([^"?#:]+.js)"', (D / "perps.html").read_text(errors="ignore")))]
+if not any("staleInfo" in (D / j).read_text(errors="ignore") for j in _pjs if (D / j).exists()):
+    E("perps page script lacks the stale Place-now rule (tickets older than 7 days must show collapsed as stale)")
+else:
+    _pd = J("perps.json") or {}
+    _today = now.date() if hasattr(now, "date") else _dt.date.today()
+    _mons = {m: i + 1 for i, m in enumerate(["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"])}
+    _stale = []
+    for _it in ((_pd.get("cta") or {}).get("place_now") or []):
+        _ds = []
+        _m = re.match(r"(\d{4})-(\d{2})-(\d{2})", str(_it.get("updated_et") or ""))
+        if _m: _ds.append(_dt.date(int(_m[1]), int(_m[2]), int(_m[3])))
+        for _mm in re.finditer(r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2})\b", str(_it.get("trigger") or ""), re.I):
+            try: _ds.append(_dt.date(int(_m[1]) if _m else _today.year, _mons[_mm[1].lower()], int(_mm[2])))
+            except Exception: pass
+        if any((_today - d).days > 7 for d in _ds): _stale.append(_it.get("id"))
+    if _stale: W(f"perps.json: Place-now tickets older than 7 days, shown collapsed as stale on the page: {', '.join(map(str, _stale))} (waiting on Perp Desk refresh)")
+
 rep = {"at": now.isoformat(), "ok": not errs, "errors": errs, "warnings": warns}
 (D / "consistency-report.json").write_text(json.dumps(rep, indent=1))
 if "--quiet" not in sys.argv:
