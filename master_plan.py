@@ -26,6 +26,7 @@ from pathlib import Path
 
 D = Path(__file__).resolve().parent
 RULES = Path("/workspace/conviction/rules")
+JARGON = re.compile(r"\b(ML|R|ATR|wATR|perp|perps|rung|rungs|seat|Torque|Survival|gate|TP|Max Buy|kill line|F80|weekly close|GTC|xyz|CSP|DTE|LEAPS?|recipe)\b", re.I)
 STALE_SEAT = re.compile(r"Torque|Survival|Prime 8|open seat|TAO 12%|VVV 7%")
 ROLES = ("core", "board", "kept", "waiting_on_adriano", "exiting", "lottery", "watch", "new", "short", "pass")
 LABEL = {"core": "Core", "board": "Board", "kept": "Kept", "waiting_on_adriano": "Waiting on Adriano",
@@ -77,6 +78,10 @@ def validate(m):
     for t, r in m.items():
         if r.get("role") not in ROLES: errs.append(f"{t}: role {r.get('role')!r} not one of {ROLES}")
         if not r.get("status"): errs.append(f"{t}: no status text")
+        if not r.get("plain"): errs.append(f"{t}: no plain-English role line ('plain')")
+        for fld in ("plain", "status", "buy", "cut_rule"):
+            mm = JARGON.search(str(r.get(fld) or ""))
+            if mm: errs.append(f"{t}.{fld}: jargon {mm.group(0)!r} in visible text (keep it in 'detail')")
     return errs
 
 ALARMS = Path("/workspace/conviction/journal/entry-alarms.json")
@@ -119,7 +124,9 @@ def sync():
         t = row.get("tk")
         if t in m:
             lab, old = LABEL[m[t]["role"]], str(row.get("seat") or "")
-            if not old.startswith(lab): row["seat"] = lab if (not old or STALE_SEAT.search(old)) else lab + " · " + old
+            if old != lab:
+                if old and old != lab: row["seat_detail"] = old  # precise old wording kept in the data, not shown
+                row["seat"] = lab
         elif STALE_SEAT.search(str(row.get("seat") or "")): row["seat"] = "Watch"
         if t in m and m[t]["role"] == "waiting_on_adriano":
             row["seat"] = LABEL["waiting_on_adriano"]; row["note"] = m[t]["status"]
@@ -172,7 +179,7 @@ def check():
         rk = load("ranking.json")
         for row in rk.get("board") or []:
             t = row.get("tk")
-            if t in m and not str(row.get("seat") or "").startswith(LABEL[m[t]["role"]]): out.append(f"ranking.json board {t} seat {row.get('seat')!r} != master {LABEL[m[t]['role']]!r}")
+            if t in m and row.get("seat") != LABEL[m[t]["role"]]: out.append(f"ranking.json board {t} seat {row.get('seat')!r} != master {LABEL[m[t]['role']]!r}")
             elif STALE_SEAT.search(str(row.get("seat") or "")): out.append(f"ranking.json board {t} seat {row.get('seat')!r} is retired Nov 15 seat language")
         for k, th in (rk.get("themes") or {}).items():
             if STALE_SEAT.search(str(th.get("peers") or "")): out.append(f"ranking.json theme {k} restates the retired Nov 15 seat plan")

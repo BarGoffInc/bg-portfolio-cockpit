@@ -55,7 +55,9 @@ function roleFor(n){const t=roleKey(n);const R=ROLES||ROLE_DEFAULT;const core=ne
   if(has('exit'))return 'Exiting';
   if(has('lottery'))return 'Lottery';
   return 'Other';}
-function roleTag(n){const r=roleFor(n);return ' <em class="seat role role-'+r.toLowerCase().replace(/ /g,'-')+'">'+esc(r)+'</em>';}
+let PLAIN={};
+function plainOf(n){const t=roleKey(n);const x=PLAIN[t]||{};return x.plain||'';}
+function roleTag(n){const r=roleFor(n);const p=plainOf(n);return ' <em class="seat role role-'+r.toLowerCase().replace(/ /g,'-')+'"'+(p?' title="'+esc(p)+'"':'')+'>'+esc(r)+'</em>'+(p?'<br><small class="muted rolewhy">'+esc(p)+'</small>':'');}
 function tickerOf(n){return n.endsWith(' option')?n.slice(0,-7):n;}
 let ROLES=null; // Dec 14: role labels from plan-config.json roles
 let ROLE_CORE=null;
@@ -542,7 +544,7 @@ ${hsec('Other','Other',BUCKET_NOTE.Other)}
 }
 function loadAll(){
   return Promise.all([get('book.json'),get('ranking.json'),get('v2data.json'),get('daily/nav-series.json'),get('plan-config.json')]).then(([b,rk,v2,nav,pcfg])=>{if(pcfg&&Array.isArray(pcfg.core_names)&&pcfg.core_names.length)ROLE_CORE=pcfg.core_names.map(x=>String(x).toUpperCase());
-    if(pcfg&&Array.isArray(pcfg.core_names)&&pcfg.core_names.length)CORE_LIST=pcfg.core_names.map(x=>String(x).toUpperCase());ROLES=(pcfg&&pcfg.roles)||null;
+    if(pcfg&&Array.isArray(pcfg.core_names)&&pcfg.core_names.length)CORE_LIST=pcfg.core_names.map(x=>String(x).toUpperCase());ROLES=(pcfg&&pcfg.roles)||null;PLAIN=(pcfg&&pcfg.names)||{};
     cache={b,rk:rk||{board:[],seat_weights:{}},v2:v2||{cards:{},progress:[]},nav};
     paint(b,cache.rk,cache.v2,nav,null);
     return cache;

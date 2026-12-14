@@ -302,7 +302,7 @@ ${bd.vc&&bd.vc.full?`<details><summary>Full investor-lens analysis</summary>${Ar
     const notes=[bd.note,c.rnote&&c.rnote!==bd.note?c.rnote:null].concat(c.notes||[]).filter(Boolean);
     document.title=key+' report · BG Portfolio';
     main.innerHTML=`<section class="card wide">${scorer(false)}</section>
-<section class="card wide tk"><div class="tkhead"><div><h1>${esc(key)}</h1><p class="muted">${esc(name)}${name?' · ':''}${esc(cls)} · <span class="bk">${esc(bucket)}</span>${c.plan_tag?' · '+esc(c.plan_tag):''}</p></div><span class="call ${vc}">${esc(V)}</span></div>
+<section class="card wide tk"><div class="tkhead"><div><h1>${esc(key)}</h1><p class="muted">${esc(name)}${name?' · ':''}${esc(cls)} · <span class="bk">${esc(bucket)}</span>${c.plan_tag?' · '+esc(c.plan_tag):''}</p>${c.master_plain?'<p class="plainrole" style="margin:.3em 0 0"><b>'+esc(c.master_plain)+'</b> '+esc(c.master_status||'')+'</p>':''}</div><span class="call ${vc}">${esc(V)}</span></div>
 <div class="verdict ${vc}"><b>Verdict: ${esc(V)}.</b><ul>${why.map(x=>`<li>${x}</li>`).join('')}</ul></div>
 <div class="kv">${cell('Price',px(price),L?(L.chgLabel||'')+' '+(L.chg!=null?pc(L.chg):''):'live n/a')}${cell('Conviction score',onBoard?bd.score+'/100':NA,onBoard?esc(bd.action||'')+' · #'+rank+' of '+ranked.length+(wk&&wk.d!=null?' · '+(wk.d>=0?'+':'−')+Math.abs(wk.d)+' this week':''):'Not on the board')}${cell('We own',held?k(mvSum):'None',held?pc(mvSum/book*100).replace(/^\+/,'')+' of book':'')}${cell('Gain/loss',held&&upKnown.length?`<span class="${upSum<0?'neg':'pos'}">${k(upSum,true)}</span>`:held?'<span class="na">cost unknown</span>':'—')}</div></section>
 ${scoreSec}

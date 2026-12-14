@@ -7,331 +7,442 @@
   "sub": "A 2× in two years is still a big win. The month-by-month pace tracker lives on the Pace page."
  },
  "names": {
-  "_about": "THE MASTER PLAN (Dec 14, 2026). One record per name: role, sleeve, status, target, buy plan, cut line. Every page and generator derives from this block (master_plan.py sync writes core_names, roles, sizing-config lists, ranking seat_weights, focus.json verdicts and rule-card sleeves; check_consistency.py fails on any disagreement). Edit only here when Pablo decides, then run master_plan.py sync. Roles: core, board, kept, waiting_on_adriano, exiting, lottery, watch, new, short, pass. Cut lines are mental (Pablo acts by hand); nothing rests in the market. Every level is PLANNED, NOT PLACED until the account shows it.",
+  "_about": "THE MASTER PLAN (Dec 14, 2026). One record per name: role, sleeve, status, target, buy plan, cut line. Every page and generator derives from this block (master_plan.py sync writes core_names, roles, sizing-config lists, ranking seat_weights, focus.json verdicts and rule-card sleeves; check_consistency.py fails on any disagreement). Edit only here when Pablo decides, then run master_plan.py sync. Roles: core, board, kept, waiting_on_adriano, exiting, lottery, watch, new, short, pass. Cut lines are mental (Pablo acts by hand); nothing rests in the market. Every level is PLANNED, NOT PLACED until the account shows it. Visible text: 'plain' (one-line role in plain English), 'status', 'buy' and 'cut_rule' must be plain English a non-trader gets in seconds (no ML, R, ATR, perp, rung, seat, Torque, gate, TP, wATR, Max Buy). Precise trader wording lives in 'detail' (tooltips and detail views only).",
   "TSLA": {
    "role": "core",
    "sleeve": "Core",
-   "status": "Hold for the big run. No new money at this price. Any tax-loss harvest on the Robinhood lot goes through Adriano.",
-   "buy": "Adds only on a closed-week weekly Max Buy.",
+   "status": "Holding. Not buying more at today's price.",
+   "buy": "Buying more only after a big drop shows a strong buy signal.",
    "cut": 60.0,
-   "cut_rule": "Core last resort only: a weekly close more than 80% below average cost (about $300). Never a kill-line sale."
+   "cut_rule": "Only sold if it ever falls below $60 for a full week (an 80% crash from what we paid).",
+   "detail": "Hold for the big run. No new money at this price. Any tax-loss harvest on the Robinhood lot goes through Adriano. Adds only on a closed-week weekly Max Buy. Core last resort only: a weekly close more than 80% below average cost (about $300). Never a kill-line sale.",
+   "plain": "Long-term hold. We keep it for the big run and don't sell on dips.",
+   "buying_paused": true
   },
   "BTC": {
    "role": "core",
    "sleeve": "Core",
-   "status": "Hold. Add only on a closed-week weekly Max Buy, never a daily signal.",
-   "buy": "Three Hyperliquid bids (0.15 @ $43,000, 0.25 @ $40,500, 0.35 @ $39,000) cover the add. Mental stop $37,500 applies only to those perp fills.",
+   "status": "Holding. Buying more only on big dips, with buy orders waiting at $43,000, $40,500 and $39,000.",
+   "buy": "Buying more only on big dips.",
    "cut": 13831.19,
-   "cut_rule": "Core last resort only: a weekly close more than 80% below average cost."
+   "cut_rule": "Only sold if it ever falls below about $13,800 for a full week (an 80% crash from what we paid).",
+   "detail": "Hold. Add only on a closed-week weekly Max Buy, never a daily signal. Three Hyperliquid bids (0.15 @ $43,000, 0.25 @ $40,500, 0.35 @ $39,000) cover the add. Mental stop $37,500 applies only to those perp fills. Core last resort only: a weekly close more than 80% below average cost.",
+   "plain": "Long-term hold. We keep it for the big run and don't sell on dips."
   },
   "SOL": {
    "role": "core",
    "sleeve": "Core",
-   "status": "Hold. No SOL sells before a new all-time high or the $97 / $110 targets.",
-   "buy": "Adds on a closed-week weekly Max Buy; $66 is a buy-side reference, not a stop.",
+   "status": "Holding. Not selling any before a new record high, or before $97 and $110.",
+   "buy": "Buying more only on big dips.",
    "cut": 22.47,
-   "cut_rule": "Core last resort only: a weekly close more than 80% below average cost (about $112)."
+   "cut_rule": "Only sold if it ever falls below about $22.50 for a full week (an 80% crash from what we paid).",
+   "detail": "Hold. No SOL sells before a new all-time high or the $97 / $110 targets. Adds on a closed-week weekly Max Buy; $66 is a buy-side reference, not a stop. Core last resort only: a weekly close more than 80% below average cost (about $112).",
+   "plain": "Long-term hold. We keep it for the big run and don't sell on dips."
   },
   "SPCX": {
    "role": "core",
    "sleeve": "Core",
-   "status": "Priority build toward about $25,000 (about 170 shares). Add on dips or a weekly buy signal.",
+   "status": "Building it up to about $25,000. Buying on dips.",
    "target_usd": 25000,
-   "buy": "40-share Hyperliquid perp bid resting; add margin so liquidation sits below $112.",
+   "buy": "Buying on dips. One buy order is waiting.",
    "cut": 112.0,
-   "cut_rule": "Watch line for the Hyperliquid perp only: a weekly close under $112. Mental, acted on by hand."
+   "cut_rule": "Watching $112. If it stays below that for a week, we act on that position by hand.",
+   "detail": "Priority build toward about $25,000 (about 170 shares). Add on dips or a weekly buy signal. 40-share Hyperliquid perp bid resting; add margin so liquidation sits below $112. Watch line for the Hyperliquid perp only: a weekly close under $112. Mental, acted on by hand.",
+   "plain": "Long-term hold we are still building up."
   },
   "AVGO": {
    "role": "core",
    "sleeve": "Core",
-   "status": "Keep the Jan 15, 2027 $340 short put and keep rolling it for credit. Take the shares when the chart and signals line up before a big run.",
-   "buy": "Entry is assignment at the strike, or closing the put and buying shares.",
+   "status": "We are paid to wait. If the price drops to $340 we buy the shares, otherwise we keep collecting.",
+   "buy": "We buy the shares at $340, or sooner if the charts line up before a big run.",
    "cut": 290.0,
-   "cut_rule": "A weekly close under $290 means buy back or roll the put. Not a sale of a core name."
+   "cut_rule": "If it falls below $290 for a week, we close or move the option.",
+   "detail": "Keep the Jan 15, 2027 $340 short put and keep rolling it for credit. Take the shares when the chart and signals line up before a big run. Entry is assignment at the strike, or closing the put and buying shares. A weekly close under $290 means buy back or roll the put. Not a sale of a core name.",
+   "plain": "Long-term hold. We own it through an option that pays us while we wait to buy the shares."
   },
   "TAO": {
    "role": "core",
    "sleeve": "Core",
-   "status": "Accumulate on dips under the Max Buy crypto rules: adds only on a closed-week weekly Max Buy while above $160.",
-   "buy": "$160 weekly close is an add gate, not a sell line. A $185 take-profit on 10 coins is resting.",
+   "status": "Holding. Buying more only on big dips, and only while it stays above $160.",
+   "buy": "Buying more only on big dips, and only while it stays above $160. Some coins are set to sell at $185.",
    "cut": 44.0,
-   "cut_rule": "Core last resort only: a weekly close more than 80% below average cost ($220)."
+   "cut_rule": "Only sold if it ever falls below $44 for a full week (an 80% crash from what we paid).",
+   "detail": "Accumulate on dips under the Max Buy crypto rules: adds only on a closed-week weekly Max Buy while above $160. $160 weekly close is an add gate, not a sell line. A $185 take-profit on 10 coins is resting. Core last resort only: a weekly close more than 80% below average cost ($220).",
+   "plain": "Long-term hold. We keep it for the big run and don't sell on dips."
   },
   "HYPE": {
    "role": "core",
    "sleeve": "Core",
-   "status": "Core, held patiently. Size up toward about $15,600 on a weekly buy signal or a dip, not a chase.",
+   "status": "Holding. Growing it toward about $15,600 on dips. No chasing.",
    "target_usd": 15600,
-   "buy": "Adds on a weekly buy signal or a dip.",
+   "buy": "Buying more on dips or a strong buy signal.",
    "cut": 16.41,
-   "cut_rule": "Core last resort only: a weekly close more than 80% below average cost ($82.05)."
+   "cut_rule": "Only sold if it ever falls below about $16 for a full week (an 80% crash from what we paid).",
+   "detail": "Core, held patiently. Size up toward about $15,600 on a weekly buy signal or a dip, not a chase. Adds on a weekly buy signal or a dip. Core last resort only: a weekly close more than 80% below average cost ($82.05).",
+   "plain": "Long-term hold we want more of."
   },
   "VVV": {
    "role": "board",
    "sleeve": "Board",
-   "status": "Held. Not exiting. No new money until the score is 60+ and a closed-week weekly Max Buy prints.",
+   "status": "Holding. Not buying more until its score and the charts improve.",
    "target_open": "Target size not set: Pablo to decide now that VVV is held, not exiting.",
-   "buy": "Old ladder $23 / $20.50 planned only; adds need a weekly Max Buy.",
+   "buy": "No buying for now.",
    "cut": 20.0,
-   "cut_rule": "Mental: the first weekly close under $20 means sell half of the Coinbase coins."
+   "cut_rule": "If it falls below $20 for a week, we sell half.",
+   "detail": "Held. Not exiting. No new money until the score is 60+ and a closed-week weekly Max Buy prints. Old ladder $23 / $20.50 planned only; adds need a weekly Max Buy. Mental: the first weekly close under $20 means sell half of the Coinbase coins.",
+   "plain": "One of our active picks. We hold it and are not selling it.",
+   "buying_paused": true
   },
   "ALAB": {
    "role": "board",
    "sleeve": "Board",
-   "status": "Hold. Never sold at a loss (basis about $354). Covered calls only above basis while waiting for the run toward about $260+.",
-   "buy": "Adds only on a Max Buy; $110 is a buy-side reference, not a stop.",
+   "status": "Holding until it recovers. We may collect extra income by selling options above what we paid.",
+   "buy": "Buying more only after a big drop shows a strong buy signal.",
    "cut": null,
-   "cut_rule": "No loss sale, so no cut line."
+   "cut_rule": "No sell level. We don't sell it at a loss.",
+   "detail": "Hold. Never sold at a loss (basis about $354). Covered calls only above basis while waiting for the run toward about $260+. Adds only on a Max Buy; $110 is a buy-side reference, not a stop. No loss sale, so no cut line.",
+   "plain": "One of our active picks. We hold it and never sell it at a loss."
   },
   "POWL": {
    "role": "board",
    "sleeve": "Board",
-   "status": "Held small. Add toward 100 shares only on a dip to $143 / $121, not above.",
+   "status": "Holding a small position. Buying more only if the price dips to about $143 or $121.",
    "target_pct": 3.0,
-   "buy": "Ladder $143.16 / $121.06 / $104.",
+   "buy": "Buying more at about $143, $121 and $104.",
    "cut": 94.5,
-   "cut_rule": "Mental: a weekly close under $94.50."
+   "cut_rule": "Selling if it falls below $94.50 for a week.",
+   "detail": "Held small. Add toward 100 shares only on a dip to $143 / $121, not above. Ladder $143.16 / $121.06 / $104. Mental: a weekly close under $94.50.",
+   "plain": "One of our active picks. A small position we want to grow."
   },
   "CRDO": {
    "role": "board",
    "sleeve": "Board",
-   "status": "Synthetic long on Robinhood: 2 Jan 21, 2028 $100 calls held; the 2 June 17, 2027 $85 puts are PLANNED until the account shows them.",
+   "status": "Half set up: the long-dated calls are in the account, the other half (selling puts) isn't yet.",
    "target_usd": 17700,
-   "buy": "Third pair on a daily close above $96.25 or a weekly close above $102.25.",
+   "buy": "Adding more if the price climbs back above about $96 to $102.",
    "cut": 70.0,
-   "cut_rule": "Early warning: daily close under $85. Cut: a weekly close under $70."
+   "cut_rule": "Warning sign below $85. Selling if it falls below $70 for a week.",
+   "detail": "Synthetic long on Robinhood: 2 Jan 21, 2028 $100 calls held; the 2 June 17, 2027 $85 puts are PLANNED until the account shows them. Third pair on a daily close above $96.25 or a weekly close above $102.25. Early warning: daily close under $85. Cut: a weekly close under $70.",
+   "plain": "One of our active picks, held through options on Robinhood."
   },
   "MRVL": {
    "role": "board",
    "sleeve": "Board",
-   "status": "Building on Hyperliquid: 100 @ $131 bid resting (Pablo placed Dec 13).",
+   "status": "Starting a position: a buy order for 100 at $131 is waiting.",
    "target_usd": 13100,
-   "buy": "Bid 100 @ $131; spot ladder $151.91 / $138 / $122 / $100.",
+   "buy": "Buy order waiting at $131.",
    "cut": 122.0,
-   "cut_rule": "Mental stop $122 once the $131 bid fills. Spot line $78.50 (weekly close, sell half)."
+   "cut_rule": "If the order fills and the price then drops below $122, we sell by hand.",
+   "detail": "Building on Hyperliquid: 100 @ $131 bid resting (Pablo placed Dec 13). Bid 100 @ $131; spot ladder $151.91 / $138 / $122 / $100. Mental stop $122 once the $131 bid fills. Spot line $78.50 (weekly close, sell half).",
+   "plain": "One of our active picks we are starting to buy."
   },
   "MU": {
    "role": "board",
    "sleeve": "Board",
-   "status": "Building on Hyperliquid: 25 @ $655 bid resting (Pablo placed Dec 13). Score 67.",
+   "status": "Starting a position: a buy order for 25 at $655 is waiting.",
    "target_usd": 16400,
-   "buy": "Bid 25 @ $655.",
+   "buy": "Buy order waiting at $655.",
    "cut": 615.0,
-   "cut_rule": "Mental stop $615 once the bid fills."
+   "cut_rule": "If the order fills and the price then drops below $615, we sell by hand.",
+   "detail": "Building on Hyperliquid: 25 @ $655 bid resting (Pablo placed Dec 13). Score 67. Bid 25 @ $655. Mental stop $615 once the bid fills.",
+   "plain": "One of our active picks we are starting to buy."
   },
   "NU": {
    "role": "board",
    "sleeve": "Board",
-   "status": "Planned: buy 300 @ $11.50 (good-til-canceled limit, or on a weekly Max Buy). PLANNED, NOT PLACED.",
+   "status": "Planned: buy 300 shares at $11.50. Not placed yet.",
    "target_usd": 8050,
-   "buy": "300 @ $11.50.",
+   "buy": "Planned buy at $11.50.",
    "cut": 10.0,
-   "cut_rule": "Mental: a weekly close under $10."
+   "cut_rule": "Selling if it falls below $10 for a week.",
+   "detail": "Planned: buy 300 @ $11.50 (good-til-canceled limit, or on a weekly Max Buy). PLANNED, NOT PLACED. 300 @ $11.50. Mental: a weekly close under $10.",
+   "plain": "One of our active picks we plan to buy."
   },
   "CBRS": {
    "role": "board",
    "sleeve": "Puts",
-   "status": "Short Mar 19, 2027 $95 put (rolled Dec 10 for $4.20 credit). Assignment at $95 is fine.",
-   "buy": "Assignment at $95 is the entry.",
+   "status": "We are paid to wait. If the price drops to $95 we buy the shares, otherwise we keep collecting.",
+   "buy": "We buy the shares at $95 if it gets there.",
    "cut": 82.5,
-   "cut_rule": "A weekly close under $82.50 means buy back or roll the put."
+   "cut_rule": "If it falls below $82.50 for a week, we close or move the option.",
+   "detail": "Short Mar 19, 2027 $95 put (rolled Dec 10 for $4.20 credit). Assignment at $95 is fine. Assignment at $95 is the entry. A weekly close under $82.50 means buy back or roll the put.",
+   "plain": "An option that pays us while we wait to buy the shares cheaper."
   },
   "PONS": {
    "role": "kept",
    "sleeve": "Kept",
-   "status": "Adriano wants to keep PONS (Coinbase and the Robinhood-chain wallet). Not on any cut list.",
+   "status": "Keeping it. Not on any sell list.",
    "cut": null,
-   "cut_rule": "No cut line."
+   "cut_rule": "No sell level.",
+   "detail": "Adriano wants to keep PONS (Coinbase and the Robinhood-chain wallet). Not on any cut list. No cut line.",
+   "plain": "Kept because Adriano wants to keep it.",
+   "buy": "No buying."
   },
   "UNI": {
    "role": "waiting_on_adriano",
-   "status": "Frozen. Adriano bought it, so nothing is sold until Pablo talks with him at the end of the week of Dec 14. No action.",
+   "status": "Adriano bought this. We don't touch it until Pablo talks with him at the end of this week.",
    "cut": null,
-   "cut_rule": "Paused until the Adriano talk.",
-   "sleeve": null
+   "cut_rule": "No sell level until the talk.",
+   "sleeve": null,
+   "detail": "Frozen. Adriano bought it, so nothing is sold until Pablo talks with him at the end of the week of Dec 14. No action. Paused until the Adriano talk.",
+   "plain": "Bought by Adriano. On hold until Pablo talks with him.",
+   "buy": "No buying."
   },
   "SUI": {
    "role": "waiting_on_adriano",
-   "status": "Frozen. Adriano bought it, so nothing is sold until Pablo talks with him at the end of the week of Dec 14. No action.",
+   "status": "Adriano bought this. We don't touch it until Pablo talks with him at the end of this week.",
    "cut": null,
-   "cut_rule": "Paused until the Adriano talk.",
-   "sleeve": null
+   "cut_rule": "No sell level until the talk.",
+   "sleeve": null,
+   "detail": "Frozen. Adriano bought it, so nothing is sold until Pablo talks with him at the end of the week of Dec 14. No action. Paused until the Adriano talk.",
+   "plain": "Bought by Adriano. On hold until Pablo talks with him.",
+   "buy": "No buying."
   },
   "DRIFT": {
    "role": "waiting_on_adriano",
-   "status": "Frozen. Adriano bought it, so nothing is sold until Pablo talks with him at the end of the week of Dec 14. No action.",
+   "status": "Adriano bought this. We don't touch it until Pablo talks with him at the end of this week.",
    "cut": null,
-   "cut_rule": "Paused until the Adriano talk.",
-   "sleeve": null
+   "cut_rule": "No sell level until the talk.",
+   "sleeve": null,
+   "detail": "Frozen. Adriano bought it, so nothing is sold until Pablo talks with him at the end of the week of Dec 14. No action. Paused until the Adriano talk.",
+   "plain": "Bought by Adriano. On hold until Pablo talks with him.",
+   "buy": "No buying."
   },
   "SUPER": {
    "role": "waiting_on_adriano",
-   "status": "Frozen. Adriano bought it, so nothing is sold until Pablo talks with him at the end of the week of Dec 14. No action.",
+   "status": "Adriano bought this. We don't touch it until Pablo talks with him at the end of this week.",
    "cut": null,
-   "cut_rule": "Paused until the Adriano talk.",
-   "sleeve": null
+   "cut_rule": "No sell level until the talk.",
+   "sleeve": null,
+   "detail": "Frozen. Adriano bought it, so nothing is sold until Pablo talks with him at the end of the week of Dec 14. No action. Paused until the Adriano talk.",
+   "plain": "Bought by Adriano. On hold until Pablo talks with him.",
+   "buy": "No buying."
   },
   "NEAR": {
    "role": "waiting_on_adriano",
-   "status": "Frozen. Adriano bought it, so nothing is sold until Pablo talks with him at the end of the week of Dec 14. No action.",
+   "status": "Adriano bought this. We don't touch it until Pablo talks with him at the end of this week.",
    "cut": null,
-   "cut_rule": "Paused until the Adriano talk.",
-   "sleeve": null
+   "cut_rule": "No sell level until the talk.",
+   "sleeve": null,
+   "detail": "Frozen. Adriano bought it, so nothing is sold until Pablo talks with him at the end of the week of Dec 14. No action. Paused until the Adriano talk.",
+   "plain": "Bought by Adriano. On hold until Pablo talks with him.",
+   "buy": "No buying."
   },
   "XRP": {
    "role": "waiting_on_adriano",
-   "status": "Frozen. Adriano bought it, so nothing is sold until Pablo talks with him at the end of the week of Dec 14. No action.",
+   "status": "Adriano bought this. We don't touch it until Pablo talks with him at the end of this week.",
    "cut": null,
-   "cut_rule": "Paused until the Adriano talk.",
-   "sleeve": null
+   "cut_rule": "No sell level until the talk.",
+   "sleeve": null,
+   "detail": "Frozen. Adriano bought it, so nothing is sold until Pablo talks with him at the end of the week of Dec 14. No action. Paused until the Adriano talk.",
+   "plain": "Bought by Adriano. On hold until Pablo talks with him.",
+   "buy": "No buying."
   },
   "US OIL RESERVE": {
    "role": "waiting_on_adriano",
-   "status": "Frozen. Adriano bought it, so nothing is sold until Pablo talks with him at the end of the week of Dec 14. No action.",
+   "status": "Adriano bought this. We don't touch it until Pablo talks with him at the end of this week.",
    "cut": null,
-   "cut_rule": "Paused until the Adriano talk.",
+   "cut_rule": "No sell level until the talk.",
    "aliases": [
     "U.S OIL RESERVE OF VENEZUELA",
     "USOILRESERVE"
    ],
-   "sleeve": null
+   "sleeve": null,
+   "detail": "Frozen. Adriano bought it, so nothing is sold until Pablo talks with him at the end of the week of Dec 14. No action. Paused until the Adriano talk.",
+   "plain": "Bought by Adriano. On hold until Pablo talks with him.",
+   "buy": "No buying."
   },
   "ETH": {
    "role": "exiting",
    "sleeve": "Exiting",
-   "status": "Selling down to about 2 ETH (kept as a stake). The higher sell targets ($1,750 / $1,875 / $1,950) stay in place on purpose. Loss sales of P-bought lots go through Adriano.",
-   "buy": "No buys.",
+   "status": "Selling down to about 2 ETH. Higher sell prices stay in place on purpose.",
+   "buy": "No buying.",
    "cut": 1550.0,
-   "cut_rule": "Mental: a weekly close under $1,550 sells the rest down to about 2."
+   "cut_rule": "Below $1,550 for a week means selling the rest down to about 2 (open question for Pablo: 2, or all).",
+   "detail": "Selling down to about 2 ETH (kept as a stake). The higher sell targets ($1,750 / $1,875 / $1,950) stay in place on purpose. Loss sales of P-bought lots go through Adriano. No buys. Mental: a weekly close under $1,550 sells the rest down to about 2.",
+   "plain": "Selling most of it. We keep about 2 ETH."
   },
   "HOOD": {
    "role": "exiting",
    "sleeve": "Exiting",
-   "status": "On the exit list, but it is a loss sale, so it waits for Adriano's OK (tax harvest).",
-   "buy": "No buys.",
+   "status": "Will be sold, but it's at a loss, so Adriano okays it first.",
+   "buy": "No buying.",
    "cut": 62.0,
-   "cut_rule": "Mental: a weekly close under $62."
+   "cut_rule": "Selling if it falls below $62 for a week, after Adriano's OK.",
+   "detail": "On the exit list, but it is a loss sale, so it waits for Adriano's OK (tax harvest). No buys. Mental: a weekly close under $62.",
+   "plain": "On the sell list, but only after Adriano agrees."
   },
   "ZEC": {
    "role": "watch",
-   "status": "On the watch list. The chart shows a Buy, not a Max Buy. Wait for a better time.",
+   "status": "Watching. The chart shows a normal buy signal, not a strong one, so we wait.",
    "cut": null,
-   "cut_rule": "Not held.",
-   "sleeve": null
+   "cut_rule": "Not owned.",
+   "sleeve": null,
+   "detail": "On the watch list. The chart shows a Buy, not a Max Buy. Wait for a better time. Not held.",
+   "plain": "On the watch list.",
+   "buy": "Waiting for a better price."
   },
   "NVDA": {
    "role": "watch",
-   "status": "Watch only. Not core and not held. One planned ladder, PLANNED, NOT PLACED.",
+   "status": "Watching. A buy plan exists but nothing is placed.",
    "cut": 125.0,
-   "cut_rule": "Plan void on a weekly close under $125.",
-   "sleeve": null
+   "cut_rule": "The plan is cancelled if it falls below $125 for a week.",
+   "sleeve": null,
+   "detail": "Watch only. Not core and not held. One planned ladder, PLANNED, NOT PLACED. Plan void on a weekly close under $125.",
+   "plain": "On the watch list. Not owned and not a long-term hold.",
+   "buy": "Planned buys only. Nothing placed."
   },
   "TSM": {
    "role": "watch",
-   "status": "Hyperliquid bid 60 @ $305 resting (Pablo placed Dec 13). The Sizing page proposes cancelling it to merge chip names: Pablo to decide.",
+   "status": "A buy order for 60 at $305 is waiting. The sizing page suggests cancelling it, so Pablo will decide.",
    "cut": 289.0,
-   "cut_rule": "Mental stop $289 once the bid fills.",
-   "sleeve": null
+   "cut_rule": "If the order fills and the price then drops below $289, we sell by hand.",
+   "sleeve": null,
+   "detail": "Hyperliquid bid 60 @ $305 resting (Pablo placed Dec 13). The Sizing page proposes cancelling it to merge chip names: Pablo to decide. Mental stop $289 once the bid fills.",
+   "plain": "On the watch list, with a buy order waiting.",
+   "buy": "Buy order waiting at $305."
   },
   "CLS": {
    "role": "new",
-   "status": "Planned buy 18 @ $198 (E*TRADE good-til-canceled limit). The Sizing page proposes skipping it (AI hardware overlap): Pablo to decide. PLANNED, NOT PLACED.",
+   "status": "Planned: buy 18 shares at $198. The sizing page suggests skipping it, so Pablo will decide.",
    "cut": 160.0,
-   "cut_rule": "Mental: a weekly close under $160.",
-   "sleeve": null
+   "cut_rule": "Selling if it falls below $160 for a week.",
+   "sleeve": null,
+   "detail": "Planned buy 18 @ $198 (E*TRADE good-til-canceled limit). The Sizing page proposes skipping it (AI hardware overlap): Pablo to decide. PLANNED, NOT PLACED. Mental: a weekly close under $160.",
+   "plain": "A new name we plan to buy.",
+   "buy": "Planned buy at $198."
   },
   "FIX": {
    "role": "new",
-   "status": "Planned buy 3 @ $1,040. The Sizing page proposes skipping it (same theme as POWL): Pablo to decide. PLANNED, NOT PLACED.",
+   "status": "Planned: buy 3 shares at $1,040. The sizing page suggests skipping it, so Pablo will decide.",
    "cut": 900.0,
-   "cut_rule": "Mental: a weekly close under $900.",
-   "sleeve": null
+   "cut_rule": "Selling if it falls below $900 for a week.",
+   "sleeve": null,
+   "detail": "Planned buy 3 @ $1,040. The Sizing page proposes skipping it (same theme as POWL): Pablo to decide. PLANNED, NOT PLACED. Mental: a weekly close under $900.",
+   "plain": "A new name we plan to buy.",
+   "buy": "Planned buy at $1,040."
   },
   "CEG": {
    "role": "watch",
-   "status": "Watch near $200; needs a score of 60 or better.",
+   "status": "Watching for a price near $200.",
    "cut": 170.0,
-   "cut_rule": "Cut under $170 if ever bought.",
-   "sleeve": null
+   "cut_rule": "If ever bought, selling below $170.",
+   "sleeve": null,
+   "detail": "Watch near $200; needs a score of 60 or better. Cut under $170 if ever bought.",
+   "plain": "On the watch list.",
+   "buy": "Would buy near $200 if its score is good enough."
   },
   "KTOS": {
    "role": "pass",
-   "status": "Pass: price is about 8% over fair value.",
+   "status": "Passed: the price is above what we think it's worth.",
    "cut": null,
-   "cut_rule": "Not held.",
-   "sleeve": null
+   "cut_rule": "Not owned.",
+   "sleeve": null,
+   "detail": "Pass: price is about 8% over fair value. Not held.",
+   "plain": "We passed on it.",
+   "buy": "No buying."
   },
   "CRWV": {
    "role": "short",
-   "status": "Short idea only into fake strength, starting at one-third size. Pablo has not approved placing it. PLANNED, NOT PLACED.",
+   "status": "An idea only: bet on a fall if a weak bounce fades. Small size to start. Pablo has not approved it.",
    "cut": 49.5,
-   "cut_rule": "Mental stop $49.50 on the short; first target $46.50.",
-   "sleeve": null
+   "cut_rule": "If placed, closed by hand if the price rises above $49.50.",
+   "sleeve": null,
+   "detail": "Short idea only into fake strength, starting at one-third size. Pablo has not approved placing it. PLANNED, NOT PLACED. Mental stop $49.50 on the short; first target $46.50.",
+   "plain": "An idea to bet on the price falling. Not placed.",
+   "buy": "Not placed."
   },
   "ORCL": {
    "role": "short",
-   "status": "Short sketch only. Needs a fresh levels pass before any ticket.",
+   "status": "Rough idea only. It needs fresh price levels before any order.",
    "cut": null,
    "cut_rule": "No levels yet.",
    "focus": false,
-   "sleeve": null
+   "sleeve": null,
+   "detail": "Short sketch only. Needs a fresh levels pass before any ticket. No levels yet.",
+   "plain": "An idea to bet on the price falling. Not ready.",
+   "buy": "Not placed."
   },
   "NBIS": {
    "role": "short",
-   "status": "Short sketch only. Needs a fresh levels pass before any ticket.",
+   "status": "Rough idea only. It needs fresh price levels before any order.",
    "cut": null,
    "cut_rule": "No levels yet.",
    "focus": false,
-   "sleeve": null
+   "sleeve": null,
+   "detail": "Short sketch only. Needs a fresh levels pass before any ticket. No levels yet.",
+   "plain": "An idea to bet on the price falling. Not ready.",
+   "buy": "Not placed."
   },
   "SPX6900": {
    "role": "lottery",
-   "status": "Lottery token under 0.5% of the book. Clear on strength; any loss sale waits for Adriano.",
+   "status": "A tiny coin worth under half a percent of the book. We sell it when the price is up. Any sale at a loss waits for Adriano.",
    "cut": null,
-   "cut_rule": "No cut line.",
-   "sleeve": null
+   "cut_rule": "No sell level.",
+   "sleeve": null,
+   "detail": "Lottery token under 0.5% of the book. Clear on strength; any loss sale waits for Adriano. No cut line.",
+   "plain": "A tiny speculative coin.",
+   "buy": "No buying."
   },
   "STONK": {
    "role": "lottery",
-   "status": "Lottery token under 0.5% of the book. Clear on strength; any loss sale waits for Adriano.",
+   "status": "A tiny coin worth under half a percent of the book. We sell it when the price is up. Any sale at a loss waits for Adriano.",
    "cut": null,
-   "cut_rule": "No cut line.",
-   "sleeve": null
+   "cut_rule": "No sell level.",
+   "sleeve": null,
+   "detail": "Lottery token under 0.5% of the book. Clear on strength; any loss sale waits for Adriano. No cut line.",
+   "plain": "A tiny speculative coin.",
+   "buy": "No buying."
   },
   "ZCAT": {
    "role": "lottery",
-   "status": "Lottery token under 0.5% of the book. Clear on strength; any loss sale waits for Adriano.",
+   "status": "A tiny coin worth under half a percent of the book. We sell it when the price is up. Any sale at a loss waits for Adriano.",
    "cut": null,
-   "cut_rule": "No cut line.",
-   "sleeve": null
+   "cut_rule": "No sell level.",
+   "sleeve": null,
+   "detail": "Lottery token under 0.5% of the book. Clear on strength; any loss sale waits for Adriano. No cut line.",
+   "plain": "A tiny speculative coin.",
+   "buy": "No buying."
   },
   "DJI6930": {
    "role": "lottery",
-   "status": "Lottery token under 0.5% of the book. Clear on strength; any loss sale waits for Adriano.",
+   "status": "A tiny coin worth under half a percent of the book. We sell it when the price is up. Any sale at a loss waits for Adriano.",
    "cut": null,
-   "cut_rule": "No cut line.",
-   "sleeve": null
+   "cut_rule": "No sell level.",
+   "sleeve": null,
+   "detail": "Lottery token under 0.5% of the book. Clear on strength; any loss sale waits for Adriano. No cut line.",
+   "plain": "A tiny speculative coin.",
+   "buy": "No buying."
   },
   "ARC": {
    "role": "lottery",
-   "status": "Lottery token under 0.5% of the book. Clear on strength; any loss sale waits for Adriano.",
+   "status": "A tiny coin worth under half a percent of the book. We sell it when the price is up. Any sale at a loss waits for Adriano.",
    "cut": null,
-   "cut_rule": "No cut line.",
-   "sleeve": null
+   "cut_rule": "No sell level.",
+   "sleeve": null,
+   "detail": "Lottery token under 0.5% of the book. Clear on strength; any loss sale waits for Adriano. No cut line.",
+   "plain": "A tiny speculative coin.",
+   "buy": "No buying."
   },
   "NOS": {
    "role": "lottery",
-   "status": "Lottery token under 0.5% of the book. Clear on strength; any loss sale waits for Adriano.",
+   "status": "A tiny coin worth under half a percent of the book. We sell it when the price is up. Any sale at a loss waits for Adriano.",
    "cut": null,
-   "cut_rule": "No cut line.",
-   "sleeve": null
+   "cut_rule": "No sell level.",
+   "sleeve": null,
+   "detail": "Lottery token under 0.5% of the book. Clear on strength; any loss sale waits for Adriano. No cut line.",
+   "plain": "A tiny speculative coin.",
+   "buy": "No buying."
   },
   "FARTCOIN": {
    "role": "lottery",
-   "status": "Lottery token under 0.5% of the book. Clear on strength; any loss sale waits for Adriano.",
+   "status": "A tiny coin worth under half a percent of the book. We sell it when the price is up. Any sale at a loss waits for Adriano.",
    "cut": null,
-   "cut_rule": "No cut line.",
-   "sleeve": null
+   "cut_rule": "No sell level.",
+   "sleeve": null,
+   "detail": "Lottery token under 0.5% of the book. Clear on strength; any loss sale waits for Adriano. No cut line.",
+   "plain": "A tiny speculative coin.",
+   "buy": "No buying."
   }
  },
  "core_names": [
