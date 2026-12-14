@@ -1,5 +1,5 @@
 /* sleeves.20261212b.js: Sleeves page (sleeves.html). Dec 12, 2026.
-   One page, five tabs: Core, Conviction Board, Put Sleeve, Active Perps & Shorts, Tail-Risk.
+   One page, five tabs: Core, Active picks, Put Sleeve, Active Perps & Shorts, Tail-Risk.
    Live: book.json (positions, cash), buynow-rank.json (board scores and lines), watchlist.json (fresh names),
    engine.json (order count fallback), projections-2028.json (Oct 2028 model per sleeve), and the public
    Hyperliquid info API (resting orders on main + xyz, xyz marks and funding). Read-only: nothing here places trades. */
@@ -18,7 +18,7 @@ var MODEL='<span class="sv-model">Model assumptions, not guarantees</span>';
 
 var SLEEVES=[
   {id:'core',key:'Core',name:'Core',tlo:52,thi:58,tlabel:'~55%',blurb:'The long-term holds. Held through noise.'},
-  {id:'board',key:'Board',name:'Conviction Board',tlo:17,thi:20,tlabel:'17–20%',blurb:'Quarter-seat starters and buy runs on the best-scored names.'},
+  {id:'board',key:'Board',name:'Active picks',tlo:17,thi:20,tlabel:'17–20%',blurb:'Active picks: smaller positions we add to over time on the best-scored names.'},
   {id:'puts',key:'Puts',name:'Put Sleeve',tlo:10,thi:12,tlabel:'~11%',blurb:'Get paid to wait for our prices.'},
   {id:'perps',key:'Perp',name:'Active Perps & Shorts',tlo:8,thi:9,tlabel:'8–9%',blurb:'Two-way trades on Hyperliquid with hard stops.'},
   {id:'tail',key:'Tail',name:'Tail-Risk & Family Prep',tlo:5,thi:7,tlabel:'5–7%',blurb:'Pays in a crisis; gains fund real-world family prep.'}
@@ -139,7 +139,7 @@ function render(D){
     '<h3 class="sv-h3">Top-scored names</h3><div class="sv-list">'+top+'</div>'+
     '<h3 class="sv-h3">Six fresh names (scored Sunday)</h3><div class="sv-list">'+fresh+'</div>'+
     '<details class="calm-d"><summary>How a name earns a seat</summary><ul class="plain"><li>Score 60+ and a house review first.</li><li>A name 25%+ under fair value with a sector catalyst gets a quarter-seat starter right away; the rest waits for a weekly buy signal or a dip.</li><li>A weekly close under the cut line ends the trade. All levels here are planned, not placed.</li></ul></details></section>'+
-    strip(P,'Board','board',S.board.mv);
+    strip(P,'Active picks','board',S.board.mv);
 
   // ---------- Tab 3: Puts ----------
   var putRows=S.puts.rows.map(function(r){var d=dte(r.exp),prem=Math.abs(r.cost)*100*Math.abs(r.qty),now=Math.abs(r.mark)*100*Math.abs(r.qty),got=prem?(1-now/prem)*100:null;

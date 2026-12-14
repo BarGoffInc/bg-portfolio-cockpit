@@ -29,7 +29,7 @@ RULES = Path("/workspace/conviction/rules")
 JARGON = re.compile(r"\b(ML|R|ATR|wATR|perp|perps|rung|rungs|seat|Torque|Survival|gate|TP|Max Buy|kill line|F80|weekly close|GTC|xyz|CSP|DTE|LEAPS?|recipe)\b", re.I)
 STALE_SEAT = re.compile(r"Torque|Survival|Prime 8|open seat|TAO 12%|VVV 7%")
 ROLES = ("core", "board", "kept", "waiting_on_adriano", "exiting", "lottery", "watch", "new", "short", "pass")
-LABEL = {"core": "Core", "board": "Board", "kept": "Kept", "waiting_on_adriano": "Waiting on Adriano",
+LABEL = {"core": "Core", "board": "Active pick", "kept": "Kept", "waiting_on_adriano": "Waiting on Adriano",
          "exiting": "Exiting", "lottery": "Lottery", "watch": "Watch", "new": "New (planned)",
          "short": "Short (planned)", "pass": "Pass"}
 # focus.json verdict per role (engine/build_module.py turns verdicts into Charts groups)
@@ -83,6 +83,72 @@ def validate(m):
             mm = JARGON.search(str(r.get(fld) or ""))
             if mm: errs.append(f"{t}.{fld}: jargon {mm.group(0)!r} in visible text (keep it in 'detail')")
     return errs
+
+
+# ---- Dec 14 follow-up: rule-card status and rules/INDEX.md come from the master plan ----
+STATUS = {"core": "core", "board": "active_pick", "kept": "kept", "waiting_on_adriano": "waiting_on_adriano",
+          "exiting": "selling_down", "lottery": "lottery", "watch": "watch", "new": "planned_buy",
+          "short": "short_idea", "pass": "pass"}
+INDEX = RULES / "INDEX.md"
+
+def _num(x):
+    try:
+        x = float(x)
+        return f"{x:,.0f}" if x >= 1000 else (f"{x:g}" if x >= 1 else f"{x:.6g}")
+    except Exception:
+        return str(x)
+
+def _active_levels(t):
+    try: E = load("plans.json").get("entries") or []
+    except Exception: return [], [], []
+    act = [e for e in E if e.get("ticker") == t and e.get("status") in ("planned", "armed")]
+    buys = [e for e in act if e.get("kind") in ("buy_rung", "rebuy_rung")]
+    sells = [e for e in act if e.get("kind") in ("sell_target", "runner")]
+    paused = [e for e in act if e.get("paused")]
+    return buys, sells, paused
+
+def write_index(m):
+    rows = []
+    for f in sorted(glob.glob(str(RULES / "*.json"))):
+        try: c = json.loads(Path(f).read_text())
+        except Exception: continue
+        rows.append((c.get("ticker") or Path(f).stem, c))
+    out = ["# Conviction rule cards", "",
+           "Rebuilt from the master plan (cockpit-deploy/plan-config.json, section names) by master_plan.py on every rebuild. "
+           "Change a name's role, status or levels in the master plan, not here.", "",
+           "These cards check chart signals against each name's planned levels. Nothing here places trades. "
+           "Pablo places every order himself. Every sell level is a mental level he watches and acts on by hand; no stop orders rest in the market.", "",
+           "## The plan in one view", "",
+           "- **Core (long-term holds, never sold on a dip):** " + ", ".join(by_role(m, "core")) + ". Only sold as a last resort if one ever falls more than 80% below what we paid, for a full week.",
+           "- **Active picks:** " + ", ".join(by_role(m, "board")) + ".",
+           "- **Kept:** " + ", ".join(by_role(m, "kept")) + ".",
+           "- **Waiting on Adriano (frozen until Pablo talks with him):** " + ", ".join(by_role(m, "waiting_on_adriano")) + ".",
+           "- **Being sold down:** " + ", ".join(by_role(m, "exiting")) + " (ETH down to about 2 ETH).",
+           "- **Goal:** turn the book into 5x by the end of 2028.", "",
+           f"## All cards ({len(rows)})", "",
+           "| Ticker | Name | Role | What we are doing (plain English) | Buy levels | Sell levels | Sell-if-it-falls level |",
+           "|---|---|---|---|---|---|---|"]
+    order = {r: i for i, r in enumerate(["core", "board", "kept", "exiting", "waiting_on_adriano", "lottery", "new", "watch", "short", "pass"])}
+    def key(row):
+        t = row[0]; r = m.get(t)
+        return (order.get(r["role"], 50) if r else 60, t)
+    for t, c in sorted(rows, key=key):
+        r = m.get(t)
+        buys, sells, paused = _active_levels(r.get("plans_ticker", t) if r else t)
+        bl = ", ".join(_num(e.get("price")) for e in sorted(buys, key=lambda e: -(e.get("price") or 0)) if e.get("price")) or "on dips / signals only"
+        sl = ", ".join(_num(e.get("price")) for e in sorted(sells, key=lambda e: (e.get("price") or 0)) if e.get("price")) or "none"
+        if paused: bl = "paused"; sl = "paused (information only, waiting on Adriano)"
+        if r:
+            role = LABEL[r["role"]]; plain = (r.get("plain") or "") + " " + (r.get("status") or "")
+            cut = (f"{_num(r['cut'])}: " + (r.get("cut_rule") or "")) if r.get("cut") is not None else (r.get("cut_rule") or "none")
+            if r["role"] == "waiting_on_adriano": cut = "paused (waiting on Adriano)"
+        else:
+            role = "Retired" if c.get("status") == "retired" else "Watch list"
+            plain = "Not in the current plan."; cut = "none"
+        cell = lambda s: str(s).replace("|", "/").replace("\n", " ").strip()
+        out.append(f"| {t} | {cell(c.get('name') or t)} | {role} | {cell(plain)} | {cell(bl)} | {cell(sl)} | {cell(cut)} |")
+    out += ["", "Levels are PLANNED, NOT PLACED unless the account shows the order.", ""]
+    INDEX.write_text("\n".join(out))
 
 ALARMS = Path("/workspace/conviction/journal/entry-alarms.json")
 
@@ -143,8 +209,20 @@ def sync():
         f = RULES / (t + ".json")
         if not f.exists(): continue
         c = json.loads(f.read_text())
-        if c.get("sleeve") != s or c.get("role") != m[t]["role"]:
-            c["sleeve"] = s; c["role"] = m[t]["role"]; f.write_text(json.dumps(c, indent=1, ensure_ascii=False)); n += 1
+        if c.get("sleeve") != s or c.get("role") != m[t]["role"] or c.get("status") != STATUS[m[t]["role"]] or c.get("plain_status") != m[t].get("status") or (c.get("sell_level") or {}).get("price") != m[t].get("cut"):
+            c["sleeve"] = s; c["role"] = m[t]["role"]; c["status"] = STATUS[m[t]["role"]]
+            c["plain_status"] = m[t].get("status")
+            c["sell_level"] = {"price": m[t].get("cut"), "plain": m[t].get("cut_rule"), "mental_only": True}
+            f.write_text(json.dumps(c, indent=1, ensure_ascii=False)); n += 1
+    # names not in the master: drop retired November seat words from the status shown
+    for f in glob.glob(str(RULES / "*.json")):
+        c = json.loads(Path(f).read_text()); t = c.get("ticker") or Path(f).stem
+        if t in m: continue
+        ch = False
+        if STALE_SEAT.search(str(c.get("sleeve") or "")): c["sleeve"] = "Watch list"; ch = True
+        if c.get("status") == "exit_only": c["status"] = "retired" if not c.get("held") else "watch"; ch = True
+        if ch: Path(f).write_text(json.dumps(c, indent=1, ensure_ascii=False)); n += 1
+    write_index(m)
     print(f"master sync: {len(m)} names; core {len(dv['core_names'])}; rules cards updated {n}")
     return 0
 
@@ -194,6 +272,7 @@ def check():
         if f.exists():
             c = json.loads(f.read_text())
             if c.get("sleeve") != s: out.append(f"rules/{t}.json sleeve {c.get('sleeve')!r} != master {s!r}")
+            if c.get("status") != STATUS[m[t]["role"]]: out.append(f"rules/{t}.json status {c.get('status')!r} != master {STATUS[m[t]['role']]!r}")
     try:
         d = json.loads(ALARMS.read_text()); lv = (d.get("exit_alarms") or {}).get("levels") or []
         want = {(x["ticker"], x["close_below"]) for x in alarm_levels(m)}
@@ -201,6 +280,18 @@ def check():
         if want != have: out.append(f"journal/entry-alarms.json exit alarms disagree with the master: extra {sorted(have - want)[:6]}, missing {sorted(want - have)[:6]}")
         if sorted(d.get("focus_six") or []) != sorted(dv["core_names"]): out.append("journal/entry-alarms.json focus_six != the 7 core names")
     except Exception as e: out.append(f"entry-alarms.json unreadable: {e}")
+    try:
+        ix = INDEX.read_text()
+        for pat in ("Torque", "Survival", "343.50", "standing EXIT", "standing exit", "Focus Six", "Prime"):
+            if pat in ix: out.append(f"rules/INDEX.md still has retired wording: {pat!r} (run master_plan.py sync)")
+    except Exception as e: out.append(f"rules/INDEX.md unreadable: {e}")
+    # paused ledger levels for names waiting on Adriano
+    try:
+        for e in load("plans.json").get("entries") or []:
+            r = m.get(e.get("ticker"))
+            if r and r["role"] == "waiting_on_adriano" and e.get("status") in ("planned", "armed") and not e.get("paused"):
+                out.append(f"plans.json {e['id']}: {e['ticker']} is waiting on Adriano but its level is not marked paused")
+    except Exception as ex: out.append(f"plans.json pause check failed: {ex}")
     # the plan ledger must carry each master cut line as an active kill line
     try:
         E = load("plans.json").get("entries") or []

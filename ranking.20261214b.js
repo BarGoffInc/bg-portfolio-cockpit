@@ -78,7 +78,7 @@
     if (STABLE.test(u)) return 'Cash';
     var b = ALIAS[u] || baseSym(sym), r = ROLE[b];
     if (r === 'core') return 'Core';
-    if (r === 'board' || r === 'kept' || r === 'new') return 'Board';
+    if (r === 'board' || r === 'kept' || r === 'new') return 'Active pick';
     if (r === 'waiting_on_adriano') return 'Owner';
     return 'Unseated';
   }
@@ -120,7 +120,7 @@
         .sort(function (a, b) { return b.n.score - a.n.score; });
       cands.slice(0, 2).forEach(function (x) {
         var gateTxt = x.n.gate || 'its full gate (both trend lines up, a Buy signal, price in the entry zone)';
-        out.push({ t: 'Set up ' + x.n.tk + ' for ' + usd(x.s.add) + ' (' + r.id + ' is ' + usd(-r.gapUsd) + ' under)',
+        out.push({ t: 'Set up ' + x.n.tk + ' for ' + usd(x.s.add) + ' (' + (r.id === 'Board' ? 'active picks' : r.id) + ' is ' + usd(-r.gapUsd) + ' under)',
           d: ladderLine(x.n) + '. Score ' + x.n.score + ' earns ' + Math.round(x.s.tier * 100) + '% of its ' + x.s.seatPct.toFixed(1) + '% seat, times ' + Math.round(x.s.reg * 100) + '% for the market regime. Buy only on ' + gateTxt + '.', score: x.n.score });
       });
     });
@@ -313,7 +313,7 @@
     A.rows.forEach(function (r) {
       var w = Math.min(100, r.pct / scale * 100), tg = r.target / scale * 100;
       var band = r.band ? '<span class="rk-band" style="left:' + (r.band[0] / scale * 100) + '%;width:' + ((r.band[1] - r.band[0]) / scale * 100) + '%"></span>' : '';
-      h += '<div><div class="rk-bar-head"><span><b>' + r.id + '</b> ' + r.pct.toFixed(1) + '% <span class="rk-gap">vs ' + r.target + '%</span></span><span class="rk-gap">' + (r.gapUsd >= 0 ? '+' : '−') + Math.abs(r.gapPct).toFixed(1) + ' pts · ' + (r.gapUsd >= 0 ? 'over ' : 'under ') + usd(Math.abs(r.gapUsd)) + '</span></div>' +
+      h += '<div><div class="rk-bar-head"><span><b>' + (r.id === 'Board' ? 'Active picks' : r.id) + '</b> ' + r.pct.toFixed(1) + '% <span class="rk-gap">vs ' + r.target + '%</span></span><span class="rk-gap">' + (r.gapUsd >= 0 ? '+' : '−') + Math.abs(r.gapPct).toFixed(1) + ' pts · ' + (r.gapUsd >= 0 ? 'over ' : 'under ') + usd(Math.abs(r.gapUsd)) + '</span></div>' +
         '<div class="rk-track">' + band + '<span class="rk-fill" style="width:' + w + '%"></span><span class="rk-tgt" style="left:' + tg + '%"></span></div></div>';
     });
     h += '</div><div class="rk-flags">';
@@ -330,7 +330,7 @@
     h += '<details class="rk-more"><summary>Sleeve detail, names waiting on Adriano, and themes</summary><div class="rk-vcfull">';
     ['Core', 'Board', 'Owner', 'Unseated'].forEach(function (s) {
       var L = (A.lines[s] || []).slice().sort(function (a, b) { return b.mv - a.mv; });
-      h += '<p><b>' + ({ Owner: 'Waiting on Adriano', Unseated: 'Exiting, lottery and other' }[s] || s) + '</b> ' + usd(A.agg[s]) + '</p><div class="rk-pos">' + (L.length ? L.slice(0, 14).map(function (x) { return esc(x.sym) + ' ' + usd(x.mv); }).join(' · ') + (L.length > 14 ? ' · +' + (L.length - 14) + ' more' : '') : 'Nothing held') + '</div>';
+      h += '<p><b>' + ({ Owner: 'Waiting on Adriano', Unseated: 'Exiting, lottery and other', Board: 'Active picks' }[s] || s) + '</b> ' + usd(A.agg[s]) + '</p><div class="rk-pos">' + (L.length ? L.slice(0, 14).map(function (x) { return esc(x.sym) + ' ' + usd(x.mv); }).join(' · ') + (L.length > 14 ? ' · +' + (L.length - 14) + ' more' : '') : 'Nothing held') + '</div>';
     });
     var cb = A.cb; h += '<p><b>Cash</b> ' + usd(A.cash) + ' net</p><div class="rk-pos">' + Object.keys(cb).map(function (k) { return esc(k.replace(/_/g, ' ')) + ' ' + usd(cb[k]); }).join(' · ') + '</div>';
     Object.keys(R.themes || {}).forEach(function (k) {
@@ -460,7 +460,7 @@
     h += fold('How the score works', '<ul><li>Five parts, each scored 1–5: business strength ' + w.business + '%, market size & runway ' + w.tam + '%, crowd cycle ' + w.crowd + '%, chart ' + w.tech + '%, fit with today\'s market ' + w.regime + '%. Shown out of 100.</li>' +
       '<li>The chart part is computed from the Money Line, Gemini, RSI18 and price vs the weekly flip. v3: for stocks, a weekly Max Buy in the last 26 weeks adds 1 point and a weekly Buy in the last 13 weeks adds half a point (capped at 5). The other parts are judgment calls.</li>' +
       '<li>Size follows the score: 75+ gets a full seat, 60–74 three-quarters, 50–59 a half starter, under 50 no new money. Then the regime scales it: crypto risk-off 0%, stocks neutral 75%.</li>' +
-      '<li>Roles come from the master plan: Core (' + SLEEVES[1].names.join(', ') + ', about ' + SLEEVES[1].target + '% of the book), Board (' + SLEEVES[2].names.join(', ') + ', about ' + SLEEVES[2].target + '%). Names waiting on Adriano sit outside the plan until Pablo talks with him.</li>' +
+      '<li>Roles come from the master plan: Core (' + SLEEVES[1].names.join(', ') + ', about ' + SLEEVES[1].target + '% of the book), Active picks (' + SLEEVES[2].names.join(', ') + ', about ' + SLEEVES[2].target + '%). Names waiting on Adriano sit outside the plan until Pablo talks with him.</li>' +
       '<li>Eligibility. Crypto: ' + esc(R.eligibility.crypto) + ' Stocks: ' + esc(R.eligibility.stock) + '</li><li>AI exception: ' + esc(R.eligibility.ai) + '</li></ul>');
     h += fold('Loser and winner rules', '<p><b>Staying away from losers</b></p><ul><li>A close under the stop flags Cut, whatever the score. A manager override is allowed and logged.</li><li>A weekly trend flip down on a held name means Trim, or Cut if the score is under 50.</li><li>A broken story, heavy dilution or drying-up liquidity means Cut or Watch.</li><li>Crypto: new money only while BTC\'s weekly trend is up. That rule is tested.</li></ul>' +
       '<p><b>Catching winners and letting them run</b></p><ul><li>Stocks: the primary trigger is a weekly Gemini Max Buy (then wait for the weekly Money Line to turn up); a weekly Buy is the second tier. Crypto: an ignored name plus its first daily trend flip inside a weekly uptrend, or a Buy in the entry zone.</li><li>At a gain equal to the risk, the stop moves to breakeven.</li><li>Crypto: two-thirds of the position exits on a daily flip and one-third rides the weekly. Stocks: one-third daily, two-thirds ride.</li><li>No trims while the weekly trend holds. Add on confirmed strength, and trim at T2 or on a weekly break.</li></ul>');

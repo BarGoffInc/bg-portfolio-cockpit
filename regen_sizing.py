@@ -146,7 +146,7 @@ def build(hl=None):
         if adr(n) and k not in CORE and k not in KEPT: call["call"] = "talk_adriano"
         if k in KEPT: call["call"] = "kept"
         if call.get("call") == "talk_adriano": call.setdefault("why", "Adriano bought this. Off limits until Pablo and Adriano talk this week. No action recommended.")
-        row = dict(name=k, role="Core" if k in CORE else ("Kept" if k in KEPT else ("Waiting on Adriano" if call.get("call") == "talk_adriano" else ("Exit list" if k in EXIT else "Board"))),  # roles from plan-config names via master_plan.py sync
+        row = dict(name=k, role="Core" if k in CORE else ("Kept" if k in KEPT else ("Waiting on Adriano" if call.get("call") == "talk_adriano" else ("Exit list" if k in EXIT else "Active pick"))),  # roles from plan-config names via master_plan.py sync
                    value=round(value), pct=round(value / book * 100, 2), platforms=[p for p, _ in sorted(n["platforms"].items(), key=lambda x: -x[1])],
                    good_usd=round(good), good_basis=basis, upnl=round(n["upnl"]) if n["has_cost"] or n["upnl"] else None, score=(board.get(k) or {}).get("score"),
                    price=px_, buyer="A" if adr(n) else ("++" if "++" in n["buyers"] else ("P" if "P" in n["buyers"] else "untagged")), parts=n["parts"],
@@ -252,7 +252,7 @@ def build(hl=None):
     held_names = [r for r in out_rows]
     core_n = len([c for c in cfg["core"] if any(r["name"] == c for r in held_names) or any(p["u"] == c for p in puts)])
     put_only = []
-    keepers_board = [r["name"] for r in held_names if r["role"] in ("Board", "Put sleeve")]
+    keepers_board = [r["name"] for r in held_names if r["role"] in ("Board", "Active pick", "Put sleeve")]
     kept_n = [r["name"] for r in held_names if r["role"] == "Kept"]
     exit_n = [r["name"] for r in held_names if r["role"] == "Exit list"]
     adriano_n = [r["name"] for r in held_names if r["role"] == "Waiting on Adriano" or (r["buyer"] == "A" and r["role"] not in ("Kept", "Core", "Exit list"))]

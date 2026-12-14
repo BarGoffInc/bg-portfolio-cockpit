@@ -50,7 +50,7 @@ function roleFor(n){const t=roleKey(n);const R=ROLES||ROLE_DEFAULT;const core=ne
   const has=(k)=>(R[k]||ROLE_DEFAULT[k]||[]).map(x=>String(x).toUpperCase()).includes(t);
   if(core.has(t))return 'Core';
   if(has('kept'))return 'Kept';
-  if(has('board'))return 'Board';
+  if(has('board'))return 'Active pick';
   if(has('waiting_on_adriano'))return 'Waiting on Adriano';
   if(has('exit'))return 'Exiting';
   if(has('lottery'))return 'Lottery';
@@ -474,7 +474,7 @@ ${hsec('Other','Other',BUCKET_NOTE.Other)}
 <section class="card wide market"><h2>Market right now</h2><p class="lead"><b class="warn">Crypto: ${bwState}.</b> ${bw&&bw.state==='still_falling'?'No buy signals yet.':''} ${(rk.regime&&rk.regime.stock)?'Stocks: '+esc(rk.regime.stock.state.toLowerCase())+'.':''}</p>
 <p>All crypto, including BTC and SOL, waits for a Gemini weekly Max Buy on a closed week. A daily Max Buy never starts a position.</p>
 <details><summary>Why (the details)</summary><p>${esc(bwe.note||'')}</p><p class="muted">Checked ${esc(bw?bw.as_of:'')}</p></details></section>
-<section class="card wide"><h2>Core and Board targets</h2><p class="muted">Targets for each Core and Board name are on the Sizing page.</p><a class="go" href="sizing.html">Open Sizing →</a></section>
+<section class="card wide"><h2>Core and active-pick targets</h2><p class="muted">Targets for each Core and active-pick name are on the Sizing page.</p><a class="go" href="sizing.html">Open Sizing →</a></section>
 <section class="card wide"><h2>Selling / trimming</h2><ul class="plain">${sells.map(s=>`<li>${s}</li>`).join('')}<li><b>${small.length} small positions</b>: clean up (${k(smallVal)})</li></ul></section>
 <section class="card wide how"><h2>How we decide</h2><p class="lead">Only good long-term names, and only when they are on sale. When they sell off hard, a closed-week buy signal tells us to start buying. The further price falls below support, the bigger each buy. When they run up and the trim signal prints, we sell in steps. Every level is a guidepost until the exchange shows the order.</p>
 <details open><summary>The house rules in plain English</summary>
@@ -492,7 +492,7 @@ ${hsec('Other','Other',BUCKET_NOTE.Other)}
 <li><b>Asymmetric / lottery sleeve:</b> once a name passes house review and holds its level, take a starter of about a quarter of the seat, then add the rest on the closed-week weekly signal. Every starter is still a discretionary call.</li>
 </ul>
 <h3>How big</h3>
-<p>About 1% of the book at risk on a trade, and about 3-to-1 reward-to-risk to the first target — guideposts, weighed together, not hard caps. Roles (from the master plan): the core is ${CORE_LIST.join(', ')}, held through November 2028. Board names (${((ROLES&&ROLES.board)||ROLE_DEFAULT.board).join(', ')}) are the active buys. Kept on purpose: ${((ROLES&&ROLES.kept)||ROLE_DEFAULT.kept).join(', ')}. Exiting: ${((ROLES&&ROLES.exit)||ROLE_DEFAULT.exit).join(', ')}, sold down by hand. Anything Adriano bought (${((ROLES&&ROLES.waiting_on_adriano)||ROLE_DEFAULT.waiting_on_adriano).join(', ')}) is frozen until the talk with him.</p>
+<p>About 1% of the book at risk on a trade, and about 3-to-1 reward-to-risk to the first target — guideposts, weighed together, not hard caps. Roles (from the master plan): the core is ${CORE_LIST.join(', ')}, held through November 2028. Active picks (${((ROLES&&ROLES.board)||ROLE_DEFAULT.board).join(', ')}) are the active buys. Kept on purpose: ${((ROLES&&ROLES.kept)||ROLE_DEFAULT.kept).join(', ')}. Exiting: ${((ROLES&&ROLES.exit)||ROLE_DEFAULT.exit).join(', ')}, sold down by hand. Anything Adriano bought (${((ROLES&&ROLES.waiting_on_adriano)||ROLE_DEFAULT.waiting_on_adriano).join(', ')}) is frozen until the talk with him.</p>
 <h3>How we sell and cut</h3>
 <ul class="plain">
 <li>Cut lines are judged on a weekly close, by hand. We do not leave resting stops for market makers to hunt.</li>
@@ -513,7 +513,7 @@ ${hsec('Other','Other',BUCKET_NOTE.Other)}
 <p>Every level is <b>PLANNED, NOT PLACED</b> until the exchange shows the order.</p>
 </div></details>
 <details><summary>Ranking board (all ${Object.keys(board).length} names scored)</summary><p class="muted">House scores from the same ranking board used on Charts and Score a ticker. This is the overall score, not the separate Top 25 buy-now list.</p><table class="rk"><tr><th>Name</th><th>Score</th><th>Status</th><th>Owned</th></tr>${Object.values(board).sort((a,c)=>c.score-a.score).map(x=>`<tr><td>${esc(x.tk)}</td><td>${x.score}</td><td>${esc(x.action)}</td><td>${esc(x.held)}</td></tr>`).join('')}</table><p><a href="ranking.html">Full ranking page (archive)</a></p></details>
-<details><summary>Glossary</summary><p><b>Role</b>: what a holding is in the plan: Core, Board, Kept, Exiting, Waiting on Adriano, or Other. <b>House score</b>: the 0–100 Conviction score; 60 is the minimum for new money and the Top 25. <b>Buy signal / weekly Buy / weekly Max Buy</b>: a TradingView Gemini label on a closed candle; crypto starts need a weekly Max Buy. <b>Money Line</b>: the trend line; above it means up-trend. <b>RSI</b>: how stretched price is; low means oversold. <b>Safety exit / cut</b>: if a week closes below this, we sell, by hand. <b>PLANNED, NOT PLACED</b>: a level we intend, not a live order, until the broker or exchange shows it.</p></details></section>`;}
+<details><summary>Glossary</summary><p><b>Role</b>: what a holding is in the plan: Core, Active pick, Kept, Exiting, Waiting on Adriano, or Other. <b>House score</b>: the 0–100 Conviction score; 60 is the minimum for new money and the Top 25. <b>Buy signal / weekly Buy / weekly Max Buy</b>: a TradingView Gemini label on a closed candle; crypto starts need a weekly Max Buy. <b>Money Line</b>: the trend line; above it means up-trend. <b>RSI</b>: how stretched price is; low means oversold. <b>Safety exit / cut</b>: if a week closes below this, we sell, by hand. <b>PLANNED, NOT PLACED</b>: a level we intend, not a live order, until the broker or exchange shows it.</p></details></section>`;}
   if(PAGE==='returns'){
     const wk=ser.filter((s,i)=>i===ser.length-1||(new Date(s[0]+'T12:00').getDay()===0)).slice(-6);
     H=`<section class="pagehead"><h1>Returns</h1><p>Honest count since you handed it over on Aug 15, 2026.</p></section>

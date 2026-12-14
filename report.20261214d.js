@@ -27,7 +27,7 @@ const TIERS=[[75,'g','Full size (75+)'],[60,'a','Three-quarter size (60–74)'],
 const tierOf=v=>TIERS.find(t=>v>=t[0])||TIERS[3];
 /* buckets: Pablo's target book (Nov 2026). Config only, never holdings. */
 // Dec 14: roles come from the master plan (plan-config.json names, carried on v2data cards as role).
-const ROLE_LABEL={core:'Core',board:'Board',kept:'Kept',waiting_on_adriano:'Waiting on Adriano',exiting:'Exiting',lottery:'Lottery',watch:'Watch',new:'New (planned)',short:'Short (planned)',pass:'Pass'};
+const ROLE_LABEL={core:'Core',board:'Active pick',kept:'Kept',waiting_on_adriano:'Waiting on Adriano',exiting:'Exiting',lottery:'Lottery',watch:'Watch',new:'New (planned)',short:'Short (planned)',pass:'Pass'};
 
 /* ---------- indicators ---------- */
 const sma=(c,n)=>{if(c.length<n)return null;let s=0;for(let i=c.length-n;i<c.length;i++)s+=c[i];return s/n;};

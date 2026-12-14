@@ -326,7 +326,7 @@ try:
     _M = _mp.master()
     _LAB = _mp.LABEL
     # Sizing page rows carry the master role
-    _SZ = {"Core": "core", "Board": "board", "Put sleeve": "board", "Kept": "kept", "Waiting on Adriano": "waiting_on_adriano", "Exit list": "exiting", "Lottery": "lottery"}
+    _SZ = {"Core": "core", "Board": "board", "Active pick": "board", "Put sleeve": "board", "Kept": "kept", "Waiting on Adriano": "waiting_on_adriano", "Exit list": "exiting", "Lottery": "lottery"}
     for _h in (J("sizing.json") or {}).get("holdings") or []:
         _t = _h.get("name"); _r = (_M.get(_t) or {}).get("role")
         if _r and _SZ.get(_h.get("role")) != _r: E(f"sizing.json: {_t} shows role {_h.get('role')!r} but the master says {_LAB[_r]}")
@@ -437,7 +437,7 @@ try:
     if _sx and _sx != _exit: W(f'exit lists differ: sizing-config {sorted(_sx)} vs plan-config roles {sorted(_exit)}')
     _szh = (J('sizing.json') or {}).get('holdings') or []
     for _h in _szh:
-        if _h.get('name') == 'VVV' and _h.get('role') != 'Board': E(f"sizing.json: VVV role is {_h.get('role')}, should be Board")
+        if _h.get('name') == 'VVV' and _h.get('role') not in ('Board', 'Active pick'): E(f"sizing.json: VVV role is {_h.get('role')}, should be Board")
     _used2 = set()
     for _f in D.glob('*.html'):
         if 'archive-banner' in _f.read_text(errors='ignore'): continue
