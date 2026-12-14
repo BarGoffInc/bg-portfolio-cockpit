@@ -317,6 +317,50 @@ else:
         if any((_today - d).days > 7 for d in _ds): _stale.append(_it.get("id"))
     if _stale: W(f"perps.json: Place-now tickets older than 7 days, shown collapsed as stale on the page: {', '.join(map(str, _stale))} (waiting on Perp Desk refresh)")
 
+# ---- Dec 14: core list check. The only core names are plan-config.json core_names (TSLA, BTC, SOL, SPCX, AVGO, TAO, HYPE). ----
+try:
+    _CL = set((J('plan-config.json') or {}).get('core_names') or [])
+    _EXPECT = {'TSLA','BTC','SOL','SPCX','AVGO','TAO','HYPE'}
+    if _CL != _EXPECT: E(f'plan-config.json core_names {sorted(_CL)} != the 7 core names {sorted(_EXPECT)}')
+    _CL = _EXPECT
+    def _core_set_check(where, names, must_all=True):
+        names = set(n for n in names if n)
+        extra = names - _CL
+        if extra: E(f'{where}: non-core name(s) labeled core: {sorted(extra)}')
+        if must_all and (_CL - names): E(f'{where}: core name(s) missing: {sorted(_CL - names)}')
+    _fv = (J('focus.json') or {}).get('verdicts') or {}
+    _core_set_check('focus.json verdicts', [k for k, v in _fv.items() if v in ('core', 'hold')])
+    for _fn in ('v2data.json', 'engine.json'):
+        _fm = (J(_fn) or {}).get('focus') or {}
+        _core_set_check(f'{_fn} focus', [k for k, v in _fm.items() if isinstance(v, dict) and v.get('tier') == 'core'])
+    _pn = (J('plan-now.json') or {}).get('core') or {}
+    _rows = _pn.get('rows') if isinstance(_pn, dict) else _pn
+    if isinstance(_rows, list): _core_set_check('plan-now.json core', [r.get('t') or r.get('tk') for r in _rows if isinstance(r, dict)])
+    _sc = (J('sizing-config.json') or {}).get('core')
+    if isinstance(_sc, list): _core_set_check('sizing-config.json core', _sc)
+    _sz = (J('sizing.json') or {}).get('holdings') or []
+    if _sz: _core_set_check('sizing.json holdings role Core', [h.get('name') for h in _sz if h.get('role') == 'Core'])
+    _pp = (J('plan-pnl.json') or {}).get('names') or []
+    if _pp: _core_set_check('plan-pnl.json sleeve Core', [n.get('ticker') or n.get('t') for n in _pp if n.get('sleeve') == 'Core'])
+    _used = set()
+    for _f in D.glob('*.html'):
+        if 'archive-banner' in _f.read_text(errors='ignore'): continue
+        _used |= set(re.findall(r'src="([^"?#:]+\.js)"', _f.read_text(errors='ignore')))
+    for _j in sorted(_used):
+        _p = D / _j
+        if not _p.exists(): continue
+        _tx = _p.read_text(errors='ignore')
+        _m = re.search(r'FOCUS_FALLBACK\s*=\s*\{(.*?)\};', _tx, re.S)
+        if _m:
+            _core_set_check(f'{_j} FOCUS_FALLBACK', re.findall(r"([A-Z0-9+]+)\s*:\s*\{\s*tier\s*:\s*'core'", _m.group(1)))
+            if 'CORE_LIST' not in _tx: E(f'{_j}: missing the core-list guard (CORE_LIST) that keeps core to the 7 names')
+        for _cm in re.finditer(r'\bCORE\s*=\s*\{([^}]*)\}', _tx):
+            _core_set_check(f'{_j} CORE map', re.findall(r'([A-Z0-9+]+)\s*:', _cm.group(1)))
+        for _cm in re.finditer(r'coreOrder\s*=\s*\[([^\]]*)\]', _tx):
+            _core_set_check(f'{_j} coreOrder', re.findall(r"'([A-Z0-9+]+)'", _cm.group(1)))
+    if (D / 'plan-sleeves.json').exists(): E('plan-sleeves.json is back (retired list that put NVDA in the long-term core)')
+except Exception as _x:
+    E(f'core list check failed to run: {_x}')
 rep = {"at": now.isoformat(), "ok": not errs, "errors": errs, "warnings": warns}
 (D / "consistency-report.json").write_text(json.dumps(rep, indent=1))
 if "--quiet" not in sys.argv:
