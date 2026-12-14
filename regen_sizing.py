@@ -48,7 +48,13 @@ def build(hl=None):
     board = {r["tk"]: r for r in rk.get("board", [])}
     V = (vals or {}).get("names", {})
     PL = cfg["platform_names"]; MK = cfg["merge_keys"]; DISP = cfg["display"]
-    CORE = set(cfg["core"]); KEPT = set(cfg["kept_names"]); EXIT = set(cfg["exit_names"]); BOARD_KEEP = set(cfg.get("board_keep_names") or [])  # held crypto names that are Board, never lottery (VVV, Dec 14)
+    CORE = set(cfg["core"]); KEPT = set(cfg["kept_names"]); EXIT = set(cfg["exit_names"]); BOARD_KEEP = set(cfg.get("board_keep_names") or [])
+    # Dec 14: roles come from the master plan (plan-config.json names). sizing-config lists are synced copies.
+    _MP = {t: r for t, r in (L("plan-config.json", {}).get("names") or {}).items() if not t.startswith("_")}
+    if _MP:
+        CORE = {t for t, r in _MP.items() if r["role"] == "core"}; KEPT = {t for t, r in _MP.items() if r["role"] == "kept"}
+        EXIT = {t for t, r in _MP.items() if r["role"] in ("exiting", "waiting_on_adriano")}
+        BOARD_KEEP = BOARD_KEEP | {t for t, r in _MP.items() if r["role"] == "board"}  # held crypto names that are Board, never lottery (VVV, Dec 14)
     hl = hl if hl is not None else hl_read(bk)
     mids = hl.get("mids", {})
 
@@ -140,7 +146,7 @@ def build(hl=None):
         if adr(n) and k not in CORE and k not in KEPT: call["call"] = "talk_adriano"
         if k in KEPT: call["call"] = "kept"
         if call.get("call") == "talk_adriano": call.setdefault("why", "Adriano bought this. Off limits until Pablo and Adriano talk this week. No action recommended.")
-        row = dict(name=k, role="Core" if k in CORE else ("Kept" if k in KEPT else ("Exit list" if k in EXIT else "Board")),
+        row = dict(name=k, role="Core" if k in CORE else ("Kept" if k in KEPT else ("Waiting on Adriano" if call.get("call") == "talk_adriano" else ("Exit list" if k in EXIT else "Board"))),  # roles from plan-config names via master_plan.py sync
                    value=round(value), pct=round(value / book * 100, 2), platforms=[p for p, _ in sorted(n["platforms"].items(), key=lambda x: -x[1])],
                    good_usd=round(good), good_basis=basis, upnl=round(n["upnl"]) if n["has_cost"] or n["upnl"] else None, score=(board.get(k) or {}).get("score"),
                    price=px_, buyer="A" if adr(n) else ("++" if "++" in n["buyers"] else ("P" if "P" in n["buyers"] else "untagged")), parts=n["parts"],
@@ -249,9 +255,9 @@ def build(hl=None):
     keepers_board = [r["name"] for r in held_names if r["role"] in ("Board", "Put sleeve")]
     kept_n = [r["name"] for r in held_names if r["role"] == "Kept"]
     exit_n = [r["name"] for r in held_names if r["role"] == "Exit list"]
-    adriano_n = [r["name"] for r in held_names if r["buyer"] == "A" and r["role"] not in ("Kept", "Core")]
+    adriano_n = [r["name"] for r in held_names if r["role"] == "Waiting on Adriano" or (r["buyer"] == "A" and r["role"] not in ("Kept", "Core", "Exit list"))]
     count = dict(core=core_n, board=len(keepers_board) + len(put_only), board_names=keepers_board + put_only, kept=len(kept_n), exit=len(exit_n), exit_names=exit_n, adriano=len(adriano_n), adriano_names=adriano_n,
-                 lottery_tokens=lottery["count"], held_total=core_n + len(keepers_board) + len(put_only) + len(kept_n) + len(exit_n))
+                 lottery_tokens=lottery["count"], held_total=core_n + len(keepers_board) + len(put_only) + len(kept_n) + len(exit_n) + len([n for n in adriano_n if n not in exit_n]))
     # end state
     es = []; es_total = 0.0
     byname = {r["name"]: r for r in out_rows}

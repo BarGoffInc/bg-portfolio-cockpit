@@ -236,7 +236,7 @@ def main():
         "indicators": [{k: i.get(k) for k in ("key", "short", "name", "category", "value", "unit", "rating", "note", "thresholds", "as_of", "systemic")} for i in inds],
         "turnaround": ta,
         "playbook": {"source": "calamity-watch/PLAYBOOK.md", "tiers": pb,
-                     "tao_at_orange": "TAO is a conviction seat: it is held at ORANGE and cut only on a thesis break, its own exit label, or at RED."},
+                     "tao_at_orange": "TAO is core: it is held at ORANGE and cut only on a thesis break, its own exit label, or at RED."},
         "series": {"tier": tier_pts, "nav": trim(nav_out, first_dt), "spx": trim(prices["spx"], first_dt), "qqq": trim(prices["qqq"], first_dt), "btc": trim(prices["btc"], first_dt)},
         "series_meta": {"interval": interval, "portfolio_deposits_removed": [f for f in flows],
                         "portfolio_note": "Book value from each 3-hourly refresh, with owner deposits since the record began taken out.",

@@ -38,7 +38,12 @@ CORE = set(cfg.get("core_names", []))
 TAILSYM = {"PHYS", "GLD", "IAU", "SLV", "PSLV", "XLE", "USO", "DBA", "HYG", "QQQ", "SPY", "TLT"}
 CASHSYM = {"USDC", "USD", "USDT", "USDG", "PYUSD", "DAI"}
 CHALLENGED = {"UNI"}
-DEAD = {"HOOD", "SUI", "VVV", "NEAR", "DRIFT", "SUPER", "PONS", "XRP", "ETH"}
+# Dec 14: from the master plan (plan-config.json names via master_plan.py). VVV is Board, PONS is Kept.
+_M = {t: r for t, r in (cfg.get("names") or {}).items() if not t.startswith("_")}
+DEAD = {t for t, r in _M.items() if r.get("role") in ("exiting", "waiting_on_adriano")}
+CHALLENGED = set()  # UNI is waiting on Adriano (master), not a separate bucket
+BOARDSET = {t for t, r in _M.items() if r.get("role") in ("board", "kept")}
+_ALIAS = {a.upper(): t for t, r in _M.items() for a in (r.get("aliases") or [])}
 
 # ---- classify the book the same way the Sleeves page does ----
 S = dict(core={}, board={}, tail={}, chal={}, dead={}, dust=0.0, puts=[], perps=[], cash=0.0)
@@ -60,16 +65,18 @@ for ac, ps in (bk.get("positions") or {}).items():
                 dte = (date.fromisoformat(o["exp"]) - now.date()).days
                 S["puts"].append(dict(u=o["u"], strike=o["strike"], exp=o["exp"], dte=dte, qty=int(n), coll=o["strike"] * 100 * n, credit=credit, mark=mark,
                                       captured_pct=round((1 - mark / credit) * 100) if credit else None, upnl=p.get("uPnL"), acct=ac)); continue
-            if o and o["u"] == "HOOD": add("dead", "HOOD", p, ac); continue
+            if o and o["u"] in DEAD: add("dead", o["u"], p, ac); continue
             if o and o["u"] in CORE: add("core", o["u"], p, ac); continue
             add("board", o["u"] if o else sym, p, ac); continue
         t = base(sym)
         if t.startswith("JUPSOL"): t = "SOL"
+        t = _ALIAS.get(sym.upper(), t)
         if t in CORE: add("core", t, p, ac); continue
         if t in TAILSYM: add("tail", t, p, ac); continue
         if t in CHALLENGED: add("chal", t, p, ac); continue
-        if kind == "stock" and t != "HOOD": add("board", t, p, ac); continue
+        if kind == "stock" and t not in DEAD: add("board", t, p, ac); continue
         if t in DEAD: add("dead", t, p, ac); continue
+        if t in BOARDSET: add("board", t, p, ac); continue
         if mv > 0.5: S["dust"] += mv
 sum_mv = lambda b: sum(r["mv"] for r in S[b].values())
 hl_pool = float((bk.get("hl_live") or {}).get("pool_usd") or bk.get("hl_account_value") or 0)

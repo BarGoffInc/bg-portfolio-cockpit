@@ -1,0 +1,242 @@
+#!/usr/bin/env python3
+"""ONE master plan for the cockpit (Dec 14, 2026, Pablo: "one ecosystem where things update together").
+
+The master is plan-config.json -> "names": one record per name with its role, sleeve,
+status (plain English), target size, buy plan, cut line and notes. Everything else that
+used to carry its own copy of a role or a list is DERIVED from it by "sync":
+
+  plan-config.json   core_names, roles{board,kept,exit,waiting_on_adriano,lottery}
+  sizing-config.json core, kept_names, exit_names   (Sizing page)
+  ranking.json       seat_weights                   (target sizes, % of book)
+  focus.json         verdicts                       (Charts focus groups via the engine)
+  rules/<T>.json     sleeve, role                   (ticker cards via build_v2_data.py)
+
+Usage:
+  python3 master_plan.py rebuild   # THE one command: sync + regenerate every page's data + consistency check
+                                   #   --fast skips the engine, threat page and check (the 3-hourly refresh uses
+                                   #   --fast first, then runs the engine, threat page and check itself)
+  python3 master_plan.py sync      # rewrite the derived copies from the master (safe to rerun)
+  python3 master_plan.py check     # exit 1 if any derived copy disagrees (check_consistency.py calls this)
+  python3 master_plan.py show [T]  # print the master (or one name)
+Edit ONLY plan-config.json -> names when Pablo decides something, then run sync.
+Pablo places every order. Stops are mental. Nothing here places or changes an order.
+"""
+import json, sys, glob, os, re
+from pathlib import Path
+
+D = Path(__file__).resolve().parent
+RULES = Path("/workspace/conviction/rules")
+STALE_SEAT = re.compile(r"Torque|Survival|Prime 8|open seat|TAO 12%|VVV 7%")
+ROLES = ("core", "board", "kept", "waiting_on_adriano", "exiting", "lottery", "watch", "new", "short", "pass")
+LABEL = {"core": "Core", "board": "Board", "kept": "Kept", "waiting_on_adriano": "Waiting on Adriano",
+         "exiting": "Exiting", "lottery": "Lottery", "watch": "Watch", "new": "New (planned)",
+         "short": "Short (planned)", "pass": "Pass"}
+# focus.json verdict per role (engine/build_module.py turns verdicts into Charts groups)
+VERDICT = {"core": "core", "board": "keep", "kept": "kept", "waiting_on_adriano": "waiting",
+           "exiting": "out", "lottery": "meme", "watch": "keep", "new": "keep", "short": "short", "pass": "drop"}
+
+def load(name):
+    return json.loads((D / name).read_text())
+
+def save(name, obj):
+    (D / name).write_text(json.dumps(obj, indent=1, ensure_ascii=False))
+
+def master(pc=None):
+    pc = pc or load("plan-config.json")
+    return {t: r for t, r in (pc.get("names") or {}).items() if not t.startswith("_")}
+
+def by_role(m, role):
+    return [t for t, r in m.items() if r.get("role") == role]
+
+def book_usd():
+    try: return float(load("book.json")["totals"]["book_usd"])
+    except Exception: return None
+
+def derived(m):
+    """Every derived copy, computed from the master."""
+    bk = book_usd()
+    seat = {}
+    for t, r in m.items():
+        if r.get("target_pct") is not None: seat[t] = round(float(r["target_pct"]), 2)
+        elif r.get("target_usd") and bk: seat[t] = round(100 * float(r["target_usd"]) / bk, 2)
+    return dict(
+        core_names=by_role(m, "core"),
+        roles={"_about": "DERIVED from names by master_plan.py sync. Do not hand-edit.",
+               "board": by_role(m, "board"), "kept": by_role(m, "kept"), "exit": by_role(m, "exiting"),
+               "waiting_on_adriano": by_role(m, "waiting_on_adriano"), "lottery": by_role(m, "lottery"),
+               "other_label": "Other"},
+        sizing=dict(core=by_role(m, "core"), kept_names=by_role(m, "kept"),
+                    exit_names=by_role(m, "exiting")),
+        seat_weights=seat,
+        verdicts={t: VERDICT[r["role"]] for t, r in m.items() if r.get("focus", True)},
+        sleeve={t: LABEL[r["role"]] + (" · " + r["sleeve"] if r.get("sleeve") and r["sleeve"] != LABEL[r["role"]] else "") for t, r in m.items()},
+    )
+
+def validate(m):
+    errs = []
+    for t, r in m.items():
+        if r.get("role") not in ROLES: errs.append(f"{t}: role {r.get('role')!r} not one of {ROLES}")
+        if not r.get("status"): errs.append(f"{t}: no status text")
+    return errs
+
+ALARMS = Path("/workspace/conviction/journal/entry-alarms.json")
+
+def alarm_levels(m):
+    """Exit alarms derived from the master: one weekly-close line per name that has a cut; none for names without one."""
+    E = []
+    try: E = load("plans.json").get("entries") or []
+    except Exception: pass
+    out = []
+    for t, r in m.items():
+        if r.get("cut") is None or r["role"] == "short": continue
+        at = next((e.get("asset_type") for e in E if e.get("ticker") == r.get("plans_ticker", t) and e.get("asset_type")), "stock")
+        pid = next((e["id"] for e in E if e.get("ticker") == r.get("plans_ticker", t) and e.get("kind") == "kill_line" and e.get("status") in ("planned", "armed") and abs(float(e.get("price") or 0) - float(r["cut"])) < 1e-9), None)
+        out.append({"ticker": t, "class": "crypto" if at == "crypto" else "stock", "close_below": r["cut"], "close_time": "weekly close (Fri 4 PM ET stocks; Sun 8 PM ET crypto)", "plan_id": pid,
+                    "note": ("[" + LABEL[r["role"]] + "] " + (r.get("cut_rule") or "")) + " Mental only: Pablo acts by hand.", "source": "master plan (plan-config.json names)"})
+    return out
+
+def sync_alarms(m):
+    try: d = json.loads(ALARMS.read_text())
+    except Exception: return
+    ea = d.setdefault("exit_alarms", {}); keep = [l for l in ea.get("levels") or [] if l.get("ticker") not in m]
+    ea["levels"] = alarm_levels(m) + keep
+    ea["rule"] = "Ping on a confirmed WEEKLY close below the level (never intraday). Levels for every name in the master plan are DERIVED from plan-config.json names by master_plan.py sync. Core names are never sold on a kill line: their only line is the last-resort weekly close more than 80% below average cost. All stops are mental."
+    ea["updated"] = "2026-12-14 (master plan)"
+    d["focus_six"] = [t for t, r in m.items() if r["role"] == "core"]
+    d["focus_six_note"] = "Retired name: this is the 7-name core from the master plan, not the old Focus Six."
+    d["no_add"] = ["Names whose master status says no new money (for example VVV until a score of 60+ and a weekly Max Buy).", "Any name below its gate."]
+    ALARMS.write_text(json.dumps(d, indent=1, ensure_ascii=False))
+
+def sync():
+    pc = load("plan-config.json"); m = master(pc); errs = validate(m)
+    if errs: print("\n".join(errs)); return 1
+    dv = derived(m)
+    pc["core_names"] = dv["core_names"]; pc["roles"] = dv["roles"]; save("plan-config.json", pc)
+    sc = load("sizing-config.json"); sc.update(dv["sizing"]); save("sizing-config.json", sc)
+    rk = load("ranking.json"); rk["seat_weights"] = dv["seat_weights"]
+    rk["seat_weights_note"] = "Target sizes (% of book) DERIVED from plan-config.json names by master_plan.py. Names without a target are not listed."
+    for row in rk.get("board") or []:
+        t = row.get("tk")
+        if t in m:
+            lab, old = LABEL[m[t]["role"]], str(row.get("seat") or "")
+            if not old.startswith(lab): row["seat"] = lab if (not old or STALE_SEAT.search(old)) else lab + " · " + old
+        elif STALE_SEAT.search(str(row.get("seat") or "")): row["seat"] = "Watch"
+        if t in m and m[t]["role"] == "waiting_on_adriano":
+            row["seat"] = LABEL["waiting_on_adriano"]; row["note"] = m[t]["status"]
+    for th in (rk.get("themes") or {}).values():
+        if STALE_SEAT.search(str(th.get("peers") or "")):
+            th["peers"] = "Decentralized AI in the master plan: TAO is core; VVV is a held Board name (not exiting). Target sizes live in plan-config.json names."
+    save("ranking.json", rk)
+    fj = load("focus.json"); v = fj.setdefault("verdicts", {})
+    for t, x in dv["verdicts"].items(): v[t] = x
+    save("focus.json", fj)
+    sync_alarms(m)
+    n = 0
+    for t, s in dv["sleeve"].items():
+        f = RULES / (t + ".json")
+        if not f.exists(): continue
+        c = json.loads(f.read_text())
+        if c.get("sleeve") != s or c.get("role") != m[t]["role"]:
+            c["sleeve"] = s; c["role"] = m[t]["role"]; f.write_text(json.dumps(c, indent=1, ensure_ascii=False)); n += 1
+    print(f"master sync: {len(m)} names; core {len(dv['core_names'])}; rules cards updated {n}")
+    return 0
+
+def check():
+    """Return a list of disagreements between the master and every derived copy."""
+    out = []
+    pc = load("plan-config.json"); m = master(pc)
+    if not m: return ["plan-config.json has no names block (the master plan)"]
+    out += validate(m)
+    dv = derived(m)
+    if pc.get("core_names") != dv["core_names"]: out.append(f"plan-config core_names {pc.get('core_names')} != master {dv['core_names']} (run master_plan.py sync)")
+    for k in ("board", "kept", "exit", "waiting_on_adriano"):
+        if sorted((pc.get("roles") or {}).get(k) or []) != sorted(dv["roles"][k]): out.append(f"plan-config roles.{k} != master (run master_plan.py sync)")
+    try:
+        sc = load("sizing-config.json")
+        for k, v in dv["sizing"].items():
+            if sorted(sc.get(k) or []) != sorted(v): out.append(f"sizing-config.json {k} {sc.get(k)} != master {v}")
+        for t, c in (sc.get("calls") or {}).items():
+            r = m.get(t)
+            if not r: continue
+            if c.get("call") in ("cut", "exiting", "cut_after_adriano") and r["role"] not in ("exiting", "lottery"):
+                out.append(f"sizing-config.json calls.{t} = {c.get('call')} but master role is {r['role']}")
+            if r["role"] == "waiting_on_adriano" and c.get("call") != "talk_adriano":
+                out.append(f"sizing-config.json calls.{t} = {c.get('call')} but master says waiting on Adriano")
+    except Exception as e: out.append(f"sizing-config.json unreadable: {e}")
+    try:
+        sw = load("ranking.json").get("seat_weights") or {}
+        for t in sw:
+            if t not in dv["seat_weights"]: out.append(f"ranking.json seat_weights has {t}, which has no target in the master")
+        for t, w in dv["seat_weights"].items():
+            if t not in sw or abs(float(sw[t]) - w) > 0.6: out.append(f"ranking.json seat_weights {t}={sw.get(t)} != master {w}")
+        rk = load("ranking.json")
+        for row in rk.get("board") or []:
+            t = row.get("tk")
+            if t in m and not str(row.get("seat") or "").startswith(LABEL[m[t]["role"]]): out.append(f"ranking.json board {t} seat {row.get('seat')!r} != master {LABEL[m[t]['role']]!r}")
+            elif STALE_SEAT.search(str(row.get("seat") or "")): out.append(f"ranking.json board {t} seat {row.get('seat')!r} is retired Nov 15 seat language")
+        for k, th in (rk.get("themes") or {}).items():
+            if STALE_SEAT.search(str(th.get("peers") or "")): out.append(f"ranking.json theme {k} restates the retired Nov 15 seat plan")
+    except Exception as e: out.append(f"ranking.json unreadable: {e}")
+    try:
+        v = load("focus.json").get("verdicts") or {}
+        for t, x in dv["verdicts"].items():
+            if v.get(t) != x: out.append(f"focus.json verdict {t}={v.get(t)} != master {x}")
+    except Exception as e: out.append(f"focus.json unreadable: {e}")
+    for t, s in dv["sleeve"].items():
+        f = RULES / (t + ".json")
+        if f.exists():
+            c = json.loads(f.read_text())
+            if c.get("sleeve") != s: out.append(f"rules/{t}.json sleeve {c.get('sleeve')!r} != master {s!r}")
+    try:
+        d = json.loads(ALARMS.read_text()); lv = (d.get("exit_alarms") or {}).get("levels") or []
+        want = {(x["ticker"], x["close_below"]) for x in alarm_levels(m)}
+        have = {(l.get("ticker"), l.get("close_below")) for l in lv if l.get("ticker") in m}
+        if want != have: out.append(f"journal/entry-alarms.json exit alarms disagree with the master: extra {sorted(have - want)[:6]}, missing {sorted(want - have)[:6]}")
+        if sorted(d.get("focus_six") or []) != sorted(dv["core_names"]): out.append("journal/entry-alarms.json focus_six != the 7 core names")
+    except Exception as e: out.append(f"entry-alarms.json unreadable: {e}")
+    # the plan ledger must carry each master cut line as an active kill line
+    try:
+        E = load("plans.json").get("entries") or []
+        act = {}
+        for e in E:
+            if e.get("kind") == "kill_line" and e.get("status") in ("planned", "armed"): act.setdefault(e["ticker"], set()).add(round(float(e.get("price") or 0), 6))
+        for t, r in m.items():
+            c = r.get("cut")
+            if c is None: continue
+            key = r.get("plans_ticker", t)
+            if round(float(c), 6) not in act.get(key, set()): out.append(f"{t}: master cut {c} is not an active kill_line in plans.json (has {sorted(act.get(key, []))})")
+    except Exception as e: out.append(f"plans.json unreadable: {e}")
+    return out
+
+def rebuild(fast=False):
+    import subprocess
+    py = sys.executable
+    steps = [("sync", None)]
+    steps += [("v2data (ticker cards, home, holdings)", [py, "/workspace/conviction/cockpit/build_v2_data.py"])]
+    if not fast:
+        steps += [("engine (Charts focus groups, plan P&L)", [py, "/workspace/conviction/engine/run_all.py", "--stage"]),
+                  ("v2data focus refresh", [py, "/workspace/conviction/cockpit/build_v2_data.py", "--focus-only"])]
+    steps += [("sizing page", [py, str(D / "regen_sizing.py")]), ("plan + sleeves page", [py, str(D / "regen_plan_page.py")])]
+    if not fast:
+        steps += [("threat page", [py, str(D / "threat.py")]), ("consistency check", [py, str(D / "check_consistency.py"), "--quiet"])]
+    rc = 0
+    for name, cmd in steps:
+        if cmd is None:
+            code = sync()
+        else:
+            env = dict(os.environ); env["ENGINE_MAX_AGE_H"] = env.get("ENGINE_MAX_AGE_H", "0.5")
+            p = subprocess.run(cmd, cwd=str(D), capture_output=True, text=True, timeout=900, env=env); code = p.returncode
+            tail = (p.stdout or p.stderr or "").strip().splitlines()[-1:] 
+        print(f"[{'ok' if code == 0 else 'FAIL'}] {name}" + ("" if cmd is None else (": " + tail[0][:140] if tail else "")))
+        if code != 0: rc = 1
+    return rc
+
+if __name__ == "__main__":
+    cmd = (sys.argv[1:] or ["check"])[0]
+    if cmd == "rebuild": sys.exit(rebuild(fast="--fast" in sys.argv))
+    if cmd == "sync": sys.exit(sync())
+    if cmd == "check":
+        o = check(); print("\n".join(o) if o else "master plan: every derived copy agrees"); sys.exit(1 if o else 0)
+    if cmd == "show":
+        m = master(); ts = sys.argv[2:] or list(m)
+        for t in ts: print(t, json.dumps(m.get(t), ensure_ascii=False))

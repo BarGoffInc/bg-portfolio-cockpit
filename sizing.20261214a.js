@@ -26,7 +26,7 @@ function render(P){
    '<div class="sz-tile"><small>Too small to matter</small><b>'+S.holdings+'</b><span>holdings, plus '+S.tickets+' planned tickets'+(S.orders?' and '+S.orders+' resting order':'')+'.</span></div>'+
    '<div class="sz-tile"><small>Dollars freed</small><b>'+k(F.now_total)+'</b><span>now, plus '+k(F.adriano_total)+' after the Adriano talk.</span></div>'+
    '<div class="sz-tile"><small>New money to deploy</small><b>'+k(CC.new_money)+'</b><span>plus '+k(CC.put_backing)+' of put backing. '+k(CC.bids_kept)+' of bids already resting.</span></div></div>'+
-   '<p class="pl-sub">Exit-list names are counted in the '+C.held_total+' ('+C.core+' core, '+C.board+' board or put, '+C.kept+' kept, '+C.exit+' on the exit list). The '+C.lottery_tokens+' lottery and dust tokens are not.</p>'+
+   '<p class="pl-sub">All held names are counted in the '+C.held_total+' ('+C.core+' core, '+C.board+' board or put, '+C.kept+' kept, '+C.adriano+' waiting on Adriano, '+C.exit+' exiting). The '+C.lottery_tokens+' lottery and dust tokens are not.</p>'+
    '<h3>Top 5 actions</h3>'+(P.top_actions||[]).map(function(a){return '<div class="sz-act"><span class="sz-n">'+a.n+'</span><div><b>'+esc(a.title)+'</b><p>'+esc(a.text)+'</p></div></div>'}).join('')+
    '<div class="pl-btns" style="margin-top:8px"><a class="pl-btn" href="plan.html">Back to The plan</a><a class="pl-btn" href="sleeves.html">Sleeves</a></div></section>';
 

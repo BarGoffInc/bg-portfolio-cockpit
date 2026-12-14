@@ -317,6 +317,61 @@ else:
         if any((_today - d).days > 7 for d in _ds): _stale.append(_it.get("id"))
     if _stale: W(f"perps.json: Place-now tickets older than 7 days, shown collapsed as stale on the page: {', '.join(map(str, _stale))} (waiting on Perp Desk refresh)")
 
+
+# ---- Dec 14: ONE master plan (plan-config.json names). Every derived copy and every live page must agree. ----
+try:
+    import importlib.util as _ilu
+    _spec = _ilu.spec_from_file_location("master_plan", str(D / "master_plan.py")); _mp = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_mp)
+    for _m in _mp.check(): E("master plan: " + _m)
+    _M = _mp.master()
+    _LAB = _mp.LABEL
+    # Sizing page rows carry the master role
+    _SZ = {"Core": "core", "Board": "board", "Put sleeve": "board", "Kept": "kept", "Waiting on Adriano": "waiting_on_adriano", "Exit list": "exiting", "Lottery": "lottery"}
+    for _h in (J("sizing.json") or {}).get("holdings") or []:
+        _t = _h.get("name"); _r = (_M.get(_t) or {}).get("role")
+        if _r and _SZ.get(_h.get("role")) != _r: E(f"sizing.json: {_t} shows role {_h.get('role')!r} but the master says {_LAB[_r]}")
+    # Plan / Sleeves cleanup queue: only exiting and waiting-on-Adriano names
+    _pn = J("plan-now.json") or {}
+    _dead = set(((((_pn.get("sleeves") or {}).get("dead") or {}).get("rows")) or {}).keys()) if isinstance(_pn.get("sleeves"), dict) else set()
+    for _t in _dead:
+        _r = (_M.get(_t) or {}).get("role")
+        if _r and _r not in ("exiting", "waiting_on_adriano", "lottery"): E(f"plan-now.json: {_t} sits in the cleanup queue but the master role is {_LAB[_r]}")
+    # Ticker cards (v2data) carry the master role
+    for _t, _r in _M.items():
+        _c = (v2.get("cards") or {}).get(_t)
+        if _c and _c.get("role") != _r["role"]: W(f"v2data.json card {_t} role {_c.get('role')!r} != master {_r['role']!r} (run build_v2_data.py)")
+    # Charts focus groups (engine.json) agree with the master role
+    _FT = {"core": {"core", "buy"}, "board": {"held", "gun", "buy", "plain"}, "kept": {"held"}, "waiting_on_adriano": {"held"}, "exiting": {"exit", "muted"}}
+    for _t, _r in _M.items():
+        _f = (eng.get("focus") or {}).get(_t)
+        if _f and _r["role"] in _FT and _f.get("tier") not in _FT[_r["role"]]: W(f"engine.json focus {_t} tier {_f.get('tier')!r} disagrees with master role {_r['role']} (engine rebuild pending)")
+        if _f and _r["role"] == "waiting_on_adriano" and _f.get("label") in ("Exit", "Exiting", "Dropped"): W(f"engine.json focus {_t} says {_f.get('label')} but it is waiting on Adriano (engine rebuild pending)")
+    # Live pages must not restate retired direction (Nov 15 seats, VVV exit, NVDA core, owner scale-outs)
+    _live = set()
+    for _h in D.glob("*.html"):
+        if _h.name in ("overview.html", "barometer.html", "consolidated.html", "daily.html", "history.html", "pnl.html", "returns-classic.html", "owner.html"): continue  # legacy pages, see audit
+        _live.add(_h)
+        for _src in re.findall(r'src="([a-z0-9.\-]+\.js)', _h.read_text()):
+            if (D / _src).exists(): _live.add(D / _src)
+    _BAD = [(r"Torque|Survival 35|Prime 8 seats|8 prime", "retired Nov 15 seat plan"),
+            (r"VVV[^.<'\]\[]{0,40}(exit list|approved exit|cut list|exiting)|(exit list|exiting)[^.<'\]\[]{0,40}VVV|exit:\[[^\]]*'VVV'", "VVV shown as exiting (VVV is held, Board)"),
+            (r"NVDA[^.<]{0,30}(long-term core|is core|core name)", "NVDA shown as core"),
+            (r"Owner name: scale out|owner names scale out|Approved exit", "Adriano names shown as approved exits (they are frozen)"),
+            (r"PONS[^.<'\]\[]{0,40}(exit|cut list)", "PONS shown as exiting (PONS is kept)"),
+            (r"ZEC[^.<]{0,30}Max Buy (is )?(live|due|now)", "ZEC shown as a Max Buy (it is a Buy; wait)"),
+            (r"VVV spot half|HELD EXITS", "VVV/held take-profits worded as an exit")]
+    for _dj in ("threat.json", "plan-now.json", "sizing.json", "v2data.json"):
+        _tx = (D / _dj).read_text(errors="ignore") if (D / _dj).exists() else ""
+        for _pat, _why in [(r"VVV spot half", "VVV halved by the threat playbook (VVV is held, Board; only its $20 line applies)"), (r"Owner name: scale out|Approved exit", "Adriano names shown as approved exits")]:
+            if re.search(_pat, _tx): E(f"{_dj}: {_why}")
+    for _f in sorted(_live):
+        _txt = _f.read_text(errors="ignore")
+        for _pat, _why in _BAD:
+            _mm = re.search(_pat, _txt)
+            if _mm: E(f"{_f.name}: {_why}: ...{_txt[max(0,_mm.start()-40):_mm.end()+40]!r}...")
+except Exception as _e:
+    E(f"master plan check failed to run: {_e}")
+
 # ---- Dec 14: core list check. The only core names are plan-config.json core_names (TSLA, BTC, SOL, SPCX, AVGO, TAO, HYPE). ----
 try:
     _CL = set((J('plan-config.json') or {}).get('core_names') or [])
@@ -375,7 +430,7 @@ try:
         for _j2 in range(_i + 1, len(_all)):
             _ov = _all[_i][1] & _all[_j2][1]
             if _ov: E(f'plan-config.json roles: {sorted(_ov)} listed as both {_all[_i][0]} and {_all[_j2][0]}')
-    if not _wait <= _exit: E(f'plan-config.json roles: waiting_on_adriano names not on the exit list: {sorted(_wait - _exit)}')
+    if _wait & (_core | _board | _kept): E(f'plan-config.json roles: waiting_on_adriano names also listed as core, board or kept: {sorted(_wait & (_core | _board | _kept))}')  # waiting names may sit outside roles.exit (master plan, Dec 14)
     _scfg = J('sizing-config.json') or {}
     if 'VVV' in (_scfg.get('exit_names') or []): E('sizing-config.json: VVV is on exit_names (Pablo, Dec 14: VVV is held, Board)')
     _sx = set(_scfg.get('exit_names') or [])
