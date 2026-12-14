@@ -48,7 +48,7 @@ def build(hl=None):
     board = {r["tk"]: r for r in rk.get("board", [])}
     V = (vals or {}).get("names", {})
     PL = cfg["platform_names"]; MK = cfg["merge_keys"]; DISP = cfg["display"]
-    CORE = set(cfg["core"]); KEPT = set(cfg["kept_names"]); EXIT = set(cfg["exit_names"])
+    CORE = set(cfg["core"]); KEPT = set(cfg["kept_names"]); EXIT = set(cfg["exit_names"]); BOARD_KEEP = set(cfg.get("board_keep_names") or [])  # held crypto names that are Board, never lottery (VVV, Dec 14)
     hl = hl if hl is not None else hl_read(bk)
     mids = hl.get("mids", {})
 
@@ -110,7 +110,7 @@ def build(hl=None):
     # ---- holdings table ----
     rows = []; lottery = dict(name="LOTTERY AND DUST", value=0.0, parts=[], platforms={}, count=0)
     for k, n in names.items():
-        tokenish = bool(n["kinds"]) and n["kinds"] <= {"crypto", "defi"} and k not in CORE and k not in KEPT and k not in EXIT
+        tokenish = bool(n["kinds"]) and n["kinds"] <= {"crypto", "defi"} and k not in CORE and k not in KEPT and k not in EXIT and k not in BOARD_KEEP
         if (n["value"] < 1000 and k not in CORE and k not in KEPT) or tokenish:
             if not (k in EXIT):
                 lottery["value"] += n["value"]; lottery["count"] += 1; lottery["parts"].append(dict(name=k, usd=round(n["value"]), platform=", ".join(sorted(n["platforms"])))); continue
@@ -271,7 +271,7 @@ def build(hl=None):
     eth_px = live_px("ETH") or 0
     eth_tot = byname.get("ETH", {}).get("value", 0)
     eth_sell = max(0, eth_tot - 2 * eth_px)
-    freed_now = dict(ETH=round(eth_sell), VVV=val("VVV"), HOOD=val("HOOD"), LOTTERY=round(lottery["value"]))
+    freed_now = dict(ETH=round(eth_sell), HOOD=val("HOOD"), LOTTERY=round(lottery["value"]))  # VVV is held (Board), not exiting (Pablo, Dec 14)
     freed_adr = {n: val(n) for n in adriano_n}
     deploy = dict(
         crdo_puts_collateral=17000, planned_stock_tickets=0, bids_total=round(bids_total),
@@ -300,7 +300,7 @@ def build(hl=None):
     top.append(dict(n=2, title="Merge the small AI and grid tickets", text="Cancel the TSM bid by hand%s, skip CLS (AI hardware again) and skip FIX (same theme as POWL). That leaves CRDO, MRVL and MU as the chip names next to core AVGO." % ((" (%s)" % K(tsm["notional"])) if tsm else "")))
     pcts = [x for x in (nu.get("size_to_pct"), hy.get("target_pct"), sp.get("target_pct")) if x]
     top.append(dict(n=3, title="Size up the three that are too small", text="NU to %d shares (%s), HYPE to %d (about %s more) and SPCX to about %d shares (about %s more). At those sizes each is %.1f%% to %.1f%% of the book." % (nu.get("size_to", 0), K(nu.get("size_to_notional", 0)), hy.get("target_units", 0), K(hy.get("add_usd", 0)), sp.get("target_units", 0), K(sp.get("add_usd", 0)), min(pcts or [0]), max(pcts or [0]))))
-    top.append(dict(n=4, title="Clean up the small stuff", text="About %s of small holdings can go: ETH (already underway), HOOD, VVV and %d lottery tokens. Anything that sells at a loss waits for Adriano's OK." % (K(freed_sum), lottery["count"])))
+    top.append(dict(n=4, title="Clean up the small stuff", text="About %s of small holdings can go: ETH (already underway), HOOD and %d lottery tokens. Anything that sells at a loss waits for Adriano's OK." % (K(freed_sum), lottery["count"])))
     top.append(dict(n=5, title="Talk with Adriano this week", text="%d names he bought, %s in all, are off limits until then. No action from us. This also decides how many names the book ends up with." % (len(adriano_n), K(freed_adr_sum))))
     cash_need = deploy_sum - 17000 + kept_bids
     out = dict(

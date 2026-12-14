@@ -361,6 +361,42 @@ try:
     if (D / 'plan-sleeves.json').exists(): E('plan-sleeves.json is back (retired list that put NVDA in the long-term core)')
 except Exception as _x:
     E(f'core list check failed to run: {_x}')
+# ---- Dec 14: role labels on What you own come from plan-config.json, not ranking seat_weights; VVV is Board, not exiting (Pablo). ----
+try:
+    _pc = J('plan-config.json') or {}
+    _R = _pc.get('roles') or {}
+    if not _R: E('plan-config.json: roles block missing (What you own role labels)')
+    _core = set(_pc.get('core_names') or [])
+    _board = set(_R.get('board') or []); _kept = set(_R.get('kept') or []); _exit = set(_R.get('exit') or []); _wait = set(_R.get('waiting_on_adriano') or [])
+    if 'VVV' not in _board: E('plan-config.json roles: VVV must be Board (Pablo, Dec 14: VVV is held, not exiting)')
+    if 'VVV' in _exit: E('plan-config.json roles: VVV is on the exit list')
+    _all = [('core', _core), ('board', _board), ('kept', _kept), ('exit', _exit)]
+    for _i in range(len(_all)):
+        for _j2 in range(_i + 1, len(_all)):
+            _ov = _all[_i][1] & _all[_j2][1]
+            if _ov: E(f'plan-config.json roles: {sorted(_ov)} listed as both {_all[_i][0]} and {_all[_j2][0]}')
+    if not _wait <= _exit: E(f'plan-config.json roles: waiting_on_adriano names not on the exit list: {sorted(_wait - _exit)}')
+    _scfg = J('sizing-config.json') or {}
+    if 'VVV' in (_scfg.get('exit_names') or []): E('sizing-config.json: VVV is on exit_names (Pablo, Dec 14: VVV is held, Board)')
+    _sx = set(_scfg.get('exit_names') or [])
+    if _sx and _sx != _exit: W(f'exit lists differ: sizing-config {sorted(_sx)} vs plan-config roles {sorted(_exit)}')
+    _szh = (J('sizing.json') or {}).get('holdings') or []
+    for _h in _szh:
+        if _h.get('name') == 'VVV' and _h.get('role') != 'Board': E(f"sizing.json: VVV role is {_h.get('role')}, should be Board")
+    _used2 = set()
+    for _f in D.glob('*.html'):
+        if 'archive-banner' in _f.read_text(errors='ignore'): continue
+        _used2 |= set(re.findall(r'src="([^"?#:]+\.js)"', _f.read_text(errors='ignore')))
+    for _j in sorted(_used2):
+        _p = D / _j
+        if not _p.exists(): continue
+        _tx = _p.read_text(errors='ignore')
+        if re.search(r'class="seat">seat<', _tx) or 'seat_weights||{})[n]' in _tx: E(f'{_j}: old seat_weights-based "seat" tag is back on the holdings rows')
+        if _j.startswith('v2.') and 'roleTag(n)' not in _tx and 'hrow' in _tx: E(f'{_j}: holdings rows do not use the role labels (roleTag)')
+        if 'Seat sizes: TAO is the largest growth seat' in _tx: E(f'{_j}: stale seat-sizes paragraph is back')
+        if re.search(r"VVV:'[^']*'", _tx) and 'DEAD_WHY' in _tx: E(f'{_j}: VVV is listed among the exit (dead) names on the Sleeves page')
+except Exception as _x:
+    E(f'role label check failed to run: {_x}')
 rep = {"at": now.isoformat(), "ok": not errs, "errors": errs, "warnings": warns}
 (D / "consistency-report.json").write_text(json.dumps(rep, indent=1))
 if "--quiet" not in sys.argv:
