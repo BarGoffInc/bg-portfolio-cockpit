@@ -80,3 +80,11 @@ Until a name is merged into `watchlist.json`, the weekly rescore will not see it
 What Pablo has decided (goal, the two speeds, put-sleeve rules, five proposed sleeve weights, new names and their levels, rules) lives in `plan-config.json`, hand-edited with a `decisions_as_of` date. Update that file when a decision changes. If it goes more than 7 days untouched the page shows a "Check freshness" badge and `check_consistency.py` warns. `check_consistency.py` also errors if `plan-now.json` is more than 7 hours old or its book total differs from `book.json`.
 
 The old Nov 23 `plan-sleeves.json` write-up and its loader scripts were retired on Dec 14, 2026 (still in git history). Nothing on this page places or changes an order.
+
+
+## Sizing page (sizing.html), added 2026-12-14
+- Reads sizing.json, built by regen_sizing.py. regen_plan_page.py calls it on every refresh, so plan-now.json and sizing.json always share one book and one names count.
+- Hand-edited decisions (calls, why-text, planned-ticket sizes, proposed end-state list) live in sizing-config.json. Everything else is live: book.json plus a read-only Hyperliquid pull of resting orders.
+- Names count: core + board (incl. put-only names) + kept + exit-list. Exit-list names ARE counted; lottery and dust tokens are not. The Plan, Sleeves and Sizing pages all read this one count.
+- Markdown copy: python3 regen_sizing.py --md writes journal/2026-12-14-sizing-audit.md.
+- Sleeves page is now sleeves.20261214a.js. It no longer tells you to move cash to E*TRADE (Dec 13 decision: small margin debits are fine).

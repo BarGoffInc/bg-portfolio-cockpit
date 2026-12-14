@@ -15,6 +15,7 @@ def L(n, default=None):
     try: return json.loads((D / n).read_text())
     except Exception: return default
 
+import regen_sizing
 bk, rk, cfg, proj, anc, plans = L("book.json", {}), L("ranking.json", {}), L("plan-config.json", {}), L("projections-2028.json", {}), L("pace-anchor.json", {}), L("plans.json", {})
 ET = timezone(timedelta(hours=-5))
 now = datetime.now(ET)
@@ -165,11 +166,11 @@ for o in off:
 off_rows = sorted(agg.values(), key=lambda x: -x["mv"])
 for o in off_rows: o["keep"] = cfg.get("adriano", {}).get("keep", {}).get(o["t"])
 
+# ---- sizing (one definition of "names" shared with sizing.html and sleeves.html) ----
+SZ = regen_sizing.build()
+(D / "sizing.json").write_text(json.dumps(SZ, indent=1, ensure_ascii=False, default=str))
 # ---- names count ----
-def real(b): return [r_ for r_ in S[b].values() if r_["mv"] >= 250]
-n_core_held = len([t for t in cfg.get("core_names", []) if t in S["core"] or any(x["t"] == t for x in S["perps"]) or any(x["u"] == t for x in S["puts"])])
-n_board = len(real("board")); n_exit = len(real("dead")) + len(real("chal")); n_tail = len(real("tail"))
-dust_n = sum(1 for b in ("board", "dead", "chal") for r_ in S[b].values() if r_["mv"] < 250)
+cnt = SZ["count"]
 considering = [n["t"] for n in cfg.get("new_names", []) if n["kind"] in ("synthetic", "stock", "watch")]
 
 # ---- sleeves table ----
@@ -189,8 +190,9 @@ dated = [i for i in cfg.get("dated_items", []) if i.get("from", "0") <= today <=
 cta = []
 crdo = next((n for n in new_rows if n["t"] == "CRDO"), None)
 if crdo:
-    if crdo["in_book"]: cta.append(dict(k="crdo", text="CRDO synthetic: a CRDO position now shows in the account. Next: confirm both legs and the third-pair triggers."))
-    else: cta.append(dict(k="crdo", text="CRDO synthetic: limit orders are resting (per Pablo). Nothing shows in the account yet, so it stays planned until a fill appears."))
+    cta.append(dict(k="crdo", text="CRDO synthetic: " + SZ["top_actions"][0]["text"] if crdo["in_book"] else "CRDO synthetic: limit orders are resting (per Pablo). Nothing shows in the account yet, so it stays planned until a fill appears."))
+    if crdo["in_book"]:
+        crdo["orders_note"] = "The calls show in the account. The two June $85 puts do not yet, so this is half built. Robinhood resting orders are not visible to us." if not any(p["u"] == "CRDO" for p in S["puts"]) else "Both legs show in the accounts."
 av = next((p for p in puts["rows"] if p["u"] == "AVGO"), None)
 if av:
     px_ = av.get("underlying_price")
@@ -213,8 +215,11 @@ out = dict(
                 orders=orders, orders_error=orders_err, orders_as_of=fmt_et(now), shorts=shorts),
     puts=dict(puts, intro=cfg.get("puts", {}).get("intro"), rules=cfg.get("puts", {}).get("rules"), n_min=cfg["puts"]["n_min"], n_max=cfg["puts"]["n_max"], coll_lo=cfg["puts"]["coll_lo"], coll_hi=cfg["puts"]["coll_hi"]),
     sleeves=dict(rows=sleeve_rows, scen=scen, model_asof=P.get("asof"), note=cfg.get("sleeves_note")),
-    names=dict(target_lo=cfg["book_size"]["target_lo"], target_hi=cfg["book_size"]["target_hi"], note=cfg["book_size"]["note"], core=n_core_held, board=n_board, exiting=n_exit, tail=n_tail, dust=dust_n,
-               held_total=n_core_held + n_board + n_exit + n_tail, considering=considering),
+    names=dict(target_lo=cfg["book_size"]["target_lo"], target_hi=cfg["book_size"]["target_hi"], note=cfg["book_size"]["note"], core=cnt["core"], board=cnt["board"], kept=cnt["kept"], exiting=cnt["exit"],
+               held_total=cnt["held_total"], adriano=cnt["adriano"], lottery_tokens=cnt["lottery_tokens"], end_state=len(SZ["end_state"]), considering=considering,
+               counted="Exit-list names ARE counted. The %d lottery and dust tokens are not." % cnt["lottery_tokens"]),
+    sizing=dict(too_small_holdings=SZ["small"]["holdings"], too_small_tickets=SZ["small"]["tickets"], too_small_orders=SZ["small"]["orders"], freed_now=SZ["freed"]["now_total"], freed_adriano=SZ["freed"]["adriano_total"],
+                new_money=SZ["deploy"]["total"] - 17000, put_backing=17000, bids_kept=SZ["deploy"]["bids_kept"], top=SZ["top_actions"][:5], generated_et=SZ["generated_et"]),
     new_names=new_rows, new_names_source=cfg.get("new_names_source"), price_note="Prices and scores are from the %s house rescore." % (rk.get("as_of") or "latest"),
     off_limits=dict(rows=off_rows, note=cfg.get("adriano", {}).get("note")), rules=cfg.get("rules", []),
 )

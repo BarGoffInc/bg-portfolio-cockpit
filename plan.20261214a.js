@@ -26,7 +26,7 @@ function render(P){
   h+='<section class="pl-head"><h1>The plan</h1><p>How we get to the goal, in two speeds, with five sleeves.</p><p class="pl-stamp">Book as of '+esc(P.book_as_of_et||'n/a')+' · plan built '+esc(P.generated_et)+' · decisions as of '+esc(P.decisions_as_of_et)+(stale.length?'<span class="pl-stale">Check freshness</span>':'')+'</p>'+(stale.length?'<div class="pl-note">'+stale.map(esc).join('<br>')+'</div>':'')+'</section>';
 
   // 1. CTA
-  h+='<section class="pl-card pl-cta"><span class="pl-k">Do this next</span><ol>'+(P.cta||[]).map(function(c){return '<li>'+esc(c.text)+'</li>'}).join('')+'</ol><div class="pl-btns"><a class="pl-btn" href="sleeves.html">Open Sleeves</a><a class="pl-btn" href="pace.html">Goal pace</a></div></section>';
+  h+='<section class="pl-card pl-cta"><span class="pl-k">Do this next</span><ol>'+(P.cta||[]).map(function(c){return '<li>'+esc(c.text)+'</li>'}).join('')+'</ol><div class="pl-btns"><a class="pl-btn" href="sleeves.html">Open Sleeves</a><a class="pl-btn" href="sizing.html">Sizing</a><a class="pl-btn" href="pace.html">Goal pace</a></div></section>';
 
   // 2. Goal
   var g=P.goal||{};
@@ -60,7 +60,7 @@ function render(P){
   h+='<h3>Shorts on broken names</h3><p class="pl-sub">'+esc(A.shorts_rule)+'</p>';
   h+=(A.shorts||[]).map(function(s){
     var body=s.levels?s.levels.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+(s.notes?'<p>'+esc(s.notes)+'</p>':'')+'<p>'+PLANNED+'</p>':'<p>'+esc(s.note||'')+'</p>';
-    return drow(esc(s.t),(s.score!=null?'Score '+s.score+' · ':'')+(s.price!=null?px(s.price)+(s.price_src==='rescore'?' at Friday\u2019s close':''):''),s.levels?'Idea ready':'Needs levels','',body)}).join('');
+    return drow(esc(s.t),(s.score!=null?'Score '+s.score+' · ':'')+(s.price!=null?px(s.price)+(s.price_src==='rescore'?' at Friday\u2019s close':''):''),s.levels?'Idea ready':(s.sketch?'Sketch only':'Needs levels'),'',body)}).join('');
   h+='</section>';
 
   // 5. Put sleeve
@@ -91,8 +91,9 @@ function render(P){
   h+='</section>';
 
   // 8. Book size
-  var N=P.names||{};
-  h+='<section class="pl-card"><h2>A tighter book</h2><p class="pl-sub">'+esc(N.note)+'</p><div class="pl-goal"><div><small>Target</small><b>'+N.target_lo+'–'+N.target_hi+'</b></div><div><small>Held today</small><b>'+N.held_total+'</b></div><div><small>Being exited</small><b>'+N.exiting+'</b></div></div><p class="pl-sub">Held: '+N.core+' core, '+N.board+' board, '+(N.tail||0)+' tail-risk, '+N.exiting+' on the exit or clean-up list. Also being considered: '+(N.considering||[]).map(esc).join(', ')+'. Dust under $250 is not counted.</p></section>';
+  var N=P.names||{}, Z=P.sizing||{};
+  h+='<section class="pl-card"><h2>Is every position big enough?</h2><p class="pl-sub">A sizing check of every holding, resting order and planned ticket against the book.</p><div class="pl-goal"><div><small>Too small</small><b>'+(Z.too_small_holdings||0)+'</b></div><div><small>Freed now</small><b>'+k(Z.freed_now)+'</b></div><div><small>To deploy</small><b>'+k(Z.new_money)+'</b></div></div>'+(Z.top&&Z.top[0]?'<p class="pl-sub"><b>First:</b> '+esc(Z.top[0].title)+'. '+esc(Z.top[0].text)+'</p>':'')+'<div class="pl-btns"><a class="pl-btn" href="sizing.html">Open Sizing</a></div></section>';
+  h+='<section class="pl-card"><h2>A tighter book</h2><p class="pl-sub">'+esc(N.note)+'</p><div class="pl-goal"><div><small>Target</small><b>'+N.target_lo+'–'+N.target_hi+'</b></div><div><small>Held today</small><b>'+N.held_total+'</b></div><div><small>Proposed end</small><b>'+(N.end_state||'n/a')+'</b></div></div><p class="pl-sub">Held: '+N.core+' core, '+N.board+' board or put, '+(N.kept||0)+' kept, '+N.exiting+' on the exit list. '+esc(N.counted||'')+' '+(N.adriano||0)+' of the held names are Adriano’s (off limits for now). Also being considered: '+(N.considering||[]).map(esc).join(', ')+'.</p></section>';
 
   // 9. Off limits
   var O=P.off_limits||{};
@@ -101,7 +102,7 @@ function render(P){
   // 10. Rules
   h+='<section class="pl-card"><h2>House rules</h2><details class="pl-more" style="margin-top:0;border-top:0;padding-top:0"><summary>Show the rules</summary><ul>'+(P.rules||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></details></section>';
 
-  h+='<p class="pl-foot"><a href="pace.html">Goal pace</a><a href="sleeves.html">Sleeves</a><a href="charts.html">Charts</a><a href="ranking.html">Ranking</a><a href="scorecard.html">Scorecard</a></p></div>';
+  h+='<p class="pl-foot"><a href="sizing.html">Sizing</a><a href="pace.html">Goal pace</a><a href="sleeves.html">Sleeves</a><a href="charts.html">Charts</a><a href="ranking.html">Ranking</a><a href="scorecard.html">Scorecard</a></p></div>';
   main.innerHTML=h;
 }
 function load(){return fetch('plan-now.json?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(render)}

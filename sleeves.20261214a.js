@@ -84,9 +84,10 @@ function render(D){
   var orders=D.orders; // null = live fetch failed
   var nOrders=orders?orders.length:(en&&en.orders?en.orders.count:null);
   var putCashShort=S.puts.coll-Math.max(0,etCash||0);
+  var PL=D.plan||null,NM=(PL&&PL.names)||null;
   function status(s){var p=act[s.id]/book*100;
     if(s.id==='tail')return act.tail>1?(p<s.tlo?['Needs cash','warn']:['On target','ok']):['Not funded yet','mute'];
-    if(s.id==='puts')return (etCash!=null&&etCash<S.puts.coll)?['Needs cash','warn']:['On target','ok'];
+    if(s.id==='puts')return ['On target','ok'];
     if(s.id==='perps')return ['Action ready','act'];
     if(s.id==='board')return buyNow.some(function(x){return !CORE[x.t]})?['Action ready','act']:(p<s.tlo?['Needs cash','warn']:['On target','ok']);
     return (p>=s.tlo-3&&p<=s.thi+5)?['On target','ok']:(p<s.tlo?['Needs cash','warn']:['Over target','warn']);}
@@ -95,9 +96,10 @@ function render(D){
 
   // ---------- CTA ----------
   var cta, ctaBtn;
-  if(etCash!=null&&etCash<S.puts.coll){cta='<b>Move about '+k(Math.ceil(putCashShort/1000)*1000)+' from Hyperliquid to E*TRADE</b> so both short puts ('+k(S.puts.coll)+' of possible buys) are fully backed by cash, not margin. E*TRADE cash today: '+m(etCash)+'.';ctaBtn='<button type="button" class="ac-btn pri" data-tab="puts">Open Put Sleeve</button>'}
-  else {cta='<b>Sleeves are funded.</b> Next: the planned shorts and board starters, each one approved by you first.';ctaBtn='<button type="button" class="ac-btn pri" data-tab="perps">Open Active Perps</button>'}
-  var head='<section class="pagehead"><h1>Sleeves</h1><p>Five sleeves, one book of '+k(book)+'. Tap a sleeve to manage it. '+esc(b.as_of_et?'Book as of '+b.as_of_et+'.':'')+'</p></section>'+
+  var cta0=PL&&PL.cta&&PL.cta[0]&&PL.cta[0].text;
+  var cta='<b>No cash move is needed.</b> Small margin debits on the puts are fine (Dec 13); cash moves only if a put nears its strike and assignment looks likely.'+(cta0?' Next: '+esc(cta0):' Next: the planned shorts and board starters, each one approved by you first.');
+  var ctaBtn='<a class="ac-btn pri" href="sizing.html">Open Sizing</a>';
+  var head='<section class="pagehead"><h1>Sleeves</h1><p>Five sleeves, one book of '+k(book)+'. Tap a sleeve to manage it. '+esc(b.as_of_et?'Book as of '+b.as_of_et+'.':'')+'</p>'+(NM?'<p class="note">Held today: <b>'+NM.held_total+' names</b> ('+NM.core+' core, '+NM.board+' board or put, '+NM.kept+' kept, '+NM.exiting+' on the exit list). Exit-list names ARE counted; the '+NM.lottery_tokens+' lottery and dust tokens are not. Target '+NM.target_lo+'–'+NM.target_hi+'. <a href="sizing.html">See Sizing</a>.</p>':'')+'</section>'+
     '<section class="sv-cta"><span class="sv-k">Next step</span><p>'+cta+'</p><div class="sv-btns">'+ctaBtn+'<a class="ac-btn" href="pace.html#projections">Oct 2028 projections</a></div></section>'+
     '<div class="sv-cards" role="tablist" aria-label="Sleeves">'+cards+'</div>';
 
@@ -139,11 +141,11 @@ function render(D){
   var cap=book*0.05;
   var cands=[['NVDA',rank.NVDA&&rank.NVDA.cut],['MU',rank.MU&&rank.MU.cut],['TSM',rank.TSM&&rank.TSM.cut],['CEG',190],['NU',10],['CRDO',70]].map(function(c){if(!c[1])return '';var coll=c[1]*100,ok=coll<=cap;
     return row(esc(c[0])+' put at or under '+px(c[1]),'30–100 days out · 1 contract backs '+k(coll),ok?'Fits':'Too big',ok?'under the 5% cap':'1 contract is over the 5% cap ('+k(cap)+')')}).join('');
-  var tabPuts='<div class="sv-intro"><p>'+esc(SLEEVES[2].blurb)+' Target ~$55k of E*TRADE cash ('+SLEEVES[2].tlabel+'). Today the open puts could buy '+k(S.puts.coll)+' of stock.</p></div>'+
-    (etCash!=null&&etCash<S.puts.coll?'<div class="sv-alert"><b>Cash check:</b> E*TRADE cash is '+m(etCash)+', so the puts lean on margin. Move about <b>'+k(Math.ceil(putCashShort/1000)*1000)+'</b> of USDC from Hyperliquid (about $47k planned) to E*TRADE so every put is fully cash-covered.</div>':'')+
+  var tabPuts='<div class="sv-intro"><p>'+esc(SLEEVES[2].blurb)+' Target about $50–60k of put backing ('+SLEEVES[2].tlabel+'). Today the open puts could buy '+k(S.puts.coll)+' of stock.</p></div>'+
+    (etCash!=null&&etCash<S.puts.coll?'<div class="sv-alert"><b>Cash check:</b> E*TRADE cash is '+m(etCash)+' against '+k(S.puts.coll)+' of put backing, so the puts partly use margin. That is fine for now (your Dec 13 call). Move USDC over only if a put nears its strike and assignment looks likely.</div>':'')+
     '<section class="card wide"><h2>Open puts</h2><div class="sv-list">'+putRows+'</div></section>'+
     '<section class="card wide"><h2>Put candidates '+PLANNED+'</h2><div class="sv-list">'+cands+'</div>'+
-    '<details class="calm-d"><summary>Put rules</summary><ul class="plain"><li>About 5% of the book or less backing each name (~'+k(cap)+').</li><li>30–100 days out; strike at or below the name\'s buy or cut line.</li><li>Fully cash-secured, never on margin. Assignment must be a price we are happy to own.</li><li>Buy back at 50–80% of max profit, then sell again.</li></ul></details></section>'+
+    '<details class="calm-d"><summary>Put rules</summary><ul class="plain"><li>About 5% of the book or less backing each name (~'+k(cap)+').</li><li>30–100 days out; strike at or below the name\'s buy or cut line.</li><li>Small margin debits are fine (Dec 13); move cash only if a put nears its strike. Assignment must be a price we are happy to own.</li><li>Buy back at 50–80% of max profit, then sell again.</li></ul></details></section>'+
     strip(P,'Puts','puts',S.puts.coll);
 
   // ---------- Tab 4: Perps ----------
@@ -156,9 +158,9 @@ function render(D){
   var ctx=D.ctx||{};
   var shortRows=SH.map(function(x){var c=ctx['xyz:'+x.t],mk=c?+c.markPx:null,fd=c?(+c.funding)*24*365*100:null;var away=mk?(x.e/mk-1)*100:null;
     return row(esc(x.t)+' short','Sell '+x.u+' at '+px(x.e)+' (zone '+x.z+') · stop '+px(x.s)+' · targets '+px(x.t1)+' / '+px(x.t2)+' · ~'+m(x.r)+' risk',mk?px(mk):'—',mk?(away>0?'needs a '+pc(away)+' pop to the entry':'in or above the entry zone')+(fd!=null?' · funding '+(fd>=0?'pays shorts ':'costs shorts ')+pc(Math.abs(fd))+'/yr':''):'live mark unavailable')}).join('');
-  var tabPerps='<div class="sv-intro"><p>'+esc(SLEEVES[3].blurb)+' Target ~$40k ('+SLEEVES[3].tlabel+'). The Hyperliquid pool holds '+k(hlPool)+' today; about $47k of it is planned to move to E*TRADE for the puts.</p></div>'+
+  var tabPerps='<div class="sv-intro"><p>'+esc(SLEEVES[3].blurb)+' Target ~$40k ('+SLEEVES[3].tlabel+'). The Hyperliquid pool holds '+k(hlPool)+' today. No move to E*TRADE is planned.</p></div>'+
     '<section class="card wide"><h2>Open positions</h2><div class="sv-list">'+posRows+'</div></section>'+
-    '<section class="card wide"><h2>AI-losers short triggers '+PLANNED+'</h2><p class="note" style="margin-top:0">Debt-heavy AI infrastructure names. About $1k risk each with a hard stop; Perp Desk sets final leverage. If all three fill, total risk is about $3k.</p><div class="sv-list">'+shortRows+'</div>'+
+    '<section class="card wide"><h2>AI-losers short triggers '+PLANNED+'</h2><p class="note" style="margin-top:0">Debt-heavy AI infrastructure names. About $1k risk each with a hard stop; Perp Desk sets final leverage. These levels are a Dec 12 sketch with no source file and were not re-checked, so confirm them against the live price before any ticket. If all three fill, total risk is about $3k.</p><div class="sv-list">'+shortRows+'</div>'+
     '<details class="calm-d"><summary>Why these three</summary><ul class="plain"><li>ORCL: huge debt load and heavy OpenAI exposure. Wait for a pop into the zone.</li><li>NBIS and CRWV: levered GPU renters already down hard. Short only on a bounce, never into a flush.</li><li>IREN is watch-only (reward too small for the risk). Skip WULF and NCLD: shorts pay heavy funding there.</li></ul></details></section>'+
     '<section class="card wide"><details class="calm-d" style="margin-top:0;border-top:0;padding-top:0"><summary>Resting orders on Hyperliquid ('+(orders?orders.length+' live, main + stock perps':'check pending')+')</summary><div class="sv-list" style="margin-top:8px">'+ordRows+'</div><p class="note">Read live from Hyperliquid across both markets (crypto and stock perps).</p></details></section>'+
     strip(P,'Perp','perps',hlPool);
@@ -195,8 +197,8 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
 window.addEventListener('hashchange',function(){var x=(location.hash||'').replace('#','');if(x&&x!==TAB)setTab(x)});
 function addr(b){var v=(b.venue_pnl&&b.venue_pnl.venues||[]).filter(function(x){return x.id==='hyperliquid'})[0];return v&&/^0x[0-9a-fA-F]{40}$/.test(v.account||'')?v.account:null}
 function load(){
-  return Promise.all([get('book.json'),get('buynow-rank.json'),get('watchlist.json'),get('projections-2028.json'),get('engine.json')]).then(function(a){
-    var D={book:a[0],rank:a[1],watch:a[2],proj:a[3],engine:a[4],orders:null,ctx:null};
+  return Promise.all([get('book.json'),get('buynow-rank.json'),get('watchlist.json'),get('projections-2028.json'),get('engine.json'),get('plan-now.json')]).then(function(a){
+    var D={book:a[0],rank:a[1],watch:a[2],proj:a[3],engine:a[4],plan:a[5],orders:null,ctx:null};
     render(D);
     var u=D.book&&addr(D.book);
     return Promise.all([u?hl({type:'frontendOpenOrders',user:u}):null,u?hl({type:'frontendOpenOrders',user:u,dex:'xyz'}):null,hl({type:'metaAndAssetCtxs',dex:'xyz'})]).then(function(r){

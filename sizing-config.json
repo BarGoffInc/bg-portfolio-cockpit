@@ -1,0 +1,381 @@
+{
+ "_about": "Hand-edited CALLS for the Sizing page (sizing.html). Numbers (values, percents, dollar impact, share counts' dollar size, risk checks) are computed live by regen_sizing.py from book.json, ranking.json and Hyperliquid. Edit calls here when Pablo decides; bump decisions_as_of.",
+ "decisions_as_of": "Dec 14, 2026",
+ "rules": {
+  "min_good_usd": 2500,
+  "min_pct_book": 1,
+  "default_move": 0.2,
+  "fv_cap": 0.5,
+  "profit_lo": 2500,
+  "profit_hi": 5000,
+  "risk_pct_book": 1,
+  "run_cap_pct_book": 10,
+  "put_cap_pct_book": 5,
+  "put_total_lo": 50000,
+  "put_total_hi": 60000,
+  "names_lo": 15,
+  "names_hi": 18
+ },
+ "core": [
+  "TSLA",
+  "BTC",
+  "SOL",
+  "SPCX",
+  "AVGO",
+  "TAO",
+  "HYPE"
+ ],
+ "kept_names": [
+  "PONS"
+ ],
+ "exit_names": [
+  "ETH",
+  "HOOD",
+  "VVV",
+  "UNI",
+  "SUI",
+  "DRIFT",
+  "SUPER",
+  "NEAR",
+  "XRP",
+  "US OIL RESERVE"
+ ],
+ "display": {
+  "U.S OIL RESERVE OF VENEZUELA": "US OIL RESERVE"
+ },
+ "merge_keys": {
+  "WETH": "ETH",
+  "ETH (STAKED)": "ETH",
+  "JUPSOL · LST": "SOL",
+  "SOL (STAKED)": "SOL",
+  "SUI (STAKED)": "SUI"
+ },
+ "platform_names": {
+  "etrade": "E*TRADE",
+  "robinhood": "Robinhood",
+  "coinbase": "Coinbase",
+  "hyperliquid": "Hyperliquid",
+  "hl_conviction": "Hyperliquid",
+  "evm_hl_spot": "Hyperliquid",
+  "solana1": "Solana wallet",
+  "solana2": "Solana wallet",
+  "evm_ac40": "EVM wallet",
+  "evm_acb6": "EVM wallet",
+  "evm_453e": "EVM wallet",
+  "evm_622f": "EVM wallet"
+ },
+ "calls": {
+  "TSLA": {
+   "call": "keep",
+   "why": "Biggest position and over its old seat target, but core is never cut on a kill line. No new money at this price. Any tax-loss harvest on the Robinhood lot goes through Adriano first."
+  },
+  "BTC": {
+   "call": "keep",
+   "why": "Core. Adds only on a weekly Max Buy, and three resting Hyperliquid bids ($30k) already cover that."
+  },
+  "SOL": {
+   "call": "keep",
+   "why": "Core (Coinbase stake plus the JupSOL wallet). No sells before a new all-time high or $97 / $110."
+  },
+  "TAO": {
+   "call": "keep",
+   "why": "Core. Spot plus the 30-coin Hyperliquid perp. A $185 take-profit is resting."
+  },
+  "SPCX": {
+   "call": "size_up",
+   "why": "Core priority build, but the perp is under 1% of the book. Build it in steps toward about 170 shares total, starting with the 40-share bid already resting.",
+   "target_units": 170,
+   "unit": "shares"
+  },
+  "AVGO": {
+   "call": "keep",
+   "why": "The $340 short put ($34k backing) is the real position. The 4-share perp is too small to matter; leave it and decide at the roll talk this week."
+  },
+  "HYPE": {
+   "call": "size_up",
+   "why": "Core, but under 1% of the book. Size up on a weekly buy signal or a dip, not a chase.",
+   "target_units": 250,
+   "unit": "HYPE"
+  },
+  "ALAB": {
+   "call": "keep",
+   "why": "Never sold at a loss. Holding for the basis recovery; covered calls only above basis."
+  },
+  "POWL": {
+   "call": "keep",
+   "why": "Score 71. Held small on Coinbase. Add toward 100 shares only on a dip to its ladder ($143 / $121), not above.",
+   "target_units": 100,
+   "unit": "shares",
+   "conditional": true
+  },
+  "CRDO": {
+   "call": "keep",
+   "why": "Strongest new setup. Two calls are filled; the two $85 puts are not in the account yet. The synthetic is not complete until they are."
+  },
+  "CBRS": {
+   "call": "keep",
+   "why": "Short $95 put rolled Dec 10. Small payout but cheap to hold. Assignment at $95 is acceptable."
+  },
+  "ETH": {
+   "call": "exiting",
+   "why": "Already being sold down to about 2 ETH. Not a new action. Sales of P-bought lots that lose money still go through Adriano."
+  },
+  "HOOD": {
+   "call": "cut_after_adriano",
+   "why": "Under 1.5% of the book and deep in the red on both the shares and the calls. NU is the better fintech. A loss sale is a tax-harvest decision: ask Adriano first.",
+   "merge_into": "NU"
+  },
+  "VVV": {
+   "call": "cut",
+   "why": "Under 0.5% of the book and trades well over fair value (line $20). No buyer tag on Coinbase: confirm it before selling."
+  },
+  "PONS": {
+   "call": "kept",
+   "why": "Adriano wants to keep PONS. No action."
+  },
+  "LOTTERY": {
+   "call": "cut",
+   "why": "Each token is under 0.5% of the book and none can move it. Clear on strength. Anything that sells at a loss waits for Adriano."
+  },
+  "UNI": {
+   "call": "talk_adriano"
+  },
+  "SUI": {
+   "call": "talk_adriano"
+  },
+  "DRIFT": {
+   "call": "talk_adriano"
+  },
+  "SUPER": {
+   "call": "talk_adriano"
+  },
+  "NEAR": {
+   "call": "talk_adriano"
+  },
+  "XRP": {
+   "call": "talk_adriano"
+  },
+  "US OIL RESERVE": {
+   "call": "talk_adriano"
+  }
+ },
+ "orders": {
+  "TAO": {
+   "call": "keep",
+   "why": "Take-profit on 10 coins at $185. Fine."
+  },
+  "BTC": {
+   "call": "keep",
+   "why": "Three bids read as one ladder: $30k total."
+  },
+  "SPCX": {
+   "call": "keep",
+   "why": "First step of the SPCX build."
+  },
+  "MU": {
+   "call": "keep",
+   "why": "Score 67, highest-quality memory name. Bid is 17% under the market."
+  },
+  "TSM": {
+   "call": "merge",
+   "merge_into": "MRVL and MU",
+   "why": "Third AI-chip bid on top of AVGO, CRDO, MRVL and MU. Score 65 is the lowest of the three. If you agree, cancel it by hand and let MRVL and MU carry the theme."
+  },
+  "MRVL": {
+   "call": "keep",
+   "why": "Score 74, the best of the chip bids. Bid is 16% under the market."
+  },
+  "AVGO": {
+   "call": "keep",
+   "why": "Take-profit on 1 share at $398. A stop-market order (trigger $330) is also resting, which breaks the mental-stops-only rule: cancel it by hand if you want it gone."
+  }
+ },
+ "planned": [
+  {
+   "name": "CRDO put leg",
+   "kind": "synthetic",
+   "ticker": "CRDO",
+   "platform": "Robinhood",
+   "contracts": 2,
+   "strike": 85,
+   "exp": "2027-06-17",
+   "call": "keep",
+   "why": "Sell 2 June 17, 2027 $85 puts to finish the synthetic. Backs $17,000 of the put sleeve, so put-sleeve cash is the real constraint. Third pair only on a daily close above $96.25 or weekly close above $102.25.",
+   "cut": 70,
+   "third_pair_collateral": true
+  },
+  {
+   "name": "CLS",
+   "kind": "stock",
+   "ticker": "CLS",
+   "platform": "E*TRADE",
+   "units": 18,
+   "entry": 198,
+   "cut": 160,
+   "fv": 268,
+   "call": "merge",
+   "merge_into": "AVGO / MRVL",
+   "size_to": 36,
+   "why": "A third small AI-hardware ticket. Too small to matter alone and it overlaps AVGO, MRVL and CRDO. If you do want it, 36 shares is the smallest size that makes $2.5k to fair value."
+  },
+  {
+   "name": "NU",
+   "kind": "stock",
+   "ticker": "NU",
+   "platform": "E*TRADE",
+   "units": 300,
+   "entry": 11.5,
+   "cut": 10,
+   "fv": 15.5,
+   "call": "size_up",
+   "size_to": 700,
+   "why": "A different theme (fintech) and it replaces HOOD. Starter is too small: 700 shares is the smallest round size that makes $2.5k to fair value."
+  },
+  {
+   "name": "FIX",
+   "kind": "stock",
+   "ticker": "FIX",
+   "platform": "E*TRADE",
+   "units": 3,
+   "entry": 1040,
+   "cut": 900,
+   "fv": 1400,
+   "call": "merge",
+   "merge_into": "POWL",
+   "size_to": 7,
+   "why": "Same grid-power theme as POWL, which we already hold. Merge into POWL. If you do want it, 7 shares makes $2.5k to fair value."
+  },
+  {
+   "name": "CRWV short",
+   "kind": "short",
+   "ticker": "CRWV",
+   "platform": "Hyperliquid (xyz)",
+   "units": 110,
+   "entry": 46.5,
+   "cut": 49.5,
+   "target": 37.4,
+   "call": "keep",
+   "why": "One-third size on purpose while Pablo is new to shorting. Reward to first target is about $1k, so scale up only after one short works. Only into a weak bounce."
+  },
+  {
+   "name": "ORCL short",
+   "kind": "short",
+   "ticker": "ORCL",
+   "platform": "Hyperliquid (xyz)",
+   "units": 300,
+   "entry": 101.5,
+   "cut": 104.8,
+   "target": 92.3,
+   "call": "keep",
+   "why": "Levels come from the Dec 12 Sleeves page; no supporting file was found, so re-check before using. Price is near the entry zone now."
+  },
+  {
+   "name": "NBIS short",
+   "kind": "short",
+   "ticker": "NBIS",
+   "platform": "Hyperliquid (xyz)",
+   "units": 160,
+   "entry": 94.5,
+   "cut": 100.6,
+   "target": 75.6,
+   "call": "cut",
+   "why": "Same Dec 12 levels, no supporting file, and price is already below the entry zone. Redraw it or drop it."
+  }
+ ],
+ "end_state": [
+  {
+   "name": "TSLA",
+   "platform": "E*TRADE + Robinhood",
+   "role": "Core"
+  },
+  {
+   "name": "BTC",
+   "platform": "Coinbase",
+   "role": "Core"
+  },
+  {
+   "name": "SOL",
+   "platform": "Coinbase + Solana wallet",
+   "role": "Core"
+  },
+  {
+   "name": "TAO",
+   "platform": "Coinbase + Hyperliquid",
+   "role": "Core"
+  },
+  {
+   "name": "SPCX",
+   "platform": "Hyperliquid",
+   "role": "Core",
+   "target_usd": 25000
+  },
+  {
+   "name": "AVGO",
+   "platform": "E*TRADE put, Hyperliquid perp",
+   "role": "Core"
+  },
+  {
+   "name": "HYPE",
+   "platform": "Coinbase",
+   "role": "Core",
+   "target_usd": 15600
+  },
+  {
+   "name": "ALAB",
+   "platform": "Robinhood",
+   "role": "Board"
+  },
+  {
+   "name": "CRDO",
+   "platform": "Robinhood",
+   "role": "Board",
+   "target_usd": 17700
+  },
+  {
+   "name": "MRVL",
+   "platform": "Hyperliquid",
+   "role": "Board",
+   "target_usd": 13100
+  },
+  {
+   "name": "MU",
+   "platform": "Hyperliquid",
+   "role": "Board",
+   "target_usd": 16400
+  },
+  {
+   "name": "NU",
+   "platform": "E*TRADE",
+   "role": "Board",
+   "target_usd": 8050
+  },
+  {
+   "name": "POWL",
+   "platform": "Coinbase",
+   "role": "Board"
+  },
+  {
+   "name": "CBRS",
+   "platform": "E*TRADE (put)",
+   "role": "Put sleeve"
+  },
+  {
+   "name": "PONS",
+   "platform": "Coinbase + EVM wallet",
+   "role": "Kept (Adriano)"
+  },
+  {
+   "name": "ETH",
+   "platform": "Coinbase",
+   "role": "Token stake (about 2)"
+  }
+ ],
+ "platform_proposal": [
+  "Hyperliquid: all active and swing trades (perps and stock perps), plus SPCX, MU and MRVL builds.",
+  "E*TRADE: stocks we hold for years and the put sleeve (TSLA 200, AVGO and CBRS puts, NU).",
+  "Coinbase: crypto core (BTC, SOL stake, TAO spot, HYPE, the 2 ETH stake, PONS).",
+  "Robinhood: legacy only. ALAB (never at a loss), the TSLA lot (Adriano's tax call) and the CRDO synthetic until it expires. Open nothing new there after CRDO.",
+  "Wallets: JupSOL and small ETH balances. Fold the small ETH wallets into Coinbase as the ETH sale finishes."
+ ],
+ "tail_note": "Sleeve 5 (tail-risk) is not funded. If it is, it adds 2–3 hedge lines (metals, energy, crash puts). I count those as hedges, not stock picks, so they are outside the 15–18."
+}
