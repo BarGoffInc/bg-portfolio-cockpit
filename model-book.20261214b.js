@@ -1,4 +1,4 @@
-/* model-book.20261214a.js: Conviction's book page (model-book.html). Dec 14, 2026.
+/* model-book.20261214b.js: Conviction's book page (model-book.html). Dec 14, 2026.
    Reads model-book-data.json, written by /workspace/conviction/model-book/model_book.py (mark / rebalance),
    which runs on every 3-hourly book refresh. A paper portfolio: nothing here places trades. */
 (function(){
@@ -93,8 +93,22 @@ function changes(d){
     '<details class="mb-more"><summary>How this is measured</summary><ul class="mb-notes">'+(d.notes||[]).map(function(n){return '<li>'+esc(n)+'</li>'}).join('')+'</ul></details></section>';
 }
 
+
+function plan(d){
+  var p=d.plan;if(!p)return '';var f=p.fully_invested||{},x=p.exits||{},h='';
+  if(f.rows){
+    h+='<details class="mb-more" open><summary>'+esc(f.title)+'</summary><p class="mb-sub">'+esc(f.intro)+'</p><div class="mb-rows">'+
+      f.rows.map(function(r){return '<div class="mb-gap"><span class="nm">'+esc(r.name)+'</span><div class="txt"><b>'+r.now+'% → '+r.target+'%</b> '+esc(r.when)+'</div></div>'}).join('')+
+      '</div><p class="mb-small">'+esc(f.same)+'</p><p class="mb-small">'+esc(f.mix)+'</p></details>';
+  }
+  if(x.rules){
+    h+='<details class="mb-more"><summary>'+esc(x.title)+'</summary><p class="mb-sub">'+esc(x.intro)+'</p><ol class="mb-notes">'+x.rules.map(function(r){return '<li>'+esc(r)+'</li>'}).join('')+'</ol></details>';
+  }
+  return '<section class="card wide"><h2 class="mb-h2">The plan from here</h2><p class="mb-sub">Nothing below is bought yet. The book starts with the cash on the side.</p>'+h+'</section>';
+}
+
 get('model-book-data.json').then(function(d){
   if(!d||!d.now){MAIN.innerHTML='<section class="card wide">Conviction\'s book data could not be loaded. Try Refresh.</section>';return}
-  MAIN.innerHTML=hero(d)+chart(d)+holdings(d)+gaps(d)+changes(d);
+  MAIN.innerHTML=hero(d)+chart(d)+holdings(d)+plan(d)+gaps(d)+changes(d);
 });
 })();

@@ -89,3 +89,4 @@ A paper portfolio: Conviction's own picks, set up the way it would if it started
 - Conviction evolves the book with `python3 model_book.py rebalance changes.json` (or `--json '{...}'`). A change set needs a plain-English `reason`; it is applied at current prices, all or nothing, and the same set is never applied twice. See the script header for the actions.
 - The real-book line uses `book.json` totals. New money in or out goes in `model-book.json` `live_flows` (day, usd) so it isn't counted as gain or loss.
 - `check_consistency.py` warns if the file is over 8 hours old or its real-book total differs from `book.json`.
+- The "The plan from here" card (fully-invested target weights and the exit rules) reads the plan block in model-book.json. Edit it by hand; the next mark publishes it. It does not deploy the model's cash.
