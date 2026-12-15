@@ -1,7 +1,7 @@
 {
  "version": 1,
  "about": "Append-only plan log for charts.html. Edit only via plans.py.",
- "updated_at": "2026-12-15T11:26:59-05:00",
+ "updated_at": "2026-12-15T15:18:33-05:00",
  "entries": [
   {
    "id": "TAO-20261115-001",
@@ -48313,15 +48313,27 @@
    "supersedes": [
     "CRDO-20261213-005"
    ],
-   "fills": [],
-   "status": "planned",
+   "fills": [
+    "2026-12-14T14:37:58Z|Robinhood|CRDO|SELL|-2.0|20.5"
+   ],
+   "status": "filled",
    "status_history": [
     {
      "at": "2026-12-13T23:23:09-05:00",
      "status": "planned",
      "note": "created"
+    },
+    {
+     "at": "2026-12-15T15:18:33-05:00",
+     "status": "filled",
+     "note": "matched API fills: SELL 2 @ $20.50 (Robinhood)",
+     "by": "match",
+     "fill_ids": [
+      "2026-12-14T14:37:58Z|Robinhood|CRDO|SELL|-2.0|20.5"
+     ]
     }
-   ]
+   ],
+   "filled_usd": 4100.0
   },
   {
    "id": "CLS-20261213-006",
@@ -48348,12 +48360,18 @@
     "CLS-20261213-001"
    ],
    "fills": [],
-   "status": "planned",
+   "status": "superseded",
    "status_history": [
     {
      "at": "2026-12-13T23:23:09-05:00",
      "status": "planned",
      "note": "created"
+    },
+    {
+     "at": "2026-12-15T12:20:33-05:00",
+     "status": "superseded",
+     "note": "superseded by CLS-20261215-001",
+     "by": "conviction"
     }
    ]
   },
@@ -48382,12 +48400,18 @@
     "CLS-20261213-002"
    ],
    "fills": [],
-   "status": "planned",
+   "status": "superseded",
    "status_history": [
     {
      "at": "2026-12-13T23:23:09-05:00",
      "status": "planned",
      "note": "created"
+    },
+    {
+     "at": "2026-12-15T12:20:33-05:00",
+     "status": "superseded",
+     "note": "superseded by CLS-20261215-002",
+     "by": "conviction"
     }
    ]
   },
@@ -48416,12 +48440,18 @@
     "CLS-20261213-003"
    ],
    "fills": [],
-   "status": "planned",
+   "status": "superseded",
    "status_history": [
     {
      "at": "2026-12-13T23:23:09-05:00",
      "status": "planned",
      "note": "created"
+    },
+    {
+     "at": "2026-12-15T12:20:33-05:00",
+     "status": "superseded",
+     "note": "superseded by CLS-20261215-003",
+     "by": "conviction"
     }
    ]
   },
@@ -48450,12 +48480,18 @@
     "CLS-20261213-004"
    ],
    "fills": [],
-   "status": "planned",
+   "status": "superseded",
    "status_history": [
     {
      "at": "2026-12-13T23:23:09-05:00",
      "status": "planned",
      "note": "created"
+    },
+    {
+     "at": "2026-12-15T12:20:33-05:00",
+     "status": "superseded",
+     "note": "superseded by CLS-20261215-004",
+     "by": "conviction"
     }
    ]
   },
@@ -48484,12 +48520,18 @@
     "CLS-20261213-005"
    ],
    "fills": [],
-   "status": "planned",
+   "status": "superseded",
    "status_history": [
     {
      "at": "2026-12-13T23:23:09-05:00",
      "status": "planned",
      "note": "created"
+    },
+    {
+     "at": "2026-12-15T12:20:33-05:00",
+     "status": "superseded",
+     "note": "superseded by CLS-20261215-005",
+     "by": "conviction"
     }
    ]
   },
@@ -49091,6 +49133,272 @@
    "status_history": [
     {
      "at": "2026-12-15T11:26:59-05:00",
+     "status": "planned",
+     "note": "created"
+    }
+   ]
+  },
+  {
+   "id": "CLS-20261215-001",
+   "ticker": "CLS",
+   "asset_type": "stock",
+   "set": "CLS-run-20261215",
+   "set_label": "MAX BUY RUN · Dec 15 · 4 buys (20/30/40/50) · PLANNED, NOT PLACED",
+   "created_at": "2026-12-15T12:20:33-05:00",
+   "created_et": "Dec 15, 2026 12:20 PM ET",
+   "kind": "buy_rung",
+   "price": 198,
+   "price_hi": null,
+   "size_usd": 3960,
+   "size_units": 20,
+   "unit_label": "CLS",
+   "size_note": "20 CLS · ~$3,960 (starter, lighter than the usual quarter)",
+   "ladder_pct": 14,
+   "close_basis": null,
+   "trigger": "Buy 1 of 4: 20 shares at $198. Fires on a DAILY close at or under $198 (an intraday dip is not enough), only while the Dec 4 weekly Max Buy is live and no weekly close has printed under $160. Then Pablo places a limit buy by hand. Starter. PLANNED, NOT PLACED.",
+   "notes": "Plan: the Max Buy on the week ending Dec 4 (close $205.10) is the live signal. Run = 140 shares, about $25,010 (5.2% of the $484k book), four buys that get heavier as the price gets cheaper. Average cost if all fill about $178.64; risk to the $160 void about $2,610 (0.5% of book); reward to $268 fair value about $12,500. Venue Coinbase. Mental levels only; Pablo places every order by hand. PLANNED, NOT PLACED.",
+   "source": "Conviction desk plan, Dec 15 2026 ~12:40 PM ET. Prices: Yahoo daily candles through Dec 15 (206.68 intraday); TradingView Opulence read by the 11:00 AM desk (both Money Lines bear, no label this week). Fair value ~$268 from the Dec 13 house review.",
+   "chart": true,
+   "supersedes": [
+    "CLS-20261213-006"
+   ],
+   "fills": [],
+   "status": "planned",
+   "status_history": [
+    {
+     "at": "2026-12-15T12:20:33-05:00",
+     "status": "planned",
+     "note": "created"
+    }
+   ]
+  },
+  {
+   "id": "CLS-20261215-002",
+   "ticker": "CLS",
+   "asset_type": "stock",
+   "set": "CLS-run-20261215",
+   "set_label": "MAX BUY RUN · Dec 15 · 4 buys (20/30/40/50) · PLANNED, NOT PLACED",
+   "created_at": "2026-12-15T12:20:33-05:00",
+   "created_et": "Dec 15, 2026 12:20 PM ET",
+   "kind": "buy_rung",
+   "price": 187,
+   "price_hi": null,
+   "size_usd": 5610,
+   "size_units": 30,
+   "unit_label": "CLS",
+   "size_note": "30 CLS · ~$5,610",
+   "ladder_pct": 22,
+   "close_basis": null,
+   "trigger": "Buy 2 of 4: 30 shares at $187. Fires on a DAILY close at or under $187 (an intraday dip is not enough), only while the Dec 4 weekly Max Buy is live and no weekly close has printed under $160. Then Pablo places a limit buy by hand. -9% from the $205.10 Max Buy close; Dec 7-8 daily lows $184.51 / $181.84. PLANNED, NOT PLACED.",
+   "notes": "Plan: the Max Buy on the week ending Dec 4 (close $205.10) is the live signal. Run = 140 shares, about $25,010 (5.2% of the $484k book), four buys that get heavier as the price gets cheaper. Average cost if all fill about $178.64; risk to the $160 void about $2,610 (0.5% of book); reward to $268 fair value about $12,500. Venue Coinbase. Mental levels only; Pablo places every order by hand. PLANNED, NOT PLACED.",
+   "source": "Conviction desk plan, Dec 15 2026 ~12:40 PM ET. Prices: Yahoo daily candles through Dec 15 (206.68 intraday); TradingView Opulence read by the 11:00 AM desk (both Money Lines bear, no label this week). Fair value ~$268 from the Dec 13 house review.",
+   "chart": true,
+   "supersedes": [
+    "CLS-20261213-007"
+   ],
+   "fills": [],
+   "status": "planned",
+   "status_history": [
+    {
+     "at": "2026-12-15T12:20:33-05:00",
+     "status": "planned",
+     "note": "created"
+    }
+   ]
+  },
+  {
+   "id": "CLS-20261215-003",
+   "ticker": "CLS",
+   "asset_type": "stock",
+   "set": "CLS-run-20261215",
+   "set_label": "MAX BUY RUN · Dec 15 · 4 buys (20/30/40/50) · PLANNED, NOT PLACED",
+   "created_at": "2026-12-15T12:20:33-05:00",
+   "created_et": "Dec 15, 2026 12:20 PM ET",
+   "kind": "buy_rung",
+   "price": 176,
+   "price_hi": null,
+   "size_usd": 7040,
+   "size_units": 40,
+   "unit_label": "CLS",
+   "size_note": "40 CLS · ~$7,040",
+   "ladder_pct": 28,
+   "close_basis": null,
+   "trigger": "Buy 3 of 4: 40 shares at $176. Fires on a DAILY close at or under $176 (an intraday dip is not enough), only while the Dec 4 weekly Max Buy is live and no weekly close has printed under $160. Then Pablo places a limit buy by hand. -14% from the Max Buy close; between the Dec 8 low and the Nov 25 flush low $169.54. PLANNED, NOT PLACED.",
+   "notes": "Plan: the Max Buy on the week ending Dec 4 (close $205.10) is the live signal. Run = 140 shares, about $25,010 (5.2% of the $484k book), four buys that get heavier as the price gets cheaper. Average cost if all fill about $178.64; risk to the $160 void about $2,610 (0.5% of book); reward to $268 fair value about $12,500. Venue Coinbase. Mental levels only; Pablo places every order by hand. PLANNED, NOT PLACED.",
+   "source": "Conviction desk plan, Dec 15 2026 ~12:40 PM ET. Prices: Yahoo daily candles through Dec 15 (206.68 intraday); TradingView Opulence read by the 11:00 AM desk (both Money Lines bear, no label this week). Fair value ~$268 from the Dec 13 house review.",
+   "chart": true,
+   "supersedes": [
+    "CLS-20261213-008"
+   ],
+   "fills": [],
+   "status": "planned",
+   "status_history": [
+    {
+     "at": "2026-12-15T12:20:33-05:00",
+     "status": "planned",
+     "note": "created"
+    }
+   ]
+  },
+  {
+   "id": "CLS-20261215-004",
+   "ticker": "CLS",
+   "asset_type": "stock",
+   "set": "CLS-run-20261215",
+   "set_label": "MAX BUY RUN · Dec 15 · 4 buys (20/30/40/50) · PLANNED, NOT PLACED",
+   "created_at": "2026-12-15T12:20:33-05:00",
+   "created_et": "Dec 15, 2026 12:20 PM ET",
+   "kind": "buy_rung",
+   "price": 168,
+   "price_hi": null,
+   "size_usd": 8400,
+   "size_units": 50,
+   "unit_label": "CLS",
+   "size_note": "50 CLS · ~$8,400 (last buy)",
+   "ladder_pct": 36,
+   "close_basis": null,
+   "trigger": "Buy 4 of 4: 50 shares at $168. Fires on a DAILY close at or under $168 (an intraday dip is not enough), only while the Dec 4 weekly Max Buy is live and no weekly close has printed under $160. Then Pablo places a limit buy by hand. Just under the Nov 25 flush low $169.54; -18% from the Max Buy close (the usual dip after a Max Buy is about -20%, $164, kept above the $160 void). Last buy. PLANNED, NOT PLACED.",
+   "notes": "Plan: the Max Buy on the week ending Dec 4 (close $205.10) is the live signal. Run = 140 shares, about $25,010 (5.2% of the $484k book), four buys that get heavier as the price gets cheaper. Average cost if all fill about $178.64; risk to the $160 void about $2,610 (0.5% of book); reward to $268 fair value about $12,500. Venue Coinbase. Mental levels only; Pablo places every order by hand. PLANNED, NOT PLACED.",
+   "source": "Conviction desk plan, Dec 15 2026 ~12:40 PM ET. Prices: Yahoo daily candles through Dec 15 (206.68 intraday); TradingView Opulence read by the 11:00 AM desk (both Money Lines bear, no label this week). Fair value ~$268 from the Dec 13 house review.",
+   "chart": true,
+   "supersedes": [
+    "CLS-20261213-009"
+   ],
+   "fills": [],
+   "status": "planned",
+   "status_history": [
+    {
+     "at": "2026-12-15T12:20:33-05:00",
+     "status": "planned",
+     "note": "created"
+    }
+   ]
+  },
+  {
+   "id": "CLS-20261215-005",
+   "ticker": "CLS",
+   "asset_type": "stock",
+   "set": "CLS-run-20261215",
+   "set_label": "MAX BUY RUN · Dec 15 · 4 buys (20/30/40/50) · PLANNED, NOT PLACED",
+   "created_at": "2026-12-15T12:20:33-05:00",
+   "created_et": "Dec 15, 2026 12:20 PM ET",
+   "kind": "kill_line",
+   "price": 160,
+   "price_hi": null,
+   "size_usd": null,
+   "size_units": null,
+   "unit_label": "CLS",
+   "size_note": "",
+   "ladder_pct": null,
+   "close_basis": "weekly",
+   "trigger": "Weekly close under $160 (below the $169.54 52-week low) voids the run: cancel unfilled buys, add nothing after, and sell HALF of the shares filled by hand; the other half rides to the Gemini exit label. Full exit if the thesis breaks: 2027 guide cut below about $35B revenue or $18 EPS, or a new large equity raise. Mental line, alert only; no resting stop. PLANNED, NOT PLACED.",
+   "notes": "Plan: the Max Buy on the week ending Dec 4 (close $205.10) is the live signal. Run = 140 shares, about $25,010 (5.2% of the $484k book), four buys that get heavier as the price gets cheaper. Average cost if all fill about $178.64; risk to the $160 void about $2,610 (0.5% of book); reward to $268 fair value about $12,500. Venue Coinbase. Mental levels only; Pablo places every order by hand. PLANNED, NOT PLACED.",
+   "source": "Conviction desk plan, Dec 15 2026 ~12:40 PM ET. Prices: Yahoo daily candles through Dec 15 (206.68 intraday); TradingView Opulence read by the 11:00 AM desk (both Money Lines bear, no label this week). Fair value ~$268 from the Dec 13 house review.",
+   "chart": true,
+   "supersedes": [
+    "CLS-20261213-010"
+   ],
+   "fills": [],
+   "status": "planned",
+   "status_history": [
+    {
+     "at": "2026-12-15T12:20:33-05:00",
+     "status": "planned",
+     "note": "created"
+    }
+   ]
+  },
+  {
+   "id": "CLS-20261215-006",
+   "ticker": "CLS",
+   "asset_type": "stock",
+   "set": "CLS-run-20261215",
+   "set_label": "MAX BUY RUN · Dec 15 · 4 buys (20/30/40/50) · PLANNED, NOT PLACED",
+   "created_at": "2026-12-15T12:20:33-05:00",
+   "created_et": "Dec 15, 2026 12:20 PM ET",
+   "kind": "sell_target",
+   "price": 240,
+   "price_hi": null,
+   "size_usd": null,
+   "size_units": null,
+   "unit_label": "CLS",
+   "size_note": "about one-third of the shares filled",
+   "ladder_pct": null,
+   "close_basis": null,
+   "trigger": "Trim 1: sell about one-third of what is filled near $240 (Dec 3 high $240.33, Nov 13 weekly close $240.34); about 3.3 times the risk from the $178.64 average. Or earlier on a Gemini Trim label. PLANNED, NOT PLACED.",
+   "notes": "Plan: the Max Buy on the week ending Dec 4 (close $205.10) is the live signal. Run = 140 shares, about $25,010 (5.2% of the $484k book), four buys that get heavier as the price gets cheaper. Average cost if all fill about $178.64; risk to the $160 void about $2,610 (0.5% of book); reward to $268 fair value about $12,500. Venue Coinbase. Mental levels only; Pablo places every order by hand. PLANNED, NOT PLACED.",
+   "source": "Conviction desk plan, Dec 15 2026 ~12:40 PM ET. Prices: Yahoo daily candles through Dec 15 (206.68 intraday); TradingView Opulence read by the 11:00 AM desk (both Money Lines bear, no label this week). Fair value ~$268 from the Dec 13 house review.",
+   "chart": true,
+   "supersedes": [],
+   "fills": [],
+   "status": "planned",
+   "status_history": [
+    {
+     "at": "2026-12-15T12:20:33-05:00",
+     "status": "planned",
+     "note": "created"
+    }
+   ]
+  },
+  {
+   "id": "CLS-20261215-007",
+   "ticker": "CLS",
+   "asset_type": "stock",
+   "set": "CLS-run-20261215",
+   "set_label": "MAX BUY RUN · Dec 15 · 4 buys (20/30/40/50) · PLANNED, NOT PLACED",
+   "created_at": "2026-12-15T12:20:33-05:00",
+   "created_et": "Dec 15, 2026 12:20 PM ET",
+   "kind": "sell_target",
+   "price": 268,
+   "price_hi": null,
+   "size_usd": null,
+   "size_units": null,
+   "unit_label": "CLS",
+   "size_note": "about one-third of the shares filled",
+   "ladder_pct": null,
+   "close_basis": null,
+   "trigger": "Trim 2: sell another third near $268, the house fair value (bear $150 / base $266 / bull $396). PLANNED, NOT PLACED.",
+   "notes": "Plan: the Max Buy on the week ending Dec 4 (close $205.10) is the live signal. Run = 140 shares, about $25,010 (5.2% of the $484k book), four buys that get heavier as the price gets cheaper. Average cost if all fill about $178.64; risk to the $160 void about $2,610 (0.5% of book); reward to $268 fair value about $12,500. Venue Coinbase. Mental levels only; Pablo places every order by hand. PLANNED, NOT PLACED.",
+   "source": "Conviction desk plan, Dec 15 2026 ~12:40 PM ET. Prices: Yahoo daily candles through Dec 15 (206.68 intraday); TradingView Opulence read by the 11:00 AM desk (both Money Lines bear, no label this week). Fair value ~$268 from the Dec 13 house review.",
+   "chart": true,
+   "supersedes": [],
+   "fills": [],
+   "status": "planned",
+   "status_history": [
+    {
+     "at": "2026-12-15T12:20:33-05:00",
+     "status": "planned",
+     "note": "created"
+    }
+   ]
+  },
+  {
+   "id": "CLS-20261215-008",
+   "ticker": "CLS",
+   "asset_type": "stock",
+   "set": "CLS-run-20261215",
+   "set_label": "MAX BUY RUN · Dec 15 · 4 buys (20/30/40/50) · PLANNED, NOT PLACED",
+   "created_at": "2026-12-15T12:20:33-05:00",
+   "created_et": "Dec 15, 2026 12:20 PM ET",
+   "kind": "runner",
+   "price": null,
+   "price_hi": null,
+   "size_usd": null,
+   "size_units": null,
+   "unit_label": "CLS",
+   "size_note": "last third",
+   "ladder_pct": null,
+   "close_basis": null,
+   "trigger": "Runner: the last third is held toward the weekly Money Line ($306.97) and the 200-day average (about $320); sell on a Gemini Trim label or when the plan breaks. Exact trail is set from the actual fills. PLANNED, NOT PLACED.",
+   "notes": "Plan: the Max Buy on the week ending Dec 4 (close $205.10) is the live signal. Run = 140 shares, about $25,010 (5.2% of the $484k book), four buys that get heavier as the price gets cheaper. Average cost if all fill about $178.64; risk to the $160 void about $2,610 (0.5% of book); reward to $268 fair value about $12,500. Venue Coinbase. Mental levels only; Pablo places every order by hand. PLANNED, NOT PLACED.",
+   "source": "Conviction desk plan, Dec 15 2026 ~12:40 PM ET. Prices: Yahoo daily candles through Dec 15 (206.68 intraday); TradingView Opulence read by the 11:00 AM desk (both Money Lines bear, no label this week). Fair value ~$268 from the Dec 13 house review.",
+   "chart": true,
+   "supersedes": [],
+   "fills": [],
+   "status": "planned",
+   "status_history": [
+    {
+     "at": "2026-12-15T12:20:33-05:00",
      "status": "planned",
      "note": "created"
     }
@@ -52378,6 +52686,24 @@
     "VVV-20261214-001",
     "VVV-20261214-002",
     "VVV-20261209-001"
+   ]
+  },
+  {
+   "at": "2026-12-15T12:20:33-05:00",
+   "at_et": "Dec 15, 2026 12:20 PM ET",
+   "ticker": "CLS",
+   "kind": "note",
+   "text": "CLS skip reversed (Pablo, Dec 15): real buy plan set. 4 buys 20@$198 / 30@$187 / 40@$176 / 50@$168, about $25,010, Coinbase, void on a weekly close under $160. PLANNED, NOT PLACED.",
+   "ids": []
+  },
+  {
+   "at": "2026-12-15T15:18:33-05:00",
+   "at_et": "Dec 15, 2026 3:18 PM ET",
+   "ticker": "CRDO",
+   "kind": "fill",
+   "text": "CRDO kill line $70 filled — SELL 2 @ $20.50 (Robinhood)",
+   "ids": [
+    "CRDO-20261213-010"
    ]
   }
  ],
