@@ -141,6 +141,7 @@ def build(d=HERE, now=None):
 
     # plan levels per ticker (house, active only)
     rung1, cut, hold = {}, {}, {}
+    addgate, cut_txt = {}, {}   # 2026-12-15: buy-side gates (e.g. TAO $160) are add lines, not sell lines
     for e in P.get("entries") or []:
         t = e.get("ticker")
         if t not in universe or e.get("status") not in ACTIVE or is_perp(e) or e.get("chart") is False:
@@ -158,7 +159,13 @@ def build(d=HERE, now=None):
             # 2026-12-09: F80 last-resort lines (80% under average cost) are not kill lines; they do not set the cut/R:R
             txt = f"{e.get('trigger') or ''} {e.get('notes') or ''}".lower()
             if "weekly close" in txt or "weekly-close" in txt or (e.get("close_basis") == "weekly" and "daily close" not in txt):
-                cut[t] = max(cut.get(t, 0), float(price))
+                # Scoring is unchanged: every weekly-close line still sets the cut used for points and the Max Buy block.
+                # Buy-side gates (TAO $160 add gate, WATCH ONLY ladder-void lines) are remembered so the reason
+                # text never calls them a sell line.
+                if "buy-side" in txt or "watch only" in txt or "add gate" in txt:
+                    addgate[t] = max(addgate.get(t, 0), float(price))
+                if float(price) >= cut.get(t, 0):
+                    cut[t] = float(price); cut_txt[t] = txt
 
     # confirmed Max Buy prints on the latest closed week
     stock_wk, crypto_wk = last_closed_friday(now), last_crypto_close(now)
@@ -294,8 +301,25 @@ def build(d=HERE, now=None):
         if px and r1:
             g = (px - r1) / px
             bits.append("at buy 1" if g <= 0.005 else f"{pct(g)} above buy 1 {money(r1)}")
-        if px and c:
-            bits.append(f"cut {money(c)} is {pct((px - c) / px)} below")
+        g = addgate.get(t)
+        c_is_gate = bool(c and g and abs(c - g) < 1e-9)
+        if px and c and not c_is_gate:
+            room = (px - c) / px
+            ct = cut_txt.get(t, "")
+            kind = "perp" if "perp" in ct else "put" if " put" in ct else "ladder" if "ladder" in ct else None
+            if core and kind:
+                bits.append(f"{kind} risk line {money(c)} is {pct(room)} {'below' if room >= 0 else 'above'} price "
+                            f"(applies to the {kind} only; the core holding is never sold on it)")
+            elif room >= 0:
+                bits.append(f"cut {money(c)} is {pct(room)} below")
+            else:
+                bits.append(f"price is {pct(room)} under the {money(c)} weekly-close cut (exit if the week closes under it)")
+        if px and g and c_is_gate:
+            verb = "add" if core else "buy"
+            if px < g:
+                bits.append(f"{verb} only after a weekly close above {money(g)} ({pct((g - px) / px)} above price)")
+            else:
+                bits.append(f"{verb}s allowed while weekly closes stay above {money(g)} ({pct((px - g) / px)} below)")
         if not core and (gate is False or (score is not None and score < 60)):
             gn = " ".join(b.get("gate_notes") or []).lower()
             bits.append(("fails the gate (needs house review)" if "house review" in gn else "fails the gate") if gate is False else "score under 60")
@@ -349,7 +373,7 @@ def build(d=HERE, now=None):
             "reason": " · ".join(bits),
             "tier": f.get("tier"), "verdict": v, "core": core, "in_charts": t in charts,
             "px": px, "score": score, "gate_pass": gate, "fair_value": fv, "fv_conf": conf or None,
-            "buy1": r1, "cut": c,
+            "buy1": r1, "cut": (None if c_is_gate else c), "add_gate": (g if c_is_gate else None),
             "parts": {"max_buy": p_mb, "score": p_sc, "fair_value": p_fv, "entry": p_en, "cut_room": p_cut, "gate": p_gate},
             "flags": flags, "note": note or None,
         })
