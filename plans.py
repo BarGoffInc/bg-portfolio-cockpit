@@ -164,6 +164,14 @@ def match(db, book_path=BOOK, tol=0.01):
                 continue
             if is_opt != (e["kind"] == "option"):
                 continue
+            # Dec 15 sync fix: some option fills arrive with the plain stock symbol (notional = 100 x qty x price).
+            # Those are option premiums, never a stock sell/kill-line fill, so stock levels must not match them.
+            try:
+                _q, _p, _n = float(f.get("qty") or 0), float(f.get("price") or 0), float(f.get("notional") or 0)
+                if e["kind"] != "option" and _q and _p and abs(abs(_n) / (abs(_q) * _p) - 100) < 1:
+                    continue
+            except Exception:
+                pass
             try:
                 ft = dt.datetime.fromisoformat(f["ts"].replace("Z", "+00:00"))
                 p = float(f.get("price") or 0)

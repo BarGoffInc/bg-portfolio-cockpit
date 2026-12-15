@@ -303,7 +303,7 @@ def build(hl=None):
     else:
         top.append(dict(n=1, title="CRDO synthetic", text="No CRDO position shows in the accounts yet."))
     tsm = next((o for o in ords if o["ticker"] == "TSM" and o["kind"] == "buy"), None)
-    top.append(dict(n=2, title="Merge the small AI and grid tickets", text="Cancel the TSM bid by hand%s, skip CLS (AI hardware again) and skip FIX (same theme as POWL). That leaves CRDO, MRVL and MU as the chip names next to core AVGO." % ((" (%s)" % K(tsm["notional"])) if tsm else "")))
+    top.append(dict(n=2, title="Merge the small AI and grid tickets", text="Cancel the TSM bid by hand%s, skip FIX (same theme as POWL). Keep CLS only as a slow four-step plan, bigger only if it gets cheaper. That leaves CRDO, MRVL, MU and CLS as the chip names next to core AVGO." % ((" (%s)" % K(tsm["notional"])) if tsm else "")))
     pcts = [x for x in (nu.get("size_to_pct"), hy.get("target_pct"), sp.get("target_pct")) if x]
     top.append(dict(n=3, title="Size up the three that are too small", text="NU to %d shares (%s), HYPE to %d (about %s more) and SPCX to about %d shares (about %s more). At those sizes each is %.1f%% to %.1f%% of the book." % (nu.get("size_to", 0), K(nu.get("size_to_notional", 0)), hy.get("target_units", 0), K(hy.get("add_usd", 0)), sp.get("target_units", 0), K(sp.get("add_usd", 0)), min(pcts or [0]), max(pcts or [0]))))
     top.append(dict(n=4, title="Clean up the small stuff", text="About %s of small holdings can go: ETH (already underway), HOOD and %d lottery tokens. Anything that sells at a loss waits for Adriano's OK." % (K(freed_sum), lottery["count"])))

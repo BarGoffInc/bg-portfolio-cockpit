@@ -463,6 +463,18 @@ try:
         if _bku is not None and abs(((_mb.get("now") or {}).get("live_usd") or 0) - _bku) > 1: E(f"model-book-data.json real-book total {(_mb.get('now') or {}).get('live_usd')} != book.json {_bku:,.2f} (mark ran before the book refresh)")
 except Exception as _x:
     W(f"model book check skipped: {_x}")
+# ---- Dec 15: one book snapshot on every page (stamp_sync.py writes sync.json last in the rebuild) ----
+try:
+    _sy = J("sync.json")
+    if not _sy: E("sync.json missing (the rebuild's stamp step did not run)")
+    else:
+        if _sy.get("book_as_of_et") != bk.get("as_of_et") or abs((_sy.get("book_usd") or 0) - (bt or 0)) > 1:
+            E(f"sync.json is from a different book ({_sy.get('book_usd')} {_sy.get('book_as_of_et')}) than book.json ({bt} {bk.get('as_of_et')})")
+        for _n, _row in (_sy.get("files") or {}).items():
+            if not _row.get("matches_book"):
+                E(f"{_n}: built from book {_row.get('book_usd')} as of {_row.get('book_as_of_et')}, but book.json is {bt} as of {bk.get('as_of_et')} (files are not from one snapshot)")
+except Exception as _x:
+    W(f"sync.json check skipped: {_x}")
 rep = {"at": now.isoformat(), "ok": not errs, "errors": errs, "warnings": warns}
 (D / "consistency-report.json").write_text(json.dumps(rep, indent=1))
 if "--quiet" not in sys.argv:

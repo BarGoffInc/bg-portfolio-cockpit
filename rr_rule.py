@@ -96,7 +96,10 @@ def book_risk(d, state_path=None):
     try:
         b = json.load(open(os.path.join(d, "book.json")))
         tot = (b.get("totals") or {}).get("book_usd")
-        good = bool(tot) and not b.get("stale_venues")
+        # Dec 15 sync fix: a venue with a stale feed (E*TRADE, disabled) still carries its last-known value inside the book
+        # total, so the total is the figure every page shows. Requiring "no stale venues" froze risk-unit.json for 15 hours
+        # while every other page moved. Only a missing total or a >30% one-refresh drop counts as a bad pull.
+        good = bool(tot)
         if good and prev and prev.get("book_usd") and tot < prev["book_usd"] * 0.7:
             good = False      # a >30% one-refresh drop is treated as a bad pull, not a real move
         if good:

@@ -12,9 +12,10 @@ used to carry its own copy of a role or a list is DERIVED from it by "sync":
   rules/<T>.json     sleeve, role                   (ticker cards via build_v2_data.py)
 
 Usage:
-  python3 master_plan.py rebuild   # THE one command: sync + regenerate every page's data + consistency check
-                                   #   --fast skips the engine, threat page and check (the 3-hourly refresh uses
-                                   #   --fast first, then runs the engine, threat page and check itself)
+  python3 master_plan.py rebuild   # THE one command (Dec 15): the 3-hourly refresh runs this same pipeline after it pulls the book.
+                                   #   sync + risk unit + every page's data + engine + candles + model book + threat + stamp + check,
+                                   #   all from one frozen book.json snapshot. --no-bake skips the candle download; --fast skips the
+                                   #   engine, candles, model book, threat, stamp and check (page-data only).
   python3 master_plan.py sync      # rewrite the derived copies from the master (safe to rerun)
   python3 master_plan.py check     # exit 1 if any derived copy disagrees (check_consistency.py calls this)
   python3 master_plan.py show [T]  # print the master (or one name)
@@ -306,32 +307,97 @@ def check():
     except Exception as e: out.append(f"plans.json unreadable: {e}")
     return out
 
-def rebuild(fast=False):
-    import subprocess
+LOCK_REBUILD = Path("/tmp/cockpit-rebuild.lock")
+LOCK_REFRESH = Path("/tmp/cockpit-refresh.lock")
+PIPELINE_RESULT = Path("/tmp/cockpit-pipeline-result.json")
+
+def _pid_alive(pid):
+    try: return bool(pid) and Path(f"/proc/{int(pid)}").exists()
+    except Exception: return False
+
+def _lock_pid(p):
+    try: return int(json.loads(p.read_text()).get("pid") or 0)
+    except Exception: return 0
+
+def rebuild(fast=False, bake=True):
+    """THE one pipeline (Dec 15, 2026). Both the 3-hourly refresh (refresh_orch.py, after it has pulled the book)
+    and a by-hand rebuild run exactly these steps, in this order, against ONE frozen book.json snapshot:
+      sync -> risk-unit -> v2data -> engine -> focus -> candles -> sizing -> plan page -> model book -> threat -> stamp -> consistency
+    book.json is read at the start and re-read at the end; if it changed in between the run reports FAIL
+    (every file in it would otherwise be stamped from a different book). Nothing here places or changes an order."""
+    import subprocess, time
     py = sys.executable
-    steps = [("sync", None)]
-    steps += [("v2data (ticker cards, home, holdings)", [py, "/workspace/conviction/cockpit/build_v2_data.py"])]
+    parent = os.getppid()
+    rl = _lock_pid(LOCK_REFRESH)
+    if _pid_alive(rl) and rl != parent and rl != os.getpid():
+        print(f"[FAIL] a book refresh is running (pid {rl}); a rebuild now would mix two book snapshots. Wait for it to finish.")
+        return 2
+    ol = _lock_pid(LOCK_REBUILD)
+    if _pid_alive(ol) and ol != os.getpid():
+        print(f"[FAIL] another rebuild is running (pid {ol}).")
+        return 2
+    LOCK_REBUILD.write_text(json.dumps({"pid": os.getpid()}))
+    try:
+        return _rebuild_locked(fast, bake, py, subprocess, time)
+    finally:
+        try:
+            if _lock_pid(LOCK_REBUILD) == os.getpid(): LOCK_REBUILD.unlink()
+        except Exception: pass
+
+def _rebuild_locked(fast, bake, py, subprocess, time):
+    def snap():
+        try:
+            b = load("book.json"); return (b.get("as_of"), (b.get("totals") or {}).get("book_usd"))
+        except Exception: return (None, None)
+    start = snap()
+    if not start[0] or not start[1]:
+        print("[FAIL] book.json has no as_of or book total; nothing was rebuilt"); return 1
+    print(f"book snapshot for this run: {start[1]:,.2f} as of {start[0]}")
+    MB = "/workspace/conviction/model-book"
+    steps = [("sync", None, None),
+             ("risk unit (1% of the book)", [py, "-c", "import sys;sys.path.insert(0,'.');import rr_rule;r=rr_rule.book_risk('.');print('risk-unit.json: book %s as of %s'%(r['book_usd'],r['as_of_et']))"], None),
+             ("v2data (ticker cards, home, holdings, perps, plan page)", [py, "/workspace/conviction/cockpit/build_v2_data.py"], None)]
     if not fast:
-        steps += [("engine (Charts focus groups, plan P&L)", [py, "/workspace/conviction/engine/run_all.py", "--stage"]),
-                  ("v2data focus refresh", [py, "/workspace/conviction/cockpit/build_v2_data.py", "--focus-only"])]
-    steps += [("sizing page", [py, str(D / "regen_sizing.py")]), ("plan + sleeves page", [py, str(D / "regen_plan_page.py")])]
+        steps += [("engine (Charts, Top 25, fair-value marks, strategy table, plan P&L)", [py, "/workspace/conviction/engine/run_all.py", "--stage"], None),
+                  ("v2data focus refresh", [py, "/workspace/conviction/cockpit/build_v2_data.py", "--focus-only"], None)]
+        if bake:
+            steps += [("candles (Charts)", [py, "-u", str(D / "plans.py"), "bake"], None)]
+    steps += [("sizing page", [py, str(D / "regen_sizing.py")], None), ("plan + sleeves page", [py, str(D / "regen_plan_page.py")], None)]
     if not fast:
-        steps += [("threat page", [py, str(D / "threat.py")]), ("consistency check", [py, str(D / "check_consistency.py"), "--quiet"])]
-    rc = 0
-    for name, cmd in steps:
+        steps += [("model book (Conviction's book page)", [py, MB + "/model_book.py", "mark"], MB),
+                  ("threat page", [py, str(D / "threat.py")], None),
+                  ("stamp (one book snapshot on every file)", [py, str(D / "stamp_sync.py")], None),
+                  ("consistency check", [py, str(D / "check_consistency.py"), "--quiet"], None)]
+    rc, results = 0, []
+    for name, cmd, cwd in steps:
+        t0 = time.time(); tail = ""
         if cmd is None:
             code = sync()
         else:
             env = dict(os.environ); env["ENGINE_MAX_AGE_H"] = env.get("ENGINE_MAX_AGE_H", "0.5")
-            p = subprocess.run(cmd, cwd=str(D), capture_output=True, text=True, timeout=900, env=env); code = p.returncode
-            tail = (p.stdout or p.stderr or "").strip().splitlines()[-1:] 
-        print(f"[{'ok' if code == 0 else 'FAIL'}] {name}" + ("" if cmd is None else (": " + tail[0][:140] if tail else "")))
+            try:
+                p = subprocess.run(cmd, cwd=cwd or str(D), capture_output=True, text=True, timeout=900, env=env); code = p.returncode
+                tail = ((p.stdout or "").strip() or (p.stderr or "").strip())
+            except Exception as e:
+                code, tail = 1, "error: " + str(e)[:200]
+        last = (tail.splitlines() or [""])[-1][:140]
+        print(f"[{'ok' if code == 0 else 'FAIL'}] {name}" + (": " + last if last else ""), flush=True)
+        results.append({"step": name, "ok": code == 0, "secs": round(time.time() - t0, 1), "tail": tail[-600:]})
         if code != 0: rc = 1
+    end = snap()
+    if end != start:
+        print(f"[FAIL] book.json changed while rebuilding ({start} -> {end}); the files are not from one snapshot. Run the rebuild again.")
+        results.append({"step": "book snapshot unchanged", "ok": False, "secs": 0, "tail": f"{start} -> {end}"}); rc = 1
+    else:
+        print(f"[ok] book snapshot unchanged: every file above was built from {start[1]:,.2f} as of {start[0]}")
+        results.append({"step": "book snapshot unchanged", "ok": True, "secs": 0, "tail": ""})
+    try: PIPELINE_RESULT.write_text(json.dumps({"ok": rc == 0, "book_usd": start[1], "book_as_of": start[0], "steps": results}))
+    except Exception: pass
     return rc
 
 if __name__ == "__main__":
     cmd = (sys.argv[1:] or ["check"])[0]
-    if cmd == "rebuild": sys.exit(rebuild(fast="--fast" in sys.argv))
+    if cmd == "rebuild": sys.exit(rebuild(fast="--fast" in sys.argv, bake="--no-bake" not in sys.argv))
     if cmd == "sync": sys.exit(sync())
     if cmd == "check":
         o = check(); print("\n".join(o) if o else "master plan: every derived copy agrees"); sys.exit(1 if o else 0)
