@@ -22,7 +22,7 @@ from urllib.parse import urljoin, urlparse
 
 LIVE = "https://bargoffinc.github.io/bg-portfolio-cockpit/"
 # Main pages (top nav) first, then the archive pages linked from the footer.
-PAGES = ["index", "holdings", "plan", "charts", "returns", "ticker", "perps", "engine", "pnl-plans", "scorecard", "sleeves", "pace", "threat",
+PAGES = ["index", "holdings", "plan", "charts", "returns", "ticker", "perps", "engine", "pnl-plans", "scorecard", "sleeves", "pace", "threat", "model-book",
          "overview", "consolidated", "pnl", "history", "daily", "ranking", "barometer", "returns-classic"]
 VIEWPORTS = {"desktop": (1440, 900), "phone": (390, 844)}
 # data file -> (json key, max age in hours). Keys hold an ISO time or "Mon D, YYYY h:mm PM ET" text.
@@ -34,6 +34,7 @@ STALE = {
     "buynow-rank.json": ("as_of_et", 8 * 24),  # weekly rescore + intraday rebuilds
     "values.json": ("updated_et", 8 * 24),
     "accountability/scorecard.json": ("updated_et", 8 * 24),
+    "model-book-data.json": ("as_of", 8),     # Conviction's book, marked on each 3-hourly book refresh
 }
 ET = timezone(timedelta(hours=-5))  # good enough for an age check (EST; EDT is off by 1h at most)
 

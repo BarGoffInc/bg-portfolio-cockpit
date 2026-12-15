@@ -78,3 +78,14 @@ The old Nov 23 `plan-sleeves.json` write-up and its loader scripts were retired 
 - Names count: core + board (incl. put-only names) + kept + exit-list. Exit-list names ARE counted; lottery and dust tokens are not. The Plan, Sleeves and Sizing pages all read this one count.
 - Markdown copy: python3 regen_sizing.py --md writes journal/2026-12-14-sizing-audit.md.
 - Sleeves page is now sleeves.20261214a.js. It no longer tells you to move cash to E*TRADE (Dec 13 decision: small margin debits are fine).
+
+## Conviction's book (model-book.html), added 2026-12-14
+
+A paper portfolio: Conviction's own picks, set up the way it would if it started fresh on Dec 14, 2026 ($478,326.10, the real book at the 8:55 PM ET refresh), tracked daily against the real book. No real money, no orders.
+
+- State lives outside the site in `/workspace/conviction/model-book/`: `model-book.json` (positions, cash, change log with reasons) and `history.json` (one point per day, both books indexed to 100 at the start). `model_book.py` writes the site file `model-book-data.json`.
+- Prices are never typed in: stocks and options from Yahoo Finance (options at the middle of bid and ask), coins from the public Hyperliquid info API (read-only). Cash earns the 13-week T-bill rate daily; staking rewards are not counted.
+- `refresh_orch.py` runs `model_book.py mark` on every 3-hourly book refresh (before the consistency check) and pushes `model-book-data.json`. A failure is recorded in the outcome and never blocks the refresh or the push. Puts and calls past their end date are settled at that day's close (bought the shares, or expired) and logged.
+- Conviction evolves the book with `python3 model_book.py rebalance changes.json` (or `--json '{...}'`). A change set needs a plain-English `reason`; it is applied at current prices, all or nothing, and the same set is never applied twice. See the script header for the actions.
+- The real-book line uses `book.json` totals. New money in or out goes in `model-book.json` `live_flows` (day, usd) so it isn't counted as gain or loss.
+- `check_consistency.py` warns if the file is over 8 hours old or its real-book total differs from `book.json`.

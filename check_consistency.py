@@ -452,6 +452,17 @@ try:
         if re.search(r"VVV:'[^']*'", _tx) and 'DEAD_WHY' in _tx: E(f'{_j}: VVV is listed among the exit (dead) names on the Sleeves page')
 except Exception as _x:
     E(f'role label check failed to run: {_x}')
+# ---- Dec 14: Conviction's book (model-book.html) is marked on every book refresh and compares against the same book total ----
+try:
+    _mb = J("model-book-data.json") or {}
+    if not _mb: W("model-book-data.json missing (run /workspace/conviction/model-book/model_book.py mark)")
+    else:
+        _mbt = datetime.fromisoformat(_mb["as_of"])
+        if (now - _mbt).total_seconds() > 8 * 3600: W(f"model-book-data.json is {(now - _mbt).total_seconds()/3600:.0f}h old (model_book.py mark not running on the refresh)")
+        _bku = (bk.get("totals") or {}).get("book_usd")
+        if _bku is not None and abs(((_mb.get("now") or {}).get("live_usd") or 0) - _bku) > 1: W(f"model-book-data.json real-book total {(_mb.get('now') or {}).get('live_usd')} != book.json {_bku:,.2f} (mark ran before the book refresh)")
+except Exception as _x:
+    W(f"model book check skipped: {_x}")
 rep = {"at": now.isoformat(), "ok": not errs, "errors": errs, "warnings": warns}
 (D / "consistency-report.json").write_text(json.dumps(rep, indent=1))
 if "--quiet" not in sys.argv:

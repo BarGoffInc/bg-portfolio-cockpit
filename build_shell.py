@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 D = Path(__file__).resolve().parent
 NAV = [("index", "Home", ""), ("holdings", "What I own", ""), ("plan", "The plan", ""), ("sleeves", "Sleeves", ""), ("charts", "Charts", ""),
-       ("returns", "Returns", ""), ("ticker", "Score a ticker", "score"), ("perps", "Perps", "quiet sep"),
+       ("returns", "Returns", ""), ("model-book", "Conviction's book", ""), ("ticker", "Score a ticker", "score"), ("perps", "Perps", "quiet sep"),
        ("engine", "Engine", "quiet"), ("pnl-plans", "Levels P&amp;L", "quiet"), ("scorecard", "Scorecard", "quiet")]
 V2 = [n for n, _, _ in NAV]
 def header(cur):
@@ -22,6 +22,12 @@ for n in V2:
     f = D / f"{n}.html"; t = f.read_text()
     t = re.sub(r"<header class=\"top\">.*?</header>", lambda m: header(n), t, count=1, flags=re.S)
     f.write_text(t)
+# Pages linked from inside other pages (pace, threat, sizing, ...) carry the same header but are not top-nav tabs. Keep their nav identical too.
+for f in D.glob("*.html"):
+    if f.stem in V2: continue
+    t = f.read_text()
+    if '<nav aria-label="Main">' in t and '<header class="top">' in t:
+        f.write_text(re.sub(r"<header class=\"top\">.*?</header>", lambda m: header(f.stem), t, count=1, flags=re.S))
 BANNER = '<div class="archive-banner">Archive page (old layout). Same book data as the main site. <a href="index.html">← Back to Home</a> · <a href="plan.html">The plan</a> · <a href="charts.html">Charts</a></div>'
 for f in D.glob("*.html"):
     t = f.read_text()
