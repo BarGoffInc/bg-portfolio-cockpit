@@ -362,7 +362,7 @@ try:
             (r"VVV spot half|HELD EXITS", "VVV/held take-profits worded as an exit")]
     for _dj in ("threat.json", "plan-now.json", "sizing.json", "v2data.json"):
         _tx = (D / _dj).read_text(errors="ignore") if (D / _dj).exists() else ""
-        for _pat, _why in [(r"VVV spot half", "VVV halved by the threat playbook (VVV is held, Board; only its $20 line applies)"), (r"Owner name: scale out|Approved exit", "Adriano names shown as approved exits")]:
+        for _pat, _why in [(r"VVV spot half", "VVV halved by the threat playbook (VVV is held, Board; no price-based selling)"), (r"Owner name: scale out|Approved exit", "Adriano names shown as approved exits")]:
             if re.search(_pat, _tx): E(f"{_dj}: {_why}")
     for _f in sorted(_live):
         _txt = _f.read_text(errors="ignore")
@@ -460,7 +460,7 @@ try:
         _mbt = datetime.fromisoformat(_mb["as_of"])
         if (now - _mbt).total_seconds() > 8 * 3600: W(f"model-book-data.json is {(now - _mbt).total_seconds()/3600:.0f}h old (model_book.py mark not running on the refresh)")
         _bku = (bk.get("totals") or {}).get("book_usd")
-        if _bku is not None and abs(((_mb.get("now") or {}).get("live_usd") or 0) - _bku) > 1: W(f"model-book-data.json real-book total {(_mb.get('now') or {}).get('live_usd')} != book.json {_bku:,.2f} (mark ran before the book refresh)")
+        if _bku is not None and abs(((_mb.get("now") or {}).get("live_usd") or 0) - _bku) > 1: E(f"model-book-data.json real-book total {(_mb.get('now') or {}).get('live_usd')} != book.json {_bku:,.2f} (mark ran before the book refresh)")
 except Exception as _x:
     W(f"model book check skipped: {_x}")
 rep = {"at": now.isoformat(), "ok": not errs, "errors": errs, "warnings": warns}
