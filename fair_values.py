@@ -31,6 +31,7 @@ Methods
              + net cash; optionality (robotaxi/Optimus, Starship/SI) is a separate labelled range NOT in the value
   rev        crypto with real protocol revenue: DefiLlama 30-day revenue (or fees) x 12 x multiple / circulating supply
   chainfees  L1 network value vs usage: DefiLlama chain fees 30d x 12 x multiple / circulating supply
+  tao        TAO only: 75% subnet revenue x multiple (TAO's share) + 25% supply-adjusted cycle anchor (tao-valuation/)
   wma200     majors / no-revenue tokens / funds: 200-week moving average of weekly closes (cycle anchor)
   floor      memes / lottery tokens: DEX quote-side liquidity / circulating supply ("no fundamental value")
 """
@@ -237,6 +238,9 @@ def fv_confidence_of(t, e, cls=None):
         return "low", why
     if is_crypto:
         head = text.lstrip()
+        if head.startswith("subnet revenue value"):
+            return "low", ("Low-confidence fair value: built from subnet revenue the teams report themselves (not audited) "
+                            "plus a long-run price anchor, not earnings.")
         if head.startswith("no fundamental value") or "liquidity floor" in text:
             why = "Low-confidence fair value: meme or lottery token with no cash flows (DEX liquidity floor)."
         elif head.startswith("network value vs usage") or (head.startswith("defillama") and "chain fees" in text):
@@ -522,6 +526,57 @@ def m_chain(t, today, as_of):
     return entry(t, price, ann * bm / circ, ann * lm / circ, "low", method, ins,
                  f"DefiLlama overview/fees/{chain} (dailyFees) and CoinGecko markets, {today:%b %-d, %Y}.", as_of), None
 
+# ---------------------------------------------------------------- TAO: subnet-revenue value + supply-adjusted cycle anchor
+TAO_DIR = "/workspace/conviction/tao-valuation"
+
+def m_tao(t, today, as_of):
+    """Bittensor: 75% subnet revenue x multiple (TAO's share of the ecosystem), 25% supply-adjusted cycle anchor.
+    Calc and sourced inputs live in /workspace/conviction/tao-valuation (tao_value.py, inputs.json, README.md)."""
+    if TAO_DIR not in sys.path: sys.path.insert(0, TAO_DIR)
+    import importlib, tao_value
+    importlib.reload(tao_value)
+    price = None
+    try: price = crypto_mark(t)[0]
+    except Exception: price = None
+    c = tao_value.compute(price=price, today=today)
+    b, x, f = c["blend"], c["context"], c["forward"]
+    M = tao_value.M
+    money0 = lambda v: money(v, 0)
+    f27, f28 = f["end_2027"], f["end_2028"]
+    method = ("Subnet revenue value blended with a long-run price anchor. 75%: what Bittensor's subnets earn from paying "
+              f"customers ({M(c['rev']['subconnect'])} a year, SubConnect, self-reported) times a growth multiple (25x base, 40x bull; "
+              f"bear uses only the {M(c['rev']['onchain'])} a year of buybacks you can see on-chain, times 15x), counting only TAO's "
+              f"{c['share']:.0%} share of the whole network (the rest sits in subnet tokens), spread over all TAO issued. "
+              "25%: the average price holders paid over the last "
+              f"{c['cycle_weeks']} weeks, adjusted for the extra TAO issued since. New TAO is still worth about "
+              f"{x['subsidy_ratio']:.1f}x what customers pay, and supply grows about {x['dilution_pct_per_year']:.0f}% a year until the next halving "
+              f"(about {x['years_to_next_halving']:.0f} years away), so the multiple is kept moderate.")
+    ins = [inp("Live mark", money(c["price"])),
+           inp("Bear / base / bull today", f"{money0(b['bear'])} / {money0(b['base'])} / {money0(b['bull'])}"),
+           inp("End of 2027 (bear / base / bull)", f"{money0(f27['bear']['value'])} / {money0(f27['base']['value'])} / {money0(f27['bull']['value'])}"),
+           inp("End of 2028 (bear / base / bull)", f"{money0(f28['bear']['value'])} / {money0(f28['base']['value'])} / {money0(f28['bull']['value'])}"),
+           inp("Forward assumptions", "Subnet sales grow 15% / 60% / 120% a year (bear starts from on-chain buybacks only); multiple 12x / 22x then 20x / 35x then 30x; "
+               f"TAO issued grows to about {f27['issued_tao']/1e6:.1f}M by end-2027 and {f28['issued_tao']/1e6:.1f}M by end-2028 (no halving before 2029)"),
+           inp("Subnet revenue (customers)", f"{M(c['rev']['subconnect'])} a year (SubConnect estimate, Nov 2026; teams' own figures, not audited)"),
+           inp("On-chain buybacks", f"{M(c['rev']['onchain'])} a year (November x 12; the part you can check on-chain)"),
+           inp("TAO issued", f"{c['issued']:,.0f} of 21M max"),
+           inp("TAO's share of network value", f"{c['share']:.0%} (TAO {M(c['tao_mcap'])} vs subnet tokens {M(c['alpha_mcap'])})"),
+           inp("Price today vs revenue", f"{x['implied_multiple_tao_only']:.0f}x for TAO alone, {x['implied_multiple_ecosystem']:.0f}x for the whole network"),
+           inp("New TAO paid out per year", f"{M(x['new_tao_value_per_year'])} ({x['subsidy_ratio']:.1f}x subnet revenue)"),
+           inp("Long-run anchor", f"{money0(c['cycle_value']['base'])} supply-adjusted (the plain {c['cycle_weeks']}-week average is {money0(c['cycle_raw_avg'])})"),
+           inp("What would change it", "Subnet revenue or on-chain buybacks falling two months running; buybacks under 5% of new TAO; "
+               "any change to the 21M cap or halving schedule; subnet tokens taking a much bigger share of network value; Lium (SN51) faltering, since it made 69% of November buybacks"),
+           inp("Inputs dated", c["inputs_as_of"] + (" (older than 45 days: refresh them)" if c["inputs_stale"] else ""))]
+    note = (f"Bear {money0(b['bear'])} · base {money0(b['base'])} · bull {money0(b['bull'])} today. Looking ahead (base case): about "
+            f"{money0(f27['base']['value'])} by end of 2027 and {money0(f28['base']['value'])} by end of 2028, if subnet sales keep growing about 60% a year.")
+    if c["inputs_stale"]: note += " Revenue inputs are over 45 days old."
+    src = ("; ".join(c["sources"]) + f"; live: {', '.join(c['live_sources'])}; candles {c['candles']}. Calc: /workspace/conviction/tao-valuation/tao_value.py, {today:%b %-d, %Y}.")
+    proj = {h: {k: dict(value=sig(f[h][k]["value"]), revenue=round(f[h][k]["revenue"]), multiple=f[h][k]["multiple"], share=round(f[h][k]["share"], 3),
+                        revenue_growth=f[h][k]["growth"]) for k in ("bear", "base", "bull")} | {"issued_tao": f[h]["issued_tao"]} for h in f}
+    return entry(t, c["price"], b["base"], b["bear"], "low", method, ins, src, as_of, note=note, high=sig(b["bull"]),
+                 method_key="tao_revenue_blend", projections=proj, sensitivity_2028=c["sensitivity_2028"],
+                 weights=c["weights"], inputs_as_of=c["inputs_as_of"]), None
+
 def load_candles(t):
     for fn in DATA_FILE.get(t, [t]):
         p = f"{DATA_LIVE}/{fn}.json"
@@ -637,7 +692,8 @@ def build_one(t, cls, today, crypto_as_of):
         if not e: e = run(m_wma, t, today, "last close", False)
     else:
         e = None
-        if t in REV: e = run(m_rev, t, today, crypto_as_of)
+        if t == "TAO": e = run(m_tao, t, today, crypto_as_of)
+        if not e and t in REV: e = run(m_rev, t, today, crypto_as_of)
         if not e and t in CHAIN: e = run(m_chain, t, today, crypto_as_of)
         if not e and t in FLOOR: e = run(m_floor, t, today, crypto_as_of)
         if not e: e = run(m_wma, t, today, crypto_as_of, True)
