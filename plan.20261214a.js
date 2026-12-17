@@ -86,7 +86,7 @@ function render(P){
   h+='<section class="pl-card"><h2>New and planned names</h2><p class="pl-sub">All '+PLANNED+' unless the account shows a fill. '+esc(P.new_names_source||'')+' '+esc(P.price_note||'')+'</p>';
   h+=(P.new_names||[]).map(function(n){
     var tag=n.in_book?'<span class="pl-tag go">In the book</span>':(n.kind==='pass'?'<span class="pl-tag mute">Pass</span>':n.kind==='watch'?'<span class="pl-tag warn">Watch</span>':'<span class="pl-tag plan">Planned</span>');
-    var body=(n.lines||[]).map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+(n.orders_note?'<p>'+esc(n.orders_note)+'</p>':'')+(n.double_bottom?'<p>'+esc(n.double_bottom)+'</p>':'')+(n.fv?'<p>House fair value '+esc(n.fv)+'.</p>':'');
+    var body=(n.lines||[]).map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+(n.orders_note?'<p>'+esc(n.orders_note)+'</p>':'')+(n.double_bottom?'<p>'+esc(n.double_bottom)+'</p>':'')+(n.fv3?'<p>Fair value today '+esc(n.fv3)+'.</p>':(n.fv?'<p>Fair value '+esc(n.fv)+'.</p>':''))+(n.house_fv&&n.fv3?'<p class="pl-sub">The Dec 13 house review said '+esc(n.house_fv)+'. The one formula above is the number used on every page.</p>':'');
     return drow(esc(n.t)+' '+tag,'<b>'+esc(n.headline)+'</b><br>'+(n.score!=null?'Score '+n.score+' · ':'')+(n.price!=null?px(n.price)+(n.price_src==='rescore'?' at Friday’s close':''):''),'','',body)}).join('');
   h+='</section>';
 

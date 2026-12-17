@@ -410,7 +410,7 @@ function paintTop25(){const el=$('#top25');if(!el)return;
     shown+=esc(reason.slice(last));
     const badge=info.low&&/fair value/i.test(reason)?`<span class="fv-conf-badge t25-fvbadge" title="${esc(info.why)}">Low-confidence fair value</span>`:'';
     const k=rankOf(r.t), ov=k?`overall #${k.rank}/${k.n} · ${k.row.score}`:'';
-    return `<li class="t25-${r.status}${r.t===TK?' on':''}${info.low?' t25-fvlow':''}"><button type="button" data-tk="${esc(r.t)}"><span class="t25r"><small>Buy-now</small>#${r.rank}</span><b class="t25t">${esc(r.t)}</b><span class="t25s ${r.status}">${r.status==='buy'?(isCoreStock(r.t)?'Buy now · Buy or Max Buy':'Buy now · Max Buy'):r.status==='hold'?'On hold · Max Buy valid':(isCoreStock(r.t)?'Waiting for weekly Buy or Max Buy':'Waiting for weekly Max Buy')}</span><span class="t25y">${ov?`<span class="t25o">${esc(ov)}</span> `:''}${shown}${badge}</span></button></li>`;
+    return `<li class="t25-${r.status}${r.t===TK?' on':''}${info.low?' t25-fvlow':''}"><button type="button" data-tk="${esc(r.t)}"><span class="t25r"><small>Buy-now</small>#${r.rank}</span><b class="t25t">${esc(r.t)}</b><span class="t25s ${r.status}">${r.status==='buy'?(isCoreStock(r.t)?'Buy now · Buy or Max Buy':'Buy now · Max Buy'):r.status==='hold'?'On hold · Max Buy valid':(isCoreStock(r.t)?'Waiting for weekly Buy or Max Buy':'Waiting for weekly Max Buy')}</span><span class="t25y">${ov?`<span class="t25o">${esc(ov)}</span> `:''}${shown}${badge}${(window.FV3&&r.fair_value!=null)?`<br><span class="t25fv3" style="font-size:12px;color:#33464f">${esc(FV3.short(r.fair_value,r.fv2028,r.fv2029,r.t==='SKHY'?'KRW':'USD'))}</span>`:''}</span></button></li>`;
   }).join('');
   const f=(BN.formula||[]).map(x=>`<li>${esc(x)}</li>`).join('');
   el.innerHTML=`<details class="t25" ${(el.dataset.open||(window.innerWidth<760?'0':'1'))==='0'?'':'open'}><summary><h2>Top ${BN.top.length<BN.top_n?BN.top.length+' (of 25 slots)':'25'}: should make us money if we buy now</h2><span class="muted">Built ${esc(BN.as_of_et||'')} · ${BN.top.filter(r=>r.status==='buy').length} buy now, the rest waiting</span></summary>
@@ -966,6 +966,8 @@ function priceAsOfText(v){
 }
 function paintFairValue(t){
   const v=fairOf(t);
+  // Dec 17, 2026: stocks show the three values from one formula (fv3view.js); crypto keeps the box below
+  if(window.FV3&&v&&v.fv3) return FV3.card(v,{priceLine:priceAsOfText(v)});
   const info=fvConfOf(v);
   const inputs=(v&&v.inputs||[]).map(i=>`<li><b>${esc(i.label)}</b> ${esc(i.value)}</li>`).join('');
   const conf=fvBadge(info);

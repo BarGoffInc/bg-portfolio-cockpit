@@ -326,6 +326,7 @@ ${bd.vc&&bd.vc.full?`<details><summary>Full investor-lens analysis</summary>${Ar
 <div class="kv">${cell('Price',px(price),L?(L.chgLabel||'')+' '+(L.chg!=null?pc(L.chg):''):'live n/a')}${cell('Conviction score',onBoard?bd.score+'/100':NA,onBoard?esc(bd.action||'')+' · overall #'+rank+' of '+ranked.length+(bnOf(key)&&bnOf(key).rank?' · Buy-now #'+bnOf(key).rank:'')+(wk&&wk.d!=null?' · '+(wk.d>=0?'+':'−')+Math.abs(wk.d)+' this week':''):'Not on the board')}${cell('We own',held?k(mvSum):'None',held?pc(mvSum/book*100).replace(/^\+/,'')+' of book':'')}${cell('Gain/loss',held&&upKnown.length?`<span class="${upSum<0?'neg':'pos'}">${k(upSum,true)}</span>`:held?'<span class="na">cost unknown</span>':'—')}</div></section>
 ${scoreSec}
 ${onBoard&&Q?`<p class="note chart-trend">Chart trend check: ${Q.checks.filter(x=>x.ok===true).length} of ${Q.avail} live checks are passing. This is a chart snapshot, not the Conviction score. <a href="#chart-trend">See the checks</a></p>`:''}
+<section class="card wide" data-fv3-tk="${esc(key)}" hidden></section>
 <section class="card wide"><h2>Market data</h2>${mkt}</section>
 ${fund?`<section class="card wide"><h2>Business snapshot (live)</h2>${fund}</section>`:''}
 ${onBoard?`<div class="grid2"><section class="card"><h2>Trend & signals</h2>${sig}</section><section class="card" id="chart-trend"><h2>Chart trend check</h2><p class="note">A live snapshot of the price series, not a score and not the Conviction score.</p>${qk}</section></div>`:`<section class="card wide"><h2>Trend & signals</h2>${sig}</section>`}

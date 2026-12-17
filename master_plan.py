@@ -368,6 +368,8 @@ def _rebuild_locked(fast, bake, py, subprocess, time):
                   ("threat page", [py, str(D / "threat.py")], None),
                   ("stamp (one book snapshot on every file)", [py, str(D / "stamp_sync.py")], None),
                   ("fresh prices + price audit (price_audit.py -> price_audit.json)", [py, str(D / "price_audit.py"), "--dir", str(D)], None),
+                  ("earnings forecasts (fv_inputs.py; refetched when older than 6 days)", [py, str(D / "fv_inputs.py"), "--dir", str(D), "--max-age-days", "6"], None),
+                  ("three-value fair values (fv3.py: today, Jan 2028, Jan 2029 against live prices)", [py, str(D / "fv3.py"), "--dir", str(D)], None),
                   ("Top 25 buy-now rank after fresh prices", [py, str(D / "buynow_rank.py"), "--dir", str(D)], None),
                   ("consistency check", [py, str(D / "check_consistency.py"), "--quiet"], None)]
     rc, results = 0, []

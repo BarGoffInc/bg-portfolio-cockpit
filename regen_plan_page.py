@@ -159,7 +159,18 @@ new_rows = []
 for n in cfg.get("new_names", []):
     t = n["t"]
     in_book = (t in held_syms) or (t in opt_unders and t not in {p["u"] for p in S["puts"]})
-    new_rows.append(dict(n, score=score_of(t), price=price_of(t), price_src=price_src(t), in_book=bool(in_book)))
+    row = dict(n, score=score_of(t), price=price_of(t), price_src=price_src(t), in_book=bool(in_book))
+    try:
+        _vv = (json.loads((D / "values.json").read_text()).get("names") or {}).get(t) or {}
+    except Exception:
+        _vv = {}
+    if (_vv.get("fv3") or {}).get("status") == "ok":   # Dec 17, 2026: one number everywhere (values.json / fv3.py)
+        _m = lambda x: ("$" + format(x, ",.0f")) if x and x >= 1000 else (("$%.2f" % x) if x is not None else "n/a")
+        _t = _vv.get("targets") or {}
+        row["house_fv"] = n.get("fv")
+        row["fv3"] = "%s · Jan 2028 estimate %s · Jan 2029 estimate %s" % (_m(_vv.get("fair_value")), _m((_t.get("jan2028") or {}).get("value")), _m((_t.get("jan2029") or {}).get("value")))
+        row["fv"] = _m(_vv.get("fair_value"))
+    new_rows.append(row)
 
 # ---- Adriano-bought, off limits ----
 off = []

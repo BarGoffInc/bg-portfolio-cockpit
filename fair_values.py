@@ -744,6 +744,10 @@ def full(dirp, only=None):
     if problems: doc["problems"] = problems
     tmp = path + ".tmp"; json.dump(doc, open(tmp, "w"), ensure_ascii=False, indent=1); os.replace(tmp, path)
     print(f"wrote {path}: {sum(1 for v in out.values() if v.get('fair_value') is not None)}/{len(out)} valued; problems: {list(problems)}")
+    # Dec 17, 2026: stocks then get the one three-value formula (fresh weekly earnings forecasts first)
+    for cmd in (["fv_inputs.py", "--dir", dirp], ["fv3.py", "--dir", dirp]):
+        r = subprocess.run([sys.executable, os.path.join(HERE, cmd[0])] + cmd[1:], capture_output=True, text=True, timeout=900)
+        print((r.stdout or r.stderr or "").strip().splitlines()[-1] if (r.stdout or r.stderr) else cmd[0])
 
 def prices(dirp):
     path = os.path.join(dirp, "values.json")
@@ -784,6 +788,9 @@ def prices(dirp):
     doc["prices_marked_et"] = fmt_et(now)
     tmp = path + ".tmp"; json.dump(doc, open(tmp, "w"), ensure_ascii=False, indent=1); os.replace(tmp, path)
     print(f"re-marked {n} prices in {path}")
+    if os.path.exists(os.path.join(dirp, "fv-inputs.json")):   # keep the three stock values and their yearly returns in step with the new prices
+        r = subprocess.run([sys.executable, os.path.join(HERE, "fv3.py"), "--dir", dirp], capture_output=True, text=True, timeout=300)
+        print((r.stdout or r.stderr or "fv3").strip().splitlines()[-1])
 
 if __name__ == "__main__":
     a = sys.argv[1:]

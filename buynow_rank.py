@@ -20,6 +20,9 @@ Points (higher = better, deterministic):
   Entry vs cut          0-10  up to 6 for price at/under the planned buy 1 (0 when 20%+ above it),
                               up to 4 for room above the weekly-close cut (0 at <=5%, full at >=15%).
                               Unpriced buy 1 = 3 (neutral); no cut = 2 (neutral); flagged.
+  Future return        -5..+10  (Dec 17, 2026) 1/3 Jan 2028 + 2/3 Jan 2029 yearly returns implied by the Jan 2028 and Jan 2029
+                              estimates in values.json (fv3.py), 1 point per 6% a year, capped; low-confidence
+                              estimates count half; no estimate = 0 (neutral), flagged.
   Gate penalty          -5 each  non-core names: fails the gate; score under 60; not on the
                               scored board at all (gate unknown).
 """
@@ -257,6 +260,17 @@ def build(d=HERE, now=None):
             p_fv = 0.0
             flags.append("no fair value (neutral)")
 
+        # (3b) future return from the Jan 2028 / Jan 2029 estimates (fv3.py)
+        tg = val.get("targets") or {}
+        r28 = (tg.get("jan2028") or {}).get("yearly_return_pct"); r29 = (tg.get("jan2029") or {}).get("yearly_return_pct")
+        if px and r28 is not None and r29 is not None:
+            avg_ret = (r28 + 2 * r29) / 3
+            wr = 0.5 if (tg.get("jan2029") or {}).get("confidence") == "low" and (tg.get("jan2028") or {}).get("confidence") == "low" else 1.0
+            p_ret = round(max(-5.0, min(10.0, avg_ret / 6)) * wr, 1)
+        else:
+            p_ret = 0.0
+            flags.append("no Jan 2028 / Jan 2029 estimate (neutral)")
+
         # (4) entry vs cut
         r1, c = rung1.get(t), cut.get(t)
         if px and r1:
@@ -285,7 +299,7 @@ def build(d=HERE, now=None):
                 p_gate -= 5
                 flags.append("not on the scored board: gate unknown (-5)")
 
-        total = round(p_mb + p_sc + p_fv + p_en + p_cut + p_gate, 1)
+        total = round(p_mb + p_sc + p_fv + p_ret + p_en + p_cut + p_gate, 1)
 
         # reason line
         if mb_note:
@@ -374,7 +388,10 @@ def build(d=HERE, now=None):
             "tier": f.get("tier"), "verdict": v, "core": core, "in_charts": t in charts,
             "px": px, "score": score, "gate_pass": gate, "fair_value": fv, "fv_conf": conf or None,
             "buy1": r1, "cut": (None if c_is_gate else c), "add_gate": (g if c_is_gate else None),
-            "parts": {"max_buy": p_mb, "score": p_sc, "fair_value": p_fv, "entry": p_en, "cut_room": p_cut, "gate": p_gate},
+            "parts": {"max_buy": p_mb, "score": p_sc, "fair_value": p_fv, "future_return": p_ret, "entry": p_en, "cut_room": p_cut, "gate": p_gate},
+            "fv_cases": val.get("cases"), "fv_method": (val.get("fv3") or {}).get("method"),
+            "fv2028": (tg.get("jan2028") or {}).get("value"), "ret2028": r28, "conf2028": (tg.get("jan2028") or {}).get("confidence"),
+            "fv2029": (tg.get("jan2029") or {}).get("value"), "ret2029": r29, "conf2029": (tg.get("jan2029") or {}).get("confidence"),
             "flags": flags, "note": note or None,
         })
 
@@ -400,6 +417,7 @@ def build(d=HERE, now=None):
         "formula": [
             "A confirmed Gemini weekly Max Buy on a closed week is worth 30 points, and only those names count as a buy now (house rule: only a Max Buy starts a position). Every other ranked name is waiting for its weekly Max Buy.",
             "The Conviction score adds up to 40 points (score × 0.4).",
+            "Future return adds up to 10 points or takes away up to 5: the yearly return from today's price to the Jan 2028 and Jan 2029 estimates in values.json (Jan 2029 counts twice as much), one point per 6% a year; half weight when both estimates are low confidence.",
             "Fair value adds or takes away up to 15 points (20 points per 100% under or over values.json fair value); low-confidence values, mostly crypto, count half.",
             "Names the house said no to (seat 'house: pass' or house.own false) are never ranked in the Top 25 — they stay in the rest list with the reason, not just down-ranked. Non-core names that fail the gate without a Max Buy are also left out.",
             "Only names scoring 60 or higher can appear in the Top 25, including core names. A score under 60 is a hard exclusion, not a points penalty. Up to 10 more points for price sitting at the planned buy 1 with room above the weekly-close cut; names outside the core also lose 5 each for failing the gate, for a score under 60, and for having no score at all. Missing inputs score neutral and are flagged.",

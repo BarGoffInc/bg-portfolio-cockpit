@@ -501,6 +501,53 @@ try:
                 E(f"PRICE CHECK FAILED {_bt}: values.json price {_v['price']} is more than 10% off the fresh quote {_r['fresh_price']}")
 except Exception as _x:
     E(f"PRICE CHECK: price audit check could not run: {_x}")
+# ---- Dec 17, 2026: three-value fair values (fv3.py) - one source, pages cannot disagree ----
+try:
+    _vv = J("values.json") or {}
+    _fi = J("fv-inputs.json") or {}
+    _bn = J("buynow-rank.json") or {}
+    _pn = J("plan-now.json") or {}
+    _names = _vv.get("names") or {}
+    _stocks = [t for t in (_fi.get("names") or {})] + ["MSTR", "URNM", "SPCX"]
+    for _t in _stocks:
+        _v = _names.get(_t)
+        if not _v:
+            continue
+        _f = _v.get("fv3") or {}
+        if _f.get("status") not in ("ok", "not enough data"):
+            E(f"FAIR VALUE {_t}: no three-value result from fv3.py")
+            continue
+        _tg = _v.get("targets") or {}
+        if not _tg.get("jan2028") or not _tg.get("jan2029"):
+            E(f"FAIR VALUE {_t}: Jan 2028 / Jan 2029 estimates missing")
+        if _f.get("status") == "ok":
+            if _v.get("fair_value") is None:
+                E(f"FAIR VALUE {_t}: fv3 ok but no fair value")
+            elif _v.get("price") and _v.get("pct_vs_value") is not None:
+                _exp = (_v["price"] / _v["fair_value"] - 1) * 100
+                if abs(_exp - _v["pct_vs_value"]) > 1.0:
+                    E(f"FAIR VALUE {_t}: gap {_v['pct_vs_value']}% does not match price {_v['price']} vs fair value {_v['fair_value']}")
+    try:
+        _fa = datetime.fromisoformat(_fi.get("fetched_at") or "") if _fi.get("fetched_at") else None
+    except Exception:
+        _fa = None
+    _fa_h = age_h(_fa) if _fa else None
+    if _fa_h is not None and _fa_h > 8 * 24:
+        E(f"FAIR VALUE: analyst forecasts (fv-inputs.json) are {_fa_h/24:.1f} days old; they must refresh weekly")
+    for _r in (_bn.get("top") or []) + (_bn.get("rest") or []):
+        _v = _names.get(_r.get("t"))
+        if not _v or not (_v.get("fv3") or {}).get("status") == "ok":
+            continue
+        _tg = _v.get("targets") or {}
+        for _k, _src in (("fair_value", _v.get("fair_value")), ("fv2028", (_tg.get("jan2028") or {}).get("value")), ("fv2029", (_tg.get("jan2029") or {}).get("value"))):
+            if _r.get(_k) is not None and _src is not None and abs(_r[_k] - _src) > 0.01 * max(1, abs(_src)):
+                E(f"FAIR VALUE {_r.get('t')}: Top 25 shows {_k} {_r[_k]} but values.json has {_src}")
+    for _n in _pn.get("new_names") or []:
+        _v = _names.get(_n.get("t"))
+        if _v and (_v.get("fv3") or {}).get("status") == "ok" and not _n.get("fv3"):
+            E(f"FAIR VALUE {_n.get('t')}: plan page still shows the old house fair value instead of values.json")
+except Exception as _x:
+    E(f"FAIR VALUE: three-value check could not run: {_x}")
 rep = {"at": now.isoformat(), "ok": not errs, "errors": errs, "warnings": warns}
 (D / "consistency-report.json").write_text(json.dumps(rep, indent=1))
 if "--quiet" not in sys.argv:
