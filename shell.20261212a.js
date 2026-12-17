@@ -11,6 +11,28 @@
   function money(v){if(v==null)return '';var a=Math.abs(v);return '$'+(a>=1000?Math.round(v).toLocaleString():a>=1?v.toFixed(2):String(+v.toPrecision(4)))}
   function css(id,href){if(document.getElementById(id)||document.querySelector('link[href="'+href+'"]'))return;var lk=document.createElement('link');lk.id=id;lk.rel='stylesheet';lk.href=href;document.head.appendChild(lk);}
   css('shell-css','shell.20261212a.css');
+  /* Dec 17, 2026: "Prices as of ..." line + plain-English badge when the price audit failed (price_audit.json). */
+  g('price_audit.json').then(function(pa){
+    if(!pa||document.getElementById('prices-asof'))return;
+    var d=document.createElement('div');d.id='prices-asof';
+    d.style.cssText='text-align:center;font-size:13px;padding:5px 12px;background:#eef3f5;color:#243b44;border-bottom:1px solid #d5e0e4';
+    var txt=esc(pa.prices_as_of_label||('Prices checked '+esc(pa.checked_et||'')));
+    if(pa.status!=='pass'){var names=(pa.bad_names||[]).map(function(b){return b.ticker}).join(', ');
+      txt+=' &nbsp;<span style="background:#b3261e;color:#fff;font-weight:700;padding:2px 8px;border-radius:10px">Price check failed'+(names?': '+esc(names)+' may be out of date or wrong':'')+'. Do not act on those prices yet.</span>';}
+    d.innerHTML=txt;
+    var rc=document.getElementById('rankings-recheck');
+    var hd=rc||document.querySelector('header.top')||document.querySelector('header');
+    if(hd&&hd.parentNode)hd.parentNode.insertBefore(d,hd.nextSibling);else document.body.insertBefore(d,document.body.firstChild);
+  });
+  /* Dec 17, 2026: re-check banner. Shown on every main page while rankings-status.json says recheck = true. */
+  g('rankings-status.json').then(function(st){
+    if(!st||!st.recheck||document.getElementById('rankings-recheck'))return;
+    var d=document.createElement('div');d.id='rankings-recheck';d.setAttribute('role','alert');
+    d.style.cssText='background:#b3261e;color:#fff;font-weight:700;text-align:center;padding:10px 14px;font-size:16px;line-height:1.35';
+    d.innerHTML=esc(st.message||"Rankings being re-checked, don't act on these yet")+(st.detail?'<div style="font-weight:400;font-size:13px;margin-top:3px">'+esc(st.detail)+'</div>':'');
+    var hd=document.querySelector('header.top')||document.querySelector('header');
+    if(hd&&hd.parentNode)hd.parentNode.insertBefore(d,hd.nextSibling);else document.body.insertBefore(d,document.body.firstChild);
+  });
   var el=document.querySelector('[data-asof]');
   var TIER={GREEN:{name:'All clear',say:'Run the normal plan.'},
             YELLOW:{name:'Caution',say:'Seatbelt on: no new lottery bets, keep core, finish approved exits.'},

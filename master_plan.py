@@ -367,6 +367,8 @@ def _rebuild_locked(fast, bake, py, subprocess, time):
         steps += [("model book (Conviction's book page)", [py, MB + "/model_book.py", "mark"], MB),
                   ("threat page", [py, str(D / "threat.py")], None),
                   ("stamp (one book snapshot on every file)", [py, str(D / "stamp_sync.py")], None),
+                  ("fresh prices + price audit (price_audit.py -> price_audit.json)", [py, str(D / "price_audit.py"), "--dir", str(D)], None),
+                  ("Top 25 buy-now rank after fresh prices", [py, str(D / "buynow_rank.py"), "--dir", str(D)], None),
                   ("consistency check", [py, str(D / "check_consistency.py"), "--quiet"], None)]
     rc, results = 0, []
     for name, cmd, cwd in steps:

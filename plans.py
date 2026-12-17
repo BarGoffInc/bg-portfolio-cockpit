@@ -31,7 +31,7 @@ STATUSES = ["planned", "armed", "filled", "partially filled", "missed", "cancell
 ACTIVE = {"planned", "armed", "partially filled"}
 BUY_KINDS = {"buy_rung", "rebuy_rung", "strength_add"}
 SELL_KINDS = {"sell_target", "runner", "kill_line"}
-CB_PRODUCT = {"JUP": "JUPITER-USD"}  # ticker -> Coinbase product override
+CB_PRODUCT = {"JUP": "JUPITER-USD", "LIT": "LIGHTER-USD"}  # ticker -> Coinbase product override (Dec 17 2026: LIT-USD is the delisted Litentry token, ~$0.80)
 
 
 def now_et():

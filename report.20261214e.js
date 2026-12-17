@@ -68,15 +68,18 @@ function stockLive(q,ex){
       src:'TradingView screener ('+row.s+', delayed ~15 min)',chgLabel:'Today'}};
   }).catch(()=>({ok:false,err:'network'}));}
 function coinbaseLive(q){
-  const now=Math.floor(Date.now()/1000),day=86400,iso=s=>new Date(s*1000).toISOString(),P=encodeURIComponent(q)+'-USD';
+  const now=Math.floor(Date.now()/1000),day=86400,iso=s=>new Date(s*1000).toISOString(),CBPROD={LIT:'LIGHTER',JUP:'JUPITER'} /* Dec 17: Coinbase LIT-USD / JUP-USD are old delisted tokens, not Lighter / Jupiter */,P=encodeURIComponent(CBPROD[q]||q)+'-USD';
   const u=(a,b)=>CB+P+'/candles?granularity=86400&start='+iso(a)+'&end='+iso(b);
   return Promise.all([retry(()=>getJT(u(now-299*day,now)),1),getJT(u(now-400*day,now-300*day)).catch(()=>[]),getJT(CB+P+'/stats').catch(()=>null)]).then(([a,b2,st])=>{
     const m={};a.concat(b2).forEach(c=>m[c[0]]=c);const rows=Object.values(m).sort((x,y)=>x[0]-y[0]);if(rows.length<20)return null;
     const cl=rows.map(c=>c[4]),f=fromSeries(cl,rows.map(c=>c[2]),rows.map(c=>c[1]));
     const last=st&&st.last?+st.last:cl[cl.length-1],open=st&&st.open?+st.open:null;
-    return Object.assign(f,{cls:'crypto',px:last,chg:open?dist(open,last):null,chgLabel:'24h',vol:st&&st.volume?+st.volume*last:null,src:'Coinbase Exchange ('+q+'-USD)'});
+    return Object.assign(f,{cls:'crypto',px:last,chg:open?dist(open,last):null,chgLabel:'24h',vol:st&&st.volume?+st.volume*last:null,src:'Coinbase Exchange ('+(CBPROD[q]||q)+'-USD)'});
   }).catch(()=>null);}
+const CGID={BTC:'bitcoin',ETH:'ethereum',SOL:'solana',XRP:'ripple',HYPE:'hyperliquid',UNI:'uniswap',DRIFT:'drift-protocol',LIT:'lighter',NEAR:'near',RENDER:'render-token',SUI:'sui',TAO:'bittensor',ZEC:'zcash',AKT:'akash-network',VVV:'venice-token',SPX:'spx6900',SPX6900:'spx6900',LINK:'chainlink',ENA:'ethena',ASTER:'aster-2',MORPHO:'morpho',PUMP:'pump-fun',JUP:'jupiter-exchange-solana',CAKE:'pancakeswap-token',DRV:'derive',FET:'fetch-ai',SEI:'sei-network',VIRTUAL:'virtual-protocol',BP:'backpack'}; // Dec 17: look coins up by CoinGecko id, so copycat tokens with the same symbol (e.g. based-spx6900) are never used
 function geckoMarket(q){
+  const id=CGID[String(q).toUpperCase()];
+  if(id)return retry(()=>getJT(CG+'coins/markets?vs_currency=usd&ids='+encodeURIComponent(id)),1).then(L=>{const c=(L||[])[0];if(!c)return null;return {id:c.id,name:c.name,rank:c.market_cap_rank,mcap:c.market_cap,fdv:c.fully_diluted_valuation,px:c.current_price,chg:c.price_change_percentage_24h,vol:c.total_volume,ath:c.ath,athChg:c.ath_change_percentage};}).catch(()=>null);
   return retry(()=>getJT(CG+'coins/markets?vs_currency=usd&symbols='+encodeURIComponent(q.toLowerCase())+'&include_tokens=top'),1).then(L=>{
     const c=(L||[]).filter(x=>String(x.symbol).toUpperCase()===q).sort((a,b)=>(a.market_cap_rank||1e9)-(b.market_cap_rank||1e9))[0];if(!c)return null;
     return {id:c.id,name:c.name,rank:c.market_cap_rank,mcap:c.market_cap,fdv:c.fully_diluted_valuation,px:c.current_price,chg:c.price_change_percentage_24h,vol:c.total_volume,ath:c.ath,athChg:c.ath_change_percentage};

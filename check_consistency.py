@@ -475,6 +475,32 @@ try:
                 E(f"{_n}: built from book {_row.get('book_usd')} as of {_row.get('book_as_of_et')}, but book.json is {bt} as of {bk.get('as_of_et')} (files are not from one snapshot)")
 except Exception as _x:
     W(f"sync.json check skipped: {_x}")
+# ---- Dec 17, 2026: price audit (price_audit.py runs just before this check on every rebuild) ----
+try:
+    _pa = J("price_audit.json")
+    if not _pa:
+        E("PRICE CHECK: price_audit.json missing (the fresh-price audit did not run)")
+    else:
+        if _pa.get("status") != "pass":
+            for _b in _pa.get("bad_names") or []:
+                E(f"PRICE CHECK FAILED {_b.get('ticker')}: stored {_b.get('stored_price')} vs fresh {_b.get('fresh_price')} - " + "; ".join(_b.get("problems") or []))
+        try:
+            _age_h = (now - datetime.fromisoformat(_pa.get("checked_at_iso"))).total_seconds() / 3600 if _pa.get("checked_at_iso") else None
+        except Exception:
+            _age_h = None
+        if _age_h is not None and _age_h > 4:
+            E(f"PRICE CHECK: price audit is {_age_h:.1f} hours old (prices may be stale)")
+        _vv = J("values.json") or {}
+        _rows = {r.get("ticker"): r for r in _pa.get("names") or []}
+        for _t, _v in (_vv.get("names") or {}).items():
+            _bt = "SPX6900" if _t == "SPX" else _t
+            _r = _rows.get(_bt)
+            if not _r or _r.get("fresh_price") in (None, 0) or _v.get("price") in (None, 0):
+                continue
+            if abs(_v["price"] / _r["fresh_price"] - 1) > 0.10:
+                E(f"PRICE CHECK FAILED {_bt}: values.json price {_v['price']} is more than 10% off the fresh quote {_r['fresh_price']}")
+except Exception as _x:
+    E(f"PRICE CHECK: price audit check could not run: {_x}")
 rep = {"at": now.isoformat(), "ok": not errs, "errors": errs, "warnings": warns}
 (D / "consistency-report.json").write_text(json.dumps(rep, indent=1))
 if "--quiet" not in sys.argv:

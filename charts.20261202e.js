@@ -458,7 +458,7 @@ function logicalOf(dateStr,at){
 async function loadCandles(t,at){
   const baked=await get('candles/'+encodeURIComponent(t)+'.json');let rows={};let src=baked?baked.source:'';
   (baked&&baked.bars||[]).forEach(r=>rows[r[0]]={time:r[0],open:r[1],high:r[2],low:r[3],close:r[4]});
-  if(at==='crypto'){try{const r=await fetch('https://api.exchange.coinbase.com/products/'+t+'-USD/candles?granularity=86400');
+  if(at==='crypto'){try{const r=await fetch('https://api.exchange.coinbase.com/products/'+(({LIT:'LIGHTER',JUP:'JUPITER'})[t]||t)+'-USD/candles?granularity=86400') /* Dec 17: LIT/JUP Coinbase tickers are old delisted tokens */;
       if(r.ok){const j=await r.json();j.forEach(c=>{const d=new Date(c[0]*1000).toISOString().slice(0,10);rows[d]={time:d,open:c[3],high:c[2],low:c[1],close:c[4]};});src='Coinbase '+t+'-USD daily (live)';}}catch(e){}}
   return {bars:Object.values(rows).sort((a,b)=>a.time.localeCompare(b.time)),src,baked:baked&&baked.baked_at};}
 
@@ -957,6 +957,13 @@ function fvBadge(info){
   if(!info||!info.low) return '';
   return `<span class="fv-conf-badge" title="${esc(info.why)}">Low-confidence fair value</span>`;
 }
+function priceAsOfText(v){
+  // Dec 17, 2026: plain-English price date on every name profile
+  const a=String((v&&v.as_of)||'');
+  if(!a) return 'Price date not recorded';
+  if(/close$/i.test(a)) return 'Price as of the '+a.replace(/,?\s*close$/i,'')+' close';
+  return 'Price as of '+a;
+}
 function paintFairValue(t){
   const v=fairOf(t);
   const info=fvConfOf(v);
@@ -993,6 +1000,7 @@ function paintFairValue(t){
   const stale=v.stale?`<div class="fvnote" style="margin-top:4px;font-size:12px;color:#8a4b00">${esc(v.stale)}</div>`:'';
   return `<div class="fvbox ${cls}">
     <div class="fvline">Fair value ${fvMoney(v.fair_value)} · ${esc(side)} ${conf}</div>
+    <div class="fvprice" style="font-size:12.5px;color:#33464f;margin-top:2px">${v.price!=null?'Price used '+fvMoney(v.price)+' · ':''}${esc(priceAsOfText(v))}</div>
     ${whyLine}${opt}${note}${stale}
     <details class="fvdetails"><summary>Method and inputs</summary>
       ${range}

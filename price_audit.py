@@ -1,0 +1,406 @@
+#!/usr/bin/env python3
+"""Fresh-price pull + price audit for every scored/ranked name (Dec 17, 2026).
+
+  python3 price_audit.py [--dir DIR] [--no-fix]
+
+Runs on every cockpit rebuild (master_plan.py rebuild, which the 3-hourly refresh_orch.py runs), after the
+engine, fair-value marks and candle bake, and before the consistency check.
+
+1. Pulls a fresh quote for every name in values.json / ranking.json:
+     US stocks/ETFs : Yahoo chart meta regularMarketPrice + regularMarketTime (the latest trade or close,
+                      even when Yahoo's daily bar list is missing the latest session, which happened on the
+                      ~9 PM ET refresh on Dec 14, 15 and 16), checked against Nasdaq's quote.
+     crypto         : CoinGecko (same ids as fair_values.py), DexScreener for the DEX-only meme tokens.
+2. Repairs (unless --no-fix): values.json price + % vs fair value, engine.json px (only when it is off the
+   fresh quote), and a missing latest daily bar in candles/<T>.json. Fair values themselves are never changed.
+3. Audits every name: stored price older than 1 trading day, or more than 10% off the fresh quote, or no fresh
+   quote -> bad. Writes price_audit.json (pass/fail + bad names) and exits 1 on fail so the refresh reports it.
+Nothing here places or changes an order, and no plan decision is touched.
+"""
+import json, os, sys, time, datetime as dt, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from zoneinfo import ZoneInfo
+
+ET = ZoneInfo("America/New_York")
+HERE = os.path.dirname(os.path.abspath(__file__))
+YSYM = {"SKHY": "000660.KS", "BRK.B": "BRK-B"}
+CG = {"BTC": "bitcoin", "ETH": "ethereum", "SOL": "solana", "XRP": "ripple", "HYPE": "hyperliquid", "UNI": "uniswap",
+      "DRIFT": "drift-protocol", "LIT": "lighter", "NEAR": "near", "RENDER": "render-token", "SUI": "sui", "TAO": "bittensor",
+      "ZEC": "zcash", "AKT": "akash-network", "VVV": "venice-token", "SPX": "spx6900",
+      "LINK": "chainlink", "ENA": "ethena", "ASTER": "aster-2", "MORPHO": "morpho", "PUMP": "pump-fun", "JUP": "jupiter-exchange-solana",
+      "CAKE": "pancakeswap-token", "DRV": "derive", "FET": "fetch-ai", "SEI": "sei-network", "VIRTUAL": "virtual-protocol", "BP": "backpack"}
+FLOOR = {"SPX": "0xe0f63a424a4439cbe457d80e4f4b51ad25b2c56c", "DJI6930": "DQnkBM4eYYMnVE8Qy2K3BB7uts1fh2EwBVktEz6jpump",
+         "WOOD": "0xf8bc08092c06db6148114dcf82af881f1085f92b", "ZCM": "0x975fAEd559B45fEB8A5c5CeB940e614302947777",
+         "STONK": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx", "DRIFT": "DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7",
+         "ZCAT": "HcRLc9VDgjLeK154xDawfb1dmVJ98DoSqcwTHGqiDeJR", "SI": "DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP",
+         "FONE": "CTPoyCwkjMvoJwU4xvZZqoD8tiYk6yDchySiN5gGpump", "PENGO": "F2k82EcxLtzekq1bfoGVdgp6EXZ5dLT1jE7g3LvQpump",
+         "BP": "BPxxfRCXkUVhig4HS1Lh7kZqV6SPJhzfEk4x6fVBjPCy"}
+ALIAS = {"SPX6900": "SPX"}          # board ticker -> values ticker
+NO_FEED = {"SN51+SN4"}               # subnet basket: no public price feed
+OFF_PCT = 10.0
+ENGINE_FIX_PCT = 3.0
+
+
+def now_et():
+    return dt.datetime.now(ET)
+
+
+def fmt_et(d):
+    h = d.strftime("%I").lstrip("0") or "12"
+    return f"{d.strftime('%b')} {d.day}, {d.year} {h}:{d.strftime('%M')} {d.strftime('%p')} ET"
+
+
+def short_et(d):
+    h = d.strftime("%I").lstrip("0") or "12"
+    return f"{d.strftime('%b')} {d.day}, {h}:{d.strftime('%M')} {d.strftime('%p')} ET"
+
+
+def get(url, tries=3, timeout=25, data=None, headers=None):
+    last = None
+    for i in range(tries):
+        try:
+            h = headers or {"User-Agent": "Mozilla/5.0"}
+            req = urllib.request.Request(url, headers=h, data=data)
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return json.loads(r.read().decode("utf-8", "ignore"))
+        except Exception as e:
+            last = e
+            time.sleep(1.5 * (i + 1))
+    raise RuntimeError(f"{url.split('?')[0]}: {last}")
+
+
+def num(s):
+    if s is None: return None
+    if isinstance(s, (int, float)): return float(s)
+    s = str(s).strip().replace("$", "").replace(",", "")
+    try: return float(s)
+    except ValueError: return None
+
+
+def load(p):
+    with open(p) as f:
+        return json.load(f)
+
+
+def save(p, obj, indent=1):
+    tmp = p + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=indent)
+    os.replace(tmp, p)
+
+
+def prev_trading_day(d):
+    d = d - dt.timedelta(days=1)
+    while d.weekday() >= 5:
+        d -= dt.timedelta(days=1)
+    return d
+
+
+# ------------------------------------------------------------------ fresh quotes
+def yahoo_quote(t):
+    s = YSYM.get(t, t)
+    for host in ("query1", "query2"):
+        try:
+            j = get(f"https://{host}.finance.yahoo.com/v8/finance/chart/{s}?range=5d&interval=1d", tries=2)
+            r = j["chart"]["result"][0]
+            m = r["meta"]
+            tz = ZoneInfo(m.get("exchangeTimezoneName") or "America/New_York")
+            rmt = m.get("regularMarketTime")
+            q = r["indicators"]["quote"][0]
+            bars = []
+            for i, ts in enumerate(r.get("timestamp") or []):
+                o, h, l, c, v = (q[k][i] for k in ("open", "high", "low", "close", "volume"))
+                if None in (o, h, l, c):
+                    continue
+                bars.append([dt.datetime.fromtimestamp(ts, tz).date().isoformat(), o, h, l, c, v or 0])
+            return dict(price=m.get("regularMarketPrice"), time=dt.datetime.fromtimestamp(rmt, ET) if rmt else None,
+                        session=dt.datetime.fromtimestamp(rmt, tz).date().isoformat() if rmt else None,
+                        currency=m.get("currency"), source=f"Yahoo Finance ({s})", bars=bars,
+                        tz=str(tz), exchange=m.get("fullExchangeName") or m.get("exchangeName"))
+        except Exception:
+            continue
+    return None
+
+
+def nasdaq_quote(t):
+    try:
+        j = get(f"https://api.nasdaq.com/api/quote/{t}/info?assetclass=stocks", tries=2, timeout=15,
+                headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
+        d = j.get("data") or {}
+        pd_ = d.get("primaryData") or {}
+        sd = d.get("secondaryData") or {}
+        # after hours primaryData is the after-hours trade; secondaryData is the regular-session close
+        p = num(sd.get("lastSalePrice")) if sd.get("lastSalePrice") else num(pd_.get("lastSalePrice"))
+        return p
+    except Exception:
+        return None
+
+
+def coingecko(ids):
+    out = {}
+    try:
+        j = get("https://api.coingecko.com/api/v3/simple/price?vs_currencies=usd&include_last_updated_at=true&ids=" + ",".join(sorted(set(ids))))
+        for k, v in j.items():
+            if v.get("usd"):
+                out[k] = (float(v["usd"]), dt.datetime.fromtimestamp(v.get("last_updated_at") or time.time(), ET))
+    except Exception as e:
+        print("CoinGecko unavailable:", e, file=sys.stderr)
+    return out
+
+
+def dexscreener(addr):
+    try:
+        d = get(f"https://api.dexscreener.com/latest/dex/tokens/{addr}", tries=2, timeout=15)
+        ps = [x for x in (d.get("pairs") or []) if x["baseToken"]["address"].lower() == addr.lower()]
+        if not ps:
+            return None
+        return num(max(ps, key=lambda x: (x.get("liquidity") or {}).get("usd") or 0).get("priceUsd"))
+    except Exception:
+        return None
+
+
+def main():
+    a = sys.argv[1:]
+    dirp = a[a.index("--dir") + 1] if "--dir" in a else HERE
+    fix = "--no-fix" not in a
+    now = now_et()
+    V = load(os.path.join(dirp, "values.json"))
+    RK = load(os.path.join(dirp, "ranking.json"))
+    EN = load(os.path.join(dirp, "engine.json"))
+    board = {x["tk"]: x for x in RK.get("board", [])}
+    eng = {x["t"]: x for x in EN.get("names", [])}
+    names = {}  # values ticker -> cls
+    for t, v in (V.get("names") or {}).items():
+        bt = "SPX6900" if t == "SPX" else t
+        names[t] = (board.get(bt) or {}).get("cls") or ("crypto" if t in CG or t in FLOOR else "stock")
+    for bt, b in board.items():
+        t = ALIAS.get(bt, bt)
+        names.setdefault(t, b.get("cls"))
+
+    stocks = [t for t, c in names.items() if c not in ("crypto",) and t not in NO_FEED]
+    with ThreadPoolExecutor(8) as ex:
+        yq = dict(zip(stocks, ex.map(yahoo_quote, stocks)))
+    cg_ids = [CG[t] for t, c in names.items() if c == "crypto" and t in CG]
+    cgm = coingecko(cg_ids) if cg_ids else {}
+
+    fresh = {}
+    for t, c in names.items():
+        if t in NO_FEED:
+            continue
+        if c == "crypto":
+            if t in CG and CG[t] in cgm:
+                p, tm = cgm[CG[t]]
+                fresh[t] = dict(price=p, time=tm, source=f"CoinGecko ({CG[t]})")
+            elif t in FLOOR:
+                p = dexscreener(FLOOR[t])
+                if p:
+                    fresh[t] = dict(price=p, time=now, source="DexScreener")
+        else:
+            q = yq.get(t)
+            if q and q.get("price"):
+                fresh[t] = q
+
+    repairs = []
+    rows = []
+    bad = []
+    # ---------------- repairs ----------------
+    if fix:
+        changed = False
+        for t, v in (V.get("names") or {}).items():
+            f = fresh.get(t)
+            if not f or not f.get("price"):
+                continue
+            p = f["price"]
+            old = v.get("price")
+            asof = stock_asof(t, f, names.get(t)) if names.get(t) != "crypto" else fmt_et(f["time"])
+            if old is None or abs(old / p - 1) > 0.0005 or v.get("as_of") != asof:
+                if old is not None and abs(old / p - 1) > 0.005:
+                    repairs.append(dict(ticker=t, file="values.json", old=old, new=sig(p), old_as_of=v.get("as_of")))
+                v["price"] = sig(p)
+                v["as_of"] = asof
+                fv = v.get("fair_value")
+                v["pct_vs_value"] = round((p / fv - 1) * 100, 1) if fv else None
+                if v.get("optionality") and fv is not None:
+                    hi = max(0.0, p - fv)
+                    o = v["optionality"]
+                    o["high"] = sig(hi)
+                changed = True
+            v["price_source"] = f["source"]
+            v["price_time_et"] = fmt_et(f["time"]) if f.get("time") else None
+        if changed or True:
+            V["prices_marked_et"] = fmt_et(now)
+            save(os.path.join(dirp, "values.json"), V)
+        # engine px
+        ech = False
+        for bt, e in eng.items():
+            t = ALIAS.get(bt, bt)
+            f = fresh.get(t)
+            if not f or not f.get("price") or not e.get("px"):
+                continue
+            if abs(e["px"] / f["price"] - 1) * 100 > ENGINE_FIX_PCT:
+                repairs.append(dict(ticker=bt, file="engine.json", old=e["px"], new=f["price"], why="engine price off the fresh quote"))
+                e["px_before_audit"] = e["px"]
+                e["px"] = f["price"]
+                ech = True
+        if ech:
+            save(os.path.join(dirp, "engine.json"), EN, indent=None)
+        # candles: add the latest session if Yahoo's bar list dropped it
+        cdir = os.path.join(dirp, "candles")
+        for t in stocks:
+            f = fresh.get(t)
+            if not f or not f.get("session"):
+                continue
+            cp = os.path.join(cdir, f"{t}.json")
+            if not os.path.exists(cp):
+                continue
+            try:
+                c = load(cp)
+            except Exception:
+                continue
+            bars = c.get("bars") or []
+            if not bars or bars[-1][0] >= f["session"]:
+                continue
+            yb = [b for b in f.get("bars") or [] if b[0] == f["session"]]
+            if yb:
+                nb = [yb[0][0]] + [round(x, 6) for x in yb[0][1:]]
+            else:
+                p = f["price"]
+                nb = [f["session"], p, p, p, p, 0]
+            repairs.append(dict(ticker=t, file=f"candles/{t}.json", old=bars[-1][0], new=nb[0], why="latest daily bar missing"))
+            bars.append(nb)
+            c["bars"] = bars
+            save(cp, c, indent=None)
+
+    # ---------------- audit ----------------
+    for t in sorted(names):
+        bt = "SPX6900" if t == "SPX" else t
+        cls = names[t]
+        v = (V.get("names") or {}).get(t) or {}
+        f = fresh.get(t)
+        stored = v.get("price")
+        e = eng.get(bt) or {}
+        row = dict(ticker=bt, cls=cls, stored_price=stored, stored_as_of=v.get("as_of"),
+                   fresh_price=sig(f["price"]) if f else None,
+                   fresh_time_et=fmt_et(f["time"]) if f and f.get("time") else None,
+                   fresh_source=f["source"] if f else None,
+                   engine_price=e.get("px"), fair_value=v.get("fair_value"), pct_vs_value=v.get("pct_vs_value"),
+                   problems=[])
+        if t in NO_FEED:
+            row["note"] = "No public price feed for this basket; price not verified."
+            rows.append(row)
+            continue
+        if not f:
+            row["problems"].append("no fresh quote could be pulled")
+        else:
+            if stored is None:
+                row["problems"].append("no stored price")
+            else:
+                d = (stored / f["price"] - 1) * 100
+                row["diff_pct"] = round(d, 2)
+                if abs(d) > OFF_PCT:
+                    row["problems"].append(f"stored price is {d:+.1f}% off the fresh quote")
+            if e.get("px") and f["price"]:
+                de = (e["px"] / f["price"] - 1) * 100
+                row["engine_diff_pct"] = round(de, 2)
+                if abs(de) > OFF_PCT:
+                    row["problems"].append(f"Charts/engine price is {de:+.1f}% off the fresh quote")
+            # staleness
+            if cls != "crypto":
+                sd = parse_asof(v.get("as_of"))
+                sess = dt.date.fromisoformat(f["session"]) if f.get("session") else None
+                # a stored stock price must be from the latest session (the ~9 PM ET refresh kept showing the prior day close)
+                if sd and sess and sd < sess:
+                    row["problems"].append(f"stored price is from {v.get('as_of')}, which is before the latest session {sess}")
+                cp = os.path.join(dirp, "candles", f"{t}.json")
+                if os.path.exists(cp) and sess:
+                    try:
+                        lb = load(cp)["bars"][-1][0]
+                        row["chart_last_bar"] = lb
+                        if dt.date.fromisoformat(lb) < prev_trading_day(sess):
+                            row["problems"].append(f"chart candles end {lb}, more than 1 trading day old")
+                    except Exception:
+                        pass
+                # second source for US stocks
+                if t not in YSYM and cls != "crypto":
+                    nq = nasdaq_quote(t)
+                    if nq:
+                        row["nasdaq_price"] = nq
+                        if abs(nq / f["price"] - 1) * 100 > OFF_PCT:
+                            row["problems"].append(f"Yahoo quote {f['price']} and Nasdaq quote {nq} disagree by more than 10%")
+            else:
+                if f.get("time") and (now - f["time"]).total_seconds() > 26 * 3600:
+                    row["problems"].append(f"fresh crypto quote itself is older than a day ({fmt_et(f['time'])})")
+        if row["problems"]:
+            bad.append(dict(ticker=bt, problems=row["problems"], stored_price=stored, fresh_price=row["fresh_price"]))
+        rows.append(row)
+
+    # US-listed stocks only: SK Hynix (Korea) closes on Korean time and would skew the label
+    stock_times = [fresh[t]["time"] for t in stocks if t in fresh and fresh[t].get("time") and t not in YSYM]
+    latest_stock = max(stock_times) if stock_times else None
+    label = prices_label(latest_stock, now)
+    out = dict(
+        about="Fresh-price audit for every scored/ranked name. Written by price_audit.py on every cockpit rebuild (3-hourly refresh). pass = every stored price is within 10% of a fresh quote and no more than 1 trading day old.",
+        checked_et=fmt_et(now),
+        checked_at_iso=now.isoformat(timespec="seconds"),
+        status="fail" if bad else "pass",
+        prices_as_of_label=label,
+        stocks_as_of_et=fmt_et(latest_stock) if latest_stock else None,
+        crypto_as_of_et=fmt_et(now),
+        names_checked=len(rows),
+        bad_count=len(bad),
+        bad_names=bad,
+        repairs=repairs,
+        not_verified=[t for t in names if t in NO_FEED],
+        names=rows,
+    )
+    save(os.path.join(dirp, "price_audit.json"), out)
+    print(f"price_audit: {out['status'].upper()} | {len(rows)} names checked | bad {len(bad)} | repairs {len(repairs)} | {label}")
+    for b in bad:
+        print("  BAD", b["ticker"], "; ".join(b["problems"]))
+    return 1 if bad else 0
+
+
+def sig(v):
+    if v is None: return None
+    if v == 0: return 0.0
+    if abs(v) >= 1: return round(v, 2)
+    return float(f"{v:.4g}")
+
+
+def parse_asof(s):
+    if not s: return None
+    try:
+        parts = str(s).replace(",", "").split()
+        return dt.datetime.strptime(" ".join(parts[:3]), "%b %d %Y").date()
+    except Exception:
+        return None
+
+
+def stock_asof(t, f, cls):
+    tm = f.get("time")
+    if not tm:
+        return fmt_et(now_et())
+    sess = dt.date.fromisoformat(f["session"]) if f.get("session") else tm.date()
+    # regular session finished? quote time at/after the close -> "close"
+    if t in YSYM:
+        return f"{sess.strftime('%b')} {sess.day}, {sess.year} close"
+    close_dt = dt.datetime.combine(sess, dt.time(16, 0), ET)
+    if tm >= close_dt - dt.timedelta(minutes=1):
+        return f"{sess.strftime('%b')} {sess.day}, {sess.year} close"
+    return fmt_et(tm)
+
+
+def prices_label(latest_stock, now):
+    if not latest_stock:
+        return f"Prices as of {short_et(now)}"
+    d = latest_stock.astimezone(ET)
+    close_dt = dt.datetime.combine(d.date(), dt.time(16, 0), ET)
+    if d >= close_dt - dt.timedelta(minutes=1):
+        s = f"stock close {d.strftime('%b')} {d.day}, 4:00 PM ET"
+    else:
+        s = f"stocks {short_et(d)}"
+    return f"Prices as of {s}; crypto {short_et(now)}"
+
+
+if __name__ == "__main__":
+    sys.exit(main())
