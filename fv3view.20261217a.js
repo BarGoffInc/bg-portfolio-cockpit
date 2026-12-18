@@ -45,7 +45,7 @@
     var opt2=v.optionality&&v.optionality.label?'<p><b>Not in the number:</b> '+esc(v.optionality.label.replace('Optionality: ',''))+'.</p>':'';
     h+='<details class="fv3-d"><summary>How we got this</summary>'+
       '<p>'+esc(f.plain)+'</p>'+
-      '<p>Each number blends three cases: a bad case (25%), the middle case (50%) and a good case (25%). The range shows the bad and good cases. The 2028 and 2029 estimates carry the same steps forward using analysts’ later-year forecasts, then growth that slows each year.</p>'+
+      '<p>Each number is the middle case. The range shows the bad and good cases. The 2028 and 2029 estimates carry the same steps forward using analysts’ later-year forecasts, then growth that slows each year.</p>'+
       opt2+hr+(notes?'<ul>'+notes+'</ul>':'')+(ins?'<ul class="fv3-ins">'+ins+'</ul>':'')+
       '<p class="fv3-asof">Today’s price is checked on every refresh. Analyst forecasts were last pulled '+esc(f.inputs_as_of||'n/a')+' and are refreshed every week before Sunday scoring. Computed '+esc(f.computed_et||'')+'.</p>'+
       '</details></div>';

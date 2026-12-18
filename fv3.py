@@ -26,7 +26,7 @@ VALUE at a date = P/E at that date x earnings for the 12 months after that date 
   subtracted the same way.
 CASES: bear = earnings at the lower of the lowest analyst estimate and 80% of the average, multiple x0.75;
   base = average estimates; bull = highest estimate (at most +50%), multiple x1.15. Bear and bull widen further out.
-  Headline = 25% bear + 50% base + 25% bull.
+  Headline = the base case (Option B, Dec 17, 2026; was 25% bear + 50% base + 25% bull). Bear and bull ranges are kept.
 """
 import json, os, sys, math
 from datetime import datetime, date, timedelta
@@ -38,6 +38,9 @@ sys.path.insert(0, HERE)
 W = {"bear": 0.25, "base": 0.50, "bull": 0.25}
 DATES = {"today": None, "jan2028": date(2028, 1, 1), "jan2029": date(2029, 1, 1)}
 MKT_G = 0.08; TERM_G = 0.06; FADE_YEARS = 5
+# Option B (Pablo, Dec 17, 2026): growth premium halved (was 1.5), margin bonus capped at 1.05, headline = base case
+GROWTH_SLOPE = 0.75; MARGIN_BONUS_CAP = 1.05
+HEAD = {"bear": 0.0, "base": 1.0, "bull": 0.0}  # headline weights: the base case
 KEPT = {"URNM", "MSTR"}
 PARTS = {"TSLA", "SPCX"}
 MEMORY = {"MU", "SNDK", "SKHY"}
@@ -84,7 +87,7 @@ def margin_factor(m):
 
 def pe_of(g, M, mf, sec):
     cap, f = sec[0], sec[1]
-    return clamp(M * (1 + 1.5 * (clamp(g, -0.10, 0.40) - MKT_G)) * mf * f, 8.0, cap)
+    return clamp(M * (1 + GROWTH_SLOPE * (clamp(g, -0.10, 0.40) - MKT_G)) * min(mf, MARGIN_BONUS_CAP) * f, 8.0, cap)
 
 def fy_label_to_end(s):
     try: m = datetime.strptime(s.strip(), "%b %Y")
@@ -164,6 +167,21 @@ def m_earnings(t, o, price, cur, M, fx, today):
         for e, r in npts:
             if abs((e - fe).days) < 20: return r
     src = "Yahoo Finance"; use_nasdaq = False
+    mismatch = []
+    if ypts and npts and yfin == cur:
+        # Option B guard: Yahoo and Nasdaq disagree by >25% on the same fiscal year -> use the LOWER figure
+        fixed = []
+        for e, v in ypts:
+            r = nq_at(e); ya = v.get("avg"); na = (r or {}).get("consensusEPSForecast")
+            if r and ya and na and ya > 0 and na > 0 and abs(na / ya - 1) > 0.25 and na < ya:
+                nv = dict(avg=na, low=r.get("lowEPSForecast"), high=r.get("highEPSForecast"), n=r.get("noOfEstimates"))
+                fixed.append((e, nv))
+                mismatch.append(f"fiscal year ending {fmt_d(e)}: Yahoo {ya:.2f} vs Nasdaq {na:.2f}, more than 25% apart, so the lower figure (Nasdaq {na:.2f}) is used")
+            else:
+                if r and ya and na and ya > 0 and na > 0 and abs(na / ya - 1) > 0.25:
+                    mismatch.append(f"fiscal year ending {fmt_d(e)}: Yahoo {ya:.2f} vs Nasdaq {na:.2f}, more than 25% apart; Yahoo is the lower figure, so it is kept")
+                fixed.append((e, v))
+        ypts = fixed
     if len(ypts) == 2:
         r0 = ypts[1][1]["avg"] / ypts[0][1]["avg"] if ypts[0][1]["avg"] else None
         nr = nq_at(ypts[1][0])
@@ -182,6 +200,9 @@ def m_earnings(t, o, price, cur, M, fx, today):
     else:
         pts = ypts
     if not pts or not pts[-1][1]["avg"]: return None, "no analyst earnings estimates"
+    if mismatch and not use_nasdaq:
+        notes.extend("Input check: " + m for m in mismatch)
+        src = "Yahoo Finance, with Nasdaq's lower figure where the two disagree by more than 25%"
     base_pts = [(e, v["avg"]) for e, v in pts]
     n_an = max([v.get("n") or 0 for e, v in pts] or [0])
     last = pts[-1][1]
@@ -202,6 +223,12 @@ def m_earnings(t, o, price, cur, M, fx, today):
     path, n_known = build_path(base_pts, later, d, date(2031, 12, 31))
     consensus_end = path[n_known - 1][0]
     shares = y.get("shares")
+    if t in ("GOOG", "GOOGL") and shares:
+        # Yahoo's share count for Alphabet covers one share class only; the yearly share history counts all classes
+        _h = [v for _, v in ((o.get("series") or {}).get("annualOrdinarySharesNumber") or []) if v]
+        if _h and _h[-1] > shares * 1.3:
+            notes.append(f"Share count: Yahoo lists {shares/1e6:,.0f}M (one share class); cash and margin use all classes, {_h[-1]/1e6:,.0f}M")
+            shares = _h[-1]
     hist = []
     for dstr, ni in ((o.get("series") or {}).get("annualNetIncome") or []):
         if ni is not None and shares: hist.append((date.fromisoformat(dstr), to_cur(ni, yfin, cur, fx) / shares))
@@ -254,7 +281,7 @@ def m_earnings(t, o, price, cur, M, fx, today):
         cases = dict(bear=pe * 0.75 * e_ntm * lr + nc_ps, base=pe * e_ntm + nc_ps,
                      bull=min(pe * 1.15, cap * 1.15) * e_ntm * hr + nc_ps)
         cases = {c: max(0.0, v) for c, v in cases.items()}
-        out[key] = dict(cases={c: sig(v) for c, v in cases.items()}, value=sig(sum(W[c] * cases[c] for c in W)),
+        out[key] = dict(cases={c: sig(v) for c, v in cases.items()}, value=sig(cases["base"]),
                         eps_12m=sig(e_ntm), growth=round(g * 100, 1), pe=round(pe, 1),
                         beyond_consensus=(next_year(D0) > consensus_end + timedelta(days=60)))
     if not out.get("today"): return None, "next-12-month earnings are not positive"
@@ -322,7 +349,7 @@ def m_sales(t, o, price, cur, M, fx, today):
             return max(0.0, (rev * rr * mg * pm * 0.75 + nc) / sh)
         lr = low_r ** (1 + 0.5 * k); hr = high_r ** (1 + 0.5 * k)
         cases = dict(bear=val(margin * 0.6, pe * 0.75, lr), base=val(margin, pe, 1.0), bull=val(margin * 1.2, min(pe * 1.15, sec[0] * 1.15), hr))
-        out[key] = dict(cases={c: sig(v) for c, v in cases.items()}, value=sig(sum(W[c] * cases[c] for c in W)),
+        out[key] = dict(cases={c: sig(v) for c, v in cases.items()}, value=sig(cases["base"]),
                         revenue_12m=sig(rev), growth=round(g * 100, 1), pe=round(pe, 1), confidence="low")
     if not out.get("today"): return None, "no forward revenue"
     yt = y["fetched_at"][:10]
@@ -370,7 +397,7 @@ def m_parts(t, price, cur, M, today):
             tot["bull"] += rev * p["margin"] * 1.3 * min(pe * 1.15, 34.5)
             detail.append(f"{p['name'].split(' (')[0]}: {money(rev/1e9)}B sales × {p['margin']*100:.0f}% margin × {pe:.0f}×")
         cases = {cc: max(0.0, (v + nc) / shares) for cc, v in tot.items()}
-        out[key] = dict(cases={cc: sig(v) for cc, v in cases.items()}, value=sig(sum(W[cc] * cases[cc] for cc in W)), parts=detail,
+        out[key] = dict(cases={cc: sig(v) for cc, v in cases.items()}, value=sig(cases["base"]), parts=detail,
                         confidence="medium" if key == "today" else "low")
     ins = [dict(label=f"{p['name']} (filed, trailing 12 months)", value=f"{money(p['ttm']/1e9)}B, growing {p['g']*100:+.0f}% (9 months vs 9 months); normal margin {p['margin']*100:.0f}%: {p['why']}", as_of="filings: " + c["filings"]) for p in parts]
     ins.append(dict(label="Cash and investments minus debt", value=f"{money(nc/1e9)}B, counted in full", as_of="latest 10-Q"))
@@ -386,7 +413,7 @@ def m_cash(t, o, price, cur, fx):
     if not shares: return None, "no share count"
     nc = to_cur((y.get("cash") or 0) - (y.get("debt") or 0), y.get("financial_currency") or cur, cur, fx)
     v = max(0.0, nc / shares)
-    out = {"today": dict(cases={"bear": sig(v * 0.7), "base": sig(v), "bull": sig(v)}, value=sig(0.25 * v * 0.7 + 0.75 * v), confidence="low"),
+    out = {"today": dict(cases={"bear": sig(v * 0.7), "base": sig(v), "bull": sig(v)}, value=sig(v), confidence="low"),
            "jan2028": None, "jan2029": None}
     ins = [dict(label="Cash minus debt", value=f"{money(nc/1e6)}M ÷ {shares/1e6:,.0f}M shares = {money(v)} a share", as_of=y["fetched_at"][:10])]
     plain = "Almost no sales yet and losses ahead, so the only solid value is its cash minus debt per share. There isn't enough data for a 2028 or 2029 estimate."
@@ -466,7 +493,7 @@ def main():
         if "fv_prev_method" not in e:
             e["fv_prev_method"] = dict(fair_value=e.get("fair_value"), low=e.get("low"), method=e.get("method"), as_of=e.get("value_as_of"))
         e["fair_value"] = tv["value"]; e["base"] = tv["cases"]["base"]; e["low"] = tv["cases"]["bear"]; e["high"] = tv["cases"]["bull"]
-        e["cases"] = tv["cases"]; e["weights"] = W
+        e["cases"] = tv["cases"]; e["weights"] = HEAD
         e["pct_vs_value"] = round((price / tv["value"] - 1) * 100, 1) if price and tv["value"] else None
         e["confidence"] = "medium" if tv["confidence"] in ("high", "medium") else "low"
         e["fv_confidence"] = "high" if tv["confidence"] in ("high", "medium") and res["kind"] in ("earnings", "parts") else "low"
@@ -490,7 +517,7 @@ def main():
         e["source"] = "Yahoo Finance and Nasdaq analyst estimates and company financials (inputs " + (I.get("fetched_et") or "") + "); SEC filings for sum-of-the-parts names."
         done.append(t)
     V["fv3_about"] = ("Stocks: one formula (fv3.py) gives Fair value today, a Jan 2028 estimate and a Jan 2029 estimate, each a bear/base/bull range "
-                      "weighted 25/50/25. Inputs: fv-inputs.json (weekly). Recomputed against live prices on every refresh.")
+                      "headline = the base case (bear/base/bull range kept; Option B, Dec 17, 2026). Inputs: fv-inputs.json (weekly). Recomputed against live prices on every refresh.")
     V["fv3_computed_et"] = stamp; V["fv3_market_pe"] = round(M, 1); V["fv3_inputs_et"] = I.get("fetched_et")
     json.dump(V, open(vp, "w"), indent=1, ensure_ascii=False)
     print(f"fv3: {len(done)} stocks valued, not enough data: {nd} | market multiple {M:.1f}x")
