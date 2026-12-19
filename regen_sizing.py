@@ -277,7 +277,11 @@ def build(hl=None):
     eth_px = live_px("ETH") or 0
     eth_tot = byname.get("ETH", {}).get("value", 0)
     eth_sell = max(0, eth_tot - 2 * eth_px)
-    freed_now = dict(ETH=round(eth_sell), HOOD=val("HOOD"), LOTTERY=round(lottery["value"]))  # VVV is held (Board), not exiting (Pablo, Dec 14)
+    # Dec 18, 2026 (Pablo): HOOD is kept, and DOWGE (DJI6930), OTK, ZCAT and STONK are kept as lottery tickets. None of them count as money to free.
+    KEPT_LOTTERY = {"DJI6930", "OTK", "ZCAT", "STONK"}
+    kept_lot_usd = sum(p["usd"] for p in lottery["parts"] if p["name"] in KEPT_LOTTERY)
+    kept_lot_n = sum(1 for p in lottery["parts"] if p["name"] in KEPT_LOTTERY)
+    freed_now = dict(ETH=round(eth_sell), LOTTERY=round(lottery["value"] - kept_lot_usd))  # VVV is held (Board), not exiting (Pablo, Dec 14)
     freed_adr = {n: val(n) for n in adriano_n}
     deploy = dict(
         crdo_puts_collateral=17000, planned_stock_tickets=0, bids_total=round(bids_total),
@@ -306,7 +310,7 @@ def build(hl=None):
     top.append(dict(n=2, title="Merge the small AI and grid tickets", text="Cancel the TSM bid by hand%s, skip FIX (same theme as POWL). Keep CLS only as a slow four-step plan, bigger only if it gets cheaper. That leaves CRDO, MRVL, MU and CLS as the chip names next to core AVGO." % ((" (%s)" % K(tsm["notional"])) if tsm else "")))
     pcts = [x for x in (nu.get("size_to_pct"), hy.get("target_pct"), sp.get("target_pct")) if x]
     top.append(dict(n=3, title="Size up the three that are too small", text="NU to %d shares (%s), HYPE to %d (about %s more) and SPCX to about %d shares (about %s more). At those sizes each is %.1f%% to %.1f%% of the book." % (nu.get("size_to", 0), K(nu.get("size_to_notional", 0)), hy.get("target_units", 0), K(hy.get("add_usd", 0)), sp.get("target_units", 0), K(sp.get("add_usd", 0)), min(pcts or [0]), max(pcts or [0]))))
-    top.append(dict(n=4, title="Clean up the small stuff", text="About %s of small holdings can go: ETH (already underway), HOOD and %d lottery tokens. Anything that sells at a loss waits for Adriano's OK." % (K(freed_sum), lottery["count"])))
+    top.append(dict(n=4, title="Clean up the small stuff", text="About %s of small holdings can go: ETH (already underway) and %d small leftover tokens. HOOD and the lottery tickets DOWGE, OTK, ZCAT and STONK are kept, with no sale planned. Anything that sells at a loss waits for Adriano's OK." % (K(freed_sum), lottery["count"] - kept_lot_n)))
     top.append(dict(n=5, title="Talk with Adriano this week", text="%d names he bought, %s in all, are off limits until then. No action from us. This also decides how many names the book ends up with." % (len(adriano_n), K(freed_adr_sum))))
     cash_need = deploy_sum - 17000 + kept_bids
     out = dict(
