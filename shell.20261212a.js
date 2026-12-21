@@ -61,10 +61,10 @@
       var line1;
       if(defend)line1='<b>Market threat is '+esc(tier)+'.</b> '+esc(T.say)+' Follow the playbook before any new buys.';
       else if(buy.length)line1='<b>Ready to buy: '+buy.map(function(x){return '<a href="charts.html?t='+encodeURIComponent(x.t)+'">'+esc(x.t)+'</a>'}).join(', ')+'.</b> Confirmed weekly buy signal'+(buy.length>1?'s':'')+'. Everything else waits'+(rg&&rg.stock&&/off/i.test(rg.stock.state)?'; stock buys at half size while markets are risk-off':'')+'.';
-      else line1='<b>Nothing to buy today.</b> No name has a confirmed weekly buy signal yet. Keep cash ready.';
+      else line1='<b>Nothing to buy today.</b> No name has a confirmed weekly buy signal yet. The two-wave plan to 90–95% invested is on <a href="plan.html">The plan</a>.';
       var bits=[];
       if(T&&!defend)bits.push('Market threat <b>'+esc(tier)+'</b> ('+esc(T.name.toLowerCase())+'): '+esc(T.say.replace(/\.$/,''))+'.');
-      if(rg&&rg.crypto&&/off/i.test(rg.crypto.state))bits.push('Crypto: no new money until BTC\u2019s weekly trend turns up.');
+      if(rg&&rg.crypto&&/off/i.test(rg.crypto.state))bits.push('Crypto: the HYPE core build is in the two-wave deployment plan; other crypto adds wait for BTC\u2019s weekly trend to turn up.');
       var line2=bits.join(' ');
       var btns=[];
       if(defend)btns.push('<a class="ac-btn pri" href="threat.html">Open the playbook</a>');
