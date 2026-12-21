@@ -28,7 +28,8 @@ CG = {"BTC": "bitcoin", "ETH": "ethereum", "SOL": "solana", "XRP": "ripple", "HY
       "DRIFT": "drift-protocol", "LIT": "lighter", "NEAR": "near", "RENDER": "render-token", "SUI": "sui", "TAO": "bittensor",
       "ZEC": "zcash", "AKT": "akash-network", "VVV": "venice-token", "SPX": "spx6900",
       "LINK": "chainlink", "ENA": "ethena", "ASTER": "aster-2", "MORPHO": "morpho", "PUMP": "pump-fun", "JUP": "jupiter-exchange-solana",
-      "CAKE": "pancakeswap-token", "DRV": "derive", "FET": "fetch-ai", "SEI": "sei-network", "VIRTUAL": "virtual-protocol", "BP": "backpack"}
+      "CAKE": "pancakeswap-token", "DRV": "derive", "FET": "fetch-ai", "SEI": "sei-network", "VIRTUAL": "virtual-protocol", "BP": "backpack",
+      "SN53": "efficientfrontier"}   # engy, Bittensor SN53 (kept on watch Dec 21, 2026)
 FLOOR = {"SPX": "0xe0f63a424a4439cbe457d80e4f4b51ad25b2c56c", "DJI6930": "DQnkBM4eYYMnVE8Qy2K3BB7uts1fh2EwBVktEz6jpump",
          "WOOD": "0xf8bc08092c06db6148114dcf82af881f1085f92b", "ZCM": "0x975fAEd559B45fEB8A5c5CeB940e614302947777",
          "STONK": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx", "DRIFT": "DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7",
