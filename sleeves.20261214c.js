@@ -185,10 +185,10 @@ function render(D){
 
   // ---------- Cleanup ----------
   var deadKeys=Object.keys(S.dead.rows).sort(function(a,b2){return S.dead.rows[b2].mv-S.dead.rows[a].mv});
-  var deadRows=deadKeys.map(function(t){var r=S.dead.rows[t];return row(esc(t)+(roleOf(t)==='waiting_on_adriano'?' <em class="sv-th">waiting on Adriano</em>':''),esc(MSTAT[t]||'No role in the plan. Clear on strength; any loss sale waits for Adriano.'),k(r.mv),'')}).join('')+
+  var deadRows=deadKeys.map(function(t){var r=S.dead.rows[t];return row(esc(t)+(roleOf(t)==='waiting_on_adriano'?' <em class="sv-th">bought by Adriano</em>':''),esc(MSTAT[t]||'No role in the plan. Clear on strength; any loss sale waits for Adriano.'),k(r.mv),'')}).join('')+
     Object.keys(S.chal.rows).map(function(t){var r=S.chal.rows[t];return row(esc(t)+' <em class="sv-th">challenged</em>',esc(CHALLENGED[t]),k(r.mv),'')}).join('');
-  var cleanup='<section class="card wide sv-dead"><details><summary><b>Exiting, and waiting on Adriano</b> <span>'+k(S.dead.mv)+''+(S.chal.mv>1?' + '+k(S.chal.mv)+' challenged':'')+'</span></summary>'+
-    '<p class="note">Names outside the five sleeves. Exiting names are sold down by hand. '+PLANNED+'. Anything Adriano bought is frozen until Pablo talks with him.</p><div class="sv-list">'+deadRows+'</div></details></section>';
+  var cleanup='<section class="card wide sv-dead"><details><summary><b>Exiting, and bought by Adriano</b> <span>'+k(S.dead.mv)+''+(S.chal.mv>1?' + '+k(S.chal.mv)+' challenged':'')+'</span></summary>'+
+    '<p class="note">Names outside the five sleeves. Exiting names are sold down by hand. '+PLANNED+'. Since Dec 18 Pablo decides on holdings Adriano bought too; PONS is kept.</p><div class="sv-list">'+deadRows+'</div></details></section>';
 
   var tabs={core:tabCore,board:tabBoard,puts:tabPuts,perps:tabPerps,tail:tabTail};
   main.innerHTML=head+SLEEVES.map(function(s){return '<div class="sv-tab" id="tab-'+s.id+'" role="tabpanel" data-panel="'+s.id+'"'+(s.id===TAB?'':' hidden')+'><h2 class="sv-tabh">'+esc(s.name)+'</h2>'+tabs[s.id]+'</div>'}).join('')+cleanup;

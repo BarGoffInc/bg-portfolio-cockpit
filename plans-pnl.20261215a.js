@@ -1,3 +1,4 @@
+function plainSet(x){return String(x||'').replace('PAUSED · INFORMATION ONLY (waiting on Adriano)','PAUSED · INFORMATION ONLY (bought by Adriano; Pablo decides since Dec 18)');}
 /* 2026-12-01: show raw ISO / 24h feed stamps as "Dec 1, 7:02 PM ET" (times are already ET). */
 function prettyET(s){s=String(s==null?'':s);const m=s.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);if(!m)return s;
   const mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2]-1];let h=+m[4];const ap=h>=12?'PM':'AM';h=h%12||12;
@@ -80,7 +81,7 @@ function names(){
   const N=[...D.names].sort((a,b)=>(a.sleeve>b.sleeve?1:a.sleeve<b.sleeve?-1:0)||(b.projected_ev||0)-(a.projected_ev||0));
   let h=`<table class="pp-tbl"><tr><th>Name</th><th class="l">Bucket</th><th class="l">Live plan version</th><th>Expected value</th><th>Best</th><th>Worst</th><th>Actual (API)</th><th>Unplaced, hypothetical</th><th>Cost of changes</th><th class="l">Levels now</th><th>Election value (weighted)</th></tr>`;
   for(const n of N){const go=D.gameout.names[n.t];
-    h+=`<tr class="clk" data-t="${esc(n.t)}"><td><b>${esc(n.t)}</b></td><td class="l">${esc(n.sleeve)}</td><td class="l">${n.live_version?`v${n.live_version.n} of ${n.versions} · ${esc(n.live_version.label).slice(0,46)}`:`<span class="muted">all ${n.versions} retired</span>`}</td>
+    h+=`<tr class="clk" data-t="${esc(n.t)}"><td><b>${esc(n.t)}</b></td><td class="l">${esc(n.sleeve)}</td><td class="l">${n.live_version?`v${n.live_version.n} of ${n.versions} · ${esc(plainSet(n.live_version.label)).slice(0,46)}`:`<span class="muted">all ${n.versions} retired</span>`}</td>
     <td class="${cls(n.projected_ev)}">${s$(n.projected_ev)}</td><td>${s$(n.projected_best)}</td><td>${s$(n.projected_worst)}</td><td class="${cls(n.actual_api)}">${s$(n.actual_api)}</td>
     <td class="pp-hyp">${n.missed_hypothetical?s$(n.missed_hypothetical):'—'}</td><td class="${cls(n.cost_of_changes)}">${n.cost_of_changes?s$(n.cost_of_changes):'—'}</td>
     <td class="l">${n.planned?pill('planned, not placed')+' '+n.planned:''} ${n.placed?pill('placed (API)')+' '+n.placed:''} ${n.filled?pill('filled (API)')+' '+n.filled:''}</td>
@@ -94,7 +95,7 @@ function detail(t){
   const row=$('#d-'+CSS.escape(t));if(!row.hidden){row.hidden=true;return}
   const V=D.versions.filter(v=>v.t===t),L=D.levels.filter(r=>r.t===t),go=D.gameout.names[t];
   let h=`<h3>${esc(t)}: plan versions (each change is a new version)</h3><table class="pp-tbl"><tr><th>v</th><th class="l">Set</th><th class="l">Logged</th><th class="l">Retired</th><th>Price then</th><th>Weekly ATR</th><th>Capital</th><th>Expected value</th><th>Best</th><th>Worst</th></tr>`;
-  for(const v of V)h+=`<tr><td>v${v.n}</td><td class="l">${esc(v.label).slice(0,60)}</td><td class="l">${esc(v.created)}</td><td class="l">${v.retired?esc(v.retired):'<b>live</b>'}</td><td>${f$(v.proj.price_at_set)}</td><td>${f$(v.proj.watr)}</td><td>${f$(v.proj.capital)}</td><td class="${cls(v.proj.ev)}">${s$(v.proj.ev)}</td><td>${s$(v.proj.best)}</td><td>${s$(v.proj.worst)}</td></tr>`;
+  for(const v of V)h+=`<tr><td>v${v.n}</td><td class="l">${esc(plainSet(v.label)).slice(0,60)}</td><td class="l">${esc(v.created)}</td><td class="l">${v.retired?esc(v.retired):'<b>live</b>'}</td><td>${f$(v.proj.price_at_set)}</td><td>${f$(v.proj.watr)}</td><td>${f$(v.proj.capital)}</td><td class="${cls(v.proj.ev)}">${s$(v.proj.ev)}</td><td>${s$(v.proj.best)}</td><td>${s$(v.proj.worst)}</td></tr>`;
   h+=`</table><h3>Live levels</h3><table class="pp-tbl"><tr><th class="l">Level</th><th>Price</th><th>Size</th><th class="l">Status</th><th>Away (weekly ATR)</th><th>Chance of fill</th><th>Chance it works</th><th>Expected value</th><th class="l">Reached?</th></tr>`;
   const R={};V.forEach(v=>v.rungs.forEach(r=>R[r.id]=r));
   for(const r of L.filter(r=>!r.retired)){const q=R[r.id]||{};h+=`<tr><td class="l">${esc(KW[r.kind]||r.kind)}</td><td>${f$(r.price)}</td><td>${r.size_usd?f$(r.size_usd):r.size_units?r.size_units+' units':'—'}</td><td class="l">${pill(r.state)}</td><td>${q.dist_watr??'—'}</td><td>${q.p_fill!=null?Math.round(q.p_fill*100)+'%':'—'}</td><td>${q.p_win!=null?Math.round(q.p_win*100)+'%':'—'}</td><td>${q.ev!=null?s$(q.ev):'—'}</td><td class="l">${r.touched?'yes, '+r.touched+(r.missed&&r.missed.hypothetical_pnl!=null?` <span class="pp-hyp">(${s$(r.missed.hypothetical_pnl)} hypothetical)</span>`:''):r.kill?esc(r.kill.state):'not yet'}</td></tr>`}

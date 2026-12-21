@@ -310,7 +310,21 @@ def main():
                 sess = dt.date.fromisoformat(f["session"]) if f.get("session") else None
                 # a stored stock price must be from the latest session (the ~9 PM ET refresh kept showing the prior day close)
                 if sd and sess and sd < sess:
-                    row["problems"].append(f"stored price is from {v.get('as_of')}, which is before the latest session {sess}")
+                    # Foreign listings (e.g. .HK) carry the exchange's own session date, which can be one day
+                    # ahead of the ET date on a US evening/Sunday night. Compare in the exchange's time zone:
+                    # a stored ET timestamp on the same exchange-local day as the fresh quote is current.
+                    tzname = (f or {}).get("tz") or "America/New_York"
+                    same_session = False
+                    try:
+                        if tzname != "America/New_York":
+                            parts = str(v.get("as_of") or "").replace(",", "").split()
+                            if len(parts) >= 6 and parts[5] == "ET":
+                                sdt = dt.datetime.strptime(" ".join(parts[:6]), "%b %d %Y %I:%M %p ET").replace(tzinfo=ET)
+                                same_session = sdt.astimezone(ZoneInfo(tzname)).date() >= sess
+                    except Exception:
+                        same_session = False
+                    if not same_session:
+                        row["problems"].append(f"stored price is from {v.get('as_of')}, which is before the latest session {sess}")
                 cp = os.path.join(dirp, "candles", f"{t}.json")
                 if os.path.exists(cp) and sess:
                     try:
@@ -335,7 +349,8 @@ def main():
         rows.append(row)
 
     # US-listed stocks only: SK Hynix (Korea) closes on Korean time and would skew the label
-    stock_times = [fresh[t]["time"] for t in stocks if t in fresh and fresh[t].get("time") and t not in YSYM]
+    # Hong Kong listings (.HK) trade on Hong Kong time: on a US Sunday night their Monday session is already open
+    stock_times = [fresh[t]["time"] for t in stocks if t in fresh and fresh[t].get("time") and t not in YSYM and not t.endswith(".HK")]
     latest_stock = max(stock_times) if stock_times else None
     label = prices_label(latest_stock, now)
     out = dict(

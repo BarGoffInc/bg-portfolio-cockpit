@@ -1,3 +1,4 @@
+function plainSet(x){return String(x||'').replace('PAUSED · INFORMATION ONLY (waiting on Adriano)','PAUSED · INFORMATION ONLY (bought by Adriano; Pablo decides since Dec 18)');}
 /* 2026-12-01b: Charts and Score a ticker share one overall rank — the ranking.json
    board order (house score, latest snapshot). Every name, including Gunning-for,
    shows that overall rank and score. The Top 25 'should make us money if we buy
@@ -665,7 +666,7 @@ function grouped(t,at){const g={};fillsFor(t).forEach(f=>{const key=dayFor(f.ts,
 
 function detailsBox(e){
   const bits=[];
-  if(e.set_label)bits.push('<div><b>Set.</b> '+esc(e.set_label)+'</div>');
+  if(e.set_label)bits.push('<div><b>Set.</b> '+esc(plainSet(e.set_label))+'</div>');
   if(e.trigger)bits.push('<div><b>Trigger.</b> '+esc(e.trigger)+'</div>');
   if(e.notes)bits.push('<div><b>Notes.</b> '+esc(e.notes)+'</div>');
   if(e.id)bits.push('<div><b>Id.</b> '+esc(e.id)+((e._ids&&e._ids.length>1)?' · also '+esc(e._ids.filter(x=>x!==e.id).join(', ')): '')+'</div>');
@@ -1216,7 +1217,7 @@ function paintPosition(t,ents,at,last){
     <div><small>Cost of plan changes</small><b>${signed(pn.cost_of_changes)}</b></div>
     <div><small>Levels</small><b>${esc(String(pn.planned||0))} planned · ${esc(String(pn.placed||0))} placed · ${esc(String(pn.filled||0))} filled</b></div>
   </div>
-  <p class="note">${esc(pn.sleeve||'')} · ${esc((lv.label||'')+(lv.created?' · '+lv.created:''))} · ${esc(String(pn.versions||1))} plan version${pn.versions===1?'':'s'}.</p>
+  <p class="note">${esc(pn.sleeve||'')} · ${esc((plainSet(lv.label)||'')+(lv.created?' · '+lv.created:''))} · ${esc(String(pn.versions||1))} plan version${pn.versions===1?'':'s'}.</p>
   <p><a href="pnl-plans.html">Open the Levels P&amp;L page</a></p>`;}
 
 async function show(t){TK=t;hoverId=null;paintPicker();history.replaceState(null,'','?t='+encodeURIComponent(t));

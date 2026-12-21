@@ -60,7 +60,7 @@ function render(P){
   h+='<h3>Shorts on broken names</h3><p class="pl-sub">'+esc(A.shorts_rule)+'</p>';
   h+=(A.shorts||[]).map(function(s){
     var body=s.levels?s.levels.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+(s.notes?'<p>'+esc(s.notes)+'</p>':'')+'<p>'+PLANNED+'</p>':'<p>'+esc(s.note||'')+'</p>';
-    return drow(esc(s.t),(s.score!=null?'Score '+s.score+' · ':'')+(s.price!=null?px(s.price)+(s.price_src==='rescore'?' at Friday\u2019s close':''):''),s.levels?'Idea ready':(s.sketch?'Sketch only':'Needs levels'),'',body)}).join('');
+    return drow(esc(s.t),(s.score!=null?'Score '+s.score+' · ':'')+(s.price!=null?px(s.price)+(s.price_src==='rescore'?' at Friday\u2019s close':''):''),s.levels?'Idea ready':(s.sketch?'Sketch only':(/dropped|invalidated/i.test(s.note||'')?'Dropped':'Needs levels')),'',body)}).join('');
   h+='</section>';
 
   // 5. Put sleeve
@@ -93,11 +93,11 @@ function render(P){
   // 8. Book size
   var N=P.names||{}, Z=P.sizing||{};
   h+='<section class="pl-card"><h2>Is every position big enough?</h2><p class="pl-sub">A sizing check of every holding, resting order and planned ticket against the book.</p><div class="pl-goal"><div><small>Too small</small><b>'+(Z.too_small_holdings||0)+'</b></div><div><small>Freed now</small><b>'+k(Z.freed_now)+'</b></div><div><small>To deploy</small><b>'+k(Z.new_money)+'</b></div></div>'+(Z.top&&Z.top[0]?'<p class="pl-sub"><b>First:</b> '+esc(Z.top[0].title)+'. '+esc(Z.top[0].text)+'</p>':'')+'<div class="pl-btns"><a class="pl-btn" href="sizing.html">Open Sizing</a></div></section>';
-  h+='<section class="pl-card"><h2>A tighter book</h2><p class="pl-sub">'+esc(N.note)+'</p><div class="pl-goal"><div><small>Target</small><b>'+N.target_lo+'–'+N.target_hi+'</b></div><div><small>Held today</small><b>'+N.held_total+'</b></div><div><small>Proposed end</small><b>'+(N.end_state||'n/a')+'</b></div></div><p class="pl-sub">Held: '+N.core+' core, '+N.board+' active picks or put, '+(N.kept||0)+' kept, '+N.exiting+' on the exit list. '+esc(N.counted||'')+' '+(N.adriano||0)+' of the held names are Adriano’s (off limits for now). Also being considered: '+(N.considering||[]).map(esc).join(', ')+'.</p></section>';
+  h+='<section class="pl-card"><h2>A tighter book</h2><p class="pl-sub">'+esc(N.note)+'</p><div class="pl-goal"><div><small>Target</small><b>'+N.target_lo+'–'+N.target_hi+'</b></div><div><small>Held today</small><b>'+N.held_total+'</b></div><div><small>Proposed end</small><b>'+(N.end_state||'n/a')+'</b></div></div><p class="pl-sub">Held: '+N.core+' core, '+N.board+' active picks or put, '+(N.kept||0)+' kept, '+N.exiting+' on the exit list. '+esc(N.counted||'')+' '+(N.adriano||0)+' of the held names are Adriano’s (Pablo decides on them since Dec 18). Also being considered: '+(N.considering||[]).map(esc).join(', ')+'.</p></section>';
 
   // 9. Off limits
   var O=P.off_limits||{};
-  h+='<section class="pl-card"><h2>Off limits for now</h2><p class="pl-sub">'+esc(O.note)+'</p><details class="pl-more"><summary>Adriano-bought positions ('+(O.rows||[]).length+')</summary><ul>'+(O.rows||[]).map(function(o){return '<li><b>'+esc(o.t)+'</b> '+k(o.mv)+(o.keep?' · '+esc(o.keep):'')+'</li>'}).join('')+'</ul></details></section>';
+  h+='<section class="pl-card"><h2>Holdings Adriano bought</h2><p class="pl-sub">'+esc(O.note)+'</p><details class="pl-more"><summary>Adriano-bought positions ('+(O.rows||[]).length+')</summary><ul>'+(O.rows||[]).map(function(o){return '<li><b>'+esc(o.t)+'</b> '+k(o.mv)+(o.keep?' · '+esc(o.keep):'')+'</li>'}).join('')+'</ul></details></section>';
 
   // 10. Rules
   h+='<section class="pl-card"><h2>House rules</h2><details class="pl-more" style="margin-top:0;border-top:0;padding-top:0"><summary>Show the rules</summary><ul>'+(P.rules||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></details></section>';

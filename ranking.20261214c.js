@@ -317,7 +317,7 @@
         '<div class="rk-track">' + band + '<span class="rk-fill" style="width:' + w + '%"></span><span class="rk-tgt" style="left:' + tg + '%"></span></div></div>';
     });
     h += '</div><div class="rk-flags">';
-    h += '<span class="rk-flag">Waiting on Adriano (frozen, outside the plan): ' + usd(A.agg.Owner) + '</span>';
+    h += '<span class="rk-flag">Bought by Adriano (outside the plan): ' + usd(A.agg.Owner) + '</span>';
     h += '<span class="rk-flag">Exiting, lottery and other: ' + usd(A.agg.Unseated) + '</span>';
     var hl = A.cb.hyperliquid_perps_margin || 0; if (hl) h += '<span class="rk-flag">Idle Hyperliquid USDC: ' + usd(hl) + '</span>';
     var debt = (A.cb.etrade < 0 ? A.cb.etrade : 0) + (A.cb.robinhood < 0 ? A.cb.robinhood : 0); if (debt < 0) h += '<span class="rk-flag">Margin debit: ' + usd(debt) + '</span>';
@@ -327,10 +327,10 @@
     });
     h += '</div>';
     // details
-    h += '<details class="rk-more"><summary>Sleeve detail, names waiting on Adriano, and themes</summary><div class="rk-vcfull">';
+    h += '<details class="rk-more"><summary>Sleeve detail, names bought by Adriano, and themes</summary><div class="rk-vcfull">';
     ['Core', 'Board', 'Owner', 'Unseated'].forEach(function (s) {
       var L = (A.lines[s] || []).slice().sort(function (a, b) { return b.mv - a.mv; });
-      h += '<p><b>' + ({ Owner: 'Waiting on Adriano', Unseated: 'Exiting, lottery and other', Board: 'Active picks' }[s] || s) + '</b> ' + usd(A.agg[s]) + '</p><div class="rk-pos">' + (L.length ? L.slice(0, 14).map(function (x) { return esc(x.sym) + ' ' + usd(x.mv); }).join(' · ') + (L.length > 14 ? ' · +' + (L.length - 14) + ' more' : '') : 'Nothing held') + '</div>';
+      h += '<p><b>' + ({ Owner: 'Bought by Adriano', Unseated: 'Exiting, lottery and other', Board: 'Active picks' }[s] || s) + '</b> ' + usd(A.agg[s]) + '</p><div class="rk-pos">' + (L.length ? L.slice(0, 14).map(function (x) { return esc(x.sym) + ' ' + usd(x.mv); }).join(' · ') + (L.length > 14 ? ' · +' + (L.length - 14) + ' more' : '') : 'Nothing held') + '</div>';
     });
     var cb = A.cb; h += '<p><b>Cash</b> ' + usd(A.cash) + ' net</p><div class="rk-pos">' + Object.keys(cb).map(function (k) { return esc(k.replace(/_/g, ' ')) + ' ' + usd(cb[k]); }).join(' · ') + '</div>';
     Object.keys(R.themes || {}).forEach(function (k) {
@@ -460,7 +460,7 @@
     h += fold('How the score works', '<ul><li>Five parts, each scored 1–5: business strength ' + w.business + '%, market size & runway ' + w.tam + '%, crowd cycle ' + w.crowd + '%, chart ' + w.tech + '%, fit with today\'s market ' + w.regime + '%. Shown out of 100.</li>' +
       '<li>The chart part is computed from the Money Line, Gemini, RSI18 and price vs the weekly flip. v3: for stocks, a weekly Max Buy in the last 26 weeks adds 1 point and a weekly Buy in the last 13 weeks adds half a point (capped at 5). The other parts are judgment calls.</li>' +
       '<li>Size follows the score: 75+ gets a full seat, 60–74 three-quarters, 50–59 a half starter, under 50 no new money. Then the regime scales it: crypto risk-off 0%, stocks neutral 75%.</li>' +
-      '<li>Roles come from the master plan: Core (' + SLEEVES[1].names.join(', ') + ', about ' + SLEEVES[1].target + '% of the book), Active picks (' + SLEEVES[2].names.join(', ') + ', about ' + SLEEVES[2].target + '%). Names waiting on Adriano sit outside the plan until Pablo talks with him.</li>' +
+      '<li>Roles come from the master plan: Core (' + SLEEVES[1].names.join(', ') + ', about ' + SLEEVES[1].target + '% of the book), Active picks (' + SLEEVES[2].names.join(', ') + ', about ' + SLEEVES[2].target + '%). Names bought by Adriano sit outside the plan; since Dec 18 Pablo decides on them too.</li>' +
       '<li>Eligibility. Crypto: ' + esc(R.eligibility.crypto) + ' Stocks: ' + esc(R.eligibility.stock) + '</li><li>AI exception: ' + esc(R.eligibility.ai) + '</li></ul>');
     h += fold('Loser and winner rules', '<p><b>Staying away from losers</b></p><ul><li>A close under the stop flags Cut, whatever the score. A manager override is allowed and logged.</li><li>A weekly trend flip down on a held name means Trim, or Cut if the score is under 50.</li><li>A broken story, heavy dilution or drying-up liquidity means Cut or Watch.</li><li>Crypto: new money only while BTC\'s weekly trend is up. That rule is tested.</li></ul>' +
       '<p><b>Catching winners and letting them run</b></p><ul><li>Stocks: the primary trigger is a weekly Gemini Max Buy (then wait for the weekly Money Line to turn up); a weekly Buy is the second tier. Crypto: an ignored name plus its first daily trend flip inside a weekly uptrend, or a Buy in the entry zone.</li><li>At a gain equal to the risk, the stop moves to breakeven.</li><li>Crypto: two-thirds of the position exits on a daily flip and one-third rides the weekly. Stocks: one-third daily, two-thirds ride.</li><li>No trims while the weekly trend holds. Add on confirmed strength, and trim at T2 or on a weekly break.</li></ul>');

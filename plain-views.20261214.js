@@ -158,7 +158,7 @@
     [/\bFV\b/g, 'fair value'],
     [/\bGTC\b/g, 'good until cancelled'],
     [/managed book/g, 'book we manage'],
-    [/owner block/g, 'names waiting on Adriano'],
+    [/owner block/g, 'names bought by Adriano'],
     [/where we're wrong \(stop\)/g, "where we'd sell if it falls"],
     [/where we take profit \(T1, T2\)/g, 'where we take profit'],
     [/Stops act on/g, 'Sell levels are judged on'],

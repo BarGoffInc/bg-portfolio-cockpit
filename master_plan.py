@@ -30,9 +30,9 @@ RULES = Path("/workspace/conviction/rules")
 JARGON = re.compile(r"\b(ML|R|ATR|wATR|perp|perps|rung|rungs|seat|Torque|Survival|gate|TP|Max Buy|kill line|F80|weekly close|GTC|xyz|CSP|DTE|LEAPS?|recipe)\b", re.I)
 STALE_SEAT = re.compile(r"Torque|Survival|Prime 8|open seat|TAO 12%|VVV 7%")
 ROLES = ("core", "board", "kept", "waiting_on_adriano", "exiting", "lottery", "watch", "new", "short", "pass")
-LABEL = {"core": "Core", "board": "Active pick", "kept": "Kept", "waiting_on_adriano": "Waiting on Adriano",
+LABEL = {"core": "Core", "board": "Active pick", "kept": "Kept", "waiting_on_adriano": "Bought by Adriano",
          "exiting": "Exiting", "lottery": "Lottery", "watch": "Watch", "new": "New (planned)",
-         "short": "Short (planned)", "pass": "Pass"}
+         "short": "Short idea", "pass": "Pass"}
 # focus.json verdict per role (engine/build_module.py turns verdicts into Charts groups)
 VERDICT = {"core": "core", "board": "keep", "kept": "kept", "waiting_on_adriano": "waiting",
            "exiting": "out", "lottery": "meme", "watch": "keep", "new": "keep", "short": "short", "pass": "drop"}
@@ -123,7 +123,7 @@ def write_index(m):
            "- **Core (long-term holds, never sold on a dip):** " + ", ".join(by_role(m, "core")) + ". Only sold as a last resort if one ever falls more than 80% below what we paid, for a full week.",
            "- **Active picks:** " + ", ".join(by_role(m, "board")) + ".",
            "- **Kept:** " + ", ".join(by_role(m, "kept")) + ".",
-           "- **Waiting on Adriano (frozen until Pablo talks with him):** " + ", ".join(by_role(m, "waiting_on_adriano")) + ".",
+           "- **Bought by Adriano (Pablo decides since Dec 18):** " + ", ".join(by_role(m, "waiting_on_adriano")) + ".",
            "- **Being sold down:** " + ", ".join(by_role(m, "exiting")) + " (ETH down to about 2 ETH).",
            "- **Goal:** turn the book into 5x by the end of 2028.", "",
            f"## All cards ({len(rows)})", "",

@@ -326,7 +326,7 @@ try:
     _M = _mp.master()
     _LAB = _mp.LABEL
     # Sizing page rows carry the master role
-    _SZ = {"Core": "core", "Board": "board", "Active pick": "board", "Put sleeve": "board", "Kept": "kept", "Waiting on Adriano": "waiting_on_adriano", "Exit list": "exiting", "Lottery": "lottery"}
+    _SZ = {"Core": "core", "Board": "board", "Active pick": "board", "Put sleeve": "board", "Kept": "kept", "Waiting on Adriano": "waiting_on_adriano", "Bought by Adriano": "waiting_on_adriano", "Exit list": "exiting", "Lottery": "lottery"}
     for _h in (J("sizing.json") or {}).get("holdings") or []:
         _t = _h.get("name"); _r = (_M.get(_t) or {}).get("role")
         if _r and _SZ.get(_h.get("role")) != _r: E(f"sizing.json: {_t} shows role {_h.get('role')!r} but the master says {_LAB[_r]}")

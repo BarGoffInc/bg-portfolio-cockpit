@@ -145,8 +145,8 @@ def build(hl=None):
         call = dict(cfg["calls"].get(k) or cfg["calls"].get("LOTTERY"))
         if adr(n) and k not in CORE and k not in KEPT: call["call"] = "talk_adriano"
         if k in KEPT: call["call"] = "kept"
-        if call.get("call") == "talk_adriano": call.setdefault("why", "Adriano bought this. Off limits until Pablo and Adriano talk this week. No action recommended.")
-        row = dict(name=k, role="Core" if k in CORE else ("Kept" if k in KEPT else ("Waiting on Adriano" if call.get("call") == "talk_adriano" else ("Exit list" if k in EXIT else "Active pick"))),  # roles from plan-config names via master_plan.py sync
+        if call.get("call") == "talk_adriano": call.setdefault("why", "Adriano bought this. Since Dec 18 Pablo decides what to do with it. No sale decided yet.")
+        row = dict(name=k, role="Core" if k in CORE else ("Kept" if k in KEPT else ("Bought by Adriano" if call.get("call") == "talk_adriano" else ("Exit list" if k in EXIT else "Active pick"))),  # roles from plan-config names via master_plan.py sync
                    value=round(value), pct=round(value / book * 100, 2), platforms=[p for p, _ in sorted(n["platforms"].items(), key=lambda x: -x[1])],
                    good_usd=round(good), good_basis=basis, upnl=round(n["upnl"]) if n["has_cost"] or n["upnl"] else None, score=(board.get(k) or {}).get("score"),
                    price=px_, buyer="A" if adr(n) else ("++" if "++" in n["buyers"] else ("P" if "P" in n["buyers"] else "untagged")), parts=n["parts"],
@@ -311,7 +311,7 @@ def build(hl=None):
     pcts = [x for x in (nu.get("size_to_pct"), hy.get("target_pct"), sp.get("target_pct")) if x]
     top.append(dict(n=3, title="Size up the three that are too small", text="NU to %d shares (%s), HYPE to %d (about %s more) and SPCX to about %d shares (about %s more). At those sizes each is %.1f%% to %.1f%% of the book." % (nu.get("size_to", 0), K(nu.get("size_to_notional", 0)), hy.get("target_units", 0), K(hy.get("add_usd", 0)), sp.get("target_units", 0), K(sp.get("add_usd", 0)), min(pcts or [0]), max(pcts or [0]))))
     top.append(dict(n=4, title="Clean up the small stuff", text="About %s of small holdings can go: ETH (already underway) and %d small leftover tokens. HOOD and the lottery tickets DOWGE, OTK, ZCAT and STONK are kept, with no sale planned. Anything that sells at a loss waits for Adriano's OK." % (K(freed_sum), lottery["count"] - kept_lot_n)))
-    top.append(dict(n=5, title="Talk with Adriano this week", text="%d names he bought, %s in all, are off limits until then. No action from us. This also decides how many names the book ends up with." % (len(adriano_n), K(freed_adr_sum))))
+    top.append(dict(n=5, title="Decide on the names Adriano bought", text="%d names he bought, %s in all. Since Dec 18 Pablo decides on them (Adriano told him to do what he thinks is best). No sale decided yet. This also decides how many names the book ends up with." % (len(adriano_n), K(freed_adr_sum))))
     cash_need = deploy_sum - 17000 + kept_bids
     out = dict(
         generated_et=now.strftime("%b %-d, %Y %-I:%M %p ET"), generated_iso=now.isoformat(timespec="seconds"), book_as_of_et=bk.get("as_of_et"), ranking_as_of=rk.get("as_of"),
@@ -331,7 +331,7 @@ def to_md(o):
           "## Summary", "",
           "- Names held today: **%d** (%d core, %d board or put names, %d kept, %d on the exit list). Target 15-18. Lottery tokens (%d) are counted separately. Exit-list names ARE counted." % (o["count"]["held_total"], o["count"]["core"], o["count"]["board"], o["count"]["kept"], o["count"]["exit"], o["count"]["lottery_tokens"]),
           "- Too small to matter: **%d holdings**, **%d planned tickets**, **%d resting order** (a good outcome under $2.5k, or under 1%% of the book). %d more names are Adriano's and wait for the talk." % (o["small"]["holdings"], o["small"]["tickets"], o["small"]["orders"], len([h for h in o["holdings"] if h.get("call") == "talk_adriano"])),
-          "- Dollars freed: **%s** now (own holdings), **%s** more after the Adriano talk. New money to deploy: **%s** plus **%s** of put backing. Resting bids that stay: **%s**. Cash today: %s." % (m(o["freed"]["now_total"]), m(o["freed"]["adriano_total"]), m(o["deploy"]["total"] - 17000), m(17000), m(o["deploy"]["bids_kept"]), m(o["cash_usd"])), "", "### Top 5 actions", ""]
+          "- Dollars freed: **%s** now (own holdings), **%s** more if Pablo decides to sell the names Adriano bought. New money to deploy: **%s** plus **%s** of put backing. Resting bids that stay: **%s**. Cash today: %s." % (m(o["freed"]["now_total"]), m(o["freed"]["adriano_total"]), m(o["deploy"]["total"] - 17000), m(17000), m(o["deploy"]["bids_kept"]), m(o["cash_usd"])), "", "### Top 5 actions", ""]
     for a in o["top_actions"]: L_.append("%d. **%s.** %s" % (a["n"], a["title"], a["text"]))
     L_ += ["", "## Holdings (value, share of book, good outcome, call)", "", "Good outcome = move to house fair value (capped at +50%) when the house has one above the price, otherwise a 20% move. Puts: the premium still left. CRDO calls: a model estimate.", "", "| Name | Platform | Value | % book | Good outcome | Flags | Call |", "|---|---|---|---|---|---|---|"]
     for h in o["holdings"]:

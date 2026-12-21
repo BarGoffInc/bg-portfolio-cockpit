@@ -99,12 +99,18 @@ except Exception as e:
     orders, orders_err = None, str(e)[:160]
 
 LIVE_PX = {}
+# Dec 20 audit: a venue whose sync is stale (E*TRADE, disabled since Dec 15) carries an old mark;
+# prefer a live venue's mark for the same name, and fall back to the stale mark only if no live one exists.
+_STALE_AC = {v.get("id") for v in (bk.get("stale_venues") or []) if isinstance(v, dict)}
+_STALE_PX = {}
 for _ac, _ps in (bk.get("positions") or {}).items():
     for _p in _ps or []:
         if _p.get("kind") in ("stock", "crypto", "perp") and _p.get("mark"):
             _t = base(_p.get("symbol"))
             if _t.startswith("JUPSOL"): _t = "SOL"
-            LIVE_PX.setdefault(_t, float(_p["mark"]))
+            if _ac in _STALE_AC: _STALE_PX.setdefault(_t, float(_p["mark"]))
+            else: LIVE_PX.setdefault(_t, float(_p["mark"]))
+for _t, _v in _STALE_PX.items(): LIVE_PX.setdefault(_t, _v)
 def price_of(t):
     if t in LIVE_PX: return LIVE_PX[t]
     r = board.get(t)
