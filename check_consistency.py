@@ -65,8 +65,9 @@ if abs(ru.get("R", 0) - (bt or 0) * ru.get("risk_pct", 1) / 100) > 1: E("risk-un
 
 # HL unified-account guard: spot USDC already contains perps margin+PnL (verified Dec 2 vs api.hyperliquid.xyz)
 hs, ha = bk.get("hl_spot_usdc"), bk.get("hl_account_value")
-if hs and ha and ha > hs * 1.03:
-    E(f"book.json: Hyperliquid value ${ha:,.0f} exceeds spot USDC pool ${hs:,.0f} by {ha-hs:,.0f}: probable perps double count (unified account)")
+_hst = bk.get("hl_spot_tokens_usd") or 0  # non-USDC HL spot holdings (spot HYPE) sit outside the USDC pool
+if hs and ha and ha - _hst > hs * 1.03:
+    E(f"book.json: Hyperliquid value ${ha:,.0f} (minus spot tokens ${_hst:,.0f}) exceeds spot USDC pool ${hs:,.0f} by {ha-_hst-hs:,.0f}: probable perps double count (unified account)")
 pf = J("perps.json")
 m2 = re.search(r"([A-Z][a-z]{2}) (\d+), (\d{4}), (\d+):(\d+) ([AP]M)", (pf.get("account") or {}).get("snapshot_et", ""))
 if m2:
@@ -147,7 +148,8 @@ cbd = bk.get("totals", {}).get("cash_breakdown", {})
 if cbd and abs(sum(cbd.values()) - bk["totals"].get("cash_net", 0)) > 0.5: E("book.json: cash_breakdown does not sum to cash_net")
 hll = bk.get("hl_live")
 if hll:
-    if abs(hll["pool_usd"] - ha) > 0.5: E(f"book.json: hl_live pool {hll['pool_usd']:,.0f} != hyperliquid account value {ha:,.0f}")
+    _hst2 = bk.get("hl_spot_tokens_usd") or 0
+    if abs(hll["pool_usd"] + _hst2 - ha) > 0.5: E(f"book.json: hl_live pool {hll['pool_usd']:,.0f} + spot tokens {_hst2:,.0f} != hyperliquid account value {ha:,.0f}")
     if abs((cbd.get("hyperliquid_free", 0) + cbd.get("hyperliquid_held_margin", 0)) - (hll["pool_usd"] - hll["perps_equity_in_positions_usd"])) > 1:
         E("book.json: HL free + held cash != pool minus perp equity (free/held split does not add up)")
     if bk["totals"].get("cash_held_margin") is None: E("book.json: totals.cash_held_margin missing")
