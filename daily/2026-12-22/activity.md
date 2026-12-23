@@ -2,7 +2,7 @@
 
 As-of: 2026-12-23T04:49:31.782920+00:00 · tz America/New_York
 
-**Buy** $32,851.00 · **Sell** $0.00 · **Net** $32,851.00 · **Known P/L** — · **Events** 48 · **Platforms** Hyperliquid
+**Buy** $39,181.00 · **Sell** $9,450.00 · **Net** $29,731.00 · **Known P/L** — · **Events** 50 · **Platforms** Hyperliquid, Robinhood
 
 ## Lines
 
@@ -54,12 +54,14 @@ As-of: 2026-12-23T04:49:31.782920+00:00 · tz America/New_York
 - Hyperliquid · BUY · @107-PERP · 34.73 @ 63.8 · $2,215.77 · Buy
 - Hyperliquid · BUY · @107-PERP · 26.23 @ 63.8 · $1,673.47 · Buy
 - Hyperliquid · BUY · @107-PERP · 14.04 @ 63.8 · $895.75 · Buy
+- Robinhood · BUY · NVDA · 2.0 @ 31.65 · $6,330.00 · Bought to open 2 NVDA Jan 21, 2028 $130 calls @ $31.65 ($6,330).
+- Robinhood · SELL · CLS · 1.0 @ 94.5 · $9,450.00 · Sold to open 1 CLS Jan 21, 2028 $280 put @ $94.50 ($9,450 credit).
 
 ## Coverage
 
 - book.json fills: 48 line(s) for 2026-12-22 (of 120 total).
 - book.json activity: 0 line(s) for 2026-12-22 (of 120 total).
-- journal/fills.json: 0 line(s) for 2026-12-22.
+- journal/fills.json: 2 line(s) for 2026-12-22.
 - snapshot 2026-09-19-coinbase-fills.json: 0 line(s) for 2026-12-22.
 - snapshot 2026-09-19-etrade-fills.json: 0 line(s) for 2026-12-22.
 - snapshot 2026-09-19-hyperliquid-raw.json: 0 line(s) for 2026-12-22.
