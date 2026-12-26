@@ -1,7 +1,7 @@
 {
  "about": "Leveled strategy comparison per Charts name: every strategy sized to the same dollars at risk (1R), P&L precomputed at the same price scenarios. Built by strategy_compare.py from live Nasdaq option chains and the Hyperliquid API. Everything is PLANNED, NOT PLACED unless a line says OPEN ORDER (API).",
  "rule": "1R = 1% of the latest good book total (house rule, Pablo t1806u); 3:1 to the first expected target is a guidepost (t1807u). Shares/spot and perp risk the loss to the cut; a cash-secured put risks the loss if assigned and the price sits on the cut, net of premium; a long call risks its premium.",
- "updated_et": "Dec 25, 2026 11:57 PM ET",
+ "updated_et": "Dec 26, 2026 2:58 AM ET",
  "names": {
   "0100.HK": {
    "t": "0100.HK",
@@ -50,12 +50,12 @@
     {
      "check": "Fair value",
      "grade": "pass",
-     "text": "8% below fair value $390.74"
+     "text": "8% below fair value $390.90"
     },
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 81.1 shares \u2248 $29,141 (5% of the book) to the $293.00 cut"
+     "text": "1R $5,388 = 81.25 shares \u2248 $29,194 (5% of the book) to the $293.00 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -79,21 +79,21 @@
     "rr": 0.53
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
    "now": 359.32,
    "cut": 293.0,
    "drop_pct": 18.5,
-   "budget": 29141.49,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $293.00 cut (18% below the $359.32 entry), so 1R buys about $29,141 of exposure (5% of the book). Every strategy is sized to about $5,379 at risk.",
+   "budget": 29193.56,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $293.00 cut (18% below the $359.32 entry), so 1R buys about $29,194 of exposure (5% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 393,
    "horizon": "393 days (to the long call's expiry)",
    "scenarios": [
@@ -124,8 +124,8 @@
     },
     {
      "key": "fv",
-     "label": "Fair value $390.74",
-     "price": 390.74
+     "label": "Fair value $390.90",
+     "price": 390.9
     },
     {
      "key": "target",
@@ -148,7 +148,7 @@
       -3346.92,
       -2212.92,
       0.0,
-      2545.02,
+      2557.98,
       2849.65
      ],
      "rr": 0.53,
@@ -223,7 +223,7 @@
       -6910.0,
       -6910.0,
       -6910.0,
-      -3836.0,
+      -3820.0,
       -3459.92
      ],
      "pnl_today": [
@@ -232,7 +232,7 @@
       -2358.3,
       -1609.84,
       0.0,
-      2070.55,
+      2081.63,
       2332.53
      ],
      "rr": -0.5,
@@ -253,7 +253,7 @@
    "pick": null,
    "quotes": {
     "options": "Nasdaq option-chain API, last trade as of Dec 24, 2026 close",
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
     "price": "Nasdaq last trade Dec 24"
    }
   },
@@ -304,15 +304,15 @@
    "show": true,
    "status": "wait",
    "cls": "crypto",
-   "entry": 0.3981,
+   "entry": 0.3991,
    "first_target": 0.701,
    "first_target_src": "nearest prior weekly swing high",
    "setup": {
-    "rr": 97.71,
+    "rr": 73.63,
     "passes": true,
     "qualifying_entry": 0.4715,
     "qualifying_above_cut": true,
-    "qualifying_pct_below_entry": -18.4
+    "qualifying_pct_below_entry": -18.1
    },
    "checks": [
     {
@@ -333,12 +333,12 @@
     {
      "check": "1% risk sizing",
      "grade": "miss",
-     "text": "1R $5,379 = 1.494e+06 units \u2248 $595,538 (111% of the book) to the $0.395 cut"
+     "text": "1R $5,388 = 1.225e+06 units \u2248 $489,109 (91% of the book) to the $0.395 cut"
     },
     {
      "check": "R:R vs 3:1",
      "grade": "pass",
-     "text": "84.0:1 to $0.701 (nearest prior weekly swing high)"
+     "text": "68.5:1 to $0.701 (nearest prior weekly swing high)"
     },
     {
      "check": "Qualifying entry",
@@ -346,32 +346,32 @@
      "text": "Already passes; 3:1 holds down from $0.4715"
     }
    ],
-   "house_call": "Wait \u2014 no confirmed weekly Max Buy (score 48, fails the gate, 1R is 111% of the book in exposure)",
+   "house_call": "Wait \u2014 no confirmed weekly Max Buy (score 48, fails the gate, 1R is 91% of the book in exposure)",
    "verdict_kind": "wait",
    "best": {
     "id": "S",
     "title": "Spot",
-    "size": "1.73506e+06 ASTER at $0.3981",
-    "deployed": 690725.4,
-    "at_risk": 5378.67,
-    "rr": 97.71
+    "size": "1.31422e+06 ASTER at $0.3991",
+    "deployed": 524503.21,
+    "at_risk": 5388.28,
+    "rr": 73.63
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
-   "now": 0.3981,
+   "now": 0.3991,
    "cut": 0.395,
-   "drop_pct": 0.8,
-   "budget": 690725.33,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $0.3950 cut (1% below the $0.3981 entry), so 1R buys about $690,725 of exposure (128% of the book). Every strategy is sized to about $5,379 at risk.",
+   "drop_pct": 1.0,
+   "budget": 524503.06,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $0.3950 cut (1% below the $0.3991 entry), so 1R buys about $524,503 of exposure (97% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 365,
    "horizon": "365 days",
    "scenarios": [
@@ -382,8 +382,8 @@
     },
     {
      "key": "now",
-     "label": "Now $0.3981",
-     "price": 0.3981
+     "label": "Now $0.3991",
+     "price": 0.3991
     },
     {
      "key": "buy",
@@ -416,62 +416,62 @@
      "id": "S",
      "kind": "spot",
      "title": "Spot",
-     "size": "1.73506e+06 ASTER at $0.3981",
-     "deployed": 690725.4,
-     "at_risk": 5378.67,
+     "size": "1.31422e+06 ASTER at $0.3991",
+     "deployed": 524503.21,
+     "at_risk": 5388.28,
      "at_risk_how": "loss at the cut",
      "pnl": [
-      -5378.67,
+      -5388.28,
       0.0,
-      22382.21,
-      76168.91,
-      135160.78,
-      525548.16,
-      571353.61
+      15639.16,
+      56379.82,
+      101063.13,
+      396761.51,
+      431456.78
      ],
-     "rr": 97.71,
+     "rr": 73.63,
      "horizon": "Any date (no carry cost)",
      "venue": "Broker / exchange spot",
      "risk_ratio": 1.0,
      "leveled": true,
      "rr_grade": "pass",
      "status": "PLANNED, NOT PLACED",
-     "pct_book": 128.4
+     "pct_book": 97.3
     },
     {
      "id": "C",
      "kind": "perp",
      "title": "Hyperliquid perp",
      "venue": "Hyperliquid ASTER (isolated)",
-     "size": "1.73506e+06 ASTER long at $0.3981, 5x isolated",
-     "deployed": 138145.08,
-     "notional": 690725.4,
+     "size": "1.31422e+06 ASTER long at $0.3991, 5x isolated",
+     "deployed": 104900.64,
+     "notional": 524503.21,
      "leverage": 5.0,
-     "liq": 0.35386667,
-     "liq_vs_cut": 10.4,
-     "at_risk": 5378.67,
+     "liq": 0.35475556,
+     "liq_vs_cut": 10.2,
+     "at_risk": 5388.28,
      "at_risk_how": "loss at the cut, same exposure as shares",
-     "funding": 73089.14,
-     "funding_rate_h": 1.2079344047619049e-05,
+     "funding": 55760.57,
+     "funding_rate_h": 1.2135982738095238e-05,
      "funding_src": "14-day average of 336 hourly prints",
-     "funding_apr": 10.58,
-     "mark": 0.39837,
+     "funding_apr": 10.63,
+     "mark": 0.39911,
      "pnl": [
-      -78467.82,
-      -73089.14,
-      -50706.94,
-      3079.77,
-      62071.64,
-      452459.01,
-      498264.47
+      -61148.85,
+      -55760.57,
+      -40121.41,
+      619.25,
+      45302.56,
+      341000.94,
+      375696.21
      ],
-     "rr": 84.12,
+     "rr": 63.29,
      "horizon": "Held 365 days, funding charged",
      "risk_ratio": 1.0,
      "leveled": true,
      "rr_grade": "pass",
      "status": "PLANNED, NOT PLACED",
-     "pct_book": 128.4
+     "pct_book": 97.3
     }
    ],
    "open_orders": [],
@@ -483,8 +483,8 @@
    "pick": null,
    "quotes": {
     "options": null,
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
-    "price": "Cockpit mark Dec 25, 2026 11:57 PM ET"
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
+    "price": "Cockpit mark Dec 26, 2026 2:58 AM ET"
    }
   },
   "ASTS": {
@@ -521,7 +521,7 @@
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 1,681 shares \u2248 $42,357 (8% of the book) to the $22.00 cut"
+     "text": "1R $5,388 = 1,684 shares \u2248 $42,433 (8% of the book) to the $22.00 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -545,21 +545,21 @@
     "rr": 5.67
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
    "now": 27.83,
    "cut": 22.0,
    "drop_pct": 12.7,
-   "budget": 42357.03,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $22.00 cut (13% below the $25.20 entry), so 1R buys about $42,357 of exposure (8% of the book). Every strategy is sized to about $5,379 at risk.",
+   "budget": 42432.71,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $22.00 cut (13% below the $25.20 entry), so 1R buys about $42,433 of exposure (8% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 449,
    "horizon": "449 days (to the long call's expiry)",
    "scenarios": [
@@ -599,17 +599,17 @@
      "id": "S",
      "kind": "spot",
      "title": "Shares",
-     "size": "1681 shares at $25.20",
-     "deployed": 42361.2,
-     "at_risk": 5379.2,
+     "size": "1684 shares at $25.20",
+     "deployed": 42436.8,
+     "at_risk": 5388.8,
      "at_risk_how": "loss at the cut",
      "pnl": [
-      -5379.2,
-      -3193.9,
-      -1681.0,
+      -5388.8,
+      -3199.6,
+      -1684.0,
       0.0,
-      4421.03,
-      6471.85
+      4428.92,
+      6483.4
      ],
      "rr": 1.2,
      "horizon": "Any date (no carry cost)",
@@ -709,7 +709,7 @@
    "pick": null,
    "quotes": {
     "options": "Nasdaq option-chain API, last trade as of Dec 24, 2026 close",
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
     "price": "Nasdaq last trade Dec 24"
    }
   },
@@ -719,12 +719,12 @@
    "status": "wait",
    "cls": "stock",
    "entry": 398.38,
-   "first_target": 410.79227213441874,
+   "first_target": 410.79224149564936,
    "first_target_src": "nearest prior weekly swing high",
    "setup": {
     "rr": 0.11,
     "passes": false,
-    "qualifying_entry": 320.19806803,
+    "qualifying_entry": 320.19806037,
     "qualifying_above_cut": true,
     "qualifying_pct_below_entry": 19.6
    },
@@ -742,12 +742,12 @@
     {
      "check": "Fair value",
      "grade": "pass",
-     "text": "22% below fair value $512.13"
+     "text": "22% below fair value $512.69"
     },
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 49.63 shares \u2248 $19,771 (4% of the book) to the $290.00 cut"
+     "text": "1R $5,388 = 49.72 shares \u2248 $19,806 (4% of the book) to the $290.00 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -771,21 +771,21 @@
     "rr": 0.11
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": true,
    "now": 398.38,
    "cut": 290.0,
    "drop_pct": 27.2,
-   "budget": 19770.76,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $290.00 cut (27% below the $398.38 entry), so 1R buys about $19,771 of exposure (4% of the book). Every strategy is sized to about $5,379 at risk.",
+   "budget": 19806.08,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $290.00 cut (27% below the $398.38 entry), so 1R buys about $19,806 of exposure (4% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 540,
    "horizon": "540 days (to the long call's expiry)",
    "scenarios": [
@@ -807,12 +807,12 @@
     {
      "key": "target",
      "label": "1st target $410.79",
-     "price": 410.79227213
+     "price": 410.7922415
     },
     {
      "key": "fv",
-     "label": "Fair value $512.13",
-     "price": 512.13
+     "label": "Fair value $512.69",
+     "price": 512.69
     },
     {
      "key": "order",
@@ -834,7 +834,7 @@
       -1219.0,
       0.0,
       620.61,
-      5687.5,
+      5715.5,
       6331.0
      ],
      "rr": 0.11,
@@ -859,20 +859,20 @@
      "liq_vs_cut": 9.0,
      "at_risk": 5419.0,
      "at_risk_how": "loss at the cut, same exposure as shares",
-     "funding": 610.85,
-     "funding_rate_h": 2.3662425595238096e-06,
+     "funding": 560.04,
+     "funding_rate_h": 2.169446428571429e-06,
      "funding_src": "14-day average of 336 hourly prints",
-     "funding_apr": 2.07,
-     "mark": 396.17,
+     "funding_apr": 1.9,
+     "mark": 396.33,
      "pnl": [
-      -6029.85,
-      -1829.85,
-      -610.85,
-      9.77,
-      5076.65,
-      5720.15
+      -5979.04,
+      -1779.04,
+      -560.04,
+      60.57,
+      5155.46,
+      5770.96
      ],
-     "rr": 0.0,
+     "rr": 0.01,
      "horizon": "Held 540 days, funding charged",
      "risk_ratio": 1.01,
      "leveled": true,
@@ -941,8 +941,8 @@
       -10000.0,
       -10000.0,
       -10000.0,
-      -8920.77,
-      1213.0,
+      -8920.78,
+      1269.0,
       2500.0
      ],
      "pnl_today": [
@@ -950,7 +950,7 @@
       -1536.4,
       0.0,
       819.22,
-      8277.35,
+      8321.77,
       9305.69
      ],
      "rr": -0.89,
@@ -1003,7 +1003,7 @@
    "pick": "",
    "quotes": {
     "options": "Nasdaq option-chain API, last trade as of Dec 24, 2026 close",
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
     "price": "Nasdaq last trade Dec 24"
    }
   },
@@ -1036,12 +1036,12 @@
     {
      "check": "Fair value",
      "grade": "pass",
-     "text": "37% below fair value $136.08"
+     "text": "37% below fair value $136.18"
     },
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 611.9 shares \u2248 $52,190 (10% of the book) to the $76.50 cut"
+     "text": "1R $5,388 = 613 shares \u2248 $52,283 (10% of the book) to the $76.50 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -1059,27 +1059,27 @@
    "best": {
     "id": "S",
     "title": "Shares",
-    "size": "612 shares at $85.29",
-    "deployed": 52197.48,
-    "at_risk": 5379.48,
+    "size": "613 shares at $85.29",
+    "deployed": 52282.77,
+    "at_risk": 5388.27,
     "rr": 2.94
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
    "now": 85.29,
    "cut": 76.5,
    "drop_pct": 10.3,
-   "budget": 52189.62,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $76.50 cut (10% below the $85.29 entry), so 1R buys about $52,190 of exposure (10% of the book). Every strategy is sized to about $5,379 at risk.",
+   "budget": 52282.87,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $76.50 cut (10% below the $85.29 entry), so 1R buys about $52,283 of exposure (10% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 540,
    "horizon": "540 days (to the long call's expiry)",
    "scenarios": [
@@ -1115,8 +1115,8 @@
     },
     {
      "key": "fv",
-     "label": "Fair value $136.08",
-     "price": 136.08
+     "label": "Fair value $136.18",
+     "price": 136.18
     }
    ],
    "strategies": [
@@ -1124,18 +1124,18 @@
      "id": "S",
      "kind": "spot",
      "title": "Shares",
-     "size": "612 shares at $85.29",
-     "deployed": 52197.48,
-     "at_risk": 5379.48,
+     "size": "613 shares at $85.29",
+     "deployed": 52282.77,
+     "at_risk": 5388.27,
      "at_risk_how": "loss at the cut",
      "pnl": [
-      -5379.48,
-      -3482.28,
-      -1523.88,
+      -5388.27,
+      -3487.97,
+      -1526.37,
       0.0,
-      495.72,
-      15838.56,
-      31083.48
+      496.53,
+      15864.44,
+      31195.57
      ],
      "rr": 2.94,
      "horizon": "Any date (no carry cost)",
@@ -1151,33 +1151,33 @@
      "kind": "perp",
      "title": "Hyperliquid perp",
      "venue": "Hyperliquid xyz:BABA (isolated)",
-     "size": "612 xyz:BABA long at $85.29, 5.8x isolated",
-     "deployed": 8999.57,
-     "notional": 52197.48,
+     "size": "613 xyz:BABA long at $85.29, 5.8x isolated",
+     "deployed": 9014.27,
+     "notional": 52282.77,
      "leverage": 5.8,
      "liq": 74.29981851,
      "liq_vs_cut": 2.9,
-     "at_risk": 5379.48,
+     "at_risk": 5388.27,
      "at_risk_how": "loss at the cut, same exposure as shares",
-     "funding": 5112.03,
-     "funding_rate_h": 7.556814285714286e-06,
+     "funding": 5039.02,
+     "funding_rate_h": 7.43673244047619e-06,
      "funding_src": "14-day average of 336 hourly prints",
-     "funding_apr": 6.62,
-     "mark": 84.899,
+     "funding_apr": 6.51,
+     "mark": 84.885,
      "pnl": [
-      -10491.51,
-      -8594.31,
-      -6635.91,
-      -5112.03,
-      -4616.31,
-      10726.53,
-      25971.45
+      -10427.29,
+      -8526.99,
+      -6565.39,
+      -5039.02,
+      -4542.49,
+      10825.42,
+      26156.55
      ],
-     "rr": 1.99,
+     "rr": 2.01,
      "horizon": "Held 540 days, funding charged",
      "risk_ratio": 1.0,
      "leveled": true,
-     "rr_grade": "miss",
+     "rr_grade": "near",
      "status": "PLANNED, NOT PLACED \u00b7 misses 3:1 (2.0:1)",
      "pct_book": 9.7
     },
@@ -1245,7 +1245,7 @@
       -6093.0,
       -5850.0,
       1671.0,
-      9144.0
+      9174.0
      ],
      "pnl_today": [
       -1620.29,
@@ -1254,7 +1254,7 @@
       0.0,
       159.02,
       5722.59,
-      12107.14
+      12133.91
      ],
      "rr": 0.27,
      "rr_today": 0.93,
@@ -1272,7 +1272,7 @@
    "pick": null,
    "quotes": {
     "options": "Nasdaq option-chain API, last trade as of Dec 24, 2026 close",
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
     "price": "Nasdaq last trade Dec 24"
    }
   },
@@ -1281,15 +1281,15 @@
    "show": true,
    "status": "wait",
    "cls": "crypto",
-   "entry": 0.6726,
+   "entry": 0.6755,
    "first_target": 1.270729610394256,
    "first_target_src": "nearest prior weekly swing high",
    "setup": {
-    "rr": 1.78,
+    "rr": 1.75,
     "passes": false,
     "qualifying_entry": 0.5696824,
     "qualifying_above_cut": true,
-    "qualifying_pct_below_entry": 15.3
+    "qualifying_pct_below_entry": 15.7
    },
    "checks": [
     {
@@ -1310,7 +1310,7 @@
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 1.531e+04 units \u2248 $10,522 (2% of the book) to the $0.336 cut"
+     "text": "1R $5,388 = 1.534e+04 units \u2248 $10,541 (2% of the book) to the $0.336 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -1328,27 +1328,27 @@
    "best": {
     "id": "S",
     "title": "Spot",
-    "size": "15979 BP at $0.6726",
-    "deployed": 10747.48,
-    "at_risk": 5378.53,
-    "rr": 1.78
+    "size": "15871 BP at $0.6755",
+    "deployed": 10720.86,
+    "at_risk": 5388.2,
+    "rr": 1.75
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
-   "now": 0.6726,
+   "now": 0.6755,
    "cut": 0.336,
-   "drop_pct": 50.0,
-   "budget": 10747.75,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $0.3360 cut (50% below the $0.6726 entry), so 1R buys about $10,748 of exposure (2% of the book). Every strategy is sized to about $5,379 at risk.",
+   "drop_pct": 50.3,
+   "budget": 10721.01,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $0.3360 cut (50% below the $0.6755 entry), so 1R buys about $10,721 of exposure (2% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 365,
    "horizon": "365 days",
    "scenarios": [
@@ -1379,8 +1379,8 @@
     },
     {
      "key": "now",
-     "label": "Now $0.6726",
-     "price": 0.6726
+     "label": "Now $0.6755",
+     "price": 0.6755
     },
     {
      "key": "target",
@@ -1393,20 +1393,20 @@
      "id": "S",
      "kind": "spot",
      "title": "Spot",
-     "size": "15979 BP at $0.6726",
-     "deployed": 10747.48,
-     "at_risk": 5378.53,
+     "size": "15871 BP at $0.6755",
+     "deployed": 10720.86,
+     "at_risk": 5388.2,
      "at_risk_how": "loss at the cut",
      "pnl": [
-      -10670.66,
-      -5378.53,
-      -4611.54,
-      -4004.34,
-      -2614.16,
+      -10644.57,
+      -5388.2,
+      -4626.4,
+      -4023.3,
+      -2642.52,
       0.0,
-      9557.51
+      9446.89
      ],
-     "rr": 1.78,
+     "rr": 1.75,
      "horizon": "Any date (no carry cost)",
      "venue": "Broker / exchange spot",
      "risk_ratio": 1.0,
@@ -1426,8 +1426,8 @@
    "pick": null,
    "quotes": {
     "options": null,
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
-    "price": "Cockpit mark Dec 25, 2026 11:57 PM ET"
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
+    "price": "Cockpit mark Dec 26, 2026 2:58 AM ET"
    }
   },
   "BTC": {
@@ -1435,15 +1435,15 @@
    "show": true,
    "status": "wait",
    "cls": "crypto",
-   "entry": 49002.0,
+   "entry": 49151.0,
    "first_target": 74122.0,
    "first_target_src": "first planned scale-out (plans.json)",
    "setup": {
-    "rr": 2.18,
+    "rr": 2.14,
     "passes": false,
     "qualifying_entry": 46655.5,
     "qualifying_above_cut": true,
-    "qualifying_pct_below_entry": 4.8
+    "qualifying_pct_below_entry": 5.1
    },
    "checks": [
     {
@@ -1459,50 +1459,50 @@
     {
      "check": "Fair value",
      "grade": "pass",
-     "text": "29% below fair value $68,706 (low confidence)"
+     "text": "28% below fair value $68,706 (low confidence)"
     },
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 0.4675 units \u2248 $22,911 (4% of the book) to the $37,500 cut"
+     "text": "1R $5,388 = 0.4632 units \u2248 $22,758 (4% of the book) to the $37,500 cut"
     },
     {
      "check": "R:R vs 3:1",
      "grade": "near",
-     "text": "2.2:1 to $74,122 (first planned scale-out (plans.json))"
+     "text": "2.1:1 to $74,122 (first planned scale-out (plans.json))"
     },
     {
      "check": "Qualifying entry",
      "grade": "near",
-     "text": "$46,656 for 3:1 (5% under the $49,004 entry, above the cut)"
+     "text": "$46,656 for 3:1 (5% under the $49,133 entry, above the cut)"
     }
    ],
-   "house_call": "Wait \u2014 no confirmed weekly Max Buy (misses 3:1 (2.2:1)); 3:1 at $46,656",
+   "house_call": "Wait \u2014 no confirmed weekly Max Buy (misses 3:1 (2.1:1)); 3:1 at $46,656",
    "verdict_kind": "wait",
    "best": {
     "id": "S",
     "title": "Spot",
-    "size": "0.4676 BTC at $49,002",
-    "deployed": 22913.34,
-    "at_risk": 5378.34,
-    "rr": 2.18
+    "size": "0.4625 BTC at $49,151",
+    "deployed": 22732.34,
+    "at_risk": 5388.59,
+    "rr": 2.14
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": true,
-   "now": 49002.0,
+   "now": 49151.0,
    "cut": 37500.0,
-   "drop_pct": 23.5,
-   "budget": 22914.76,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $37,500 cut (23% below the $49,002 entry), so 1R buys about $22,915 of exposure (4% of the book). Every strategy is sized to about $5,379 at risk.",
+   "drop_pct": 23.7,
+   "budget": 22731.04,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $37,500 cut (24% below the $49,151 entry), so 1R buys about $22,731 of exposure (4% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 365,
    "horizon": "365 days",
    "scenarios": [
@@ -1518,8 +1518,8 @@
     },
     {
      "key": "now",
-     "label": "Now $49,002",
-     "price": 49002.0
+     "label": "Now $49,151",
+     "price": 49151.0
     },
     {
      "key": "fv",
@@ -1547,62 +1547,62 @@
      "id": "S",
      "kind": "spot",
      "title": "Spot",
-     "size": "0.4676 BTC at $49,002",
-     "deployed": 22913.34,
-     "at_risk": 5378.34,
+     "size": "0.4625 BTC at $49,151",
+     "deployed": 22732.34,
+     "at_risk": 5388.59,
      "at_risk_how": "loss at the cut",
      "pnl": [
-      -5378.34,
-      -4676.94,
+      -5388.59,
+      -4694.84,
       0.0,
-      9213.43,
-      11746.11,
-      18758.24,
-      25770.37
+      9044.03,
+      11549.09,
+      18484.74,
+      25420.39
      ],
-     "rr": 2.18,
+     "rr": 2.14,
      "horizon": "Any date (no carry cost)",
      "venue": "Broker / exchange spot",
      "risk_ratio": 1.0,
      "leveled": true,
      "rr_grade": "near",
-     "status": "PLANNED, NOT PLACED \u00b7 misses 3:1 (2.2:1)",
-     "pct_book": 4.3
+     "status": "PLANNED, NOT PLACED \u00b7 misses 3:1 (2.1:1)",
+     "pct_book": 4.2
     },
     {
      "id": "C",
      "kind": "perp",
      "title": "Hyperliquid perp",
      "venue": "Hyperliquid BTC (isolated)",
-     "size": "0.4676 BTC long at $49,002, 3.6x isolated",
-     "deployed": 6364.82,
-     "notional": 22913.34,
+     "size": "0.4625 BTC long at $49,151, 3.6x isolated",
+     "deployed": 6314.54,
+     "notional": 22732.34,
      "leverage": 3.6,
-     "liq": 35838.31223629,
-     "liq_vs_cut": 4.4,
-     "at_risk": 5378.34,
+     "liq": 35947.28551336,
+     "liq_vs_cut": 4.1,
+     "at_risk": 5388.59,
      "at_risk_how": "loss at the cut, same exposure as shares",
-     "funding": 1773.78,
-     "funding_rate_h": 8.837064880952382e-06,
+     "funding": 1743.28,
+     "funding_rate_h": 8.7542625e-06,
      "funding_src": "14-day average of 336 hourly prints",
-     "funding_apr": 7.74,
-     "mark": 49025.0,
+     "funding_apr": 7.67,
+     "mark": 49194.0,
      "pnl": [
-      -7152.12,
-      -6450.72,
-      -1773.78,
-      7439.65,
-      9972.33,
-      16984.46,
-      23996.59
+      -7131.87,
+      -6438.12,
+      -1743.28,
+      7300.75,
+      9805.81,
+      16741.46,
+      23677.11
      ],
-     "rr": 1.85,
+     "rr": 1.82,
      "horizon": "Held 365 days, funding charged",
      "risk_ratio": 1.0,
      "leveled": true,
      "rr_grade": "miss",
-     "status": "PLANNED, NOT PLACED \u00b7 misses 3:1 (1.9:1)",
-     "pct_book": 4.3
+     "status": "PLANNED, NOT PLACED \u00b7 misses 3:1 (1.8:1)",
+     "pct_book": 4.2
     }
    ],
    "open_orders": [
@@ -1630,8 +1630,8 @@
    "pick": "C",
    "quotes": {
     "options": null,
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
-    "price": "Cockpit mark Dec 25, 2026 11:57 PM ET"
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
+    "price": "Cockpit mark Dec 26, 2026 2:58 AM ET"
    }
   },
   "CAKE": {
@@ -1639,15 +1639,15 @@
    "show": true,
    "status": "wait",
    "cls": "crypto",
-   "entry": 1.49,
+   "entry": 1.51,
    "first_target": 1.547,
    "first_target_src": "nearest prior weekly swing high",
    "setup": {
-    "rr": 0.15,
+    "rr": 0.09,
     "passes": false,
     "qualifying_entry": 1.21175,
     "qualifying_above_cut": true,
-    "qualifying_pct_below_entry": 18.7
+    "qualifying_pct_below_entry": 19.8
    },
    "checks": [
     {
@@ -1668,7 +1668,7 @@
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 1.362e+04 units \u2248 $20,357 (4% of the book) to the $1.10 cut"
+     "text": "1R $5,388 = 1.314e+04 units \u2248 $19,845 (4% of the book) to the $1.10 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -1678,7 +1678,7 @@
     {
      "check": "Qualifying entry",
      "grade": "miss",
-     "text": "$1.21 for 3:1 (19% under the $1.50 entry, above the cut)"
+     "text": "$1.21 for 3:1 (20% under the $1.51 entry, above the cut)"
     }
    ],
    "house_call": "Wait \u2014 no confirmed weekly Max Buy (misses 3:1 (0.1:1), score 50, fails the gate); 3:1 at $1.21",
@@ -1686,27 +1686,27 @@
    "best": {
     "id": "S",
     "title": "Spot",
-    "size": "13791 CAKE at $1.49",
-    "deployed": 20548.59,
-    "at_risk": 5378.49,
-    "rr": 0.15
+    "size": "13142 CAKE at $1.51",
+    "deployed": 19844.42,
+    "at_risk": 5388.22,
+    "rr": 0.09
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
-   "now": 1.49,
+   "now": 1.51,
    "cut": 1.1,
-   "drop_pct": 26.2,
-   "budget": 20549.28,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $1.10 cut (26% below the $1.49 entry), so 1R buys about $20,549 of exposure (4% of the book). Every strategy is sized to about $5,379 at risk.",
+   "drop_pct": 27.2,
+   "budget": 19844.64,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $1.10 cut (27% below the $1.51 entry), so 1R buys about $19,845 of exposure (4% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 365,
    "horizon": "365 days",
    "scenarios": [
@@ -1726,9 +1726,14 @@
      "price": 1.31
     },
     {
-     "key": "now",
-     "label": "Now $1.49",
+     "key": "buy",
+     "label": "Buy $1.49",
      "price": 1.49
+    },
+    {
+     "key": "now",
+     "label": "Now $1.51",
+     "price": 1.51
     },
     {
      "key": "target",
@@ -1746,60 +1751,62 @@
      "id": "S",
      "kind": "spot",
      "title": "Spot",
-     "size": "13791 CAKE at $1.49",
-     "deployed": 20548.59,
-     "at_risk": 5378.49,
+     "size": "13142 CAKE at $1.51",
+     "deployed": 19844.42,
+     "at_risk": 5388.22,
      "at_risk_how": "loss at the cut",
      "pnl": [
-      -5378.49,
-      -3999.39,
-      -2482.38,
+      -5388.22,
+      -4074.02,
+      -2628.4,
+      -262.84,
       0.0,
-      786.09,
-      5654.31
+      486.25,
+      5125.38
      ],
-     "rr": 0.15,
+     "rr": 0.09,
      "horizon": "Any date (no carry cost)",
      "venue": "Broker / exchange spot",
      "risk_ratio": 1.0,
      "leveled": true,
      "rr_grade": "miss",
      "status": "PLANNED, NOT PLACED \u00b7 misses 3:1 (0.1:1)",
-     "pct_book": 3.8
+     "pct_book": 3.7
     },
     {
      "id": "C",
      "kind": "perp",
      "title": "Hyperliquid perp",
      "venue": "Hyperliquid CAKE (isolated)",
-     "size": "13791 CAKE long at $1.49, 2.1x isolated",
-     "deployed": 9785.04,
-     "notional": 20548.59,
-     "leverage": 2.1,
-     "liq": 0.93657143,
-     "liq_vs_cut": 14.9,
-     "at_risk": 5378.49,
+     "size": "13142 CAKE long at $1.51, 2x isolated",
+     "deployed": 9922.21,
+     "notional": 19844.42,
+     "leverage": 2.0,
+     "liq": 0.906,
+     "liq_vs_cut": 17.6,
+     "at_risk": 5388.22,
      "at_risk_how": "loss at the cut, same exposure as shares",
-     "funding": 2356.65,
+     "funding": 2275.89,
      "funding_rate_h": 1.3092080952380954e-05,
      "funding_src": "14-day average of 336 hourly prints",
      "funding_apr": 11.47,
-     "mark": 1.4964,
+     "mark": 1.5108,
      "pnl": [
-      -7735.14,
-      -6356.04,
-      -4839.03,
-      -2356.65,
-      -1570.56,
-      3297.66
+      -7664.11,
+      -6349.91,
+      -4904.29,
+      -2538.73,
+      -2275.89,
+      -1789.64,
+      2849.49
      ],
-     "rr": -0.29,
+     "rr": -0.33,
      "horizon": "Held 365 days, funding charged",
      "risk_ratio": 1.0,
      "leveled": true,
      "rr_grade": "miss",
      "status": "PLANNED, NOT PLACED \u00b7 misses 3:1 (-0.3:1)",
-     "pct_book": 3.8
+     "pct_book": 3.7
     }
    ],
    "open_orders": [],
@@ -1811,8 +1818,8 @@
    "pick": null,
    "quotes": {
     "options": null,
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
-    "price": "Cockpit mark Dec 25, 2026 11:57 PM ET"
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
+    "price": "Cockpit mark Dec 26, 2026 2:58 AM ET"
    }
   },
   "CAT": {
@@ -1850,12 +1857,12 @@
     {
      "check": "Fair value",
      "grade": "miss",
-     "text": "101% above fair value $65.22 (low confidence)"
+     "text": "101% above fair value $65.34 (low confidence)"
     },
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 110.2 shares \u2248 $14,470 (3% of the book) to the $82.50 cut"
+     "text": "1R $5,388 = 110.4 shares \u2248 $14,496 (3% of the book) to the $82.50 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -1879,28 +1886,28 @@
     "rr": 1.99
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
    "now": 131.31,
    "cut": 82.5,
    "drop_pct": 37.2,
-   "budget": 14469.85,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $82.50 cut (37% below the $131.31 entry), so 1R buys about $14,470 of exposure (3% of the book). Every strategy is sized to about $5,379 at risk.",
+   "budget": 14495.7,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $82.50 cut (37% below the $131.31 entry), so 1R buys about $14,496 of exposure (3% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 393,
    "horizon": "393 days (to the long call's expiry)",
    "scenarios": [
     {
      "key": "fv",
-     "label": "Fair value $65.22",
-     "price": 65.22
+     "label": "Fair value $65.34",
+     "price": 65.34
     },
     {
      "key": "cut",
@@ -1928,7 +1935,7 @@
      "at_risk": 5369.1,
      "at_risk_how": "loss at the cut",
      "pnl": [
-      -7269.9,
+      -7256.7,
       -5369.1,
       0.0,
       9095.9
@@ -1955,16 +1962,16 @@
      "liq_vs_cut": 12.2,
      "at_risk": 5369.1,
      "at_risk_how": "loss at the cut, same exposure as shares",
-     "funding": -1571.58,
-     "funding_rate_h": -1.1535646428571428e-05,
+     "funding": -1596.81,
+     "funding_rate_h": -1.172085773809524e-05,
      "funding_src": "14-day average of 336 hourly prints",
-     "funding_apr": -10.11,
-     "mark": 128.9,
+     "funding_apr": -10.27,
+     "mark": 129.13,
      "pnl": [
-      -5698.32,
-      -3797.52,
-      1571.58,
-      10667.48
+      -5659.89,
+      -3772.29,
+      1596.81,
+      10692.71
      ],
      "rr": 1.99,
      "horizon": "Held 393 days, funding charged",
@@ -1995,7 +2002,7 @@
      "at_risk": 6250.0,
      "at_risk_how": "loss if assigned, then at the cut (net of premium)",
      "pnl": [
-      -9706.0,
+      -9682.0,
       -6250.0,
       3250.0,
       3250.0
@@ -2035,7 +2042,7 @@
       3135.0
      ],
      "pnl_today": [
-      -3416.58,
+      -3412.49,
       -2735.75,
       0.0,
       6275.31
@@ -2056,7 +2063,7 @@
    "pick": "",
    "quotes": {
     "options": "Nasdaq option-chain API, last trade as of Dec 24, 2026 close",
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
     "price": "Nasdaq last trade Dec 24"
    }
   },
@@ -2089,12 +2096,12 @@
     {
      "check": "Fair value",
      "grade": "near",
-     "text": "17% above fair value $239.63"
+     "text": "17% above fair value $239.68"
     },
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 48.61 shares \u2248 $13,642 (3% of the book) to the $170.00 cut"
+     "text": "1R $5,388 = 48.69 shares \u2248 $13,666 (3% of the book) to the $170.00 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -2118,21 +2125,21 @@
     "rr": 0.22
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
    "now": 280.655,
    "cut": 170.0,
    "drop_pct": 39.4,
-   "budget": 13641.96,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $170.00 cut (39% below the $280.65 entry), so 1R buys about $13,642 of exposure (3% of the book). Every strategy is sized to about $5,379 at risk.",
+   "budget": 13666.33,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $170.00 cut (39% below the $280.65 entry), so 1R buys about $13,666 of exposure (3% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 393,
    "horizon": "393 days (to the long call's expiry)",
    "scenarios": [
@@ -2148,8 +2155,8 @@
     },
     {
      "key": "fv",
-     "label": "Fair value $239.63",
-     "price": 239.63
+     "label": "Fair value $239.68",
+     "price": 239.68
     },
     {
      "key": "now",
@@ -2174,7 +2181,7 @@
      "pnl": [
       -5422.09,
       -3952.09,
-      -2010.22,
+      -2007.77,
       0.0,
       1209.27
      ],
@@ -2210,7 +2217,7 @@
      "pnl": [
       -9375.0,
       -6375.0,
-      -2412.0,
+      -2407.0,
       1625.0,
       1625.0
      ],
@@ -2253,7 +2260,7 @@
      "pnl_today": [
       -5231.68,
       -4268.11,
-      -2452.05,
+      -2449.4,
       0.0,
       1705.49
      ],
@@ -2274,7 +2281,7 @@
    "pick": null,
    "quotes": {
     "options": "Nasdaq option-chain API, last trade as of Dec 24, 2026 close",
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
     "price": "Nasdaq last trade Dec 24"
    }
   },
@@ -2313,12 +2320,12 @@
     {
      "check": "Fair value",
      "grade": "pass",
-     "text": "43% below fair value $400.69"
+     "text": "43% below fair value $401.19"
     },
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 77.96 shares \u2248 $17,853 (3% of the book) to the $160.00 cut"
+     "text": "1R $5,388 = 78.1 shares \u2248 $17,885 (3% of the book) to the $160.00 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -2342,21 +2349,21 @@
     "rr": 0.58
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
    "now": 228.99,
    "cut": 160.0,
    "drop_pct": 30.1,
-   "budget": 17852.76,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $160.00 cut (30% below the $228.99 entry), so 1R buys about $17,853 of exposure (3% of the book). Every strategy is sized to about $5,379 at risk.",
+   "budget": 17884.65,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $160.00 cut (30% below the $228.99 entry), so 1R buys about $17,885 of exposure (3% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 393,
    "horizon": "393 days (to the long call's expiry)",
    "scenarios": [
@@ -2402,8 +2409,8 @@
     },
     {
      "key": "fv",
-     "label": "Fair value $400.69",
-     "price": 400.69
+     "label": "Fair value $401.19",
+     "price": 401.19
     }
    ],
    "strategies": [
@@ -2424,7 +2431,7 @@
       0.0,
       858.78,
       3042.78,
-      13392.6
+      13431.6
      ],
      "rr": 0.16,
      "horizon": "Any date (no carry cost)",
@@ -2503,7 +2510,7 @@
       -6960.0,
       -6960.0,
       -4160.0,
-      9109.0
+      9159.0
      ],
      "pnl_today": [
       -3918.78,
@@ -2514,7 +2521,7 @@
       0.0,
       728.73,
       2682.98,
-      13336.66
+      13379.89
      ],
      "rr": -1.0,
      "rr_today": 0.1,
@@ -2534,7 +2541,7 @@
    "pick": null,
    "quotes": {
     "options": "Nasdaq option-chain API, last trade as of Dec 24, 2026 close",
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
     "price": "Nasdaq last trade Dec 24"
    }
   },
@@ -2573,12 +2580,12 @@
     {
      "check": "Fair value",
      "grade": "miss",
-     "text": "122% above fair value $45.90 (low confidence)"
+     "text": "121% above fair value $46.04 (low confidence)"
     },
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 160.5 shares \u2248 $16,322 (3% of the book) to the $68.20 cut"
+     "text": "1R $5,388 = 160.7 shares \u2248 $16,351 (3% of the book) to the $68.20 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -2591,39 +2598,39 @@
      "text": "$95.27 for 3:1 (6% under the $101.72 entry, above the cut)"
     }
    ],
-   "house_call": "Wait \u2014 no confirmed weekly Max Buy (misses 3:1 (2.2:1), 122% above fair value, score 51, fails the gate); 3:1 at $95.27",
+   "house_call": "Wait \u2014 no confirmed weekly Max Buy (misses 3:1 (2.2:1), 121% above fair value, score 51, fails the gate); 3:1 at $95.27",
    "verdict_kind": "wait",
    "best": {
     "id": "S",
     "title": "Shares",
-    "size": "160 shares at $101.72",
-    "deployed": 16275.2,
-    "at_risk": 5363.2,
+    "size": "161 shares at $101.72",
+    "deployed": 16376.92,
+    "at_risk": 5396.72,
     "rr": 2.23
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
    "now": 101.72,
    "cut": 68.2,
    "drop_pct": 33.0,
-   "budget": 16322.15,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $68.20 cut (33% below the $101.72 entry), so 1R buys about $16,322 of exposure (3% of the book). Every strategy is sized to about $5,379 at risk.",
+   "budget": 16351.31,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $68.20 cut (33% below the $101.72 entry), so 1R buys about $16,351 of exposure (3% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 393,
    "horizon": "393 days (to the long call's expiry)",
    "scenarios": [
     {
      "key": "fv",
-     "label": "Fair value $45.90",
-     "price": 45.9
+     "label": "Fair value $46.04",
+     "price": 46.04
     },
     {
      "key": "cut",
@@ -2661,18 +2668,18 @@
      "id": "S",
      "kind": "spot",
      "title": "Shares",
-     "size": "160 shares at $101.72",
-     "deployed": 16275.2,
-     "at_risk": 5363.2,
+     "size": "161 shares at $101.72",
+     "deployed": 16376.92,
+     "at_risk": 5396.72,
      "at_risk_how": "loss at the cut",
      "pnl": [
-      -8931.2,
-      -5363.2,
-      -4659.2,
-      -3747.2,
-      -2259.2,
+      -8964.48,
+      -5396.72,
+      -4688.32,
+      -3770.62,
+      -2273.32,
       0.0,
-      11961.6
+      12036.36
      ],
      "rr": 2.23,
      "horizon": "Any date (no carry cost)",
@@ -2688,27 +2695,27 @@
      "kind": "perp",
      "title": "Hyperliquid perp",
      "venue": "Hyperliquid xyz:COIN (isolated)",
-     "size": "160 xyz:COIN long at $101.72, 2.3x isolated",
-     "deployed": 7076.17,
-     "notional": 16275.2,
+     "size": "161 xyz:COIN long at $101.72, 2.3x isolated",
+     "deployed": 7120.4,
+     "notional": 16376.92,
      "leverage": 2.3,
      "liq": 60.51990847,
      "liq_vs_cut": 11.3,
-     "at_risk": 5363.2,
+     "at_risk": 5396.72,
      "at_risk_how": "loss at the cut, same exposure as shares",
-     "funding": 757.95,
-     "funding_rate_h": 4.93756755952381e-06,
+     "funding": 732.58,
+     "funding_rate_h": 4.7426125e-06,
      "funding_src": "14-day average of 336 hourly prints",
-     "funding_apr": 4.33,
-     "mark": 97.943,
+     "funding_apr": 4.15,
+     "mark": 98.053,
      "pnl": [
-      -9689.15,
-      -6121.15,
-      -5417.15,
-      -4505.15,
-      -3017.15,
-      -757.95,
-      11203.64
+      -9697.06,
+      -6129.3,
+      -5420.9,
+      -4503.2,
+      -3005.9,
+      -732.58,
+      11303.78
      ],
      "rr": 2.09,
      "horizon": "Held 393 days, funding charged",
@@ -2739,7 +2746,7 @@
      "at_risk": 6270.0,
      "at_risk_how": "loss if assigned, then at the cut (net of premium)",
      "pnl": [
-      -12960.0,
+      -12918.0,
       -6270.0,
       -4950.0,
       -3240.0,
@@ -2749,7 +2756,7 @@
      ],
      "rr": 0.52,
      "horizon": "At the put's expiry (57 days); above $100.00 you keep the premium and own nothing",
-     "risk_ratio": 1.17,
+     "risk_ratio": 1.16,
      "leveled": true,
      "rr_grade": "miss",
      "status": "PLANNED, NOT PLACED \u00b7 misses 3:1 (0.5:1)"
@@ -2785,7 +2792,7 @@
       8126.0
      ],
      "pnl_today": [
-      -5371.37,
+      -5364.01,
       -3764.19,
       -3352.17,
       -2777.53,
@@ -2810,7 +2817,7 @@
    "pick": null,
    "quotes": {
     "options": "Nasdaq option-chain API, last trade as of Dec 24, 2026 close",
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
     "price": "Nasdaq last trade Dec 24"
    }
   },
@@ -2855,12 +2862,12 @@
     {
      "check": "Fair value",
      "grade": "pass",
-     "text": "52% below fair value $198.02 (low confidence)"
+     "text": "53% below fair value $198.26 (low confidence)"
     },
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 222.7 shares \u2248 $20,969 (4% of the book) to the $70.00 cut"
+     "text": "1R $5,388 = 223.1 shares \u2248 $21,006 (4% of the book) to the $70.00 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -2884,21 +2891,21 @@
     "rr": 1.31
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
    "now": 94.15,
    "cut": 70.0,
    "drop_pct": 25.7,
-   "budget": 20969.02,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $70.00 cut (26% below the $94.15 entry), so 1R buys about $20,969 of exposure (4% of the book). Every strategy is sized to about $5,379 at risk.",
+   "budget": 21006.48,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $70.00 cut (26% below the $94.15 entry), so 1R buys about $21,006 of exposure (4% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 393,
    "horizon": "393 days (to the long call's expiry)",
    "scenarios": [
@@ -2919,8 +2926,8 @@
     },
     {
      "key": "fv",
-     "label": "Fair value $198.02",
-     "price": 198.02
+     "label": "Fair value $198.26",
+     "price": 198.26
     }
    ],
    "strategies": [
@@ -2936,7 +2943,7 @@
       -5385.45,
       0.0,
       7035.65,
-      23163.01
+      23216.53
      ],
      "rr": 1.31,
      "horizon": "Any date (no carry cost)",
@@ -3005,13 +3012,13 @@
       -6200.0,
       -6200.0,
       -1060.0,
-      13404.0
+      13452.0
      ],
      "pnl_today": [
       -2890.29,
       -0.0,
       4548.43,
-      16778.41
+      16821.54
      ],
      "rr": -0.17,
      "rr_today": 0.73,
@@ -3030,7 +3037,7 @@
    "pick": null,
    "quotes": {
     "options": "Nasdaq option-chain API, last trade as of Dec 24, 2026 close",
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
     "price": "Nasdaq last trade Dec 24"
    }
   },
@@ -3075,12 +3082,12 @@
     {
      "check": "Fair value",
      "grade": "near",
-     "text": "13% above fair value $117.47"
+     "text": "13% above fair value $117.50"
     },
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 88.86 shares \u2248 $11,839 (2% of the book) to the $72.70 cut"
+     "text": "1R $5,388 = 89.02 shares \u2248 $11,860 (2% of the book) to the $72.70 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -3104,21 +3111,21 @@
     "rr": 1.19
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
    "now": 133.23,
    "cut": 72.7,
    "drop_pct": 45.4,
-   "budget": 11838.76,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $72.70 cut (45% below the $133.23 entry), so 1R buys about $11,839 of exposure (2% of the book). Every strategy is sized to about $5,379 at risk.",
+   "budget": 11859.91,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $72.70 cut (45% below the $133.23 entry), so 1R buys about $11,860 of exposure (2% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 393,
    "horizon": "393 days (to the long call's expiry)",
    "scenarios": [
@@ -3144,8 +3151,8 @@
     },
     {
      "key": "fv",
-     "label": "Fair value $117.47",
-     "price": 117.47
+     "label": "Fair value $117.50",
+     "price": 117.5
     },
     {
      "key": "now",
@@ -3172,7 +3179,7 @@
       -5155.77,
       -4657.37,
       -4105.57,
-      -1402.64,
+      -1399.97,
       0.0,
       4742.99
      ],
@@ -3210,7 +3217,7 @@
       -5165.0,
       -4605.0,
       -3985.0,
-      -948.0,
+      -945.0,
       505.0,
       505.0
      ],
@@ -3256,7 +3263,7 @@
       -4733.96,
       -4531.88,
       -4246.63,
-      -1852.14,
+      -1848.98,
       0.0,
       8328.34
      ],
@@ -3278,7 +3285,7 @@
    "pick": null,
    "quotes": {
     "options": "Nasdaq option-chain API, last trade as of Dec 24, 2026 close",
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
     "price": "Nasdaq last trade Dec 24"
    }
   },
@@ -3305,7 +3312,7 @@
    "show": true,
    "status": "wait",
    "cls": "crypto",
-   "entry": 0.3247,
+   "entry": 0.3246,
    "first_target": 0.43809944662760697,
    "first_target_src": "nearest prior weekly swing high",
    "setup": {
@@ -3313,7 +3320,7 @@
     "passes": false,
     "qualifying_entry": 0.27677486,
     "qualifying_above_cut": true,
-    "qualifying_pct_below_entry": 14.8
+    "qualifying_pct_below_entry": 14.7
    },
    "checks": [
     {
@@ -3329,12 +3336,12 @@
     {
      "check": "Fair value",
      "grade": "miss",
-     "text": "168% above fair value $0.1216 (low confidence)"
+     "text": "166% above fair value $0.1216 (low confidence)"
     },
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 5.254e+04 units \u2248 $17,095 (3% of the book) to the $0.223 cut"
+     "text": "1R $5,388 = 5.389e+04 units \u2248 $17,405 (3% of the book) to the $0.223 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -3344,35 +3351,35 @@
     {
      "check": "Qualifying entry",
      "grade": "miss",
-     "text": "$0.2768 for 3:1 (15% under the $0.3254 entry, above the cut)"
+     "text": "$0.2768 for 3:1 (14% under the $0.323 entry, above the cut)"
     }
    ],
-   "house_call": "Wait \u2014 no confirmed weekly Max Buy (misses 3:1 (1.1:1), 168% above fair value, score 42, fails the gate); 3:1 at $0.2768",
+   "house_call": "Wait \u2014 no confirmed weekly Max Buy (misses 3:1 (1.1:1), 166% above fair value, score 42, fails the gate); 3:1 at $0.2768",
    "verdict_kind": "wait",
    "best": {
     "id": "S",
     "title": "Spot",
-    "size": "52888 DRV at $0.3247",
-    "deployed": 17172.73,
-    "at_risk": 5378.71,
+    "size": "53034 DRV at $0.3246",
+    "deployed": 17214.84,
+    "at_risk": 5388.25,
     "rr": 1.12
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
-   "now": 0.3247,
+   "now": 0.3246,
    "cut": 0.223,
    "drop_pct": 31.3,
-   "budget": 17172.61,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $0.2230 cut (31% below the $0.3247 entry), so 1R buys about $17,173 of exposure (3% of the book). Every strategy is sized to about $5,379 at risk.",
+   "budget": 17214.92,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $0.2230 cut (31% below the $0.3246 entry), so 1R buys about $17,215 of exposure (3% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 365,
    "horizon": "365 days",
    "scenarios": [
@@ -3398,8 +3405,8 @@
     },
     {
      "key": "now",
-     "label": "Now $0.3247",
-     "price": 0.3247
+     "label": "Now $0.3246",
+     "price": 0.3246
     },
     {
      "key": "buy",
@@ -3417,18 +3424,18 @@
      "id": "S",
      "kind": "spot",
      "title": "Spot",
-     "size": "52888 DRV at $0.3247",
-     "deployed": 17172.73,
-     "at_risk": 5378.71,
+     "size": "53034 DRV at $0.3246",
+     "deployed": 17214.84,
+     "at_risk": 5388.25,
      "at_risk_how": "loss at the cut",
      "pnl": [
-      -10741.55,
-      -5378.71,
-      -4479.61,
-      -3897.85,
+      -10765.9,
+      -5388.25,
+      -4486.68,
+      -3903.3,
       0.0,
-      862.07,
-      5997.47
+      869.76,
+      6019.33
      ],
      "rr": 1.12,
      "horizon": "Any date (no carry cost)",
@@ -3450,8 +3457,8 @@
    "pick": null,
    "quotes": {
     "options": null,
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
-    "price": "Cockpit mark Dec 25, 2026 11:57 PM ET"
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
+    "price": "Cockpit mark Dec 26, 2026 2:58 AM ET"
    }
   },
   "ENA": {
@@ -3459,15 +3466,15 @@
    "show": true,
    "status": "wait",
    "cls": "crypto",
-   "entry": 0.128,
+   "entry": 0.1275,
    "first_target": 0.1367,
    "first_target_src": "nearest prior weekly swing high",
    "setup": {
-    "rr": 0.15,
+    "rr": 0.16,
     "passes": false,
     "qualifying_entry": 0.085475,
     "qualifying_above_cut": true,
-    "qualifying_pct_below_entry": 33.2
+    "qualifying_pct_below_entry": 33.0
    },
    "checks": [
     {
@@ -3483,50 +3490,50 @@
     {
      "check": "Fair value",
      "grade": "miss",
-     "text": "2639% above fair value $0.004671 (low confidence)"
+     "text": "2626% above fair value $0.004671 (low confidence)"
     },
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 9.037e+04 units \u2248 $11,560 (2% of the book) to the $0.0684 cut"
+     "text": "1R $5,388 = 9.14e+04 units \u2248 $11,640 (2% of the book) to the $0.0684 cut"
     },
     {
      "check": "R:R vs 3:1",
      "grade": "miss",
-     "text": "0.1:1 to $0.1367 (nearest prior weekly swing high)"
+     "text": "0.2:1 to $0.1367 (nearest prior weekly swing high)"
     },
     {
      "check": "Qualifying entry",
      "grade": "miss",
-     "text": "$0.08547 for 3:1 (33% under the $0.1279 entry, above the cut)"
+     "text": "$0.08547 for 3:1 (33% under the $0.1273 entry, above the cut)"
     }
    ],
-   "house_call": "Wait \u2014 no confirmed weekly Max Buy (misses 3:1 (0.1:1), 2639% above fair value, score 61, fails the gate); 3:1 at $0.08547",
+   "house_call": "Wait \u2014 no confirmed weekly Max Buy (misses 3:1 (0.2:1), 2626% above fair value, score 61, fails the gate); 3:1 at $0.08547",
    "verdict_kind": "wait",
    "best": {
     "id": "S",
     "title": "Spot",
-    "size": "90246 ENA at $0.1280",
-    "deployed": 11551.49,
-    "at_risk": 5378.66,
-    "rr": 0.15
+    "size": "91172 ENA at $0.1275",
+    "deployed": 11624.43,
+    "at_risk": 5388.27,
+    "rr": 0.16
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
-   "now": 0.128,
+   "now": 0.1275,
    "cut": 0.0684,
-   "drop_pct": 46.6,
-   "budget": 11551.51,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $0.0684 cut (47% below the $0.1280 entry), so 1R buys about $11,552 of exposure (2% of the book). Every strategy is sized to about $5,379 at risk.",
+   "drop_pct": 46.4,
+   "budget": 11624.46,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $0.0684 cut (46% below the $0.1275 entry), so 1R buys about $11,624 of exposure (2% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 365,
    "horizon": "365 days",
    "scenarios": [
@@ -3557,8 +3564,8 @@
     },
     {
      "key": "now",
-     "label": "Now $0.1280",
-     "price": 0.128
+     "label": "Now $0.1275",
+     "price": 0.1275
     },
     {
      "key": "target",
@@ -3571,62 +3578,62 @@
      "id": "S",
      "kind": "spot",
      "title": "Spot",
-     "size": "90246 ENA at $0.1280",
-     "deployed": 11551.49,
-     "at_risk": 5378.66,
+     "size": "91172 ENA at $0.1275",
+     "deployed": 11624.43,
+     "at_risk": 5388.27,
      "at_risk_how": "loss at the cut",
      "pnl": [
-      -11129.95,
-      -5378.66,
-      -4900.36,
-      -4611.57,
-      -3059.34,
+      -11198.57,
+      -5388.27,
+      -4905.05,
+      -4613.3,
+      -3045.14,
       0.0,
-      785.14
+      838.78
      ],
-     "rr": 0.15,
+     "rr": 0.16,
      "horizon": "Any date (no carry cost)",
      "venue": "Broker / exchange spot",
      "risk_ratio": 1.0,
      "leveled": true,
      "rr_grade": "miss",
-     "status": "PLANNED, NOT PLACED \u00b7 misses 3:1 (0.1:1)",
-     "pct_book": 2.1
+     "status": "PLANNED, NOT PLACED \u00b7 misses 3:1 (0.2:1)",
+     "pct_book": 2.2
     },
     {
      "id": "C",
      "kind": "perp",
      "title": "Hyperliquid perp",
      "venue": "Hyperliquid ENA (isolated)",
-     "size": "90246 ENA long at $0.1280, 1.7x isolated",
-     "deployed": 6794.99,
-     "notional": 11551.49,
+     "size": "91172 ENA long at $0.1275, 1.7x isolated",
+     "deployed": 6837.9,
+     "notional": 11624.43,
      "leverage": 1.7,
-     "liq": 0.05547988,
-     "liq_vs_cut": 18.9,
-     "at_risk": 5378.66,
+     "liq": 0.05526316,
+     "liq_vs_cut": 19.2,
+     "at_risk": 5388.27,
      "at_risk_how": "loss at the cut, same exposure as shares",
-     "funding": 1134.97,
+     "funding": 1142.14,
      "funding_rate_h": 1.1216103273809525e-05,
      "funding_src": "14-day average of 336 hourly prints",
      "funding_apr": 9.83,
-     "mark": 0.12796,
+     "mark": 0.12749,
      "pnl": [
-      -12264.92,
-      -6513.63,
-      -6035.33,
-      -5746.54,
-      -4194.31,
-      -1134.97,
-      -349.83
+      -12340.7,
+      -6530.4,
+      -6047.19,
+      -5755.44,
+      -4187.28,
+      -1142.14,
+      -303.35
      ],
-     "rr": -0.07,
+     "rr": -0.06,
      "horizon": "Held 365 days, funding charged",
      "risk_ratio": 1.0,
      "leveled": true,
      "rr_grade": "miss",
      "status": "PLANNED, NOT PLACED \u00b7 misses 3:1 (-0.1:1)",
-     "pct_book": 2.1
+     "pct_book": 2.2
     }
    ],
    "open_orders": [],
@@ -3638,8 +3645,8 @@
    "pick": null,
    "quotes": {
     "options": null,
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
-    "price": "Cockpit mark Dec 25, 2026 11:57 PM ET"
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
+    "price": "Cockpit mark Dec 26, 2026 2:58 AM ET"
    }
   },
   "ETH": {
@@ -3653,11 +3660,11 @@
    "show": true,
    "status": "wait",
    "cls": "crypto",
-   "entry": 0.07966,
+   "entry": 0.07965,
    "first_target": 0.1845,
    "first_target_src": "nearest prior weekly swing high",
    "setup": {
-    "rr": 13.17,
+    "rr": 13.19,
     "passes": true,
     "qualifying_entry": 0.0999,
     "qualifying_above_cut": true,
@@ -3682,12 +3689,12 @@
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 6.74e+05 units \u2248 $53,706 (10% of the book) to the $0.0717 cut"
+     "text": "1R $5,388 = 6.829e+05 units \u2248 $54,354 (10% of the book) to the $0.0717 cut"
     },
     {
      "check": "R:R vs 3:1",
      "grade": "pass",
-     "text": "13.1:1 to $0.1845 (nearest prior weekly swing high)"
+     "text": "13.3:1 to $0.1845 (nearest prior weekly swing high)"
     },
     {
      "check": "Qualifying entry",
@@ -3700,27 +3707,27 @@
    "best": {
     "id": "C",
     "title": "Hyperliquid perp",
-    "size": "675712 FET long at $0.0797, 4.5x isolated",
-    "deployed": 11961.6,
-    "at_risk": 5378.67,
-    "rr": 14.19
+    "size": "677771 FET long at $0.0796, 4.5x isolated",
+    "deployed": 11996.55,
+    "at_risk": 5388.28,
+    "rr": 14.21
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
-   "now": 0.07966,
+   "now": 0.07965,
    "cut": 0.0717,
    "drop_pct": 10.0,
-   "budget": 53827.24,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $0.0717 cut (10% below the $0.0797 entry), so 1R buys about $53,827 of exposure (10% of the book). Every strategy is sized to about $5,379 at risk.",
+   "budget": 53984.47,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $0.0717 cut (10% below the $0.0796 entry), so 1R buys about $53,984 of exposure (10% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 365,
    "horizon": "365 days",
    "scenarios": [
@@ -3731,8 +3738,8 @@
     },
     {
      "key": "now",
-     "label": "Now $0.0797",
-     "price": 0.07966
+     "label": "Now $0.0796",
+     "price": 0.07965
     },
     {
      "key": "buy",
@@ -3765,20 +3772,20 @@
      "id": "S",
      "kind": "spot",
      "title": "Spot",
-     "size": "675712 FET at $0.0797",
-     "deployed": 53827.22,
-     "at_risk": 5378.67,
+     "size": "677771 FET at $0.0796",
+     "deployed": 53984.46,
+     "at_risk": 5388.28,
      "at_risk_how": "loss at the cut",
      "pnl": [
-      -5378.67,
+      -5388.28,
       0.0,
-      9892.42,
-      18473.97,
-      26582.51,
-      70841.65,
-      408900.36
+      9929.35,
+      18537.04,
+      26670.29,
+      71064.29,
+      410153.12
      ],
-     "rr": 13.17,
+     "rr": 13.19,
      "horizon": "Any date (no carry cost)",
      "venue": "Broker / exchange spot",
      "risk_ratio": 1.0,
@@ -3792,29 +3799,29 @@
      "kind": "perp",
      "title": "Hyperliquid perp",
      "venue": "Hyperliquid FET (isolated)",
-     "size": "675712 FET long at $0.0797, 4.5x isolated",
-     "deployed": 11961.6,
-     "notional": 53827.22,
+     "size": "677771 FET long at $0.0796, 4.5x isolated",
+     "deployed": 11996.55,
+     "notional": 53984.46,
      "leverage": 4.5,
-     "liq": 0.06884198,
+     "liq": 0.06883333,
      "liq_vs_cut": 4.0,
-     "at_risk": 5378.67,
+     "at_risk": 5388.28,
      "at_risk_how": "loss at the cut, same exposure as shares",
-     "funding": -5502.64,
+     "funding": -5518.72,
      "funding_rate_h": -1.166984880952381e-05,
      "funding_src": "14-day average of 336 hourly prints",
      "funding_apr": -10.22,
-     "mark": 0.07974,
+     "mark": 0.079673,
      "pnl": [
-      123.97,
-      5502.64,
-      15395.07,
-      23976.61,
-      32085.15,
-      76344.29,
-      414403.0
+      130.44,
+      5518.72,
+      15448.06,
+      24055.75,
+      32189.01,
+      76583.01,
+      415671.84
      ],
-     "rr": 14.19,
+     "rr": 14.21,
      "horizon": "Held 365 days, funding charged",
      "risk_ratio": 1.0,
      "leveled": true,
@@ -3831,8 +3838,8 @@
    "pick": null,
    "quotes": {
     "options": null,
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
-    "price": "Cockpit mark Dec 25, 2026 11:57 PM ET"
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
+    "price": "Cockpit mark Dec 26, 2026 2:58 AM ET"
    }
   },
   "FIX": {
@@ -3846,15 +3853,15 @@
    "show": true,
    "status": "wait",
    "cls": "crypto",
-   "entry": 0.0004211,
-   "first_target": 0.00058954,
+   "entry": 0.0004075,
+   "first_target": 0.0005705,
    "first_target_src": "+40% first-trim rule",
    "setup": {
-    "rr": 1.45,
+    "rr": 1.59,
     "passes": false,
-    "qualifying_entry": 0.00037613,
+    "qualifying_entry": 0.00037138,
     "qualifying_above_cut": true,
-    "qualifying_pct_below_entry": 10.7
+    "qualifying_pct_below_entry": 8.9
    },
    "checks": [
     {
@@ -3875,7 +3882,7 @@
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 4.276e+07 units \u2248 $18,421 (3% of the book) to the $0.000305 cut"
+     "text": "1R $5,388 = 4.284e+07 units \u2248 $18,454 (3% of the book) to the $0.000305 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -3893,27 +3900,27 @@
    "best": {
     "id": "S",
     "title": "Spot",
-    "size": "4.63279e+07 FONE at $0.000421",
-    "deployed": 19508.68,
-    "at_risk": 5378.67,
-    "rr": 1.45
+    "size": "5.25686e+07 FONE at $0.000407",
+    "deployed": 21421.7,
+    "at_risk": 5388.28,
+    "rr": 1.59
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
-   "now": 0.0004211,
+   "now": 0.0004075,
    "cut": 0.000305,
-   "drop_pct": 27.6,
-   "budget": 19508.68,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $0.000305 cut (28% below the $0.000421 entry), so 1R buys about $19,509 of exposure (4% of the book). Every strategy is sized to about $5,379 at risk.",
+   "drop_pct": 25.2,
+   "budget": 21421.7,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $0.000305 cut (25% below the $0.000407 entry), so 1R buys about $21,422 of exposure (4% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 365,
    "horizon": "365 days",
    "scenarios": [
@@ -3939,8 +3946,8 @@
     },
     {
      "key": "now",
-     "label": "Now $0.000421",
-     "price": 0.0004211
+     "label": "Now $0.000407",
+     "price": 0.0004075
     },
     {
      "key": "buy",
@@ -3949,8 +3956,8 @@
     },
     {
      "key": "target",
-     "label": "1st target $0.000590",
-     "price": 0.00058954
+     "label": "1st target $0.000571",
+     "price": 0.0005705
     }
    ],
    "strategies": [
@@ -3958,27 +3965,27 @@
      "id": "S",
      "kind": "spot",
      "title": "Spot",
-     "size": "4.63279e+07 FONE at $0.000421",
-     "deployed": 19508.68,
-     "at_risk": 5378.67,
+     "size": "5.25686e+07 FONE at $0.000407",
+     "deployed": 21421.7,
+     "at_risk": 5388.28,
      "at_risk_how": "loss at the cut",
      "pnl": [
-      -16252.29,
-      -5378.67,
-      -3015.95,
-      -1023.85,
+      -17726.65,
+      -5388.28,
+      -2707.28,
+      -446.83,
       0.0,
-      2867.7,
-      7803.47
+      3968.93,
+      8568.68
      ],
-     "rr": 1.45,
+     "rr": 1.59,
      "horizon": "Any date (no carry cost)",
      "venue": "Broker / exchange spot",
      "risk_ratio": 1.0,
      "leveled": true,
      "rr_grade": "miss",
-     "status": "PLANNED, NOT PLACED \u00b7 misses 3:1 (1.4:1)",
-     "pct_book": 3.6
+     "status": "PLANNED, NOT PLACED \u00b7 misses 3:1 (1.6:1)",
+     "pct_book": 4.0
     }
    ],
    "open_orders": [],
@@ -3991,8 +3998,8 @@
    "pick": null,
    "quotes": {
     "options": null,
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
-    "price": "Cockpit mark Dec 25, 2026 11:57 PM ET"
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
+    "price": "Cockpit mark Dec 26, 2026 2:58 AM ET"
    }
   },
   "FORM": {
@@ -4042,12 +4049,12 @@
     {
      "check": "Fair value",
      "grade": "pass",
-     "text": "22% below fair value $370.53"
+     "text": "22% below fair value $370.70"
     },
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 92.42 shares \u2248 $26,727 (5% of the book) to the $231.00 cut"
+     "text": "1R $5,388 = 92.58 shares \u2248 $26,775 (5% of the book) to the $231.00 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -4071,21 +4078,21 @@
     "rr": 0.39
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
    "now": 289.2,
    "cut": 231.0,
    "drop_pct": 20.1,
-   "budget": 26727.0,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $231.00 cut (20% below the $289.20 entry), so 1R buys about $26,727 of exposure (5% of the book). Every strategy is sized to about $5,379 at risk.",
+   "budget": 26774.75,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $231.00 cut (20% below the $289.20 entry), so 1R buys about $26,775 of exposure (5% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 393,
    "horizon": "393 days (to the long call's expiry)",
    "scenarios": [
@@ -4121,8 +4128,8 @@
     },
     {
      "key": "fv",
-     "label": "Fair value $370.53",
-     "price": 370.53
+     "label": "Fair value $370.70",
+     "price": 370.7
     }
    ],
    "strategies": [
@@ -4130,18 +4137,18 @@
      "id": "S",
      "kind": "spot",
      "title": "Shares",
-     "size": "92 shares at $289.20",
-     "deployed": 26606.4,
-     "at_risk": 5354.4,
+     "size": "93 shares at $289.20",
+     "deployed": 26895.6,
+     "at_risk": 5412.6,
      "at_risk_how": "loss at the cut",
      "pnl": [
-      -5354.4,
-      -4526.4,
-      -3514.4,
-      -2502.4,
+      -5412.6,
+      -4575.6,
+      -3552.6,
+      -2529.6,
       0.0,
-      801.98,
-      7482.36
+      810.7,
+      7579.5
      ],
      "rr": 0.15,
      "horizon": "Any date (no carry cost)",
@@ -4150,7 +4157,7 @@
      "leveled": true,
      "rr_grade": "miss",
      "status": "PLANNED, NOT PLACED \u00b7 misses 3:1 (0.1:1)",
-     "pct_book": 4.9
+     "pct_book": 5.0
     },
     {
      "id": "A",
@@ -4216,7 +4223,7 @@
       -5510.0,
       -4590.0,
       -3718.28,
-      3543.0
+      3560.0
      ],
      "pnl_today": [
       -3174.88,
@@ -4225,7 +4232,7 @@
       -1644.53,
       0.0,
       579.62,
-      6170.94
+      6185.3
      ],
      "rr": -0.67,
      "rr_today": 0.11,
@@ -4245,7 +4252,7 @@
    "pick": null,
    "quotes": {
     "options": "Nasdaq option-chain API, last trade as of Dec 24, 2026 close",
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
     "price": "Nasdaq last trade Dec 24"
    }
   },
@@ -4295,7 +4302,7 @@
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 1,048 shares \u2248 $9,814 (2% of the book) to the $4.23 cut"
+     "text": "1R $5,388 = 1,050 shares \u2248 $9,831 (2% of the book) to the $4.23 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -4313,27 +4320,27 @@
    "best": {
     "id": "S",
     "title": "Shares",
-    "size": "1048 shares at $9.36",
-    "deployed": 9809.28,
-    "at_risk": 5376.24,
+    "size": "1050 shares at $9.36",
+    "deployed": 9828.0,
+    "at_risk": 5386.5,
     "rr": 1.01
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
    "now": 9.36,
    "cut": 4.23,
    "drop_pct": 54.8,
-   "budget": 9813.71,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $4.23 cut (55% below the $9.36 entry), so 1R buys about $9,814 of exposure (2% of the book). Every strategy is sized to about $5,379 at risk.",
+   "budget": 9831.25,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $4.23 cut (55% below the $9.36 entry), so 1R buys about $9,831 of exposure (2% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 393,
    "horizon": "393 days (to the long call's expiry)",
    "scenarios": [
@@ -4378,18 +4385,18 @@
      "id": "S",
      "kind": "spot",
      "title": "Shares",
-     "size": "1048 shares at $9.36",
-     "deployed": 9809.28,
-     "at_risk": 5376.24,
+     "size": "1050 shares at $9.36",
+     "deployed": 9828.0,
+     "at_risk": 5386.5,
      "at_risk_how": "loss at the cut",
      "pnl": [
-      -6780.56,
-      -5376.24,
-      -5198.08,
-      -4757.92,
-      -4275.84,
+      -6793.5,
+      -5386.5,
+      -5208.0,
+      -4767.0,
+      -4284.0,
       0.0,
-      5418.16
+      5428.5
      ],
      "rr": 1.01,
      "horizon": "Any date (no carry cost)",
@@ -4493,7 +4500,7 @@
    "pick": null,
    "quotes": {
     "options": "Nasdaq option-chain API, last trade as of Dec 24, 2026 close",
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
     "price": "Nasdaq last trade Dec 24"
    }
   },
@@ -4537,7 +4544,7 @@
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 426.2 shares \u2248 $13,221 (2% of the book) to the $18.40 cut"
+     "text": "1R $5,388 = 427 shares \u2248 $13,244 (2% of the book) to the $18.40 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -4555,27 +4562,27 @@
    "best": {
     "id": "S",
     "title": "Shares",
-    "size": "426 shares at $31.02",
-    "deployed": 13214.52,
-    "at_risk": 5376.12,
+    "size": "427 shares at $31.02",
+    "deployed": 13245.54,
+    "at_risk": 5388.74,
     "rr": 0.42
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
    "now": 31.02,
    "cut": 18.4,
    "drop_pct": 40.7,
-   "budget": 13220.79,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $18.40 cut (41% below the $31.02 entry), so 1R buys about $13,221 of exposure (2% of the book). Every strategy is sized to about $5,379 at risk.",
+   "budget": 13244.41,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $18.40 cut (41% below the $31.02 entry), so 1R buys about $13,244 of exposure (2% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 393,
    "horizon": "393 days (to the long call's expiry)",
    "scenarios": [
@@ -4620,18 +4627,18 @@
      "id": "S",
      "kind": "spot",
      "title": "Shares",
-     "size": "426 shares at $31.02",
-     "deployed": 13214.52,
-     "at_risk": 5376.12,
+     "size": "427 shares at $31.02",
+     "deployed": 13245.54,
+     "at_risk": 5388.74,
      "at_risk_how": "loss at the cut",
      "pnl": [
-      -11080.26,
-      -5376.12,
-      -4907.52,
-      -4481.52,
-      -4012.92,
+      -11106.27,
+      -5388.74,
+      -4919.04,
+      -4492.04,
+      -4022.34,
       0.0,
-      2270.58
+      2275.91
      ],
      "rr": 0.42,
      "horizon": "Any date (no carry cost)",
@@ -4735,7 +4742,7 @@
    "pick": null,
    "quotes": {
     "options": "Nasdaq option-chain API, last trade as of Dec 24, 2026 close",
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
     "price": "Nasdaq last trade Dec 24"
    }
   },
@@ -4745,12 +4752,12 @@
    "status": "wait",
    "cls": "stock",
    "entry": 311.5,
-   "first_target": 321.6769139701029,
+   "first_target": 321.67688304511955,
    "first_target_src": "nearest prior weekly swing high",
    "setup": {
     "rr": 0.25,
     "passes": false,
-    "qualifying_entry": 282.91922849,
+    "qualifying_entry": 282.91922076,
     "qualifying_above_cut": true,
     "qualifying_pct_below_entry": 9.2
    },
@@ -4768,12 +4775,12 @@
     {
      "check": "Fair value",
      "grade": "pass",
-     "text": "13% below fair value $358.34"
+     "text": "13% below fair value $358.41"
     },
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 129.6 shares \u2248 $40,372 (8% of the book) to the $270.00 cut"
+     "text": "1R $5,388 = 129.8 shares \u2248 $40,445 (8% of the book) to the $270.00 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -4797,21 +4804,21 @@
     "rr": 0.39
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
    "now": 311.5,
    "cut": 270.0,
    "drop_pct": 13.3,
-   "budget": 40372.43,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $270.00 cut (13% below the $311.50 entry), so 1R buys about $40,372 of exposure (8% of the book). Every strategy is sized to about $5,379 at risk.",
+   "budget": 40444.56,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $270.00 cut (13% below the $311.50 entry), so 1R buys about $40,445 of exposure (8% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 393,
    "horizon": "393 days (to the long call's expiry)",
    "scenarios": [
@@ -4843,12 +4850,12 @@
     {
      "key": "target",
      "label": "1st target $321.68",
-     "price": 321.67691397
+     "price": 321.67688305
     },
     {
      "key": "fv",
-     "label": "Fair value $358.34",
-     "price": 358.34
+     "label": "Fair value $358.41",
+     "price": 358.41
     }
    ],
    "strategies": [
@@ -4866,8 +4873,8 @@
       -2145.0,
       -195.0,
       0.0,
-      1323.0,
-      6089.2
+      1322.99,
+      6098.3
      ],
      "rr": 0.25,
      "horizon": "Any date (no carry cost)",
@@ -4909,7 +4916,7 @@
      ],
      "rr": 0.39,
      "horizon": "At the put's expiry (57 days); above $310.00 you keep the premium and own nothing",
-     "risk_ratio": 1.07,
+     "risk_ratio": 1.06,
      "leveled": true,
      "rr_grade": "miss",
      "status": "PLANNED, NOT PLACED \u00b7 misses 3:1 (0.4:1)"
@@ -4942,7 +4949,7 @@
       -3350.0,
       -3200.0,
       -2182.31,
-      1484.0
+      1491.0
      ],
      "pnl_today": [
       -2349.73,
@@ -4951,7 +4958,7 @@
       -100.36,
       0.0,
       707.62,
-      3584.25
+      3590.15
      ],
      "rr": -0.5,
      "rr_today": 0.16,
@@ -4971,7 +4978,7 @@
    "pick": null,
    "quotes": {
     "options": "Nasdaq option-chain API, last trade as of Dec 24, 2026 close",
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
     "price": "Nasdaq last trade Dec 24"
    }
   },
@@ -4980,15 +4987,15 @@
    "show": true,
    "status": "wait",
    "cls": "crypto",
-   "entry": 0.1971,
-   "first_target": 0.2447,
+   "entry": 0.1961,
+   "first_target": 0.2,
    "first_target_src": "nearest prior weekly swing high",
    "setup": {
-    "rr": 1.32,
+    "rr": 0.11,
     "passes": false,
-    "qualifying_entry": 0.181925,
+    "qualifying_entry": 0.17075,
     "qualifying_above_cut": true,
-    "qualifying_pct_below_entry": 7.7
+    "qualifying_pct_below_entry": 12.9
    },
    "checks": [
     {
@@ -5009,45 +5016,45 @@
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 1.482e+05 units \u2248 $29,234 (5% of the book) to the $0.161 cut"
+     "text": "1R $5,388 = 1.544e+05 units \u2248 $30,245 (6% of the book) to the $0.161 cut"
     },
     {
      "check": "R:R vs 3:1",
      "grade": "miss",
-     "text": "1.3:1 to $0.2447 (nearest prior weekly swing high)"
+     "text": "0.1:1 to $0.2 (nearest prior weekly swing high)"
     },
     {
      "check": "Qualifying entry",
-     "grade": "near",
-     "text": "$0.1819 for 3:1 (8% under the $0.1973 entry, above the cut)"
+     "grade": "miss",
+     "text": "$0.1708 for 3:1 (13% under the $0.1959 entry, above the cut)"
     }
    ],
-   "house_call": "Wait \u2014 no confirmed weekly Max Buy (misses 3:1 (1.3:1), score 52, fails the gate); 3:1 at $0.1819",
+   "house_call": "Wait \u2014 no confirmed weekly Max Buy (misses 3:1 (0.1:1), score 52, fails the gate); 3:1 at $0.1708",
    "verdict_kind": "wait",
    "best": {
     "id": "S",
     "title": "Spot",
-    "size": "148994 JUP at $0.1971",
-    "deployed": 29366.72,
-    "at_risk": 5378.68,
-    "rr": 1.32
+    "size": "153512 JUP at $0.1961",
+    "deployed": 30103.7,
+    "at_risk": 5388.27,
+    "rr": 0.11
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
-   "now": 0.1971,
+   "now": 0.1961,
    "cut": 0.161,
-   "drop_pct": 18.3,
-   "budget": 29366.64,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $0.1610 cut (18% below the $0.1971 entry), so 1R buys about $29,367 of exposure (5% of the book). Every strategy is sized to about $5,379 at risk.",
+   "drop_pct": 17.9,
+   "budget": 30103.75,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $0.1610 cut (18% below the $0.1961 entry), so 1R buys about $30,104 of exposure (6% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 365,
    "horizon": "365 days",
    "scenarios": [
@@ -5063,23 +5070,18 @@
     },
     {
      "key": "now",
-     "label": "Now $0.1971",
-     "price": 0.1971
+     "label": "Now $0.1961",
+     "price": 0.1961
     },
     {
-     "key": "buy",
-     "label": "Buy $0.2000",
+     "key": "target",
+     "label": "1st target $0.2000 \u00b7 buy 1",
      "price": 0.2
     },
     {
      "key": "buy",
      "label": "Buy $0.2120",
      "price": 0.212
-    },
-    {
-     "key": "target",
-     "label": "1st target $0.2447",
-     "price": 0.2447
     },
     {
      "key": "fv",
@@ -5092,62 +5094,60 @@
      "id": "S",
      "kind": "spot",
      "title": "Spot",
-     "size": "148994 JUP at $0.1971",
-     "deployed": 29366.72,
-     "at_risk": 5378.68,
+     "size": "153512 JUP at $0.1961",
+     "deployed": 30103.7,
+     "at_risk": 5388.27,
      "at_risk_how": "loss at the cut",
      "pnl": [
-      -5378.68,
-      -1951.82,
+      -5388.27,
+      -1857.5,
       0.0,
-      432.08,
-      2220.01,
-      7092.11,
-      25656.77
+      598.7,
+      2440.84,
+      26588.28
      ],
-     "rr": 1.32,
+     "rr": 0.11,
      "horizon": "Any date (no carry cost)",
      "venue": "Broker / exchange spot",
      "risk_ratio": 1.0,
      "leveled": true,
      "rr_grade": "miss",
-     "status": "PLANNED, NOT PLACED \u00b7 misses 3:1 (1.3:1)",
-     "pct_book": 5.5
+     "status": "PLANNED, NOT PLACED \u00b7 misses 3:1 (0.1:1)",
+     "pct_book": 5.6
     },
     {
      "id": "C",
      "kind": "perp",
      "title": "Hyperliquid perp",
      "venue": "Hyperliquid JUP (isolated)",
-     "size": "148994 JUP long at $0.1971, 3.8x isolated",
-     "deployed": 7728.08,
-     "notional": 29366.72,
-     "leverage": 3.8,
-     "liq": 0.15287535,
-     "liq_vs_cut": 5.0,
-     "at_risk": 5378.68,
+     "size": "153512 JUP long at $0.1961, 3.9x isolated",
+     "deployed": 7718.9,
+     "notional": 30103.7,
+     "leverage": 3.9,
+     "liq": 0.15349258,
+     "liq_vs_cut": 4.7,
+     "at_risk": 5388.27,
      "at_risk_how": "loss at the cut, same exposure as shares",
-     "funding": 634.42,
-     "funding_rate_h": 2.466143154761905e-06,
+     "funding": 559.15,
+     "funding_rate_h": 2.1203342261904767e-06,
      "funding_src": "14-day average of 336 hourly prints",
-     "funding_apr": 2.16,
-     "mark": 0.19692,
+     "funding_apr": 1.86,
+     "mark": 0.19616,
      "pnl": [
-      -6013.1,
-      -2586.24,
-      -634.42,
-      -202.34,
-      1585.59,
-      6457.69,
-      25022.35
+      -5947.42,
+      -2416.65,
+      -559.15,
+      39.55,
+      1881.69,
+      26029.13
      ],
-     "rr": 1.2,
+     "rr": 0.01,
      "horizon": "Held 365 days, funding charged",
      "risk_ratio": 1.0,
      "leveled": true,
      "rr_grade": "miss",
-     "status": "PLANNED, NOT PLACED \u00b7 misses 3:1 (1.2:1)",
-     "pct_book": 5.5
+     "status": "PLANNED, NOT PLACED \u00b7 misses 3:1 (0.0:1)",
+     "pct_book": 5.6
     }
    ],
    "open_orders": [],
@@ -5159,8 +5159,8 @@
    "pick": null,
    "quotes": {
     "options": null,
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
-    "price": "Cockpit mark Dec 25, 2026 11:57 PM ET"
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
+    "price": "Cockpit mark Dec 26, 2026 2:58 AM ET"
    }
   },
   "KEYS": {
@@ -5192,12 +5192,12 @@
     {
      "check": "Fair value",
      "grade": "pass",
-     "text": "7% below fair value $330.04"
+     "text": "7% below fair value $330.15"
     },
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 37.19 shares \u2248 $11,441 (2% of the book) to the $163.00 cut"
+     "text": "1R $5,388 = 37.26 shares \u2248 $11,461 (2% of the book) to the $163.00 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -5221,21 +5221,21 @@
     "rr": 0.06
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
    "now": 307.63,
    "cut": 163.0,
    "drop_pct": 47.0,
-   "budget": 11440.51,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $163.00 cut (47% below the $307.63 entry), so 1R buys about $11,441 of exposure (2% of the book). Every strategy is sized to about $5,379 at risk.",
+   "budget": 11460.95,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $163.00 cut (47% below the $307.63 entry), so 1R buys about $11,461 of exposure (2% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 757,
    "horizon": "757 days (to the long call's expiry)",
    "scenarios": [
@@ -5271,8 +5271,8 @@
     },
     {
      "key": "fv",
-     "label": "Fair value $330.04",
-     "price": 330.04
+     "label": "Fair value $330.15",
+     "price": 330.15
     }
    ],
    "strategies": [
@@ -5291,7 +5291,7 @@
       -1540.31,
       0.0,
       346.69,
-      829.17
+      833.24
      ],
      "rr": 0.06,
      "horizon": "Any date (no carry cost)",
@@ -5333,9 +5333,9 @@
      ],
      "rr": 0.13,
      "horizon": "At the put's expiry (57 days); above $300.00 you keep the premium and own nothing",
-     "risk_ratio": 2.26,
+     "risk_ratio": 2.25,
      "leveled": false,
-     "level_note": "Not possible within 1.25R: 1 contract risks 2.3R ($12,130).",
+     "level_note": "Not possible within 1.25R: 1 contract risks 2.2R ($12,130).",
      "rr_grade": "miss",
      "status": "PLANNED, NOT PLACED \u00b7 misses 3:1 (0.1:1)"
     },
@@ -5367,7 +5367,7 @@
       -10320.0,
       -7557.0,
       -6620.0,
-      -5316.0
+      -5305.0
      ],
      "pnl_today": [
       -8269.53,
@@ -5376,7 +5376,7 @@
       -2873.68,
       0.0,
       687.16,
-      1665.09
+      1673.44
      ],
      "rr": -0.64,
      "rr_today": 0.07,
@@ -5397,7 +5397,7 @@
    "pick": null,
    "quotes": {
     "options": "Nasdaq option-chain API, last trade as of Dec 24, 2026 close",
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
     "price": "Nasdaq last trade Dec 24"
    }
   },
@@ -5441,7 +5441,7 @@
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 580.8 shares \u2248 $19,784 (4% of the book) to the $24.80 cut"
+     "text": "1R $5,388 = 581.9 shares \u2248 $19,819 (4% of the book) to the $24.80 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -5465,21 +5465,21 @@
     "rr": 3.11
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
    "now": 34.06,
    "cut": 24.8,
    "drop_pct": 27.2,
-   "budget": 19783.75,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $24.80 cut (27% below the $34.06 entry), so 1R buys about $19,784 of exposure (4% of the book). Every strategy is sized to about $5,379 at risk.",
+   "budget": 19819.09,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $24.80 cut (27% below the $34.06 entry), so 1R buys about $19,819 of exposure (4% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 393,
    "horizon": "393 days (to the long call's expiry)",
    "scenarios": [
@@ -5524,18 +5524,18 @@
      "id": "S",
      "kind": "spot",
      "title": "Shares",
-     "size": "581 shares at $34.06",
-     "deployed": 19788.86,
-     "at_risk": 5380.06,
+     "size": "582 shares at $34.06",
+     "deployed": 19822.92,
+     "at_risk": 5389.32,
      "at_risk_how": "loss at the cut",
      "pnl": [
-      -7105.63,
-      -5380.06,
-      -4101.86,
-      -2823.66,
-      -2126.46,
+      -7117.86,
+      -5389.32,
+      -4108.92,
+      -2828.52,
+      -2130.12,
       0.0,
-      7915.55
+      7929.17
      ],
      "rr": 1.47,
      "horizon": "Any date (no carry cost)",
@@ -5624,7 +5624,7 @@
      "rr": 3.11,
      "rr_today": 3.64,
      "horizon": "At expiry (393 days); second line = if the price got there today, same 20% implied vol",
-     "risk_ratio": 0.98,
+     "risk_ratio": 0.97,
      "leveled": true,
      "rr_grade": "pass",
      "status": "PLANNED, NOT PLACED"
@@ -5639,7 +5639,7 @@
    "pick": null,
    "quotes": {
     "options": "Nasdaq option-chain API, last trade as of Dec 24, 2026 close",
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
     "price": "Nasdaq last trade Dec 24"
    }
   },
@@ -5683,7 +5683,7 @@
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 7,795 shares \u2248 $18,397 (3% of the book) to the $1.67 cut"
+     "text": "1R $5,388 = 7,809 shares \u2248 $18,429 (3% of the book) to the $1.67 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -5701,27 +5701,27 @@
    "best": {
     "id": "S",
     "title": "Shares",
-    "size": "7795 shares at $2.36",
-    "deployed": 18396.2,
-    "at_risk": 5378.55,
+    "size": "7809 shares at $2.36",
+    "deployed": 18429.24,
+    "at_risk": 5388.21,
     "rr": 0.2
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
    "now": 2.36,
    "cut": 1.67,
    "drop_pct": 29.2,
-   "budget": 18396.61,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $1.67 cut (29% below the $2.36 entry), so 1R buys about $18,397 of exposure (3% of the book). Every strategy is sized to about $5,379 at risk.",
+   "budget": 18429.48,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $1.67 cut (29% below the $2.36 entry), so 1R buys about $18,429 of exposure (3% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 393,
    "horizon": "393 days (to the long call's expiry)",
    "scenarios": [
@@ -5771,19 +5771,19 @@
      "id": "S",
      "kind": "spot",
      "title": "Shares",
-     "size": "7795 shares at $2.36",
-     "deployed": 18396.2,
-     "at_risk": 5378.55,
+     "size": "7809 shares at $2.36",
+     "deployed": 18429.24,
+     "at_risk": 5388.21,
      "at_risk_how": "loss at the cut",
      "pnl": [
-      -5378.55,
-      -3585.7,
-      -2806.2,
-      -1247.2,
+      -5388.21,
+      -3592.14,
+      -2811.24,
+      -1249.44,
       0.0,
-      701.55,
-      1091.3,
-      3040.05
+      702.81,
+      1093.26,
+      3045.51
      ],
      "rr": 0.2,
      "horizon": "Any date (no carry cost)",
@@ -5859,7 +5859,7 @@
    "pick": "B",
    "quotes": {
     "options": "Nasdaq option-chain API, last trade as of Dec 24, 2026 close",
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
     "price": "Nasdaq last trade Dec 24"
    }
   },
@@ -5874,15 +5874,15 @@
    "show": true,
    "status": "wait",
    "cls": "crypto",
-   "entry": 7.8,
+   "entry": 7.81,
    "first_target": 9.871,
    "first_target_src": "nearest prior weekly swing high",
    "setup": {
-    "rr": 2.2,
+    "rr": 2.17,
     "passes": false,
     "qualifying_entry": 7.61275,
     "qualifying_above_cut": true,
-    "qualifying_pct_below_entry": 2.4
+    "qualifying_pct_below_entry": 2.5
    },
    "checks": [
     {
@@ -5898,12 +5898,12 @@
     {
      "check": "Fair value",
      "grade": "miss",
-     "text": "457% above fair value $1.40 (low confidence)"
+     "text": "458% above fair value $1.40 (low confidence)"
     },
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 5,734 units \u2248 $44,715 (8% of the book) to the $6.86 cut"
+     "text": "1R $5,388 = 5,702 units \u2248 $44,503 (8% of the book) to the $6.86 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -5916,32 +5916,32 @@
      "text": "$7.61 for 3:1 (2% under the $7.80 entry, above the cut)"
     }
    ],
-   "house_call": "Wait \u2014 no confirmed weekly Max Buy (misses 3:1 (2.2:1), 457% above fair value, score 52, fails the gate); 3:1 at $7.61",
+   "house_call": "Wait \u2014 no confirmed weekly Max Buy (misses 3:1 (2.2:1), 458% above fair value, score 52, fails the gate); 3:1 at $7.61",
    "verdict_kind": "wait",
    "best": {
     "id": "S",
     "title": "Spot",
-    "size": "5722 LINK at $7.80",
-    "deployed": 44631.6,
-    "at_risk": 5378.68,
-    "rr": 2.2
+    "size": "5672 LINK at $7.81",
+    "deployed": 44298.32,
+    "at_risk": 5388.4,
+    "rr": 2.17
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
-   "now": 7.8,
+   "now": 7.81,
    "cut": 6.86,
-   "drop_pct": 12.1,
-   "budget": 44631.52,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $6.86 cut (12% below the $7.80 entry), so 1R buys about $44,632 of exposure (8% of the book). Every strategy is sized to about $5,379 at risk.",
+   "drop_pct": 12.2,
+   "budget": 44297.33,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $6.86 cut (12% below the $7.81 entry), so 1R buys about $44,297 of exposure (8% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 365,
    "horizon": "365 days",
    "scenarios": [
@@ -5957,8 +5957,8 @@
     },
     {
      "key": "now",
-     "label": "Now $7.80",
-     "price": 7.8
+     "label": "Now $7.81",
+     "price": 7.81
     },
     {
      "key": "buy",
@@ -5981,60 +5981,60 @@
      "id": "S",
      "kind": "spot",
      "title": "Spot",
-     "size": "5722 LINK at $7.80",
-     "deployed": 44631.6,
-     "at_risk": 5378.68,
+     "size": "5672 LINK at $7.81",
+     "deployed": 44298.32,
+     "at_risk": 5388.4,
      "at_risk_how": "loss at the cut",
      "pnl": [
-      -36620.8,
-      -5378.68,
+      -36357.52,
+      -5388.4,
       0.0,
-      2059.92,
-      4177.06,
-      11850.26
+      1985.2,
+      4083.84,
+      11689.99
      ],
-     "rr": 2.2,
+     "rr": 2.17,
      "horizon": "Any date (no carry cost)",
      "venue": "Broker / exchange spot",
      "risk_ratio": 1.0,
      "leveled": true,
      "rr_grade": "near",
      "status": "PLANNED, NOT PLACED \u00b7 misses 3:1 (2.2:1)",
-     "pct_book": 8.3
+     "pct_book": 8.2
     },
     {
      "id": "C",
      "kind": "perp",
      "title": "Hyperliquid perp",
      "venue": "Hyperliquid LINK (isolated)",
-     "size": "5722 LINK long at $7.80, 5.2x isolated",
-     "deployed": 8583.0,
-     "notional": 44631.6,
+     "size": "5672 LINK long at $7.81, 5.2x isolated",
+     "deployed": 8518.91,
+     "notional": 44298.32,
      "leverage": 5.2,
-     "liq": 6.63157895,
-     "liq_vs_cut": 3.3,
-     "at_risk": 5378.68,
+     "liq": 6.64008097,
+     "liq_vs_cut": 3.2,
+     "at_risk": 5388.4,
      "at_risk_how": "loss at the cut, same exposure as shares",
-     "funding": 4543.28,
+     "funding": 4509.36,
      "funding_rate_h": 1.16204625e-05,
      "funding_src": "14-day average of 336 hourly prints",
      "funding_apr": 10.18,
-     "mark": 7.8035,
+     "mark": 7.8108,
      "pnl": [
-      -41164.08,
-      -9921.96,
-      -4543.28,
-      -2483.36,
-      -366.22,
-      7306.98
+      -40866.88,
+      -9897.76,
+      -4509.36,
+      -2524.16,
+      -425.52,
+      7180.63
      ],
-     "rr": 1.36,
+     "rr": 1.33,
      "horizon": "Held 365 days, funding charged",
      "risk_ratio": 1.0,
      "leveled": true,
      "rr_grade": "miss",
-     "status": "PLANNED, NOT PLACED \u00b7 misses 3:1 (1.4:1)",
-     "pct_book": 8.3
+     "status": "PLANNED, NOT PLACED \u00b7 misses 3:1 (1.3:1)",
+     "pct_book": 8.2
     }
    ],
    "open_orders": [],
@@ -6046,8 +6046,8 @@
    "pick": null,
    "quotes": {
     "options": null,
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
-    "price": "Cockpit mark Dec 25, 2026 11:57 PM ET"
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
+    "price": "Cockpit mark Dec 26, 2026 2:58 AM ET"
    }
   },
   "LIT": {
@@ -6085,12 +6085,12 @@
     {
      "check": "Fair value",
      "grade": "pass",
-     "text": "19% below fair value $778.68"
+     "text": "19% below fair value $779.67"
     },
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 16.74 shares \u2248 $10,584 (2% of the book) to the $311.00 cut"
+     "text": "1R $5,388 = 16.77 shares \u2248 $10,603 (2% of the book) to the $311.00 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -6114,21 +6114,21 @@
     "rr": 1.02
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
    "now": 632.33,
    "cut": 311.0,
    "drop_pct": 50.8,
-   "budget": 10584.43,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $311.00 cut (51% below the $632.33 entry), so 1R buys about $10,584 of exposure (2% of the book). Every strategy is sized to about $5,379 at risk.",
+   "budget": 10603.34,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $311.00 cut (51% below the $632.33 entry), so 1R buys about $10,603 of exposure (2% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 393,
    "horizon": "393 days (to the long call's expiry)",
    "scenarios": [
@@ -6159,8 +6159,8 @@
     },
     {
      "key": "fv",
-     "label": "Fair value $778.68",
-     "price": 778.68
+     "label": "Fair value $779.67",
+     "price": 779.67
     },
     {
      "key": "target",
@@ -6183,13 +6183,13 @@
       -3898.61,
       -3439.61,
       0.0,
-      2487.95,
+      2504.78,
       5570.39
      ],
      "rr": 1.02,
      "horizon": "Any date (no carry cost)",
      "venue": "Broker / exchange spot",
-     "risk_ratio": 1.02,
+     "risk_ratio": 1.01,
      "leveled": true,
      "rr_grade": "miss",
      "status": "PLANNED, NOT PLACED \u00b7 misses 3:1 (1.0:1)",
@@ -6208,23 +6208,23 @@
      "liq_vs_cut": 19.7,
      "at_risk": 5462.61,
      "at_risk_how": "loss at the cut, same exposure as shares",
-     "funding": 201.38,
-     "funding_rate_h": 1.9862136904761905e-06,
+     "funding": 187.58,
+     "funding_rate_h": 1.8501160714285714e-06,
      "funding_src": "14-day average of 336 hourly prints",
-     "funding_apr": 1.74,
-     "mark": 622.11,
+     "funding_apr": 1.62,
+     "mark": 623.11,
      "pnl": [
-      -5663.99,
-      -5102.99,
-      -4099.99,
-      -3640.99,
-      -201.38,
-      2286.57,
-      5369.01
+      -5650.19,
+      -5089.19,
+      -4086.19,
+      -3627.19,
+      -187.58,
+      2317.2,
+      5382.81
      ],
-     "rr": 0.98,
+     "rr": 0.99,
      "horizon": "Held 393 days, funding charged",
-     "risk_ratio": 1.02,
+     "risk_ratio": 1.01,
      "leveled": true,
      "rr_grade": "miss",
      "status": "PLANNED, NOT PLACED \u00b7 misses 3:1 (1.0:1)",
@@ -6261,7 +6261,7 @@
      ],
      "rr": 0.24,
      "horizon": "At the put's expiry (57 days); above $620.00 you keep the premium and own nothing",
-     "risk_ratio": 4.63,
+     "risk_ratio": 4.62,
      "leveled": false,
      "level_note": "Not possible within 1.25R: 1 contract risks 4.6R ($24,915).",
      "rr_grade": "miss",
@@ -6294,7 +6294,7 @@
       -17985.0,
       -17985.0,
       -17985.0,
-      -5117.0,
+      -5018.0,
       13015.0
      ],
      "pnl_today": [
@@ -6303,7 +6303,7 @@
       -12246.78,
       -11117.69,
       0.0,
-      10260.96,
+      10335.1,
       24651.23
      ],
      "rr": 0.72,
@@ -6324,7 +6324,7 @@
    "pick": null,
    "quotes": {
     "options": "Nasdaq option-chain API, last trade as of Dec 24, 2026 close",
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
     "price": "Nasdaq last trade Dec 24"
    }
   },
@@ -6362,7 +6362,7 @@
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 20.7 shares \u2248 $27,944 (5% of the book) to the $1,090 cut"
+     "text": "1R $5,388 = 20.74 shares \u2248 $27,994 (5% of the book) to the $1,090 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -6386,21 +6386,21 @@
     "rr": 0.39
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
    "now": 1349.81,
    "cut": 1090.0,
    "drop_pct": 19.2,
-   "budget": 27944.2,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $1,090.00 cut (19% below the $1,349.81 entry), so 1R buys about $27,944 of exposure (5% of the book). Every strategy is sized to about $5,379 at risk.",
+   "budget": 27994.13,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $1,090.00 cut (19% below the $1,349.81 entry), so 1R buys about $27,994 of exposure (5% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 393,
    "horizon": "393 days (to the long call's expiry)",
    "scenarios": [
@@ -6411,8 +6411,8 @@
     },
     {
      "key": "fv",
-     "label": "Fair value $1,097.65",
-     "price": 1097.65
+     "label": "Fair value $1,098.21",
+     "price": 1098.21
     },
     {
      "key": "buy",
@@ -6451,7 +6451,7 @@
      "at_risk_how": "loss at the cut",
      "pnl": [
       -5456.01,
-      -5295.36,
+      -5283.6,
       -3776.01,
       -2516.01,
       -1256.01,
@@ -6480,19 +6480,19 @@
      "liq_vs_cut": 4.9,
      "at_risk": 5456.01,
      "at_risk_how": "loss at the cut, same exposure as shares",
-     "funding": 2210.12,
-     "funding_rate_h": 8.266458928571428e-06,
+     "funding": 2206.43,
+     "funding_rate_h": 8.252677976190476e-06,
      "funding_src": "14-day average of 336 hourly prints",
-     "funding_apr": 7.24,
-     "mark": 1343.3,
+     "funding_apr": 7.23,
+     "mark": 1346.1,
      "pnl": [
-      -7666.13,
-      -7505.48,
-      -5986.13,
-      -4726.13,
-      -3466.13,
-      -2210.12,
-      -79.67
+      -7662.44,
+      -7490.03,
+      -5982.44,
+      -4722.44,
+      -3462.44,
+      -2206.43,
+      -75.98
      ],
      "rr": -0.01,
      "horizon": "Held 393 days, funding charged",
@@ -6524,7 +6524,7 @@
      "at_risk_how": "loss if assigned, then at the cut (net of premium)",
      "pnl": [
       -20822.5,
-      -20057.5,
+      -20001.5,
       -12822.5,
       -6822.5,
       -822.5,
@@ -6533,7 +6533,7 @@
      ],
      "rr": 0.25,
      "horizon": "At the put's expiry (36 days); above $1,350.00 you keep the premium and own nothing",
-     "risk_ratio": 3.87,
+     "risk_ratio": 3.86,
      "leveled": false,
      "level_note": "Not possible within 1.25R: 1 contract risks 3.9R ($20,822).",
      "rr_grade": "miss",
@@ -6571,7 +6571,7 @@
      ],
      "pnl_today": [
       -14291.6,
-      -13957.3,
+      -13932.6,
       -10521.8,
       -7310.66,
       -3791.82,
@@ -6581,7 +6581,7 @@
      "rr": -0.39,
      "rr_today": 0.28,
      "horizon": "At expiry (393 days); second line = if the price got there today, same 36% implied vol",
-     "risk_ratio": 4.64,
+     "risk_ratio": 4.63,
      "leveled": false,
      "level_note": "Not possible within 1.25R: 1 contract risks 4.6R ($24,952).",
      "rr_grade": "miss",
@@ -6595,7 +6595,7 @@
    "pick": null,
    "quotes": {
     "options": "Nasdaq option-chain API, last trade as of Dec 24, 2026 close",
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
     "price": "Nasdaq last trade Dec 24"
    }
   },
@@ -6628,12 +6628,12 @@
     {
      "check": "Fair value",
      "grade": "pass",
-     "text": "22% below fair value $230.09"
+     "text": "22% below fair value $230.21"
     },
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 114.3 shares \u2248 $20,469 (4% of the book) to the $132.00 cut"
+     "text": "1R $5,388 = 114.5 shares \u2248 $20,505 (4% of the book) to the $132.00 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -6651,27 +6651,27 @@
    "best": {
     "id": "S",
     "title": "Shares",
-    "size": "114 shares at $179.05",
-    "deployed": 20411.7,
-    "at_risk": 5363.7,
+    "size": "115 shares at $179.05",
+    "deployed": 20590.75,
+    "at_risk": 5410.75,
     "rr": 1.52
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
    "now": 179.05,
    "cut": 132.0,
    "drop_pct": 26.3,
-   "budget": 20468.67,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $132.00 cut (26% below the $179.05 entry), so 1R buys about $20,469 of exposure (4% of the book). Every strategy is sized to about $5,379 at risk.",
+   "budget": 20505.24,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $132.00 cut (26% below the $179.05 entry), so 1R buys about $20,505 of exposure (4% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 393,
    "horizon": "393 days (to the long call's expiry)",
    "scenarios": [
@@ -6702,8 +6702,8 @@
     },
     {
      "key": "fv",
-     "label": "Fair value $230.09",
-     "price": 230.09
+     "label": "Fair value $230.21",
+     "price": 230.21
     },
     {
      "key": "target",
@@ -6716,18 +6716,18 @@
      "id": "S",
      "kind": "spot",
      "title": "Shares",
-     "size": "114 shares at $179.05",
-     "deployed": 20411.7,
-     "at_risk": 5363.7,
+     "size": "115 shares at $179.05",
+     "deployed": 20590.75,
+     "at_risk": 5410.75,
      "at_risk_how": "loss at the cut",
      "pnl": [
-      -5363.7,
-      -2969.7,
-      -1487.7,
+      -5410.75,
+      -2995.75,
+      -1500.75,
       0.0,
-      564.3,
-      5818.56,
-      8170.91
+      569.25,
+      5883.4,
+      8242.58
      ],
      "rr": 1.52,
      "horizon": "Any date (no carry cost)",
@@ -6743,29 +6743,29 @@
      "kind": "perp",
      "title": "Hyperliquid perp",
      "venue": "Hyperliquid xyz:LRCX (isolated)",
-     "size": "114 xyz:LRCX long at $179.05, 2.8x isolated",
-     "deployed": 7289.89,
-     "notional": 20411.7,
+     "size": "115 xyz:LRCX long at $179.05, 2.8x isolated",
+     "deployed": 7353.84,
+     "notional": 20590.75,
      "leverage": 2.8,
      "liq": 121.16165414,
      "liq_vs_cut": 8.2,
-     "at_risk": 5363.7,
+     "at_risk": 5410.75,
      "at_risk_how": "loss at the cut, same exposure as shares",
-     "funding": 2266.74,
-     "funding_rate_h": 1.1773867261904761e-05,
+     "funding": 2359.84,
+     "funding_rate_h": 1.2150830654761906e-05,
      "funding_src": "14-day average of 336 hourly prints",
-     "funding_apr": 10.31,
-     "mark": 177.75,
+     "funding_apr": 10.64,
+     "mark": 177.86,
      "pnl": [
-      -7630.44,
-      -5236.44,
-      -3754.44,
-      -2266.74,
-      -1702.44,
-      3551.82,
-      5904.17
+      -7770.59,
+      -5355.59,
+      -3860.59,
+      -2359.84,
+      -1790.59,
+      3523.56,
+      5882.75
      ],
-     "rr": 1.1,
+     "rr": 1.09,
      "horizon": "Held 393 days, funding charged",
      "risk_ratio": 1.0,
      "leveled": true,
@@ -6836,7 +6836,7 @@
       -4625.0,
       -4625.0,
       -4225.0,
-      384.0,
+      396.0,
       2447.46
      ],
      "pnl_today": [
@@ -6845,7 +6845,7 @@
       -811.86,
       0.0,
       323.23,
-      3666.22,
+      3675.59,
       5318.73
      ],
      "rr": 0.53,
@@ -6864,7 +6864,7 @@
    "pick": null,
    "quotes": {
     "options": "Nasdaq option-chain API, last trade as of Dec 24, 2026 close",
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
     "price": "Nasdaq last trade Dec 24"
    }
   },
@@ -6908,7 +6908,7 @@
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 8,895 units \u2248 $13,838 (3% of the book) to the $0.951 cut"
+     "text": "1R $5,388 = 8,897 units \u2248 $13,850 (3% of the book) to the $0.951 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -6926,27 +6926,27 @@
    "best": {
     "id": "S",
     "title": "Spot",
-    "size": "8832 MORPHO at $1.56",
-    "deployed": 13777.92,
-    "at_risk": 5378.69,
+    "size": "8848 MORPHO at $1.56",
+    "deployed": 13802.88,
+    "at_risk": 5388.43,
     "rr": 0.12
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
    "now": 1.56,
    "cut": 0.951,
    "drop_pct": 39.0,
-   "budget": 13777.87,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $0.9510 cut (39% below the $1.56 entry), so 1R buys about $13,778 of exposure (3% of the book). Every strategy is sized to about $5,379 at risk.",
+   "budget": 13802.49,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $0.9510 cut (39% below the $1.56 entry), so 1R buys about $13,802 of exposure (3% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 365,
    "horizon": "365 days",
    "scenarios": [
@@ -6991,18 +6991,18 @@
      "id": "S",
      "kind": "spot",
      "title": "Spot",
-     "size": "8832 MORPHO at $1.56",
-     "deployed": 13777.92,
-     "at_risk": 5378.69,
+     "size": "8848 MORPHO at $1.56",
+     "deployed": 13802.88,
+     "at_risk": 5388.43,
      "at_risk_how": "loss at the cut",
      "pnl": [
-      -5378.69,
-      -4592.64,
-      -4151.04,
-      -1148.16,
+      -5388.43,
+      -4600.96,
+      -4158.56,
+      -1150.24,
       0.0,
-      671.23,
-      1766.4
+      672.45,
+      1769.6
      ],
      "rr": 0.12,
      "horizon": "Any date (no carry cost)",
@@ -7018,27 +7018,27 @@
      "kind": "perp",
      "title": "Hyperliquid perp",
      "venue": "Hyperliquid MORPHO (isolated)",
-     "size": "8832 MORPHO long at $1.56, 1.8x isolated",
-     "deployed": 7654.4,
-     "notional": 13777.92,
+     "size": "8848 MORPHO long at $1.56, 1.8x isolated",
+     "deployed": 7668.27,
+     "notional": 13802.88,
      "leverage": 1.8,
      "liq": 0.77037037,
      "liq_vs_cut": 19.0,
-     "at_risk": 5378.69,
+     "at_risk": 5388.43,
      "at_risk_how": "loss at the cut, same exposure as shares",
-     "funding": 1314.14,
+     "funding": 1316.52,
      "funding_rate_h": 1.0888125e-05,
      "funding_src": "14-day average of 336 hourly prints",
      "funding_apr": 9.54,
-     "mark": 1.5591,
+     "mark": 1.5577,
      "pnl": [
-      -6692.83,
-      -5906.78,
-      -5465.18,
-      -2462.3,
-      -1314.14,
-      -642.91,
-      452.26
+      -6704.95,
+      -5917.48,
+      -5475.08,
+      -2466.76,
+      -1316.52,
+      -644.07,
+      453.08
      ],
      "rr": -0.12,
      "horizon": "Held 365 days, funding charged",
@@ -7058,8 +7058,8 @@
    "pick": null,
    "quotes": {
     "options": null,
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
-    "price": "Cockpit mark Dec 25, 2026 11:57 PM ET"
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
+    "price": "Cockpit mark Dec 26, 2026 2:58 AM ET"
    }
   },
   "MRNA": {
@@ -7097,12 +7097,12 @@
     {
      "check": "Fair value",
      "grade": "pass",
-     "text": "26% below fair value $215.76"
+     "text": "26% below fair value $216.16"
     },
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 179.8 shares \u2248 $27,318 (5% of the book) to the $122.00 cut"
+     "text": "1R $5,388 = 180.1 shares \u2248 $27,367 (5% of the book) to the $122.00 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -7126,21 +7126,21 @@
     "rr": 3.43
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
    "now": 160.61,
    "cut": 122.0,
    "drop_pct": 19.7,
-   "budget": 27317.75,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $122.00 cut (20% below the $151.91 entry), so 1R buys about $27,318 of exposure (5% of the book). Every strategy is sized to about $5,379 at risk.",
+   "budget": 27366.55,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $122.00 cut (20% below the $151.91 entry), so 1R buys about $27,367 of exposure (5% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 449,
    "horizon": "449 days (to the long call's expiry)",
    "scenarios": [
@@ -7176,8 +7176,8 @@
     },
     {
      "key": "fv",
-     "label": "Fair value $215.76",
-     "price": 215.76
+     "label": "Fair value $216.16",
+     "price": 216.16
     },
     {
      "key": "target",
@@ -7201,7 +7201,7 @@
       0.0,
       1566.0,
       4750.2,
-      11493.0,
+      11565.0,
       18474.19
      ],
      "rr": 3.43,
@@ -7226,22 +7226,22 @@
      "liq_vs_cut": 5.3,
      "at_risk": 5383.8,
      "at_risk_how": "loss at the cut, same exposure as shares",
-     "funding": 1169.24,
-     "funding_rate_h": 3.968126785714285e-06,
+     "funding": 1129.6,
+     "funding_rate_h": 3.833605357142857e-06,
      "funding_src": "14-day average of 336 hourly prints",
-     "funding_apr": 3.48,
-     "mark": 158.74,
+     "funding_apr": 3.36,
+     "mark": 158.97,
      "pnl": [
-      -10513.04,
-      -6553.04,
-      -3673.04,
-      -1169.24,
-      396.76,
-      3580.96,
-      10323.76,
-      17304.95
+      -10473.4,
+      -6513.4,
+      -3633.4,
+      -1129.6,
+      436.4,
+      3620.6,
+      10435.4,
+      17344.59
      ],
-     "rr": 3.21,
+     "rr": 3.22,
      "horizon": "Held 449 days, funding charged",
      "risk_ratio": 1.0,
      "leveled": true,
@@ -7314,7 +7314,7 @@
       -4657.5,
       -4657.5,
       -3327.5,
-      418.5,
+      458.5,
       4296.94
      ],
      "pnl_today": [
@@ -7324,13 +7324,13 @@
       -555.22,
       0.0,
       1201.26,
-      4006.42,
+      4037.97,
       7187.63
      ],
      "rr": 0.92,
      "rr_today": 1.54,
      "horizon": "At expiry (449 days); second line = if the price got there today, same 65% implied vol",
-     "risk_ratio": 0.87,
+     "risk_ratio": 0.86,
      "leveled": true,
      "rr_grade": "miss",
      "status": "PLANNED, NOT PLACED \u00b7 misses 3:1 (0.9:1)"
@@ -7360,7 +7360,7 @@
    "pick": "C",
    "quotes": {
     "options": "Nasdaq option-chain API, last trade as of Dec 24, 2026 close",
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
     "price": "Nasdaq last trade Dec 24"
    }
   },
@@ -7404,7 +7404,7 @@
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 234.9 shares \u2248 $15,478 (3% of the book) to the $43.00 cut"
+     "text": "1R $5,388 = 235.3 shares \u2248 $15,506 (3% of the book) to the $43.00 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -7425,24 +7425,24 @@
     "size": "235 xyz:MSTR long at $65.90, 2.2x isolated",
     "deployed": 7039.32,
     "at_risk": 5381.5,
-    "rr": 3.81
+    "rr": 3.86
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
    "now": 65.9,
    "cut": 43.0,
    "drop_pct": 34.7,
-   "budget": 15478.36,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $43.00 cut (35% below the $65.90 entry), so 1R buys about $15,478 of exposure (3% of the book). Every strategy is sized to about $5,379 at risk.",
+   "budget": 15506.01,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $43.00 cut (35% below the $65.90 entry), so 1R buys about $15,506 of exposure (3% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 540,
    "horizon": "540 days (to the long call's expiry)",
    "scenarios": [
@@ -7522,21 +7522,21 @@
      "liq_vs_cut": 12.0,
      "at_risk": 5381.5,
      "at_risk_how": "loss at the cut, same exposure as shares",
-     "funding": -226.79,
-     "funding_rate_h": -1.1299419642857143e-06,
+     "funding": -450.87,
+     "funding_rate_h": -2.246436607142857e-06,
      "funding_src": "14-day average of 336 hourly prints",
-     "funding_apr": -0.99,
-     "mark": 65.242,
+     "funding_apr": -1.97,
+     "mark": 65.4,
      "pnl": [
-      -5154.71,
-      -4097.21,
-      -642.71,
-      226.79,
-      1848.29,
-      20523.74,
-      24511.69
+      -4930.63,
+      -3873.13,
+      -418.63,
+      450.87,
+      2072.37,
+      20747.82,
+      24735.77
      ],
-     "rr": 3.81,
+     "rr": 3.86,
      "horizon": "Held 540 days, funding charged",
      "risk_ratio": 1.0,
      "leveled": true,
@@ -7636,7 +7636,7 @@
    "pick": null,
    "quotes": {
     "options": "Nasdaq option-chain API, last trade as of Dec 24, 2026 close",
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
     "price": "Nasdaq last trade Dec 24"
    }
   },
@@ -7680,7 +7680,7 @@
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 37.05 shares \u2248 $28,162 (5% of the book) to the $615.00 cut"
+     "text": "1R $5,388 = 37.11 shares \u2248 $28,212 (5% of the book) to the $615.00 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -7704,21 +7704,21 @@
     "rr": 1.9
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
    "now": 760.19,
    "cut": 615.0,
    "drop_pct": 19.1,
-   "budget": 28161.8,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $615.00 cut (19% below the $760.19 entry), so 1R buys about $28,162 of exposure (5% of the book). Every strategy is sized to about $5,379 at risk.",
+   "budget": 28212.11,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $615.00 cut (19% below the $760.19 entry), so 1R buys about $28,212 of exposure (5% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 393,
    "horizon": "393 days (to the long call's expiry)",
    "scenarios": [
@@ -7780,18 +7780,18 @@
      "liq_vs_cut": 5.1,
      "at_risk": 5372.03,
      "at_risk_how": "loss at the cut, same exposure as shares",
-     "funding": 1019.48,
-     "funding_rate_h": 3.842827976190476e-06,
+     "funding": 977.96,
+     "funding_rate_h": 3.686335119047619e-06,
      "funding_src": "14-day average of 336 hourly prints",
-     "funding_apr": 3.37,
-     "mark": 754.48,
+     "funding_apr": 3.23,
+     "mark": 755.36,
      "pnl": [
-      -6391.51,
-      -1019.48,
-      9184.27,
-      14988.94
+      -6349.99,
+      -977.96,
+      9225.79,
+      15030.46
      ],
-     "rr": 1.71,
+     "rr": 1.72,
      "horizon": "Held 393 days, funding charged",
      "risk_ratio": 1.0,
      "leveled": true,
@@ -7869,7 +7869,7 @@
      "rr": 0.52,
      "rr_today": 1.09,
      "horizon": "At expiry (393 days); second line = if the price got there today, same 55% implied vol",
-     "risk_ratio": 3.51,
+     "risk_ratio": 3.5,
      "leveled": false,
      "level_note": "Not possible within 1.25R: 1 contract risks 3.5R ($18,870).",
      "rr_grade": "miss",
@@ -7883,7 +7883,7 @@
    "pick": "C",
    "quotes": {
     "options": "Nasdaq option-chain API, last trade as of Dec 24, 2026 close",
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
     "price": "Nasdaq last trade Dec 24"
    }
   },
@@ -7922,12 +7922,12 @@
     {
      "check": "Fair value",
      "grade": "miss",
-     "text": "782% above fair value $44.98 (low confidence)"
+     "text": "782% above fair value $45.01 (low confidence)"
     },
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 32.03 shares \u2248 $12,714 (2% of the book) to the $229.00 cut"
+     "text": "1R $5,388 = 32.09 shares \u2248 $12,737 (2% of the book) to the $229.00 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -7951,28 +7951,28 @@
     "rr": 0.95
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
    "now": 396.92,
    "cut": 229.0,
    "drop_pct": 42.3,
-   "budget": 12713.8,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $229.00 cut (42% below the $396.92 entry), so 1R buys about $12,714 of exposure (2% of the book). Every strategy is sized to about $5,379 at risk.",
+   "budget": 12736.52,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $229.00 cut (42% below the $396.92 entry), so 1R buys about $12,737 of exposure (2% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 393,
    "horizon": "393 days (to the long call's expiry)",
    "scenarios": [
     {
      "key": "fv",
-     "label": "Fair value $44.98",
-     "price": 44.98
+     "label": "Fair value $45.01",
+     "price": 45.01
     },
     {
      "key": "cut",
@@ -8015,7 +8015,7 @@
      "at_risk": 5373.44,
      "at_risk_how": "loss at the cut",
      "pnl": [
-      -11262.08,
+      -11261.12,
       -5373.44,
       -4669.44,
       -4253.44,
@@ -8045,19 +8045,19 @@
      "liq_vs_cut": 13.6,
      "at_risk": 5373.44,
      "at_risk_how": "loss at the cut, same exposure as shares",
-     "funding": 601.43,
-     "funding_rate_h": 5.020281845238095e-06,
+     "funding": 603.15,
+     "funding_rate_h": 5.034635416666667e-06,
      "funding_src": "14-day average of 336 hourly prints",
-     "funding_apr": 4.4,
-     "mark": 394.72,
+     "funding_apr": 4.41,
+     "mark": 395.16,
      "pnl": [
-      -11863.51,
-      -5974.87,
-      -5270.87,
-      -4854.87,
-      -4438.87,
-      -601.43,
-      4479.15
+      -11864.27,
+      -5976.59,
+      -5272.59,
+      -4856.59,
+      -4440.59,
+      -603.15,
+      4477.43
      ],
      "rr": 0.83,
      "horizon": "Held 393 days, funding charged",
@@ -8088,7 +8088,7 @@
      "at_risk": 12545.0,
      "at_risk_how": "loss if assigned, then at the cut (net of premium)",
      "pnl": [
-      -30947.0,
+      -30944.0,
       -12545.0,
       -10345.0,
       -9045.0,
@@ -8161,7 +8161,7 @@
    "pick": null,
    "quotes": {
     "options": "Nasdaq option-chain API, last trade as of Dec 24, 2026 close",
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
     "price": "Nasdaq last trade Dec 24"
    }
   },
@@ -8223,7 +8223,7 @@
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 1,486 shares \u2248 $30,786 (6% of the book) to the $17.10 cut"
+     "text": "1R $5,388 = 1,488 shares \u2248 $30,841 (6% of the book) to the $17.10 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -8241,27 +8241,27 @@
    "best": {
     "id": "S",
     "title": "Shares",
-    "size": "1486 shares at $20.72",
-    "deployed": 30789.92,
-    "at_risk": 5379.32,
+    "size": "1488 shares at $20.72",
+    "deployed": 30831.36,
+    "at_risk": 5386.56,
     "rr": 2.97
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
    "now": 20.72,
    "cut": 17.1,
    "drop_pct": 17.5,
-   "budget": 30786.2,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $17.10 cut (17% below the $20.72 entry), so 1R buys about $30,786 of exposure (6% of the book). Every strategy is sized to about $5,379 at risk.",
+   "budget": 30841.2,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $17.10 cut (17% below the $20.72 entry), so 1R buys about $30,841 of exposure (6% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 393,
    "horizon": "393 days (to the long call's expiry)",
    "scenarios": [
@@ -8306,18 +8306,18 @@
      "id": "S",
      "kind": "spot",
      "title": "Shares",
-     "size": "1486 shares at $20.72",
-     "deployed": 30789.92,
-     "at_risk": 5379.32,
+     "size": "1488 shares at $20.72",
+     "deployed": 30831.36,
+     "at_risk": 5386.56,
      "at_risk_how": "loss at the cut",
      "pnl": [
-      -11783.98,
-      -5379.32,
-      -4339.12,
-      -2704.52,
-      -1069.92,
+      -11799.84,
+      -5386.56,
+      -4344.96,
+      -2708.16,
+      -1071.36,
       0.0,
-      15959.64
+      15981.12
      ],
      "rr": 2.97,
      "horizon": "Any date (no carry cost)",
@@ -8420,7 +8420,7 @@
    "pick": null,
    "quotes": {
     "options": "Nasdaq option-chain API, last trade as of Dec 24, 2026 close",
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
     "price": "Nasdaq last trade Dec 24"
    }
   },
@@ -8470,7 +8470,7 @@
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 28.93 shares \u2248 $14,490 (3% of the book) to the $315.00 cut"
+     "text": "1R $5,388 = 28.98 shares \u2248 $14,516 (3% of the book) to the $315.00 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -8494,21 +8494,21 @@
     "rr": 1.33
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
    "now": 500.95,
    "cut": 315.0,
    "drop_pct": 37.1,
-   "budget": 14490.16,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $315.00 cut (37% below the $500.95 entry), so 1R buys about $14,490 of exposure (3% of the book). Every strategy is sized to about $5,379 at risk.",
+   "budget": 14516.05,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $315.00 cut (37% below the $500.95 entry), so 1R buys about $14,516 of exposure (3% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 393,
    "horizon": "393 days (to the long call's expiry)",
    "scenarios": [
@@ -8588,19 +8588,19 @@
      "liq_vs_cut": 12.3,
      "at_risk": 5392.55,
      "at_risk_how": "loss at the cut, same exposure as shares",
-     "funding": -1376.7,
-     "funding_rate_h": -1.00471875e-05,
+     "funding": -1369.31,
+     "funding_rate_h": -9.993233928571428e-06,
      "funding_src": "14-day average of 336 hourly prints",
-     "funding_apr": -8.8,
-     "mark": 501.96,
+     "funding_apr": -8.75,
+     "mark": 501.9,
      "pnl": [
-      -11758.56,
-      -4015.85,
-      -3638.85,
-      -3290.85,
-      -2942.85,
-      1376.7,
-      7187.72
+      -11765.95,
+      -4023.24,
+      -3646.24,
+      -3298.24,
+      -2950.24,
+      1369.31,
+      7180.33
      ],
      "rr": 1.33,
      "horizon": "Held 393 days, funding charged",
@@ -8641,7 +8641,7 @@
      ],
      "rr": 0.29,
      "horizon": "At the put's expiry (57 days); above $500.00 you keep the premium and own nothing",
-     "risk_ratio": 2.68,
+     "risk_ratio": 2.67,
      "leveled": false,
      "level_note": "Not possible within 1.25R: 1 contract risks 2.7R ($14,392).",
      "rr_grade": "miss",
@@ -8704,7 +8704,7 @@
    "pick": null,
    "quotes": {
     "options": "Nasdaq option-chain API, last trade as of Dec 24, 2026 close",
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
     "price": "Nasdaq last trade Dec 24"
    }
   },
@@ -8713,7 +8713,7 @@
    "show": true,
    "status": "wait",
    "cls": "crypto",
-   "entry": 0.0003489,
+   "entry": 0.0003491,
    "first_target": 0.0004332014835616355,
    "first_target_src": "nearest prior weekly swing high",
    "setup": {
@@ -8721,7 +8721,7 @@
     "passes": false,
     "qualifying_entry": 0.00024555,
     "qualifying_above_cut": true,
-    "qualifying_pct_below_entry": 29.6
+    "qualifying_pct_below_entry": 29.7
    },
    "checks": [
     {
@@ -8742,7 +8742,7 @@
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 3.223e+07 units \u2248 $11,277 (2% of the book) to the $0.000183 cut"
+     "text": "1R $5,388 = 3.23e+07 units \u2248 $11,299 (2% of the book) to the $0.000183 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -8752,7 +8752,7 @@
     {
      "check": "Qualifying entry",
      "grade": "miss",
-     "text": "$0.00024555 for 3:1 (30% under the $0.0003498878 entry, above the cut)"
+     "text": "$0.00024555 for 3:1 (30% under the $0.0003498171 entry, above the cut)"
     }
    ],
    "house_call": "Wait \u2014 no confirmed weekly Max Buy (misses 3:1 (0.5:1), 1575% above fair value, score 28, fails the gate); 3:1 at $0.00024555",
@@ -8760,27 +8760,27 @@
    "best": {
     "id": "S",
     "title": "Spot",
-    "size": "3.24212e+07 PENGO at $0.000349",
-    "deployed": 11311.74,
-    "at_risk": 5378.67,
+    "size": "3.244e+07 PENGO at $0.000349",
+    "deployed": 11324.8,
+    "at_risk": 5388.28,
     "rr": 0.51
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
-   "now": 0.0003489,
+   "now": 0.0003491,
    "cut": 0.000183,
-   "drop_pct": 47.5,
-   "budget": 11311.74,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $0.000183 cut (48% below the $0.000349 entry), so 1R buys about $11,312 of exposure (2% of the book). Every strategy is sized to about $5,379 at risk.",
+   "drop_pct": 47.6,
+   "budget": 11324.8,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $0.000183 cut (48% below the $0.000349 entry), so 1R buys about $11,325 of exposure (2% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 365,
    "horizon": "365 days",
    "scenarios": [
@@ -8807,7 +8807,7 @@
     {
      "key": "now",
      "label": "Now $0.000349",
-     "price": 0.0003489
+     "price": 0.0003491
     },
     {
      "key": "target",
@@ -8820,17 +8820,17 @@
      "id": "S",
      "kind": "spot",
      "title": "Spot",
-     "size": "3.24212e+07 PENGO at $0.000349",
-     "deployed": 11311.74,
-     "at_risk": 5378.67,
+     "size": "3.244e+07 PENGO at $0.000349",
+     "deployed": 11324.8,
+     "at_risk": 5388.28,
      "at_risk_how": "loss at the cut",
      "pnl": [
-      -10634.46,
-      -5378.67,
-      -2363.5,
-      -94.02,
+      -10647.12,
+      -5388.28,
+      -2371.36,
+      -100.56,
       0.0,
-      2733.1
+      2728.2
      ],
      "rr": 0.51,
      "horizon": "Any date (no carry cost)",
@@ -8852,8 +8852,8 @@
    "pick": null,
    "quotes": {
     "options": null,
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
-    "price": "Cockpit mark Dec 25, 2026 11:57 PM ET"
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
+    "price": "Cockpit mark Dec 26, 2026 2:58 AM ET"
    }
   },
   "PLTR": {
@@ -8891,12 +8891,12 @@
     {
      "check": "Fair value",
      "grade": "pass",
-     "text": "14% below fair value $194.17"
+     "text": "14% below fair value $194.27"
     },
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 110.5 shares \u2248 $15,824 (3% of the book) to the $94.50 cut"
+     "text": "1R $5,388 = 110.7 shares \u2248 $15,853 (3% of the book) to the $94.50 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -8920,21 +8920,21 @@
     "rr": 0.94
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
    "now": 166.42,
    "cut": 94.5,
    "drop_pct": 34.0,
-   "budget": 15824.3,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $94.50 cut (34% below the $143.16 entry), so 1R buys about $15,824 of exposure (3% of the book). Every strategy is sized to about $5,379 at risk.",
+   "budget": 15852.57,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $94.50 cut (34% below the $143.16 entry), so 1R buys about $15,853 of exposure (3% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 393,
    "horizon": "393 days (to the long call's expiry)",
    "scenarios": [
@@ -8970,8 +8970,8 @@
     },
     {
      "key": "fv",
-     "label": "Fair value $194.17",
-     "price": 194.17
+     "label": "Fair value $194.27",
+     "price": 194.27
     }
    ],
    "strategies": [
@@ -8990,7 +8990,7 @@
       0.0,
       2581.86,
       5058.27,
-      5662.11
+      5673.21
      ],
      "rr": 0.94,
      "horizon": "Any date (no carry cost)",
@@ -8999,7 +8999,7 @@
      "leveled": true,
      "rr_grade": "miss",
      "status": "PLANNED, NOT PLACED \u00b7 misses 3:1 (0.9:1)",
-     "pct_book": 3.0
+     "pct_book": 2.9
     },
     {
      "id": "A",
@@ -9036,7 +9036,7 @@
       -4455.0,
       -4455.0,
       -3582.0,
-      -3038.0
+      -3028.0
      ],
      "pnl_today": [
       -3463.85,
@@ -9045,7 +9045,7 @@
       -1353.71,
       -0.0,
       1461.07,
-      1838.13
+      1845.13
      ],
      "rr": -0.8,
      "rr_today": 0.33,
@@ -9064,7 +9064,7 @@
    "pick": "B",
    "quotes": {
     "options": "Nasdaq option-chain API, last trade as of Dec 24, 2026 close",
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
     "price": "Nasdaq last trade Dec 24"
    }
   },
@@ -9073,15 +9073,15 @@
    "show": true,
    "status": "wait",
    "cls": "crypto",
-   "entry": 0.003118,
+   "entry": 0.003083,
    "first_target": 0.003357,
    "first_target_src": "nearest prior weekly swing high",
    "setup": {
-    "rr": 0.15,
+    "rr": 0.18,
     "passes": false,
     "qualifying_entry": 0.00199425,
     "qualifying_above_cut": true,
-    "qualifying_pct_below_entry": 36.0
+    "qualifying_pct_below_entry": 35.3
    },
    "checks": [
     {
@@ -9102,45 +9102,45 @@
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 3.413e+06 units \u2248 $10,634 (2% of the book) to the $0.00154 cut"
+     "text": "1R $5,388 = 3.499e+06 units \u2248 $10,777 (2% of the book) to the $0.00154 cut"
     },
     {
      "check": "R:R vs 3:1",
      "grade": "miss",
-     "text": "0.1:1 to $0.003357 (nearest prior weekly swing high)"
+     "text": "0.2:1 to $0.003357 (nearest prior weekly swing high)"
     },
     {
      "check": "Qualifying entry",
      "grade": "miss",
-     "text": "$0.00199425 for 3:1 (36% under the $0.003116 entry, above the cut)"
+     "text": "$0.00199425 for 3:1 (35% under the $0.00308 entry, above the cut)"
     }
    ],
-   "house_call": "Wait \u2014 no confirmed weekly Max Buy (misses 3:1 (0.1:1), score 57, fails the gate); 3:1 at $0.00199425",
+   "house_call": "Wait \u2014 no confirmed weekly Max Buy (misses 3:1 (0.2:1), score 57, fails the gate); 3:1 at $0.00199425",
    "verdict_kind": "wait",
    "best": {
     "id": "S",
     "title": "Spot",
-    "size": "3.40854e+06 PUMP at $0.003118",
-    "deployed": 10627.82,
-    "at_risk": 5378.67,
-    "rr": 0.15
+    "size": "3.49208e+06 PUMP at $0.003083",
+    "deployed": 10766.08,
+    "at_risk": 5388.28,
+    "rr": 0.18
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
-   "now": 0.003118,
+   "now": 0.003083,
    "cut": 0.00154,
-   "drop_pct": 50.6,
-   "budget": 10627.82,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $0.001540 cut (51% below the $0.003118 entry), so 1R buys about $10,628 of exposure (2% of the book). Every strategy is sized to about $5,379 at risk.",
+   "drop_pct": 50.0,
+   "budget": 10766.08,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $0.001540 cut (50% below the $0.003083 entry), so 1R buys about $10,766 of exposure (2% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 365,
    "horizon": "365 days",
    "scenarios": [
@@ -9166,8 +9166,8 @@
     },
     {
      "key": "now",
-     "label": "Now $0.003118",
-     "price": 0.003118
+     "label": "Now $0.003083",
+     "price": 0.003083
     },
     {
      "key": "target",
@@ -9185,26 +9185,26 @@
      "id": "S",
      "kind": "spot",
      "title": "Spot",
-     "size": "3.40854e+06 PUMP at $0.003118",
-     "deployed": 10627.82,
-     "at_risk": 5378.67,
+     "size": "3.49208e+06 PUMP at $0.003083",
+     "deployed": 10766.08,
+     "at_risk": 5388.28,
      "at_risk_how": "loss at the cut",
      "pnl": [
-      -5378.67,
-      -4901.47,
-      -3538.06,
-      -2208.73,
+      -5388.28,
+      -4899.39,
+      -3502.56,
+      -2140.65,
       0.0,
-      814.64,
-      28502.18
+      956.83,
+      29323.0
      ],
-     "rr": 0.15,
+     "rr": 0.18,
      "horizon": "Any date (no carry cost)",
      "venue": "Broker / exchange spot",
      "risk_ratio": 1.0,
      "leveled": true,
      "rr_grade": "miss",
-     "status": "PLANNED, NOT PLACED \u00b7 misses 3:1 (0.1:1)",
+     "status": "PLANNED, NOT PLACED \u00b7 misses 3:1 (0.2:1)",
      "pct_book": 2.0
     },
     {
@@ -9212,29 +9212,29 @@
      "kind": "perp",
      "title": "Hyperliquid perp",
      "venue": "Hyperliquid PUMP (isolated)",
-     "size": "3.40854e+06 PUMP long at $0.003118, 1.6x isolated",
-     "deployed": 6642.38,
-     "notional": 10627.82,
+     "size": "3.49208e+06 PUMP long at $0.003083, 1.6x isolated",
+     "deployed": 6728.8,
+     "notional": 10766.08,
      "leverage": 1.6,
-     "liq": 0.00123079,
-     "liq_vs_cut": 20.1,
-     "at_risk": 5378.67,
+     "liq": 0.00121697,
+     "liq_vs_cut": 21.0,
+     "at_risk": 5388.28,
      "at_risk_how": "loss at the cut, same exposure as shares",
-     "funding": 1190.43,
+     "funding": 1205.92,
      "funding_rate_h": 1.2786628273809525e-05,
      "funding_src": "14-day average of 336 hourly prints",
      "funding_apr": 11.2,
-     "mark": 0.003121,
+     "mark": 0.003085,
      "pnl": [
-      -6569.1,
-      -6091.91,
-      -4728.49,
-      -3399.16,
-      -1190.43,
-      -375.79,
-      27311.75
+      -6594.2,
+      -6105.31,
+      -4708.47,
+      -3346.56,
+      -1205.92,
+      -249.09,
+      28117.08
      ],
-     "rr": -0.07,
+     "rr": -0.05,
      "horizon": "Held 365 days, funding charged",
      "risk_ratio": 1.0,
      "leveled": true,
@@ -9252,8 +9252,8 @@
    "pick": null,
    "quotes": {
     "options": null,
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
-    "price": "Cockpit mark Dec 25, 2026 11:57 PM ET"
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
+    "price": "Cockpit mark Dec 26, 2026 2:58 AM ET"
    }
   },
   "QCOM": {
@@ -9262,12 +9262,12 @@
    "status": "wait",
    "cls": "stock",
    "entry": 164.86,
-   "first_target": 169.5181570999312,
+   "first_target": 169.51812638452512,
    "first_target_src": "nearest prior weekly swing high",
    "setup": {
     "rr": 0.23,
     "passes": false,
-    "qualifying_entry": 151.12953927,
+    "qualifying_entry": 151.1295316,
     "qualifying_above_cut": true,
     "qualifying_pct_below_entry": 8.3
    },
@@ -9285,12 +9285,12 @@
     {
      "check": "Fair value",
      "grade": "pass",
-     "text": "7% below fair value $177.02"
+     "text": "7% below fair value $177.15"
     },
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 270.8 shares \u2248 $44,649 (8% of the book) to the $145.00 cut"
+     "text": "1R $5,388 = 271.3 shares \u2248 $44,729 (8% of the book) to the $145.00 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -9314,21 +9314,21 @@
     "rr": 1.67
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
    "now": 164.86,
    "cut": 145.0,
    "drop_pct": 12.0,
-   "budget": 44648.92,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $145.00 cut (12% below the $164.86 entry), so 1R buys about $44,649 of exposure (8% of the book). Every strategy is sized to about $5,379 at risk.",
+   "budget": 44728.69,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $145.00 cut (12% below the $164.86 entry), so 1R buys about $44,729 of exposure (8% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 393,
    "horizon": "393 days (to the long call's expiry)",
    "scenarios": [
@@ -9355,7 +9355,7 @@
     {
      "key": "target",
      "label": "1st target $169.52",
-     "price": 169.5181571
+     "price": 169.51812638
     },
     {
      "key": "buy",
@@ -9364,8 +9364,8 @@
     },
     {
      "key": "fv",
-     "label": "Fair value $177.02",
-     "price": 177.02
+     "label": "Fair value $177.15",
+     "price": 177.15
     }
    ],
    "strategies": [
@@ -9382,9 +9382,9 @@
       -2130.06,
       -233.06,
       0.0,
-      1262.36,
+      1262.35,
       1663.94,
-      3295.36
+      3330.59
      ],
      "rr": 0.23,
      "horizon": "Any date (no carry cost)",
@@ -9408,19 +9408,19 @@
      "liq_vs_cut": 3.3,
      "at_risk": 5382.06,
      "at_risk_how": "loss at the cut, same exposure as shares",
-     "funding": 1922.55,
-     "funding_rate_h": 4.562358630952382e-06,
+     "funding": 1915.38,
+     "funding_rate_h": 4.545352678571429e-06,
      "funding_src": "14-day average of 336 hourly prints",
-     "funding_apr": 4.0,
-     "mark": 163.88,
+     "funding_apr": 3.98,
+     "mark": 163.93,
      "pnl": [
-      -7304.61,
-      -4052.61,
-      -2155.61,
-      -1922.55,
-      -660.19,
-      -258.61,
-      1372.81
+      -7297.44,
+      -4045.44,
+      -2148.44,
+      -1915.38,
+      -653.03,
+      -251.44,
+      1415.21
      ],
      "rr": -0.12,
      "horizon": "Held 393 days, funding charged",
@@ -9461,7 +9461,7 @@
      ],
      "rr": 1.67,
      "horizon": "At the put's expiry (57 days); above $165.00 you keep the premium and own nothing",
-     "risk_ratio": 0.98,
+     "risk_ratio": 0.97,
      "leveled": true,
      "rr_grade": "miss",
      "status": "PLANNED, NOT PLACED \u00b7 misses 3:1 (1.7:1)"
@@ -9492,25 +9492,25 @@
       -3632.5,
       -3232.5,
       -3146.5,
-      -2680.68,
+      -2680.69,
       -2532.5,
-      -1930.5
+      -1917.5
      ],
      "pnl_today": [
       -1197.11,
       -498.04,
       -55.94,
       0.0,
-      308.93,
+      308.92,
       409.24,
-      826.43
+      835.6
      ],
      "rr": -0.74,
      "rr_today": 0.09,
      "horizon": "At expiry (393 days); second line = if the price got there today, same 46% implied vol",
-     "risk_ratio": 0.68,
+     "risk_ratio": 0.67,
      "leveled": false,
-     "level_note": "Whole contracts land at 0.68R (nearest to 1R without going over 1.25R).",
+     "level_note": "Whole contracts land at 0.67R (nearest to 1R without going over 1.25R).",
      "rr_grade": "miss",
      "status": "PLANNED, NOT PLACED \u00b7 misses 3:1 (-0.7:1)"
     }
@@ -9523,7 +9523,7 @@
    "pick": null,
    "quotes": {
     "options": "Nasdaq option-chain API, last trade as of Dec 24, 2026 close",
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
     "price": "Nasdaq last trade Dec 24"
    }
   },
@@ -9562,12 +9562,12 @@
     {
      "check": "Fair value",
      "grade": "miss",
-     "text": "191% above fair value $9.62 (low confidence)"
+     "text": "191% above fair value $9.63 (low confidence)"
     },
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 526.3 shares \u2248 $14,747 (3% of the book) to the $17.80 cut"
+     "text": "1R $5,388 = 527.2 shares \u2248 $14,773 (3% of the book) to the $17.80 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -9585,34 +9585,34 @@
    "best": {
     "id": "S",
     "title": "Shares",
-    "size": "526 shares at $28.02",
-    "deployed": 14738.52,
-    "at_risk": 5375.72,
+    "size": "527 shares at $28.02",
+    "deployed": 14766.54,
+    "at_risk": 5385.94,
     "rr": 1.1
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
    "now": 28.02,
    "cut": 17.8,
    "drop_pct": 36.5,
-   "budget": 14746.61,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $17.80 cut (36% below the $28.02 entry), so 1R buys about $14,747 of exposure (3% of the book). Every strategy is sized to about $5,379 at risk.",
+   "budget": 14772.96,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $17.80 cut (36% below the $28.02 entry), so 1R buys about $14,773 of exposure (3% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 393,
    "horizon": "393 days (to the long call's expiry)",
    "scenarios": [
     {
      "key": "fv",
-     "label": "Fair value $9.62",
-     "price": 9.62
+     "label": "Fair value $9.63",
+     "price": 9.63
     },
     {
      "key": "cut",
@@ -9650,18 +9650,18 @@
      "id": "S",
      "kind": "spot",
      "title": "Shares",
-     "size": "526 shares at $28.02",
-     "deployed": 14738.52,
-     "at_risk": 5375.72,
+     "size": "527 shares at $28.02",
+     "deployed": 14766.54,
+     "at_risk": 5385.94,
      "at_risk_how": "loss at the cut",
      "pnl": [
-      -9678.4,
-      -5375.72,
-      -4691.92,
-      -3482.12,
-      -2850.92,
+      -9691.53,
+      -5385.94,
+      -4700.84,
+      -3488.74,
+      -2856.34,
       0.0,
-      5895.41
+      5906.62
      ],
      "rr": 1.1,
      "horizon": "Any date (no carry cost)",
@@ -9693,7 +9693,7 @@
      "at_risk": 5355.0,
      "at_risk_how": "loss if assigned, then at the cut (net of premium)",
      "pnl": [
-      -12717.0,
+      -12708.0,
       -5355.0,
       -4185.0,
       -2115.0,
@@ -9703,7 +9703,7 @@
      ],
      "rr": 0.21,
      "horizon": "At the put's expiry (57 days); above $25.00 you keep the premium and own nothing",
-     "risk_ratio": 1.0,
+     "risk_ratio": 0.99,
      "leveled": true,
      "rr_grade": "miss",
      "status": "PLANNED, NOT PLACED \u00b7 misses 3:1 (0.2:1)"
@@ -9739,7 +9739,7 @@
       2139.0
      ],
      "pnl_today": [
-      -4657.19,
+      -4656.14,
       -3177.82,
       -2841.63,
       -2191.73,
@@ -9764,7 +9764,7 @@
    "pick": null,
    "quotes": {
     "options": "Nasdaq option-chain API, last trade as of Dec 24, 2026 close",
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
     "price": "Nasdaq last trade Dec 24"
    }
   },
@@ -9773,7 +9773,7 @@
    "show": true,
    "status": "wait",
    "cls": "crypto",
-   "entry": 0.03056,
+   "entry": 0.03052,
    "first_target": 0.05098,
    "first_target_src": "nearest prior weekly swing high",
    "setup": {
@@ -9781,7 +9781,7 @@
     "passes": false,
     "qualifying_entry": 0.025495,
     "qualifying_above_cut": true,
-    "qualifying_pct_below_entry": 16.6
+    "qualifying_pct_below_entry": 16.5
    },
    "checks": [
     {
@@ -9802,7 +9802,7 @@
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 3.958e+05 units \u2248 $12,107 (2% of the book) to the $0.017 cut"
+     "text": "1R $5,388 = 3.971e+05 units \u2248 $12,139 (2% of the book) to the $0.017 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -9812,7 +9812,7 @@
     {
      "check": "Qualifying entry",
      "grade": "miss",
-     "text": "$0.0255 for 3:1 (17% under the $0.03059 entry, above the cut)"
+     "text": "$0.0255 for 3:1 (17% under the $0.03057 entry, above the cut)"
     }
    ],
    "house_call": "Wait \u2014 no confirmed weekly Max Buy (misses 3:1 (1.5:1), score 42, fails the gate); 3:1 at $0.0255",
@@ -9820,27 +9820,27 @@
    "best": {
     "id": "S",
     "title": "Spot",
-    "size": "396657 SEI at $0.0306",
-    "deployed": 12121.84,
-    "at_risk": 5378.67,
+    "size": "398541 SEI at $0.0305",
+    "deployed": 12163.47,
+    "at_risk": 5388.27,
     "rr": 1.51
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
-   "now": 0.03056,
+   "now": 0.03052,
    "cut": 0.017,
-   "drop_pct": 44.4,
-   "budget": 12121.84,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $0.0170 cut (44% below the $0.0306 entry), so 1R buys about $12,122 of exposure (2% of the book). Every strategy is sized to about $5,379 at risk.",
+   "drop_pct": 44.3,
+   "budget": 12163.48,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $0.0170 cut (44% below the $0.0305 entry), so 1R buys about $12,163 of exposure (2% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 365,
    "horizon": "365 days",
    "scenarios": [
@@ -9866,8 +9866,8 @@
     },
     {
      "key": "now",
-     "label": "Now $0.0306",
-     "price": 0.03056
+     "label": "Now $0.0305",
+     "price": 0.03052
     },
     {
      "key": "fv",
@@ -9885,18 +9885,18 @@
      "id": "S",
      "kind": "spot",
      "title": "Spot",
-     "size": "396657 SEI at $0.0306",
-     "deployed": 12121.84,
-     "at_risk": 5378.67,
+     "size": "398541 SEI at $0.0305",
+     "deployed": 12163.47,
+     "at_risk": 5388.27,
      "at_risk_how": "loss at the cut",
      "pnl": [
-      -5378.67,
-      -4625.02,
-      -4109.37,
-      -1769.09,
+      -5388.27,
+      -4631.05,
+      -4112.94,
+      -1761.55,
       0.0,
-      2086.42,
-      8099.74
+      2112.27,
+      8154.15
      ],
      "rr": 1.51,
      "horizon": "Any date (no carry cost)",
@@ -9912,27 +9912,27 @@
      "kind": "perp",
      "title": "Hyperliquid perp",
      "venue": "Hyperliquid SEI (isolated)",
-     "size": "396657 SEI long at $0.0306, 1.6x isolated",
-     "deployed": 7576.15,
-     "notional": 12121.84,
+     "size": "398541 SEI long at $0.0305, 1.6x isolated",
+     "deployed": 7602.17,
+     "notional": 12163.47,
      "leverage": 1.6,
-     "liq": 0.01273333,
-     "liq_vs_cut": 25.1,
-     "at_risk": 5378.67,
+     "liq": 0.01271667,
+     "liq_vs_cut": 25.2,
+     "at_risk": 5388.27,
      "at_risk_how": "loss at the cut, same exposure as shares",
-     "funding": 46.11,
-     "funding_rate_h": 4.3427500000000033e-07,
+     "funding": 91.16,
+     "funding_rate_h": 8.555595238095242e-07,
      "funding_src": "14-day average of 336 hourly prints",
-     "funding_apr": 0.38,
-     "mark": 0.030576,
+     "funding_apr": 0.75,
+     "mark": 0.030552,
      "pnl": [
-      -5424.78,
-      -4671.14,
-      -4155.48,
-      -1815.2,
-      -46.11,
-      2040.3,
-      8053.62
+      -5479.44,
+      -4722.21,
+      -4204.1,
+      -1852.71,
+      -91.16,
+      2021.11,
+      8062.99
      ],
      "rr": 1.5,
      "horizon": "Held 365 days, funding charged",
@@ -9952,8 +9952,8 @@
    "pick": null,
    "quotes": {
     "options": null,
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
-    "price": "Cockpit mark Dec 25, 2026 11:57 PM ET"
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
+    "price": "Cockpit mark Dec 26, 2026 2:58 AM ET"
    }
   },
   "SHOP": {
@@ -9967,15 +9967,15 @@
    "show": true,
    "status": "wait",
    "cls": "crypto",
-   "entry": 0.01011,
+   "entry": 0.01056,
    "first_target": 0.025205568588211356,
    "first_target_src": "nearest prior weekly swing high",
    "setup": {
-    "rr": 2.45,
+    "rr": 2.22,
     "passes": false,
     "qualifying_entry": 0.00927139,
     "qualifying_above_cut": true,
-    "qualifying_pct_below_entry": 8.3
+    "qualifying_pct_below_entry": 12.2
    },
    "checks": [
     {
@@ -9996,7 +9996,7 @@
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 8.479e+05 units \u2248 $8,736 (2% of the book) to the $0.00396 cut"
+     "text": "1R $5,388 = 8.494e+05 units \u2248 $8,752 (2% of the book) to the $0.00396 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -10014,27 +10014,27 @@
    "best": {
     "id": "S",
     "title": "Spot",
-    "size": "874580 SI at $0.0101",
-    "deployed": 8842.0,
-    "at_risk": 5378.67,
-    "rr": 2.45
+    "size": "816406 SI at $0.0106",
+    "deployed": 8621.25,
+    "at_risk": 5388.28,
+    "rr": 2.22
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
-   "now": 0.01011,
+   "now": 0.01056,
    "cut": 0.00396,
-   "drop_pct": 60.8,
-   "budget": 8842.01,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $0.003960 cut (61% below the $0.0101 entry), so 1R buys about $8,842 of exposure (2% of the book). Every strategy is sized to about $5,379 at risk.",
+   "drop_pct": 62.5,
+   "budget": 8621.25,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $0.003960 cut (62% below the $0.0106 entry), so 1R buys about $8,621 of exposure (2% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 365,
    "horizon": "365 days",
    "scenarios": [
@@ -10065,8 +10065,8 @@
     },
     {
      "key": "now",
-     "label": "Now $0.0101",
-     "price": 0.01011
+     "label": "Now $0.0106",
+     "price": 0.01056
     },
     {
      "key": "target",
@@ -10079,26 +10079,26 @@
      "id": "S",
      "kind": "spot",
      "title": "Spot",
-     "size": "874580 SI at $0.0101",
-     "deployed": 8842.0,
-     "at_risk": 5378.67,
+     "size": "816406 SI at $0.0106",
+     "deployed": 8621.25,
+     "at_risk": 5388.28,
      "at_risk_how": "loss at the cut",
      "pnl": [
-      -8509.93,
-      -5378.67,
-      -4801.44,
-      -4320.43,
-      -3367.13,
+      -8311.26,
+      -5388.28,
+      -4849.45,
+      -4400.43,
+      -3510.55,
       0.0,
-      13202.28
+      11956.73
      ],
-     "rr": 2.45,
+     "rr": 2.22,
      "horizon": "Any date (no carry cost)",
      "venue": "Broker / exchange spot",
      "risk_ratio": 1.0,
      "leveled": true,
      "rr_grade": "near",
-     "status": "PLANNED, NOT PLACED \u00b7 misses 3:1 (2.5:1)",
+     "status": "PLANNED, NOT PLACED \u00b7 misses 3:1 (2.2:1)",
      "pct_book": 1.6
     }
    ],
@@ -10112,8 +10112,8 @@
    "pick": null,
    "quotes": {
     "options": null,
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
-    "price": "Cockpit mark Dec 25, 2026 11:57 PM ET"
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
+    "price": "Cockpit mark Dec 26, 2026 2:58 AM ET"
    }
   },
   "SKHY": {
@@ -10168,7 +10168,7 @@
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 222.6 shares \u2248 $19,471 (4% of the book) to the $63.30 cut"
+     "text": "1R $5,388 = 223 shares \u2248 $19,506 (4% of the book) to the $63.30 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -10192,21 +10192,21 @@
     "rr": 0.89
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
    "now": 87.46,
    "cut": 63.3,
    "drop_pct": 27.6,
-   "budget": 19470.96,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $63.30 cut (28% below the $87.46 entry), so 1R buys about $19,471 of exposure (4% of the book). Every strategy is sized to about $5,379 at risk.",
+   "budget": 19505.75,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $63.30 cut (28% below the $87.46 entry), so 1R buys about $19,506 of exposure (4% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 393,
    "horizon": "393 days (to the long call's expiry)",
    "scenarios": [
@@ -10286,19 +10286,19 @@
      "liq_vs_cut": 8.4,
      "at_risk": 5387.68,
      "at_risk_how": "loss at the cut, same exposure as shares",
-     "funding": 672.74,
-     "funding_rate_h": 3.657026785714286e-06,
+     "funding": 666.94,
+     "funding_rate_h": 3.6255309523809525e-06,
      "funding_src": "14-day average of 336 hourly prints",
-     "funding_apr": 3.2,
-     "mark": 87.402,
+     "funding_apr": 3.18,
+     "mark": 87.491,
      "pnl": [
-      -6060.42,
-      -5502.92,
-      -4610.92,
-      -909.12,
-      -672.74,
-      33.06,
-      19180.95
+      -6054.62,
+      -5497.12,
+      -4605.12,
+      -903.32,
+      -666.94,
+      38.85,
+      19186.75
      ],
      "rr": 0.01,
      "horizon": "Held 393 days, funding charged",
@@ -10400,7 +10400,7 @@
    "pick": null,
    "quotes": {
     "options": "Nasdaq option-chain API, last trade as of Dec 24, 2026 close",
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
     "price": "Nasdaq last trade Dec 24"
    }
   },
@@ -10444,7 +10444,7 @@
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 124.7 shares \u2248 $19,340 (4% of the book) to the $112.00 cut"
+     "text": "1R $5,388 = 124.9 shares \u2248 $19,374 (4% of the book) to the $112.00 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -10468,21 +10468,21 @@
     "rr": 0.49
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": true,
    "now": 155.15,
    "cut": 112.0,
    "drop_pct": 27.8,
-   "budget": 19339.53,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $112.00 cut (28% below the $155.15 entry), so 1R buys about $19,340 of exposure (4% of the book). Every strategy is sized to about $5,379 at risk.",
+   "budget": 19374.08,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $112.00 cut (28% below the $155.15 entry), so 1R buys about $19,374 of exposure (4% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 540,
    "horizon": "540 days (to the long call's expiry)",
    "scenarios": [
@@ -10568,27 +10568,27 @@
      "liq_vs_cut": 6.9,
      "at_risk": 5393.75,
      "at_risk_how": "loss at the cut, same exposure as shares",
-     "funding": 766.85,
-     "funding_rate_h": 3.0510014880952383e-06,
+     "funding": 726.37,
+     "funding_rate_h": 2.8899651785714287e-06,
      "funding_src": "14-day average of 336 hourly prints",
-     "funding_apr": 2.67,
-     "mark": 154.73,
+     "funding_apr": 2.53,
+     "mark": 155.2,
      "pnl": [
-      -18220.6,
-      -6160.6,
-      -2410.6,
-      -2160.6,
-      -1910.6,
-      -766.85,
-      1891.9,
-      4214.4
+      -18180.12,
+      -6120.12,
+      -2370.12,
+      -2120.12,
+      -1870.12,
+      -726.37,
+      1932.38,
+      4254.88
      ],
-     "rr": 0.35,
+     "rr": 0.36,
      "horizon": "Held 540 days, funding charged",
      "risk_ratio": 1.0,
      "leveled": true,
      "rr_grade": "miss",
-     "status": "PLANNED, NOT PLACED \u00b7 misses 3:1 (0.3:1)",
+     "status": "PLANNED, NOT PLACED \u00b7 misses 3:1 (0.4:1)",
      "pct_book": 3.6
     },
     {
@@ -10750,7 +10750,7 @@
    "pick": "C",
    "quotes": {
     "options": "Nasdaq option-chain API, last trade as of Dec 24, 2026 close",
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
     "price": "Nasdaq last trade Dec 24"
    }
   },
@@ -10808,12 +10808,12 @@
    "status": "wait",
    "cls": "stock",
    "entry": 348.11,
-   "first_target": 385.96382770583006,
+   "first_target": 385.9637969930568,
    "first_target_src": "nearest prior weekly swing high",
    "setup": {
     "rr": 0.64,
     "passes": false,
-    "qualifying_entry": 313.24095693,
+    "qualifying_entry": 313.24094925,
     "qualifying_above_cut": true,
     "qualifying_pct_below_entry": 10.0
    },
@@ -10831,12 +10831,12 @@
     {
      "check": "Fair value",
      "grade": "pass",
-     "text": "37% below fair value $556.72"
+     "text": "38% below fair value $557.05"
     },
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 90.99 shares \u2248 $31,676 (6% of the book) to the $289.00 cut"
+     "text": "1R $5,388 = 91.16 shares \u2248 $31,733 (6% of the book) to the $289.00 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -10860,21 +10860,21 @@
     "rr": 0.64
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
    "now": 348.11,
    "cut": 289.0,
    "drop_pct": 17.0,
-   "budget": 31676.01,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $289.00 cut (17% below the $348.11 entry), so 1R buys about $31,676 of exposure (6% of the book). Every strategy is sized to about $5,379 at risk.",
+   "budget": 31732.6,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $289.00 cut (17% below the $348.11 entry), so 1R buys about $31,733 of exposure (6% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 393,
    "horizon": "393 days (to the long call's expiry)",
    "scenarios": [
@@ -10906,12 +10906,12 @@
     {
      "key": "target",
      "label": "1st target $385.96",
-     "price": 385.96382771
+     "price": 385.96379699
     },
     {
      "key": "fv",
-     "label": "Fair value $556.72",
-     "price": 556.72
+     "label": "Fair value $557.05",
+     "price": 557.05
     }
    ],
    "strategies": [
@@ -10930,7 +10930,7 @@
       0.0,
       262.99,
       3444.7,
-      18983.51
+      19013.54
      ],
      "rr": 0.64,
      "horizon": "Any date (no carry cost)",
@@ -10954,21 +10954,21 @@
      "liq_vs_cut": 4.9,
      "at_risk": 5379.01,
      "at_risk_how": "loss at the cut, same exposure as shares",
-     "funding": 3043.72,
-     "funding_rate_h": 1.0186910416666667e-05,
+     "funding": 3019.5,
+     "funding_rate_h": 1.0105866071428572e-05,
      "funding_src": "14-day average of 336 hourly prints",
-     "funding_apr": 8.92,
-     "mark": 346.11,
+     "funding_apr": 8.85,
+     "mark": 346.47,
      "pnl": [
-      -8422.73,
-      -6875.73,
-      -5738.23,
-      -3043.72,
-      -2780.73,
-      400.98,
-      15939.79
+      -8398.51,
+      -6851.51,
+      -5714.01,
+      -3019.5,
+      -2756.51,
+      425.19,
+      15994.04
      ],
-     "rr": 0.07,
+     "rr": 0.08,
      "horizon": "Held 393 days, funding charged",
      "risk_ratio": 1.0,
      "leveled": true,
@@ -11040,7 +11040,7 @@
       -6009.0,
       -5720.0,
       -2223.62,
-      14852.0
+      14885.0
      ],
      "pnl_today": [
       -3317.21,
@@ -11049,7 +11049,7 @@
       0.0,
       187.14,
       2606.92,
-      17142.11
+      17172.83
      ],
      "rr": -0.33,
      "rr_today": 0.38,
@@ -11068,7 +11068,7 @@
    "pick": null,
    "quotes": {
     "options": "Nasdaq option-chain API, last trade as of Dec 24, 2026 close",
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
     "price": "Nasdaq last trade Dec 24"
    }
   },
@@ -11107,15 +11107,15 @@
    "show": true,
    "status": "wait",
    "cls": "crypto",
-   "entry": 0.3245,
+   "entry": 0.3214,
    "first_target": 0.6804,
    "first_target_src": "nearest prior weekly swing high",
    "setup": {
-    "rr": 2.14,
+    "rr": 2.2,
     "passes": false,
     "qualifying_entry": 0.2886,
     "qualifying_above_cut": true,
-    "qualifying_pct_below_entry": 11.1
+    "qualifying_pct_below_entry": 10.2
    },
    "checks": [
     {
@@ -11131,50 +11131,50 @@
     {
      "check": "Fair value",
      "grade": "miss",
-     "text": "5204% above fair value $0.006103 (low confidence)"
+     "text": "5179% above fair value $0.006103 (low confidence)"
     },
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 3.246e+04 units \u2248 $10,507 (2% of the book) to the $0.158 cut"
+     "text": "1R $5,388 = 3.282e+04 units \u2248 $10,573 (2% of the book) to the $0.158 cut"
     },
     {
      "check": "R:R vs 3:1",
      "grade": "near",
-     "text": "2.1:1 to $0.6804 (nearest prior weekly swing high)"
+     "text": "2.2:1 to $0.6804 (nearest prior weekly swing high)"
     },
     {
      "check": "Qualifying entry",
      "grade": "miss",
-     "text": "$0.2886 for 3:1 (11% under the $0.3237 entry, above the cut)"
+     "text": "$0.2886 for 3:1 (10% under the $0.3222 entry, above the cut)"
     }
    ],
-   "house_call": "Wait \u2014 no confirmed weekly Max Buy (misses 3:1 (2.1:1), 5204% above fair value, score 44, fails the gate); 3:1 at $0.2886",
+   "house_call": "Wait \u2014 no confirmed weekly Max Buy (misses 3:1 (2.2:1), 5179% above fair value, score 44, fails the gate); 3:1 at $0.2886",
    "verdict_kind": "wait",
    "best": {
     "id": "S",
     "title": "Spot",
-    "size": "32304 VIRTUAL at $0.3245",
-    "deployed": 10482.65,
-    "at_risk": 5378.62,
-    "rr": 2.14
+    "size": "32976 VIRTUAL at $0.3214",
+    "deployed": 10598.49,
+    "at_risk": 5388.28,
+    "rr": 2.2
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
-   "now": 0.3245,
+   "now": 0.3214,
    "cut": 0.158,
-   "drop_pct": 51.3,
-   "budget": 10482.75,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $0.1580 cut (51% below the $0.3245 entry), so 1R buys about $10,483 of exposure (2% of the book). Every strategy is sized to about $5,379 at risk.",
+   "drop_pct": 50.8,
+   "budget": 10598.49,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $0.1580 cut (51% below the $0.3214 entry), so 1R buys about $10,598 of exposure (2% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 365,
    "horizon": "365 days",
    "scenarios": [
@@ -11205,8 +11205,8 @@
     },
     {
      "key": "now",
-     "label": "Now $0.3245",
-     "price": 0.3245
+     "label": "Now $0.3214",
+     "price": 0.3214
     },
     {
      "key": "target",
@@ -11219,62 +11219,62 @@
      "id": "S",
      "kind": "spot",
      "title": "Spot",
-     "size": "32304 VIRTUAL at $0.3245",
-     "deployed": 10482.65,
-     "at_risk": 5378.62,
+     "size": "32976 VIRTUAL at $0.3214",
+     "deployed": 10598.49,
+     "at_risk": 5388.28,
      "at_risk_how": "loss at the cut",
      "pnl": [
-      -10285.5,
-      -5378.62,
-      -4764.84,
-      -4280.28,
-      -3343.46,
+      -10397.23,
+      -5388.28,
+      -4761.73,
+      -4267.09,
+      -3310.79,
       0.0,
-      11496.99
+      11838.38
      ],
-     "rr": 2.14,
+     "rr": 2.2,
      "horizon": "Any date (no carry cost)",
      "venue": "Broker / exchange spot",
      "risk_ratio": 1.0,
      "leveled": true,
      "rr_grade": "near",
-     "status": "PLANNED, NOT PLACED \u00b7 misses 3:1 (2.1:1)",
-     "pct_book": 1.9
+     "status": "PLANNED, NOT PLACED \u00b7 misses 3:1 (2.2:1)",
+     "pct_book": 2.0
     },
     {
      "id": "C",
      "kind": "perp",
      "title": "Hyperliquid perp",
      "venue": "Hyperliquid VIRTUAL (isolated)",
-     "size": "32304 VIRTUAL long at $0.3245, 1.4x isolated",
-     "deployed": 7487.61,
-     "notional": 10482.65,
+     "size": "32976 VIRTUAL long at $0.3214, 1.4x isolated",
+     "deployed": 7570.35,
+     "notional": 10598.49,
      "leverage": 1.4,
-     "liq": 0.10301587,
-     "liq_vs_cut": 34.8,
-     "at_risk": 5378.62,
+     "liq": 0.10203175,
+     "liq_vs_cut": 35.4,
+     "at_risk": 5388.28,
      "at_risk_how": "loss at the cut, same exposure as shares",
-     "funding": 487.76,
-     "funding_rate_h": 5.311624107142858e-06,
+     "funding": 489.97,
+     "funding_rate_h": 5.277416369047619e-06,
      "funding_src": "14-day average of 336 hourly prints",
-     "funding_apr": 4.65,
-     "mark": 0.32386,
+     "funding_apr": 4.62,
+     "mark": 0.32115,
      "pnl": [
-      -10773.25,
-      -5866.37,
-      -5252.6,
-      -4768.04,
-      -3831.22,
-      -487.76,
-      11009.24
+      -10887.2,
+      -5878.25,
+      -5251.7,
+      -4757.06,
+      -3800.76,
+      -489.97,
+      11348.41
      ],
-     "rr": 2.05,
+     "rr": 2.11,
      "horizon": "Held 365 days, funding charged",
      "risk_ratio": 1.0,
      "leveled": true,
      "rr_grade": "near",
-     "status": "PLANNED, NOT PLACED \u00b7 misses 3:1 (2.0:1)",
-     "pct_book": 1.9
+     "status": "PLANNED, NOT PLACED \u00b7 misses 3:1 (2.1:1)",
+     "pct_book": 2.0
     }
    ],
    "open_orders": [],
@@ -11285,8 +11285,8 @@
    "pick": null,
    "quotes": {
     "options": null,
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
-    "price": "Cockpit mark Dec 25, 2026 11:57 PM ET"
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
+    "price": "Cockpit mark Dec 26, 2026 2:58 AM ET"
    }
   },
   "VRT": {
@@ -11295,12 +11295,12 @@
    "status": "wait",
    "cls": "stock",
    "entry": 185.55,
-   "first_target": 189.4272541477217,
+   "first_target": 189.42726945817523,
    "first_target_src": "nearest prior weekly swing high",
    "setup": {
     "rr": 0.1,
     "passes": false,
-    "qualifying_entry": 156.10681354,
+    "qualifying_entry": 156.10681736,
     "qualifying_above_cut": true,
     "qualifying_pct_below_entry": 15.9
    },
@@ -11318,12 +11318,12 @@
     {
      "check": "Fair value",
      "grade": "pass",
-     "text": "23% below fair value $242.12"
+     "text": "23% below fair value $242.28"
     },
     {
      "check": "1% risk sizing",
      "grade": "pass",
-     "text": "1R $5,379 = 132.6 shares \u2248 $24,612 (5% of the book) to the $145.00 cut"
+     "text": "1R $5,388 = 132.9 shares \u2248 $24,656 (5% of the book) to the $145.00 cut"
     },
     {
      "check": "R:R vs 3:1",
@@ -11347,21 +11347,21 @@
     "rr": 0.77
    },
    "risk_unit": {
-    "book_usd": 537867.05,
-    "as_of": "2026-12-26T04:55:01.992647+00:00",
-    "as_of_et": "Dec 25, 11:55 PM ET",
+    "book_usd": 538827.69,
+    "as_of": "2026-12-26T07:55:29.960868+00:00",
+    "as_of_et": "Dec 26, 2:55 AM ET",
     "risk_pct": 1.0,
-    "R": 5378.67,
+    "R": 5388.28,
     "source": "book.json"
    },
    "core": false,
    "now": 185.55,
    "cut": 145.0,
    "drop_pct": 21.9,
-   "budget": 24611.89,
-   "budget_src": "1% of the $537,867 book (Dec 25, 11:55 PM ET)",
-   "R": 5378.67,
-   "rule": "1R = $5,379 = 1% of the $537,867 book (as of Dec 25, 11:55 PM ET). The stop is a weekly close under the $145.00 cut (22% below the $185.55 entry), so 1R buys about $24,612 of exposure (5% of the book). Every strategy is sized to about $5,379 at risk.",
+   "budget": 24655.87,
+   "budget_src": "1% of the $538,828 book (Dec 26, 2:55 AM ET)",
+   "R": 5388.28,
+   "rule": "1R = $5,388 = 1% of the $538,828 book (as of Dec 26, 2:55 AM ET). The stop is a weekly close under the $145.00 cut (22% below the $185.55 entry), so 1R buys about $24,656 of exposure (5% of the book). Every strategy is sized to about $5,388 at risk.",
    "horizon_days": 393,
    "horizon": "393 days (to the long call's expiry)",
    "scenarios": [
@@ -11393,12 +11393,12 @@
     {
      "key": "target",
      "label": "1st target $189.43",
-     "price": 189.42725415
+     "price": 189.42726946
     },
     {
      "key": "fv",
-     "label": "Fair value $242.12",
-     "price": 242.12
+     "label": "Fair value $242.28",
+     "price": 242.28
     }
    ],
    "strategies": [
@@ -11416,8 +11416,8 @@
       -3265.15,
       -1802.15,
       0.0,
-      515.67,
-      7523.81
+      515.68,
+      7545.09
      ],
      "rr": 0.1,
      "horizon": "Any date (no carry cost)",
@@ -11492,7 +11492,7 @@
       -4830.0,
       -4830.0,
       -4830.0,
-      382.0
+      398.0
      ],
      "pnl_today": [
       -2298.69,
@@ -11501,7 +11501,7 @@
       -834.41,
       0.0,
       249.63,
-      4037.01
+      4049.46
      ],
      "rr": -1.0,
      "rr_today": 0.05,
@@ -11520,7 +11520,7 @@
    "pick": null,
    "quotes": {
     "options": "Nasdaq option-chain API, last trade as of Dec 24, 2026 close",
-    "hyperliquid": "Hyperliquid API Dec 25, 2026 11:57 PM ET",
+    "hyperliquid": "Hyperliquid API Dec 26, 2026 2:58 AM ET",
     "price": "Nasdaq last trade Dec 24"
    }
   },
@@ -11586,6 +11586,6 @@
   }
  },
  "open_order_notes": [
-  "Broker open orders from the 2026-12-25T23:57 ET API pull"
+  "Broker open orders from the 2026-12-26T02:57 ET API pull"
  ]
 }
