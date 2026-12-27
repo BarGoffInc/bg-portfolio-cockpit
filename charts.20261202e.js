@@ -542,7 +542,9 @@ function layoutMarks(){
   const parts=[];
   marks.forEach(m=>{
     const y=yOf(m.price);const x0=xOf(m.L0);const x1=xOf(m.L1);
-    if(y==null||y<-8||y>p.ph+8){m._x=null;m._y=null;return;}
+    // Dec 26, 2026: a level with no price yet (Max Buy recipe rungs stay blank until the weekly Max Buy prints) has nothing to draw.
+    // priceToCoordinate(null) lands on $0, so on the weekly view those blank buy rungs showed as green dots at $0 (MU).
+    if(m.price==null||!isFinite(+m.price)||y==null||y<-8||y>p.ph+8){m._x=null;m._y=null;return;}
     if((x0==null||x0<-8)&&(x1==null||x1<-8)){m._x=null;m._y=null;return;}
     if((x0==null||x0>p.pw+8)&&(x1==null||x1>p.pw+8)){m._x=null;m._y=null;return;}
     const xa=(x0==null||x0<-8)?x1:x0, xb=(x1==null||x1>p.pw+8||x1==null)?x0:x1;
