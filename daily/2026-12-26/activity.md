@@ -2,7 +2,7 @@
 
 As-of: 2026-12-27T01:53:08.692635+00:00 · tz America/New_York
 
-**Buy** $10,297.88 · **Sell** $0.00 · **Net** $10,297.88 · **Known P/L** — · **Events** 16 · **Platforms** Hyperliquid
+**Buy** $5,148.94 · **Sell** $0.00 · **Net** $5,148.94 · **Known P/L** — · **Events** 15 · **Platforms** Hyperliquid
 
 ## Lines
 
@@ -21,7 +21,6 @@ As-of: 2026-12-27T01:53:08.692635+00:00 · tz America/New_York
 - Hyperliquid · BUY · TAO-PERP · 0.909 @ 183.87 · $167.14 · Open Long
 - Hyperliquid · BUY · TAO-PERP · 0.168 @ 183.86 · $30.89 · Open Long
 - Hyperliquid · BUY · TAO-PERP · 0.546 @ 183.86 · $100.39 · Open Long
-- Hyperliquid · BUY · TAO · 28.0 @ 183.8908 · $5,148.94 · HL main: Open Long 28 TAO perp @ $183.89 avg (15 partial fills, oid 643464355253; $185 buy stop placed 12:01pm ET) at 2:13:10pm ET. Notional ~$5,148.94, fees $2.32. Pullback bids 24 @ $171 / 32 @ $165.50 / 44 @ $160 remain open.
 
 ## Coverage
 
@@ -33,3 +32,4 @@ As-of: 2026-12-27T01:53:08.692635+00:00 · tz America/New_York
 - snapshot 2026-09-19-hyperliquid-raw.json: 0 line(s) for 2026-12-26.
 - snapshot 2026-12-24-1530-holdings-snaptrade.json: 0 line(s) for 2026-12-26.
 - barometer events_normalized: 0 line(s) for 2026-12-26.
+- Corrected Dec 26 2026: dropped the journal summary of the 28 TAO perp open, which duplicated the 15 Hyperliquid partial fills of the same order.
