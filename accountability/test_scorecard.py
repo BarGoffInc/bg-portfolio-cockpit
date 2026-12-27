@@ -138,5 +138,27 @@ class AccountabilityTest(unittest.TestCase):
         self.assertGreaterEqual(unr["missing"], 1)
         self.assertIsNotNone(unr["avg_return"])
 
+    def test_wrong_asset_price_is_replaced_from_engine_history(self):
+        # NU recorded as the NuCypher token ($0.1656) instead of Nu Holdings (~$12.62).
+        bn = mini_buynow()
+        bn["rest"].append({
+            "t": "NU", "rank": None, "pos": 50, "status": "wait", "status_label": "Waiting",
+            "px": 0.1656, "score": 69, "fair_value": 15.52, "fv_conf": "medium",
+            "tier": "plain", "points": 40, "core": False, "gate_pass": False, "reason": "",
+        })
+        write(self.td, "buynow-rank.json", bn)
+        live = os.path.join(os.path.dirname(self.td), "engine", "data_live")
+        os.makedirs(live, exist_ok=True)
+        ts = int(datetime(2026, 12, 11, 16, 0, tzinfo=ET).timestamp())
+        write(live, "NU.json", {"meta": {"src": "Yahoo v8 NU"}, "rows": [[ts, 12.6, 12.7, 12.5, 12.62, 1]]})
+        out = snapshot.build(d=self.td, kind="weekly", baseline=True, date="2026-12-13")
+        nu = out["names"]["NU"]
+        self.assertAlmostEqual(nu["price"], 12.62, places=6)
+        self.assertEqual(nu["price_original"], 0.1656)
+        self.assertAlmostEqual(nu["pct_vs_fair_value"], (12.62 / 15.52 - 1) * 100, places=2)
+        # A normal price is left alone.
+        self.assertEqual(out["names"]["MRVL"]["price"], 140.0)
+        self.assertNotIn("price_correction", out["names"]["MRVL"])
+
 if __name__ == "__main__":
     unittest.main()

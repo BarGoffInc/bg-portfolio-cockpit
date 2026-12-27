@@ -102,6 +102,73 @@ def yahoo_last(ticker, timeout=8):
         return None, None
 
 
+# A recorded price more than this many times away from an independent close of the
+# same asset is a wrong-asset or bad-feed price, not a market move. Real one-day
+# moves in this universe have stayed under 2x.
+PRICE_MISMATCH_FACTOR = 5.0
+
+
+def reference_close(d, ticker, day):
+    """Independent close for ticker on `day` (or the last close before it).
+
+    Uses the engine's own daily history (engine/data_live/<ticker>.json, next to the
+    cockpit folder), which is keyed by the asset the desk tracks. Returns (price, day, source)
+    or (None, None, None) when there is no history.
+    """
+    path = os.path.join(os.path.dirname(os.path.abspath(d)), "engine", "data_live", f"{ticker}.json")
+    try:
+        with open(path) as fh:
+            data = json.load(fh)
+    except Exception:
+        return None, None, None
+    best = None
+    for row in data.get("rows") or []:
+        try:
+            rday = datetime.fromtimestamp(int(row[0]), tz=ET).date().isoformat()
+            close = float(row[4])
+        except Exception:
+            continue
+        if rday <= day and close > 0 and (best is None or rday >= best[1]):
+            best = (close, rday)
+    if not best:
+        return None, None, None
+    src = (data.get("meta") or {}).get("src") or "engine/data_live"
+    return best[0], best[1], f"engine/data_live/{ticker}.json close {best[1]} ({src})"
+
+
+def checked_price(d, ticker, px, day):
+    """Return (price, correction_note). Replaces px only when an independent close
+    for the same asset shows px is off by more than PRICE_MISMATCH_FACTOR.
+    Seen in Dec 2026: JUP from a zero-volume Coinbase feed ($0.002269 vs ~$0.20),
+    NU priced as the NuCypher token instead of Nu Holdings ($0.1656 vs $12.62),
+    META priced as the Coinbase META token instead of Meta Platforms ($2.121 vs $712.46),
+    and STONK at $590.77 instead of ~$0.059."""
+    if px in (None, ""):
+        return px, None
+    try:
+        pxf = float(px)
+    except Exception:
+        return px, None
+    ref, ref_day, src = reference_close(d, ticker, day)
+    if not ref or pxf <= 0:
+        return px, None
+    # Only trust a reference close that is recent relative to the snapshot.
+    try:
+        gap = (datetime.fromisoformat(day).date() - datetime.fromisoformat(ref_day).date()).days
+    except Exception:
+        gap = 0
+    if gap > 5:
+        return px, None
+    ratio = pxf / ref
+    if ratio > PRICE_MISMATCH_FACTOR or ratio < 1.0 / PRICE_MISMATCH_FACTOR:
+        note = (
+            f"Recorded price {pxf} disagreed with {src} ({ref}) by {ratio:.4g}x; "
+            f"replaced with that close as a wrong-asset or bad-feed price."
+        )
+        return ref, note
+    return px, None
+
+
 def board_cls(board, engine_names, t):
     if t in board and board[t].get("cls"):
         return board[t].get("cls")
@@ -153,6 +220,7 @@ def build(d=DEFAULT_DIR, now=None, kind="weekly", baseline=False, date=None):
         if not t:
             continue
         px = r.get("px")
+        px, px_fix = checked_price(d, t, px, day)
         fv = r.get("fair_value")
         # Prefer the live values.json figure when the worker has since filled it in.
         val = vals.get(t) or {}
@@ -184,6 +252,9 @@ def build(d=DEFAULT_DIR, now=None, kind="weekly", baseline=False, date=None):
             "cls": board_cls(board, enames, t),
             "action": b.get("action"),
         }
+        if px_fix:
+            names[t]["price_original"] = r.get("px")
+            names[t]["price_correction"] = px_fix
 
     # Benchmarks: BTC from engine; SPY from Yahoo (fail-soft), else last engine cache close.
     btc = enames.get("BTC") or {}
