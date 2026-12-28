@@ -200,7 +200,19 @@ function plainCta(e,t){
   }else if(e.kind==='runner'){
     s=`Sell the rest if ${t} reaches ${p}.`;
   }else if(e.kind==='kill_line'){
-    if(!isHeld(t))
+    const coreNow=['TSLA','BTC','SOL','SPCX','AVGO','TAO','HYPE'].includes(t);
+    const trig=String(e.trigger||'')+' '+String(e.set_label||'')+' '+n;
+    if(coreNow && /last-resort|never sold on a kill line/i.test(trig))
+      s='Last resort only, not a kill-line sale. Only if a week closes below '+p+', more than 80% under what we paid.';
+    else if(coreNow && /buy-side|add gate|not a stop|not a sell/i.test(trig))
+      s=p+' is a buy-side level, not a sell. Core is not sold on a kill line.';
+    else if(coreNow && /perp/i.test(trig))
+      s='Watch line for the Hyperliquid perp only, at '+p+'. Mental level, acted on by hand. Not a sale of the core hold.';
+    else if(coreNow && /watch on the core/i.test(trig))
+      s='If a week closes below '+p+', that is a watch on the core hold, not a sale.';
+    else if(coreNow)
+      s='Core hold. '+p+' is not a kill-line sale.';
+    else if(!isHeld(t))
       s=`Guardrail for after entry — not an exit on something you hold. If ${t} is bought and a week then closes below ${p}, the plan is void and the seat is sold.`;
     else if(/cuts half|E\*TRADE 200/i.test(n)) s=`If the week closes under ${p}, sell half of the E*TRADE shares.`;
     else if(/Robinhood/i.test(n)) s=`If ${t} falls under ${p}, sell the Robinhood shares.`;

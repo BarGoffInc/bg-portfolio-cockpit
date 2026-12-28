@@ -112,9 +112,9 @@ function render(D){
   // ---------- Tab 1: Core ----------
   var coreOrder=['TSLA','BTC','SOL','AVGO','TAO','HYPE','SPCX'];
   var coreRows=coreOrder.map(function(t){var r=S.core.rows[t];
-    if(t==='SPCX')return row('SPCX','Priority build · 0 held today','Build','on dips or a weekly buy signal; new money only','sv-prio');
+    if(t==='SPCX'){var spx=(S.perps&&S.perps.rows||[]).filter(function(x){return x.t==='SPCX'})[0];return row('SPCX',spx?('Priority build · '+spx.qty+' on the Hyperliquid perp'):'Priority build','Build','on dips or a weekly buy signal; new money only','sv-prio');}
     if(t==='AVGO'&&!r){var pr=S.puts.rows.filter(function(x){return x.u==='AVGO'})[0],pp=S.perps.rows.filter(function(x){return x.t==='AVGO'})[0];
-      return row('AVGO','No shares yet. Entry is through the short put'+(pr?' ('+px(pr.strike)+', '+mdy(pr.exp)+')':'')+(pp?' plus a small perp ('+pp.qty+' on Hyperliquid)':''),'Via put','assignment = the core entry')}
+      return row('AVGO','No shares. The Jan 15, 2027 $340 put was closed on Dec 24'+(pp?' · '+pp.qty+' on the Hyperliquid long':''),'Core','held through the perp')}
     if(!r)return '';
     var rk=rank[t];return row(esc(t),(rk?'Score '+rk.score+' · ':'')+r.parts.map(acctName).filter(function(v,i,a){return a.indexOf(v)===i}).join(', '),k(r.mv),pc(r.mv/book*100)+' of book')}).join('');
   var tabCore='<div class="sv-intro"><p>'+esc(SLEEVES[0].blurb)+' Target '+SLEEVES[0].tlabel+' of the book; today '+pc(S.core.mv/book*100)+' ('+k(S.core.mv)+').</p></div>'+
