@@ -461,7 +461,10 @@ def main():
             y = o["yahoo"]; tr = {x["period"]: x for x in y.get("trend") or []}
             revs = [((tr.get(p) or {}).get("rev") or {}).get("avg") for p in ("0y", "+1y")]
             rev1 = to_cur(revs[1] or revs[0] or 0, y.get("financial_currency") or cur, cur, fx) or 0
-            r1, w1 = m_earnings(t, o, price, cur, M, fx, today)
+            try:
+                r1, w1 = m_earnings(t, o, price, cur, M, fx, today)
+            except Exception as _ex:  # Dec 27, 2026: one bad input (ZS) crashed the whole run and dropped every Jan 2028/2029 estimate
+                r1, w1 = None, f"earnings method error on current inputs ({_ex.__class__.__name__}); valued on sales instead"
             thin = r1 is not None and (y.get("net_margin") or 0) < 0 and (r1["out"]["today"]["eps_12m"] * (y.get("shares") or 0)) < 0.05 * max(rev1, 1)
             if r1 is not None and not thin: res = r1
             elif rev1 >= 50e6: res, why = m_sales(t, o, price, cur, M, fx, today)
