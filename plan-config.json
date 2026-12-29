@@ -1,7 +1,7 @@
 {
  "_about": "Hand-edited DECISIONS for plan.html. Everything numeric that can be live (book, scores, prices, puts, resting orders) is pulled by regen_plan_page.py on every refresh. Edit this file when Pablo decides something, and bump decisions_as_of_et. If it goes more than 7 days without a bump the page shows an amber 'decisions may be stale' badge and check_consistency.py warns.",
- "decisions_as_of_et": "Dec 21, 2026",
- "decisions_as_of_date": "2026-12-21",
+ "decisions_as_of_et": "Dec 29, 2026",
+ "decisions_as_of_date": "2026-12-29",
  "goal": {
   "headline": "Turn the book into 5× by the end of 2028.",
   "sub": "A 2× in two years is still a big win. The month-by-month pace tracker lives on the Pace page."
@@ -55,9 +55,9 @@
    "sleeve": "Core",
    "status": "The Jan 15, 2027 $340 put was bought to close on Dec 24 at $1.08, so that put is no longer open. AVGO stays core. We hold 27 on the Hyperliquid AVGO long, with a resting bid for 7 at $374.",
    "buy": "Core hold. The old plan to roll the Jan $340 put no longer applies, because that put was closed on Dec 24.",
-   "cut": 290.0,
-   "cut_rule": "If it falls below $290 for a week, that is a watch on the core hold, not a sale. The Jan $340 put is already closed.",
-   "detail": "Dec 24, 2026: Pablo bought to close the E*TRADE short AVGO Jan 15, 2027 $340 put at $1.08. That short put is no longer open, and the old roll to the Mar 19, 2027 $370 put no longer applies. We hold 27 on the Hyperliquid AVGO long, with a resting bid for 7 at $374. AVGO stays core.",
+   "cut": null,
+   "cut_rule": "Never sold on a dip. Only sold if it ever falls 80% below what we paid for a full week.",
+   "detail": "Dec 24, 2026: Pablo bought to close the E*TRADE short AVGO Jan 15, 2027 $340 put at $1.08. That short put is no longer open, and the old roll to the Mar 19, 2027 $370 put no longer applies. We hold 27 on the Hyperliquid AVGO long, with a resting bid for 7 at $374. AVGO stays core. AVGO is one of the seven core names (TSLA, BTC, SOL, SPCX, AVGO, TAO, HYPE). Core names are never sold on a kill line; their only price exit is a weekly close 80% below average cost. The old $290 line no longer applies.",
    "plain": "Long-term hold. The Jan $340 put was closed on Dec 24."
   },
   "TAO": {
@@ -164,7 +164,7 @@
    "buy": "No new CBRS buying planned.",
    "cut": 82.5,
    "cut_rule": "If it falls below $82.50 for a week, we close or move the option.",
-   "detail": "Dec 24, 2026: Pablo rolled the CBRS Mar 19, 2027 $95 put up to the Mar 19, 2027 $110 put for a $4.11 net credit. The open put is the $110 put. The old Dec 18 plan to buy back the $95 put no longer describes the position.",
+   "detail": "Dec 24, 2026: Pablo rolled the CBRS Mar 19, 2027 $95 put up to the Mar 19, 2027 $110 put for a $4.11 net credit. The open put is the $110 put. The old Dec 18 plan to buy back the $95 put no longer describes the position. Put cut line: weekly close under $82.50. Tactical exit tied to the Hyperliquid CBRS perp: daily close under $114; review the $110 put at that point.",
    "plain": "An option that pays us while we wait. The open put is the Mar 19, 2027 $110 put."
   },
   "PONS": {
@@ -188,13 +188,13 @@
    "buy": "No buying."
   },
   "SUI": {
-   "role": "waiting_on_adriano",
-   "status": "Adriano bought this. Since Dec 18 Pablo decides what to do with it (Adriano told him to do what he thinks is best). No sale decided yet.",
+   "role": "kept",
+   "status": "Kept. Not sold for tax loss (Pablo, Dec 28, 2026). Revisit only if SUI recovers its weekly trend and Gemini gives its strongest buy signal at the end of a week.",
    "cut": null,
-   "cut_rule": "No sell level set.",
+   "cut_rule": "No sell level.",
    "sleeve": null,
-   "detail": "Adriano bought it. The earlier freeze (off limits until the talk with Adriano) ended on Dec 18, when Pablo said Adriano told him to do what he thinks is best. Pablo now decides sells and swaps of Adriano's holdings, keeping what Adriano wants kept, such as PONS.",
-   "plain": "Bought by Adriano. Pablo decides.",
+   "detail": "Kept. Not sold for tax loss (Pablo, Dec 28, 2026). Revisit only if SUI reclaims its weekly trend with a closed-week Gemini Max Buy.",
+   "plain": "Kept. Not sold for tax loss.",
    "buy": "No buying."
   },
   "DRIFT": {
@@ -467,7 +467,7 @@
  "core_rule": "Held patiently for the big run. Never sold on a kill line. The only price exit is a weekly close more than 80% below average cost, as a last resort.",
  "core_notes": {
   "TAO": "Dec 18, 2026: Perp Desk carries the immediate TAO add first (about $20.6k), so the spot TAO add stays on hold to avoid doubling up. Earlier rule: adds only on a closed-week weekly Max Buy while price is above $160; $160 is an add gate, not a sell line.",
-  "AVGO": "Entry is the short put (assignment) or closing the put and buying shares when the chart and the desk's signals line up before a big run (Pablo, Dec 13).",
+  "AVGO": "AVGO is core and is never sold on a kill line; its only price exit is a weekly close 80% below average cost. The E*TRADE Jan 15, 2027 $340 short put was bought to close on Dec 24, 2026 and is no longer open.",
   "SPCX": "Priority build. Adds on dips or a weekly buy signal. Weekly close under $112 on the Hyperliquid perp is the watch line for that perp only.",
   "HYPE": "Now a core name, held patiently. The older Nov 25 exit ladder in the plan log no longer applies.",
   "BTC": "Adds only on a weekly Max Buy on a closed week. Never a daily signal.",
@@ -623,7 +623,8 @@
  "new_names_source": "House reviews of Dec 13 and the Dec 14 CRDO write-up. Fair values are the house's own, not Street targets.",
  "adriano": {
   "keep": {
-   "PONS": "Adriano wants to keep PONS."
+   "PONS": "Adriano wants to keep PONS.",
+   "SUI": "Kept. Not sold for tax loss (Pablo, Dec 28, 2026)."
   },
   "note": "Since Dec 18, 2026, Pablo decides sells and swaps of holdings Adriano bought, because Adriano told him to do what he thinks is best. What Adriano wants kept stays kept, such as PONS. (The earlier off-limits freeze ended Dec 18.)"
  },
@@ -632,7 +633,7 @@
    "from": "2026-12-21",
    "until": "2027-01-08",
    "tag": "deploy",
-   "text": "Deploy toward 90–95% invested (Pablo and Adriano, Dec 21). Wave 1 is mostly in place, but as calls and perps rather than the old share buys. Held now (book Dec 27, 8:48 PM ET): Robinhood holds 2 × NVDA Jan 21, 2028 $130 calls, 2 × CRDO Jan 21, 2028 $100 calls, 2 short CRDO Jun 17, 2027 $85 puts and 1 short CLS Jan 21, 2028 $280 put, with no NVDA or CLS shares. Coinbase holds 100 CRDO shares and 2 × MRVL Jan 21, 2028 $200 calls. Hyperliquid holds 229.89 HYPE spot and longs in xyz:SPCX (99), xyz:AVGO (27), xyz:MRVL (108), TAO (28) and VVV (140). Still to do from Wave 1: re-place the two cancelled call buys on Coinbase on Monday Dec 28, after the cash open and once the first 15–30 minutes settle: first 2 × SPCX Jun 16, 2028 $170 calls, then 2 × CLS Jan 21, 2028 $300 calls. PLANNED, NOT PLACED. Wave 2 runs Dec 28, 2026 to Jan 8, 2027, funded by selling the 14,021.46 SUI on Coinbase, plus the tiny AITECH leftover (about $5) before Dec 31 if that sale is still planned. PLANNED, NOT PLACED. ETH closed the Sunday week at $1,577.69, above $1,550, so the ETH sell-down did not trigger and ETH is not Wave 2 funding. The Hyperliquid USDC stays on Hyperliquid (Pablo, Dec 21). MU and NU stay on the candidates list and come back in if their opportunity beats the other options."
+   "text": "Deploy toward 90–95% invested (Pablo and Adriano, Dec 21). Wave 1 is mostly in place, but as calls and perps rather than the old share buys. Held now (book Dec 27, 8:48 PM ET): Robinhood holds 2 × NVDA Jan 21, 2028 $130 calls, 2 × CRDO Jan 21, 2028 $100 calls, 2 short CRDO Jun 17, 2027 $85 puts and 1 short CLS Jan 21, 2028 $280 put, with no NVDA or CLS shares. Coinbase holds 100 CRDO shares and 2 × MRVL Jan 21, 2028 $200 calls. Hyperliquid holds 229.89 HYPE spot and longs in xyz:SPCX (99), xyz:AVGO (27), xyz:MRVL (108), TAO (28) and VVV (140). Still to do from Wave 1: re-place the two cancelled call buys on Coinbase on Monday Dec 28, after the cash open and once the first 15–30 minutes settle: first 2 × SPCX Jun 16, 2028 $170 calls, then 2 × CLS Jan 21, 2028 $300 calls. PLANNED, NOT PLACED. Wave 2 runs Dec 28, 2026 to Jan 8, 2027. The 14,021.46 SUI on Coinbase is kept and does not fund Wave 2 (Pablo, Dec 28, 2026). The tiny AITECH leftover (about $5) remains a possible sale before Dec 31. PLANNED, NOT PLACED. ETH closed the Sunday week at $1,577.69, above $1,550, so the ETH sell-down did not trigger and ETH is not Wave 2 funding. The Hyperliquid USDC stays on Hyperliquid (Pablo, Dec 21). MU and NU stay on the candidates list and come back in if their opportunity beats the other options."
   },
   {
    "from": "2026-12-14",
@@ -681,6 +682,7 @@
   ],
   "kept": [
    "PONS",
+   "SUI",
    "HOOD"
   ],
   "exit": [
@@ -688,7 +690,6 @@
   ],
   "waiting_on_adriano": [
    "UNI",
-   "SUI",
    "DRIFT",
    "SUPER",
    "NEAR",
