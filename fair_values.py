@@ -283,6 +283,19 @@ def attach_fv_confidence(t, e, cls=None):
     e["fv_confidence_why"] = why
     return e
 
+def restore_house_overrides(dirp):
+    """Reapply house valuations if a full rebuild could not finish fv3.py."""
+    if not os.path.exists(os.path.join(dirp, "fv-house-overrides.json")):
+        return
+    import fv3
+    path = os.path.join(dirp, "values.json")
+    doc = load(dirp, "values.json")
+    fv3.apply_house_overrides(doc, dirp, fv3.now().date(), fv3.fmt_et(fv3.now()), [], [])
+    tmp = path + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(doc, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, path)
+
 def annotate(dirp):
     """Add or refresh fv_confidence on the current values.json. No network, no price or value changes."""
     path = os.path.join(dirp, "values.json")
@@ -291,7 +304,8 @@ def annotate(dirp):
     _, cls = universe(dirp)
     n_high = n_low = 0
     for t, v in (doc.get("names") or {}).items():
-        attach_fv_confidence(t, v, cls.get(t))
+        if (v.get("fv3") or {}).get("method") != "house":
+            attach_fv_confidence(t, v, cls.get(t))
         if v.get("fv_confidence") == "high": n_high += 1
         else: n_low += 1
     tmp = path + ".tmp"; json.dump(doc, open(tmp, "w"), ensure_ascii=False, indent=1); os.replace(tmp, path)
@@ -748,6 +762,8 @@ def full(dirp, only=None):
     for cmd in (["fv_inputs.py", "--dir", dirp], ["fv3.py", "--dir", dirp]):
         r = subprocess.run([sys.executable, os.path.join(HERE, cmd[0])] + cmd[1:], capture_output=True, text=True, timeout=900)
         print((r.stdout or r.stderr or "").strip().splitlines()[-1] if (r.stdout or r.stderr) else cmd[0])
+        if cmd[0] == "fv3.py" and r.returncode:
+            restore_house_overrides(dirp)
 
 def prices(dirp):
     path = os.path.join(dirp, "values.json")
@@ -791,6 +807,10 @@ def prices(dirp):
     if os.path.exists(os.path.join(dirp, "fv-inputs.json")):   # keep the three stock values and their yearly returns in step with the new prices
         r = subprocess.run([sys.executable, os.path.join(HERE, "fv3.py"), "--dir", dirp], capture_output=True, text=True, timeout=300)
         print((r.stdout or r.stderr or "fv3").strip().splitlines()[-1])
+        if r.returncode:
+            restore_house_overrides(dirp)
+    else:
+        restore_house_overrides(dirp)
 
 if __name__ == "__main__":
     a = sys.argv[1:]

@@ -40,14 +40,14 @@
     h+=b.value!=null?row('Jan 2029 estimate',b.value,b.cases,yr(b.yearly_return_pct),cur,b.confidence):nedRow('Jan 2029 estimate');
     if(opt.priceLine)h+='<p class="fv3-p">'+(v.price!=null?'Price used '+money(v.price,cur)+' · ':'')+esc(opt.priceLine)+'</p>';
     var ins=(v.inputs||[]).map(function(i){return '<li><b>'+esc(i.label)+':</b> '+esc(i.value)+(i.as_of?' <span class="fv3-asof">(as of '+esc(i.as_of)+')</span>':'')+'</li>'}).join('');
-    var hr=f.house_review?'<p><b>Earlier house review.</b> '+esc(f.house_review.note)+'</p>':'';
+    var hr=f.house_review?'<p><b>'+(f.house_review.governs==='house'?'House review.':'Earlier house review.')+'</b> '+esc(f.house_review.note)+'</p>':'';
     var notes=(f.notes||[]).map(function(n){return '<li>'+esc(n)+'</li>'}).join('');
     var opt2=v.optionality&&v.optionality.label?'<p><b>Not in the number:</b> '+esc(v.optionality.label.replace('Optionality: ',''))+'.</p>':'';
     h+='<details class="fv3-d"><summary>How we got this</summary>'+
       '<p>'+esc(f.plain)+'</p>'+
-      '<p>Each number is the middle case. The range shows the bad and good cases. The 2028 and 2029 estimates carry the same steps forward using analysts’ later-year forecasts, then growth that slows each year.</p>'+
+      '<p>Each number is the middle case. The range shows the bad and good cases. '+((f.house_review&&f.house_review.governs==='house')?'The 2028 and 2029 estimates are from the same house review.</p>':'The 2028 and 2029 estimates carry the same steps forward using analysts’ later-year forecasts, then growth that slows each year.</p>')+
       opt2+hr+(notes?'<ul>'+notes+'</ul>':'')+(ins?'<ul class="fv3-ins">'+ins+'</ul>':'')+
-      '<p class="fv3-asof">Today’s price is checked on every refresh. Analyst forecasts were last pulled '+esc(f.inputs_as_of||'n/a')+' and are refreshed every week before Sunday scoring. Computed '+esc(f.computed_et||'')+'.</p>'+
+      '<p class="fv3-asof">Today’s price is checked on every refresh. '+(f.house_review&&f.house_review.governs==='house'?'House review dated '+esc(f.house_review.date)+'; it stays in use until a new house review replaces it. ':'Analyst forecasts were last pulled '+esc(f.inputs_as_of||'n/a')+' and are refreshed every week before Sunday scoring. ')+'Computed '+esc(f.computed_et||'')+'.</p>'+
       '</details></div>';
     return h;
   }

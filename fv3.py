@@ -5,6 +5,8 @@ Writes them into values.json (the one source every page reads). No network: inpu
 
   python3 fv3.py [--dir DIR]
 
+HOUSE OVERRIDES: fv-house-overrides.json holds explicit house valuations; they replace the formula values on every rebuild.
+
 ONE METHOD PER STOCK:
   earnings  analysts' forward earnings per share (average, low, high) -> a growth path -> a fair multiple
   sales     unprofitable growers: forward revenue x a normal profit margin for the industry x the same multiple, less 25%
@@ -435,6 +437,77 @@ def load_house(dirp):
         try: HOUSE[n["t"]] = float(s.replace("~", "").replace("$", "").replace(",", ""))
         except Exception: pass
 
+def apply_house_overrides(V, dirp, today, stamp, done_ref, nd_ref):
+    """Explicit house valuations persist across every rebuild. Earlier house notes remain informational."""
+    path = os.path.join(dirp, "fv-house-overrides.json")
+    if not os.path.exists(path):
+        return
+    with open(path) as f:
+        overrides = json.load(f)["names"]
+    for t, h in overrides.items():
+        e = V["names"].get(t)
+        if e is None:
+            raise ValueError(f"house override for {t}: ticker missing from values.json")
+        for key in ("today", "jan2028", "jan2029"):
+            cs = h[key]
+            vals = [cs[k] for k in ("bear", "base", "bull")]
+            if any(isinstance(x, bool) or not isinstance(x, (int, float)) or not math.isfinite(x) or x <= 0 for x in vals) or not vals[0] <= vals[1] <= vals[2]:
+                raise ValueError(f"house override for {t}: invalid {key} cases")
+        price = e.get("price")
+        old = e.get("fv3") or {}
+        old_targets = e.get("targets") or {}
+        formula = None
+        if old.get("method") == "house":
+            formula = (old.get("house_review") or {}).get("formula")
+        elif old.get("status") == "ok":
+            formula = dict(fair_value=e.get("fair_value"), cases=e.get("cases"),
+                           jan2028=(old_targets.get("jan2028") or {}).get("value"),
+                           jan2029=(old_targets.get("jan2029") or {}).get("value"),
+                           plain=old.get("plain"))
+        tc = dict(h["today"])
+        e.update(fair_value=tc["base"], base=tc["base"], low=tc["bear"], high=tc["bull"],
+                 cases=tc, weights=HEAD, reason=None,
+                 pct_vs_value=round((price / tc["base"] - 1) * 100, 1) if price else None)
+        e.pop("stale", None)
+        targets = {}
+        for key in ("jan2028", "jan2029"):
+            cs = dict(h[key]); detail = h.get(key + "_detail") or {}
+            ret = cagr(cs["base"], price, yrs_between(today, DATES[key]))
+            targets[key] = dict(value=cs["base"], cases=cs, confidence=(old_targets.get(key) or {}).get("confidence") or "medium",
+                                yearly_return_pct=ret, yearly_return_base_pct=ret,
+                                pe=detail.get("pe"), growth_pct=None, eps_12m=detail.get("eps_12m"),
+                                revenue_12m=None, parts=None)
+        e["targets"] = targets
+        note = (f"{h['date_label']} house review governs: Worth Today {money(tc['base'])} "
+                f"(bear {money(tc['bear'])} / bull {money(tc['bull'])}), "
+                f"Jan 2028 {money(h['jan2028']['base'])}, Jan 2029 {money(h['jan2029']['base'])}.")
+        notes = []
+        if formula and formula.get("fair_value") is not None:
+            note += f" The formula, for comparison only, gives {money(formula['fair_value'])} today."
+            notes.append(f"Formula comparison (not used): today {money(formula['fair_value'])}" +
+                         "".join(f"; {label} {money(formula[k])}" for k, label in (("jan2028", "Jan 2028"), ("jan2029", "Jan 2029")) if formula.get(k) is not None) + ".")
+        e["fv3"] = dict(status="ok", method="house", plain=h["method"], notes=notes,
+                        inputs_as_of=h["date_label"], computed_et=stamp, market_pe=old.get("market_pe"),
+                        confidence_today=old.get("confidence_today") or "medium", today_detail=dict(h.get("today_detail") or {}),
+                        house_review=dict(value=tc["base"], note=note, governs="house", date=h["date"],
+                                          source=h.get("source"), cases=tc,
+                                          jan2028=dict(h["jan2028"]), jan2029=dict(h["jan2029"]),
+                                          formula=formula))
+        e["method"] = h["method"]
+        e["value_as_of"] = stamp
+        e["confidence"] = e.get("confidence") or "medium"
+        e["fv_confidence"] = e.get("fv_confidence") or "medium"
+        e["fv_confidence_why"] = "Dated house review of company financials and earnings projections."
+        e["source"] = f"Conviction house review ({h['date_label']}); fv-house-overrides.json."
+        e["inputs"] = [
+            dict(label=label, value=f"bear {money(h[key]['bear'])}, base {money(h[key]['base'])}, bull {money(h[key]['bull'])}", as_of=h["date"])
+            for key, label in (("today", "House value today"), ("jan2028", "House value Jan 2028"), ("jan2029", "House value Jan 2029"))
+        ]
+        if t in nd_ref:
+            nd_ref.remove(t)
+        if t not in done_ref:
+            done_ref.append(t)
+
 def main():
     a = sys.argv[1:]
     dirp = a[a.index("--dir") + 1] if "--dir" in a else HERE
@@ -442,7 +515,14 @@ def main():
     I = json.load(open(os.path.join(dirp, "fv-inputs.json")))
     q = (I.get("market") or {}).get("quotes") or {}
     spy_pe = (q.get("SPY") or {}).get("trailing_pe")
-    if not spy_pe: print("fv3: no market P/E; values unchanged"); return 1
+    if not spy_pe:
+        if os.path.exists(os.path.join(dirp, "fv-house-overrides.json")):
+            apply_house_overrides(V, dirp, now().date(), fmt_et(now()), [], [])
+            json.dump(V, open(vp, "w"), indent=1, ensure_ascii=False)
+            print("fv3: no market P/E; house overrides applied, other values unchanged")
+        else:
+            print("fv3: no market P/E; values unchanged")
+        return 1
     M = spy_pe / (1 + MKT_G)
     fx = {k: (v or {}).get("price") for k, v in q.items()}
     load_house(dirp)
@@ -519,8 +599,9 @@ def main():
         e["method"] = res["plain"]; e["inputs"] = res["inputs"]; e["value_as_of"] = stamp
         e["source"] = "Yahoo Finance and Nasdaq analyst estimates and company financials (inputs " + (I.get("fetched_et") or "") + "); SEC filings for sum-of-the-parts names."
         done.append(t)
-    V["fv3_about"] = ("Stocks: one formula (fv3.py) gives Fair value today, a Jan 2028 estimate and a Jan 2029 estimate, each a bear/base/bull range "
-                      "headline = the base case (bear/base/bull range kept; Option B, Dec 17, 2026). Inputs: fv-inputs.json (weekly). Recomputed against live prices on every refresh.")
+    apply_house_overrides(V, dirp, today, stamp, done, nd)
+    V["fv3_about"] = ("Stocks: fv3.py gives Fair value today, a Jan 2028 estimate and a Jan 2029 estimate, each a bear/base/bull range "
+                      "headline = the base case (bear/base/bull range kept; Option B, Dec 17, 2026). Inputs: fv-inputs.json (weekly); fv-house-overrides.json supplies house valuations that govern for the names listed there. Recomputed against live prices on every refresh.")
     V["fv3_computed_et"] = stamp; V["fv3_market_pe"] = round(M, 1); V["fv3_inputs_et"] = I.get("fetched_et")
     json.dump(V, open(vp, "w"), indent=1, ensure_ascii=False)
     print(f"fv3: {len(done)} stocks valued, not enough data: {nd} | market multiple {M:.1f}x")

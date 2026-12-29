@@ -550,6 +550,21 @@ try:
             E(f"FAIR VALUE {_n.get('t')}: plan page still shows the old house fair value instead of values.json")
 except Exception as _x:
     E(f"FAIR VALUE: three-value check could not run: {_x}")
+# Explicit house valuations must survive every rebuild and drive all canonical values.
+try:
+    _ho = J("fv-house-overrides.json") if (D / "fv-house-overrides.json").exists() else {"names": {}}
+    for _t, _h in ((_ho or {}).get("names") or {}).items():
+        _v = ((J("values.json") or {}).get("names") or {}).get(_t) or {}
+        _hr = (_v.get("fv3") or {}).get("house_review") or {}
+        _tg = _v.get("targets") or {}
+        if (_hr.get("governs") != "house" or _hr.get("value") != _h["today"]["base"]
+                or _v.get("fair_value") != _h["today"]["base"] or _v.get("cases") != _h["today"]
+                or _v.get("low") != _h["today"]["bear"] or _v.get("high") != _h["today"]["bull"]
+                or any((_tg.get(k) or {}).get("value") != _h[k]["base"] or (_tg.get(k) or {}).get("cases") != _h[k]
+                       for k in ("jan2028", "jan2029"))):
+            E(f"FAIR VALUE {_t}: values.json does not match fv-house-overrides.json; run fv3.py")
+except Exception as _x:
+    E(f"FAIR VALUE: house override check could not run: {_x}")
 rep = {"at": now.isoformat(), "ok": not errs, "errors": errs, "warnings": warns}
 (D / "consistency-report.json").write_text(json.dumps(rep, indent=1))
 if "--quiet" not in sys.argv:
