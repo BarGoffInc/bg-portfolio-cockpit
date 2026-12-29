@@ -167,6 +167,8 @@ def match(db, book_path=BOOK, tol=0.01):
             # Dec 23, 2026: option fills journaled under the plain stock symbol with notional = qty x premium
             # (e.g. SELL 1 CLS @ $94.50 = the Jan 2028 $280 put sold Dec 22) slipped past the 100x check above and
             # marked the CLS $160 kill line "filled". Any fill whose note names a call/put contract is an option fill.
+            if e["kind"] != "option" and f.get("instrument") in ("option", "perp"):
+                continue
             _note = str(f.get("note") or "").lower()
             if e["kind"] != "option" and not is_opt and re.search(r"\b(calls?|puts?)\b", _note) and re.search(r"\b(to open|to close|contract)", _note):
                 continue
