@@ -449,8 +449,11 @@ def apply_house_overrides(V, dirp, today, stamp, done_ref, nd_ref):
         if e is None:
             raise ValueError(f"house override for {t}: ticker missing from values.json")
         for key in ("today", "jan2028", "jan2029"):
-            cs = h[key]
-            vals = [cs[k] for k in ("bear", "base", "bull")]
+            cs = h.get(key)
+            if cs is None and key != "today":
+                continue  # The review stated no value for this horizon; keep the formula estimate.
+            cs = cs or {}
+            vals = [cs.get(k) for k in ("bear", "base", "bull")]
             if any(isinstance(x, bool) or not isinstance(x, (int, float)) or not math.isfinite(x) or x <= 0 for x in vals) or not vals[0] <= vals[1] <= vals[2]:
                 raise ValueError(f"house override for {t}: invalid {key} cases")
         price = e.get("price")
@@ -465,44 +468,76 @@ def apply_house_overrides(V, dirp, today, stamp, done_ref, nd_ref):
                            jan2029=(old_targets.get("jan2029") or {}).get("value"),
                            plain=old.get("plain"))
         tc = dict(h["today"])
-        e.update(fair_value=tc["base"], base=tc["base"], low=tc["bear"], high=tc["bull"],
-                 cases=tc, weights=HEAD, reason=None,
-                 pct_vs_value=round((price / tc["base"] - 1) * 100, 1) if price else None)
+        worth = h.get("worth_today", tc["base"])
+        if isinstance(worth, bool) or not isinstance(worth, (int, float)) or not math.isfinite(worth) or not tc["bear"] <= worth <= tc["bull"]:
+            raise ValueError(f"house override for {t}: invalid worth_today")
+        e.update(fair_value=worth, base=tc["base"], low=tc["bear"], high=tc["bull"],
+                 cases=tc, weights=dict(h.get("weights") or HEAD), reason=None,
+                 pct_vs_value=round((price / worth - 1) * 100, 1) if price else None)
         e.pop("stale", None)
         targets = {}
-        for key in ("jan2028", "jan2029"):
+        note = f"{h['date_label']} house review governs: Worth Today {money(worth)} "
+        if "worth_today" in h:
+            note += f"(probability-weighted; bear {money(tc['bear'])} / base {money(tc['base'])} / bull {money(tc['bull'])})"
+        else:
+            note += f"(bear {money(tc['bear'])} / bull {money(tc['bull'])})"
+        formula_horizons = []
+        for key, label in (("jan2028", "Jan 2028"), ("jan2029", "Jan 2029")):
+            if h.get(key) is None:
+                prev = old_targets.get(key)
+                if prev and prev.get("value") is not None:
+                    targets[key] = dict(prev)
+                    targets[key]["source"] = "formula"
+                    note += f", {label} {money(prev['value'])} (formula; not stated in the house review)"
+                else:
+                    targets[key] = dict(status="not enough data")
+                    note += f", {label} not stated in the house review"
+                formula_horizons.append(label)
+                continue
             cs = dict(h[key]); detail = h.get(key + "_detail") or {}
             ret = cagr(cs["base"], price, yrs_between(today, DATES[key]))
             targets[key] = dict(value=cs["base"], cases=cs, confidence=(old_targets.get(key) or {}).get("confidence") or "medium",
                                 yearly_return_pct=ret, yearly_return_base_pct=ret,
                                 pe=detail.get("pe"), growth_pct=None, eps_12m=detail.get("eps_12m"),
                                 revenue_12m=None, parts=None)
+            note += f", {label} {money(cs['base'])}"
         e["targets"] = targets
-        note = (f"{h['date_label']} house review governs: Worth Today {money(tc['base'])} "
-                f"(bear {money(tc['bear'])} / bull {money(tc['bull'])}), "
-                f"Jan 2028 {money(h['jan2028']['base'])}, Jan 2029 {money(h['jan2029']['base'])}.")
+        note += "."
         notes = []
         if formula and formula.get("fair_value") is not None:
             note += f" The formula, for comparison only, gives {money(formula['fair_value'])} today."
-            notes.append(f"Formula comparison (not used): today {money(formula['fair_value'])}" +
+            label_cmp = "Formula comparison (today not used)" if formula_horizons else "Formula comparison (not used)"
+            notes.append(f"{label_cmp}: today {money(formula['fair_value'])}" +
                          "".join(f"; {label} {money(formula[k])}" for k, label in (("jan2028", "Jan 2028"), ("jan2029", "Jan 2029")) if formula.get(k) is not None) + ".")
+        hr = dict(value=worth, note=note, governs="house", date=h["date"],
+                  source=h.get("source"), cases=tc,
+                  jan2028=dict(h["jan2028"]) if h.get("jan2028") is not None else None,
+                  jan2029=dict(h["jan2029"]) if h.get("jan2029") is not None else None,
+                  formula=formula)
+        if formula_horizons:
+            hr["formula_horizons"] = formula_horizons
+        if "worth_today" in h:
+            hr["weighted"] = True
         e["fv3"] = dict(status="ok", method="house", plain=h["method"], notes=notes,
                         inputs_as_of=h["date_label"], computed_et=stamp, market_pe=old.get("market_pe"),
                         confidence_today=old.get("confidence_today") or "medium", today_detail=dict(h.get("today_detail") or {}),
-                        house_review=dict(value=tc["base"], note=note, governs="house", date=h["date"],
-                                          source=h.get("source"), cases=tc,
-                                          jan2028=dict(h["jan2028"]), jan2029=dict(h["jan2029"]),
-                                          formula=formula))
+                        house_review=hr)
         e["method"] = h["method"]
         e["value_as_of"] = stamp
         e["confidence"] = e.get("confidence") or "medium"
         e["fv_confidence"] = e.get("fv_confidence") or "medium"
         e["fv_confidence_why"] = "Dated house review of company financials and earnings projections."
         e["source"] = f"Conviction house review ({h['date_label']}); fv-house-overrides.json."
-        e["inputs"] = [
-            dict(label=label, value=f"bear {money(h[key]['bear'])}, base {money(h[key]['base'])}, bull {money(h[key]['bull'])}", as_of=h["date"])
-            for key, label in (("today", "House value today"), ("jan2028", "House value Jan 2028"), ("jan2029", "House value Jan 2029"))
-        ]
+        inputs = []
+        for key, label in (("today", "House value today"), ("jan2028", "House value Jan 2028"), ("jan2029", "House value Jan 2029")):
+            if h.get(key) is not None:
+                inputs.append(dict(label=label, value=f"bear {money(h[key]['bear'])}, base {money(h[key]['base'])}, bull {money(h[key]['bull'])}", as_of=h["date"]))
+            else:
+                tg = targets[key]
+                cs = tg.get("cases")
+                val = (f"bear {money(cs['bear'])}, base {money(cs['base'])}, bull {money(cs['bull'])}") if cs else "Not enough data"
+                inputs.append(dict(label=label.replace("House value", "Formula value"), value=val + ". The house review gave no estimate for this date.", as_of=stamp))
+        e["inputs"] = inputs
         if t in nd_ref:
             nd_ref.remove(t)
         if t not in done_ref:

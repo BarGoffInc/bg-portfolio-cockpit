@@ -557,11 +557,19 @@ try:
         _v = ((J("values.json") or {}).get("names") or {}).get(_t) or {}
         _hr = (_v.get("fv3") or {}).get("house_review") or {}
         _tg = _v.get("targets") or {}
-        if (_hr.get("governs") != "house" or _hr.get("value") != _h["today"]["base"]
-                or _v.get("fair_value") != _h["today"]["base"] or _v.get("cases") != _h["today"]
-                or _v.get("low") != _h["today"]["bear"] or _v.get("high") != _h["today"]["bull"]
-                or any((_tg.get(k) or {}).get("value") != _h[k]["base"] or (_tg.get(k) or {}).get("cases") != _h[k]
-                       for k in ("jan2028", "jan2029"))):
+        _worth = _h.get("worth_today", _h["today"]["base"])
+        _bad = (_hr.get("governs") != "house" or _hr.get("value") != _worth
+                or _v.get("fair_value") != _worth or _v.get("base") != _h["today"]["base"] or _v.get("cases") != _h["today"]
+                or _v.get("low") != _h["today"]["bear"] or _v.get("high") != _h["today"]["bull"])
+        for _k in ("jan2028", "jan2029"):
+            _target = _tg.get(_k) or {}
+            if _h.get(_k) is not None:
+                if _target.get("value") != _h[_k]["base"] or _target.get("cases") != _h[_k]:
+                    _bad = True
+            elif _target.get("value") is not None:
+                if _target.get("source") != "formula" or _target.get("value") != (_hr.get("formula") or {}).get(_k):
+                    _bad = True
+        if _bad:
             E(f"FAIR VALUE {_t}: values.json does not match fv-house-overrides.json; run fv3.py")
 except Exception as _x:
     E(f"FAIR VALUE: house override check could not run: {_x}")

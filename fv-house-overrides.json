@@ -1,5 +1,5 @@
 {
-  "about": "Hand-maintained house valuations that govern instead of the fv3.py formula. fv3.py applies these on every rebuild. Earnings refreshes do not rewrite this file. Remove a name to return it to the formula.",
+  "about": "Hand-maintained house valuations that govern instead of the fv3.py formula. fv3.py applies these on every rebuild. Earnings refreshes do not rewrite this file. Remove a name to return it to the formula. If a review states no Jan 2028 or Jan 2029 value, that horizon is omitted here and keeps the formula estimate, labeled as such. worth_today, when present, is the probability-weighted fair value the review stated; today keeps the review's bear, base and bull cases.",
   "names": {
     "GOOG": {
       "date": "2026-12-29",
@@ -66,6 +66,107 @@
         "pe": 15
       },
       "method": "House review (Dec 29, 2026): forward profit of about $9.00 a share at 15.5 times gives about $140, discounted for debt, negative free cash flow, dilution and customer concentration. Jan 2028 and Jan 2029 use house earnings assumptions at 15 times."
+    },
+    "CEG": {
+      "date": "2026-12-13",
+      "date_label": "Dec 13, 2026",
+      "source": "2026-12-13-CEG.md",
+      "today": {
+        "bear": 169,
+        "base": 270,
+        "bull": 376
+      },
+      "method": "House review (Dec 13, 2026): bear $169, base $270 (2027 profit of about $15 a share at 18 times), bull $376; weighted fair value about $270. The review gave no Jan 2028 or Jan 2029 estimates; those remain formula estimates."
+    },
+    "CLS": {
+      "date": "2026-12-13",
+      "date_label": "Dec 13, 2026",
+      "source": "2026-12-13-CLS.md",
+      "today": {
+        "bear": 150,
+        "base": 266,
+        "bull": 396
+      },
+      "worth_today": 268,
+      "weights": {
+        "bear": 0.25,
+        "base": 0.5,
+        "bull": 0.25
+      },
+      "method": "House review (Dec 13, 2026): bear $150, base $266 (2027 profit of about $19 a share at 14 times), bull $396; probability-weighted fair value about $268. The review gave no Jan 2028 or Jan 2029 estimates; those remain formula estimates."
+    },
+    "CRDO": {
+      "date": "2026-12-13",
+      "date_label": "Dec 13, 2026",
+      "source": "2026-12-13-CRDO.md",
+      "today": {
+        "bear": 72,
+        "base": 126,
+        "bull": 218
+      },
+      "worth_today": 128,
+      "weights": {
+        "bear": 0.3,
+        "base": 0.5,
+        "bull": 0.2
+      },
+      "method": "House review (Dec 13, 2026): bear $72, base $126, bull $218, from discounted fiscal 2028 profit; probability-weighted fair value about $128. The review gave no Jan 2028 or Jan 2029 estimates; those remain formula estimates."
+    },
+    "FIX": {
+      "date": "2026-12-13",
+      "date_label": "Dec 13, 2026",
+      "source": "2026-12-13-FIX.md",
+      "today": {
+        "bear": 830,
+        "base": 1400,
+        "bull": 2010
+      },
+      "method": "House review (Dec 13, 2026): bear $830, base $1,400 (profit of about $67 a share at 20 times plus net cash), bull $2,010; weighted fair value about $1,400. The review gave no Jan 2028 or Jan 2029 estimates; those remain formula estimates."
+    },
+    "KTOS": {
+      "date": "2026-12-13",
+      "date_label": "Dec 13, 2026",
+      "source": "2026-12-13-KTOS.md",
+      "today": {
+        "bear": 17,
+        "base": 30,
+        "bull": 45
+      },
+      "method": "House review (Dec 13, 2026): bear $17, base $30, bull $45, from 2027 operating earnings and sales; weighted fair value about $30. The review gave no Jan 2028 or Jan 2029 estimates; those remain formula estimates."
+    },
+    "NU": {
+      "date": "2026-12-13",
+      "date_label": "Dec 13, 2026",
+      "source": "2026-12-13-NU.md",
+      "today": {
+        "bear": 8.1,
+        "base": 15.75,
+        "bull": 24
+      },
+      "worth_today": 15.5,
+      "weights": {
+        "bear": 0.25,
+        "base": 0.55,
+        "bull": 0.2
+      },
+      "method": "House review (Dec 13, 2026): bear $8.10, base $15.75 (profit of about $1.05 a share at 15 times), bull $24; probability-weighted fair value about $15.50. The review gave no Jan 2028 or Jan 2029 estimates; those remain formula estimates."
+    },
+    "PLTR": {
+      "date": "2026-12-10",
+      "date_label": "Dec 10, 2026",
+      "source": "reviews/2026-12-10_PLTR_review.md",
+      "today": {
+        "bear": 67,
+        "base": 122,
+        "bull": 192
+      },
+      "worth_today": 126,
+      "weights": {
+        "bear": 0.25,
+        "base": 0.5,
+        "bull": 0.25
+      },
+      "method": "House review (Dec 10, 2026): half discounted cash flow and half valuation multiples; bear $67, base $122, bull $192; probability-weighted fair value about $126. The review gave no Jan 2028 or Jan 2029 estimates; those remain formula estimates."
     }
   }
 }
