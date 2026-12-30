@@ -153,20 +153,17 @@ if hll:
     if abs((cbd.get("hyperliquid_free", 0) + cbd.get("hyperliquid_held_margin", 0)) - (hll["pool_usd"] - hll["perps_equity_in_positions_usd"])) > 1:
         E("book.json: HL free + held cash != pool minus perp equity (free/held split does not add up)")
     if bk["totals"].get("cash_held_margin") is None: E("book.json: totals.cash_held_margin missing")
-# positions vs account value (explained only by broker margin cash)
-accv = {a["id"]: a for a in bk.get("accounts", [])}
-for k, rows in bk.get("positions", {}).items():
-    a = accv.get(k)
-    if not a: continue
-    diff = sum(p.get("mv") or 0 for p in rows) - (a.get("value") or 0)
-    ok = abs(diff) < max(10, abs(a.get("value") or 0) * 0.001) or (k in ("etrade", "robinhood") and abs(diff + (a.get("cash") or 0)) < 5)
-    if not ok:
-        if k.startswith("evm") and diff < 0:
-            # Zerion demo tier throttles the DeFi/LP ("only_complex") positions call (75/day), so the wallet is valued off the
-            # portfolio total and part of it is not itemized. The book total is still right; flag it, don't fail the site.
-            W(f"book.json {k}: {abs(diff):,.0f} of the account value is not itemized in positions (Zerion DeFi/LP call throttled; total is still correct)")
-        else:
-            E(f"book.json {k}: positions sum differs from account value by {diff:,.0f} (not explained by margin cash)")
+# Every account must equal its listed positions, allowing only broker cash
+# held separately and cent-level rounding.
+from account_reconciliation import account_mismatches
+for _mismatch in account_mismatches(bk):
+    E(_mismatch)
+for _a in bk.get("accounts", []):
+    if _a.get("defi_warning"):
+        W(f"book.json {_a['id']}: {_a['defi_warning']}")
+    _zd = _a.get("zerion_portfolio_difference")
+    if isinstance(_zd, (int, float)) and abs(_zd) > max(20.0, abs(_a.get("value") or 0) * 0.002):
+        W(f"book.json {_a['id']}: Zerion portfolio endpoint differs from listed positions by {_zd:,.2f}; account uses listed positions")
 # price agreement across files (book mark vs values.json vs Top 25), non-meme
 marks = {}
 for acc, rows in bk.get("positions", {}).items():
