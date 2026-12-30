@@ -54,8 +54,8 @@ As-of: 2026-12-23T04:49:31.782920+00:00 · tz America/New_York
 - Hyperliquid · BUY · @107-PERP · 34.73 @ 63.8 · $2,215.77 · Buy
 - Hyperliquid · BUY · @107-PERP · 26.23 @ 63.8 · $1,673.47 · Buy
 - Hyperliquid · BUY · @107-PERP · 14.04 @ 63.8 · $895.75 · Buy
-- Robinhood · BUY · NVDA · 2.0 @ 31.65 · $6,330.00 · Bought to open 2 NVDA Jan 21, 2028 $130 calls @ $31.65 ($6,330).
-- Robinhood · SELL · CLS · 1.0 @ 94.5 · $9,450.00 · Sold to open 1 CLS Jan 21, 2028 $280 put @ $94.50 ($9,450 credit).
+- Robinhood · SELL · CLS 280121P00280000 · 1.0 @ 94.5 · $9,450.00 · Sold to open 1 CLS Jan 21, 2028 $280 put @ $94.50 ($9,450 credit).
+- Robinhood · BUY · NVDA 280121C00130000 · 2.0 @ 31.65 · $6,330.00 · Bought to open 2 NVDA Jan 21, 2028 $130 calls @ $31.65 ($6,330).
 
 ## Coverage
 

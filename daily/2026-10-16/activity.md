@@ -2,7 +2,7 @@
 
 As-of: 2026-10-17T01:23:31.839278+00:00 · tz America/New_York
 
-**Buy** $36,500.00 · **Sell** $6,667.05 · **Net** $29,832.95 · **Known P/L** $-468.95 · **Events** 7 · **Platforms** Hyperliquid, Journal/manual, Robinhood
+**Buy** $36,500.00 · **Sell** $6,667.05 · **Net** $29,832.95 · **Known P/L** $-468.95 · **Events** 6 · **Platforms** Hyperliquid, Journal/manual, Robinhood
 
 ## Lines
 
@@ -12,7 +12,6 @@ As-of: 2026-10-17T01:23:31.839278+00:00 · tz America/New_York
 - Hyperliquid · SELL · AVGO-PERP · 1.38 @ 333.34 · $460.01 · P/L $-32.37 · Close Long
 - Hyperliquid · SELL · AVGO-PERP · 5.25 @ 333.34 · $1,750.03 · P/L $-123.17 · Close Long
 - Robinhood · ASSIGNED · ? · 1 @ ? · — · Early assignment of short $365 Oct 16 put (SnapTrade holdings sync 2026-10-15 7:13pm ET; activity feed not yet posted).
-- Robinhood · BUY · ? · 100 @ 365.0 · — · Put assignment @ $365. Basis $325.68 = $365 less all CSP roll-chain credits ($3,932 since 2026-09-17), per Adriano. Paid on margin: RH cash $9,440.62 -> -$27,059.38.
 
 ## Coverage
 

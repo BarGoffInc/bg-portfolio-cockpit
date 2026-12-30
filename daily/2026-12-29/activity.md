@@ -2,7 +2,7 @@
 
 As-of: 2026-12-30T04:54:29.656707+00:00 · tz America/New_York
 
-**Buy** $96,950.00 · **Sell** $0.00 · **Net** $96,950.00 · **Known P/L** — · **Events** 10 · **Platforms** Hyperliquid, Robinhood
+**Buy** $53,665.00 · **Sell** $0.00 · **Net** $53,665.00 · **Known P/L** — · **Events** 8 · **Platforms** Hyperliquid, Robinhood
 
 ## Lines
 
@@ -14,8 +14,6 @@ As-of: 2026-12-30T04:54:29.656707+00:00 · tz America/New_York
 - Hyperliquid · BUY · CBRS-PERP · 41.32 @ 121.0 · $4,999.72 · Open Long
 - Hyperliquid · BUY · CBRS-PERP · 16.52 @ 121.0 · $1,998.92 · Open Long
 - Hyperliquid · BUY · CBRS-PERP · 6.5 @ 121.0 · $786.50 · Open Long
-- Robinhood · BUY · MRVL · 2.0 @ 44.0 · $8,800.00 · Robinhood BTO 2 x MRVL Jan 21 2028 $160C (morning planned limit $44.90): FILLED Tue Dec 29 2:10 PM ET on an order placed 1:15 PM ET with a $44.00 limit, cost basis $44.00 ($8,800.00) in book.json = HELD (2 in Robinhood via SnapTrade, and in book.json); now $43.70/$44.65 (mid $44.17)
-- Hyperliquid · BUY · CBRS · 285.0 @ 121.0 · $34,485.00 · Hyperliquid Open Long xyz:CBRS 285 @ $121.00, 12-29 11:33:04 ET (oid 645117051899).
 
 ## Coverage
 

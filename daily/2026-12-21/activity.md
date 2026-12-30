@@ -2,7 +2,7 @@
 
 As-of: 2026-12-22T01:49:55.209712+00:00 · tz America/New_York
 
-**Buy** $17,155.68 · **Sell** $9,162.93 · **Net** $7,992.75 · **Known P/L** — · **Events** 33 · **Platforms** Hyperliquid
+**Buy** $17,155.68 · **Sell** $4,788.88 · **Net** $12,366.80 · **Known P/L** — · **Events** 33 · **Platforms** Hyperliquid
 
 ## Lines
 
@@ -38,7 +38,7 @@ As-of: 2026-12-22T01:49:55.209712+00:00 · tz America/New_York
 - Hyperliquid · BUY · @107-PERP · 12.5 @ 66.022 · $825.28 · Buy
 - Hyperliquid · BUY · @107-PERP · 15.15 @ 66.017 · $1,000.16 · Buy
 - Hyperliquid · SELL · AVGO-PERP · 1.0 @ 398.0 · $398.00 · Close Long
-- Hyperliquid · SELL · TAO · 26.6 @ 165.071 · $4,390.88 · Close Long 26.6 TAO perp @ $165.03-$165.13 (avg 165.071; 15 partial fills, oid 640237812103, limit 163.48) at 3:15:11pm ET. Notional $4,390.88, closedPnl -$6.23, fees $1.98 (net -$8.21 vs $165.305 entry). Reduce-only TP ask 15.2 @ $190 canceled 3:15:10pm ET. HL native perps flat afterwards.
+- Hyperliquid · SELL · TAO-PERP · 0.102 @ 165.03 · $16.83 · Close Long
 
 ## Coverage
 

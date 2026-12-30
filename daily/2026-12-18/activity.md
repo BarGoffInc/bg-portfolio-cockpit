@@ -2,7 +2,7 @@
 
 As-of: 2026-12-19T01:49:51.099256+00:00 · tz America/New_York
 
-**Buy** $12,563.22 · **Sell** $24,021.42 · **Net** $-11,458.20 · **Known P/L** — · **Events** 27 · **Platforms** Coinbase, Hyperliquid, Robinhood, Solana wallets
+**Buy** $6,281.61 · **Sell** $24,021.42 · **Net** $-17,739.81 · **Known P/L** — · **Events** 26 · **Platforms** Coinbase, Hyperliquid, Robinhood, Solana wallets
 
 ## Lines
 
@@ -32,7 +32,6 @@ As-of: 2026-12-19T01:49:51.099256+00:00 · tz America/New_York
 - Solana wallets · SELL · NOS · 712.915805 @ 0.2899387341 · — · Solana swap: sold 712.9158 NOS for 206.701906 USDC. verified settled with Pablo earlier tonight (per parent note). Full exit: 209.81 NOS -> 1.0646 SOL -> 61.37 USDC and 503.10 NOS -> 147.10 USDC; 1.77 USDC fee.
 - Solana wallets · SELL · FARTCOIN · 2942.0 @ 0.0674913766 · — · Solana swap: sold 2,942.0000 FARTCOIN for 198.559630 USDC. verified settled with Pablo earlier tonight (per parent note). Full exit.
 - Robinhood · SELL · WOOD · 468898.09439323767 @ 1.206943e-08 · — · Swapped 468,898 WOOD for 0.005659 ETH on Robinhood chain (~$8.8). verified settled with Pablo earlier tonight (per parent note).
-- Hyperliquid · BUY · TAO · 38.0 @ 165.305 · $6,281.61 · Open Long 38 TAO perp @ avg 165.305 (12 partial fills, oid 638584451388; stop-limit buy trigger 165.20 / limit 165.90 placed 5:42pm ET). Notional $6,281.61, fees $2.83, liq ~137.76. Perp Desk TAO add. verified settled with Pablo earlier tonight (per parent note).
 
 ## Coverage
 
