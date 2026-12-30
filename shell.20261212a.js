@@ -19,6 +19,14 @@
     var txt=esc(pa.prices_as_of_label||('Prices checked '+esc(pa.checked_et||'')));
     if(pa.status!=='pass'){var names=(pa.bad_names||[]).map(function(b){return b.ticker}).join(', ');
       txt+=' &nbsp;<span style="background:#b3261e;color:#fff;font-weight:700;padding:2px 8px;border-radius:10px">Price check failed'+(names?': '+esc(names)+' may be out of date or wrong':'')+'. Do not act on those prices yet.</span>';}
+    var cb=(pa.coinbase_stale_quotes||[]);
+    if(cb.length){
+      var seen={};
+      var bits=[];
+      cb.forEach(function(c){if(seen[c.ticker])return;seen[c.ticker]=1;
+        bits.push(esc(c.ticker)+(c.fallback_used&&!(c.problems||[]).length?' using '+esc(c.book_source||'alternative price'):' — book price needs checking'));});
+      txt+=' &nbsp;<span style="background:#fff0c2;color:#6b4b00;font-weight:600;padding:2px 8px;border-radius:10px" title="'+esc(cb.map(function(c){return c.warning}).join('\n'))+'">Coinbase price stale or suspended: '+bits.join(', ')+'</span>';
+    }
     d.innerHTML=txt;
     var rc=document.getElementById('rankings-recheck');
     var hd=rc||document.querySelector('header.top')||document.querySelector('header');

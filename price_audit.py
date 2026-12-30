@@ -238,6 +238,90 @@ def sync_dex_market_cap(v):
     return True
 
 
+def audit_coinbase_holdings(book, resolver=None):
+    """Audit Coinbase holdings themselves, independently of the scored-name audit."""
+    import coinbase_quotes as cq
+    resolver = resolver or cq.Resolver()
+    held = {}
+    for p in ((book or {}).get("positions") or {}).get("coinbase") or []:
+        if p.get("kind") != "crypto" or p.get("position_type") not in (None, "staked"):
+            continue
+        sym = str(p.get("symbol") or "")
+        if p.get("position_type") == "staked" and sym.endswith(" (staked)"):
+            sym = sym[:-len(" (staked)")]
+        if not sym or sym in ("USD", "USDC", "USDT"):
+            continue
+        held.setdefault(sym, []).append(p)
+    recorded = (book or {}).get("coinbase_quotes") or {}
+    out = []
+    for sym, positions in sorted(held.items()):
+        q = resolver.resolve(sym)
+        rec = recorded.get(sym) or {}
+        if q["status"] == "coinbase" and rec.get("status") != "unresolved":
+            continue
+        issues = list(q.get("issues") or [])
+        if rec.get("status") == "unresolved":
+            issues += [i for i in rec.get("issues") or [] if i not in issues]
+        cb_time = cq.timestamp(q.get("coinbase_time") or rec.get("coinbase_time"))
+        for p in positions:
+            book_px = cq.positive(p.get("mark"))
+            problems = []
+            live = cq.positive(q.get("price"))
+            used_fallback = rec.get("status") == "fallback" and bool(p.get("mark_source")) and not str(p.get("mark_source")).startswith("Coinbase")
+            description = sym + ": " + "; ".join(issues or ["Coinbase quote unavailable"])
+            if q.get("coinbase_price") is not None:
+                description += f" (Coinbase {q['coinbase_price']:.8g}"
+                description += f", last trade {fmt_et(cb_time.astimezone(ET))})" if cb_time else ")"
+            if live is None:
+                problems.append("no fresh alternative quote could be pulled; Coinbase holding price is unverified")
+            elif not used_fallback:
+                problems.append(f"book holding is still marked at {book_px}; stale Coinbase quote was not replaced (live alternative {live:.8g})")
+            elif book_px is None or abs(book_px / live - 1) > 0.03:
+                problems.append(f"book holding mark {book_px} differs by more than 3% from live alternative {live:.8g}")
+            if live is not None and used_fallback:
+                description += f". Book uses {p.get('mark_source')}: {book_px}"
+            out.append(dict(
+                ticker=sym, symbol=p.get("symbol"),
+                status=q["status"],
+                coinbase_price=q.get("coinbase_price", rec.get("coinbase_price")),
+                coinbase_time_et=fmt_et(cb_time.astimezone(ET)) if cb_time else None,
+                issues=issues,
+                book_price=book_px,
+                book_source=p.get("mark_source"),
+                book_time=p.get("mark_time"),
+                alternative_price=live,
+                alternative_source=q.get("source"),
+                alternative_time_et=fmt_et(cq.timestamp(q["time"]).astimezone(ET)) if q.get("time") else None,
+                fallback_used=used_fallback,
+                warning=description,
+                problems=problems,
+            ))
+    return out
+
+
+def apply_coinbase_audit(rows, bad, corrections):
+    by_ticker = {r.get("ticker"): r for r in rows}
+    by_bad = {r.get("ticker"): r for r in bad}
+    for c in corrections:
+        t = c["ticker"]
+        row = by_ticker.get(t)
+        if row is None:
+            row = dict(ticker=t, cls="crypto", stored_price=c["book_price"], stored_as_of=None,
+                       fresh_price=c["alternative_price"], fresh_time_et=c["alternative_time_et"],
+                       fresh_source=c["alternative_source"], engine_price=None, fair_value=None,
+                       pct_vs_value=None, problems=[])
+            rows.append(row)
+            by_ticker[t] = row
+        row.setdefault("warnings", []).append(c["warning"])
+        row["coinbase_quote"] = {k: v for k, v in c.items() if k not in ("problems", "warning")}
+        for problem in c["problems"]:
+            row["problems"].append(problem)
+            if t not in by_bad:
+                by_bad[t] = dict(ticker=t, problems=[], stored_price=row.get("stored_price"), fresh_price=row.get("fresh_price"))
+                bad.append(by_bad[t])
+            by_bad[t]["problems"].append(problem)
+
+
 def main():
     a = sys.argv[1:]
     dirp = a[a.index("--dir") + 1] if "--dir" in a else HERE
@@ -366,6 +450,27 @@ def main():
             c["bars"] = bars
             save(cp, c, indent=None)
 
+    coinbase_stale = audit_coinbase_holdings(book)
+
+    # Engine-only holdings (for example PYR) are not in values.json. Repair their
+    # current engine price too; historical candles remain the recorded Coinbase bars.
+    if fix:
+        ech = False
+        for c in coinbase_stale:
+            e = eng.get(c["ticker"])
+            live = positive(c.get("alternative_price"))
+            if e is not None and live:
+                chosen = positive(c.get("book_price")) if c["fallback_used"] and not c["problems"] else live
+                old_px = positive(e.get("px"))
+                if old_px is None or abs(old_px / chosen - 1) > 0.0005:
+                    e["px_before_audit"] = e.get("px")
+                    e["px"] = chosen
+                    repairs.append(dict(ticker=c["ticker"], file="engine.json", old=old_px, new=chosen,
+                                        why="Coinbase stale or suspended; engine uses " + str(c.get("book_source") if c["fallback_used"] and not c["problems"] else c.get("alternative_source"))))
+                    ech = True
+        if ech:
+            save(os.path.join(dirp, "engine.json"), EN, indent=None)
+
     # ---------------- audit ----------------
     for t in sorted(names):
         bt = "SPX6900" if t == "SPX" else t
@@ -460,6 +565,8 @@ def main():
             bad.append(dict(ticker=bt, problems=row["problems"], stored_price=stored, fresh_price=row["fresh_price"]))
         rows.append(row)
 
+    apply_coinbase_audit(rows, bad, coinbase_stale)
+
     # US-listed stocks only: SK Hynix (Korea) closes on Korean time and would skew the label
     # Hong Kong listings (.HK) trade on Hong Kong time: on a US Sunday night their Monday session is already open
     stock_times = [fresh[t]["time"] for t in stocks if t in fresh and fresh[t].get("time") and t not in YSYM and not t.endswith(".HK")]
@@ -477,6 +584,7 @@ def main():
         bad_count=len(bad),
         bad_names=bad,
         repairs=repairs,
+        coinbase_stale_quotes=coinbase_stale,
         not_verified=[t for t in names if t in NO_FEED],
         names=rows,
     )
