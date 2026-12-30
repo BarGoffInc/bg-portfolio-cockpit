@@ -17,9 +17,11 @@ engine, fair-value marks and candle bake, and before the consistency check.
    quote -> bad. Writes price_audit.json (pass/fail + bad names) and exits 1 on fail so the refresh reports it.
 Nothing here places or changes an order, and no plan decision is touched.
 """
-import json, os, sys, time, datetime as dt, urllib.request
+import json, os, sys, time, datetime as dt, urllib.request, statistics
 from concurrent.futures import ThreadPoolExecutor
 from zoneinfo import ZoneInfo
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from dex_quotes import best_pool, positive
 
 ET = ZoneInfo("America/New_York")
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -149,15 +151,91 @@ def coingecko(ids):
     return out
 
 
-def dexscreener(addr):
+def dexscreener_quote(addr):
     try:
         d = get(f"https://api.dexscreener.com/latest/dex/tokens/{addr}", tries=2, timeout=15)
-        ps = [x for x in (d.get("pairs") or []) if x["baseToken"]["address"].lower() == addr.lower()]
-        if not ps:
+        top = best_pool(d.get("pairs") or [], addr)
+        if not top:
             return None
-        return num(max(ps, key=lambda x: (x.get("liquidity") or {}).get("usd") or 0).get("priceUsd"))
+        p = num(top.get("priceUsd"))
+        mc = positive(top.get("marketCap")) or positive(top.get("fdv"))
+        return dict(price=p, market_cap=mc)
     except Exception:
         return None
+
+
+def dexscreener(addr):
+    q = dexscreener_quote(addr)
+    return q["price"] if q else None
+
+
+EXTREME_RATIO = 5.0
+
+
+def extreme(a, b):
+    a, b = positive(a), positive(b)
+    return bool(a and b and (a / b >= EXTREME_RATIO or b / a >= EXTREME_RATIO))
+
+
+def independent_references(book, bt, e, cls):
+    """References independent of the fresh quote: recent chart closes and broker marks."""
+    refs = []
+    chart = (e.get("chart") or {}).get("c") or []
+    closes = [positive(x) for x in chart[-7:]]
+    closes = [x for x in closes if x is not None]
+    if closes:
+        refs.append(("recent chart closes", statistics.median(closes)))
+    marks = []
+    positions = (book or {}).get("positions") or {}
+    if isinstance(positions, dict):
+        for ps in positions.values():
+            if not isinstance(ps, list):
+                continue
+            for pos in ps:
+                if not isinstance(pos, dict) or pos.get("kind") not in ("crypto", "stock"):
+                    continue
+                if pos.get("written_off"):
+                    continue
+                sym = pos.get("symbol")
+                if sym and ALIAS.get(sym, sym) == ALIAS.get(bt, bt):
+                    m = positive(pos.get("mark"))
+                    if m is not None:
+                        marks.append(m)
+    if marks:
+        refs.append(("book mark", statistics.median(marks)))
+    return refs
+
+
+def extreme_problems(label, price, refs):
+    price = positive(price)
+    if price is None or not refs:
+        return []
+    # Flag only when the price disagrees extremely with every available reference.
+    bad = [(name, ref) for name, ref in refs if extreme(price, ref)]
+    if len(bad) != len(refs):
+        return []
+    return [f"extreme price mismatch: {label} {price:.8g} vs {name} {ref:.8g} (at least {EXTREME_RATIO:g}x apart)"
+            for name, ref in bad]
+
+
+def sync_dex_market_cap(v):
+    """Keep the DEX liquidity-floor market cap consistent with its displayed price."""
+    inputs = v.get("inputs") or []
+    by = {i.get("label"): i for i in inputs if isinstance(i, dict)}
+    if "DEX pools for this contract" not in by:
+        return False
+    mc, supply = by.get("Market cap"), by.get("Supply (market cap ÷ price)")
+    p = positive(v.get("price"))
+    if not mc or not supply or p is None:
+        return False
+    s = positive(num(supply.get("value")))
+    if s is None:
+        return False
+    value = "$" + f"{s * p:,.0f}"
+    if mc.get("value") == value:
+        return False
+    mc["value"] = value
+    return True
 
 
 def main():
@@ -193,9 +271,9 @@ def main():
                 p, tm = cgm[CG[t]]
                 fresh[t] = dict(price=p, time=tm, source=f"CoinGecko ({CG[t]})")
             elif t in FLOOR:
-                p = dexscreener(FLOOR[t])
-                if p:
-                    fresh[t] = dict(price=p, time=now, source="DexScreener")
+                q = dexscreener_quote(FLOOR[t])
+                if q and q.get("price"):
+                    fresh[t] = dict(price=q["price"], time=now, source="DexScreener", market_cap=q.get("market_cap"))
         else:
             q = yq.get(t)
             if q and q.get("price"):
@@ -204,6 +282,20 @@ def main():
     repairs = []
     rows = []
     bad = []
+    book_path = os.path.join(dirp, "book.json")
+    book = load(book_path) if os.path.exists(book_path) else {}
+    references = {}
+    rejected = {}
+    for t, c in names.items():
+        bt = "SPX6900" if t == "SPX" else t
+        refs = independent_references(book, bt, eng.get(bt) or {}, c)
+        references[t] = refs
+        f = fresh.get(t)
+        if f and t not in NO_FEED:
+            issues = extreme_problems("fresh quote", f.get("price"), refs)
+            if issues:
+                rejected[t] = dict(price=f.get("price"), source=f.get("source"), problems=issues)
+                del fresh[t]
     # ---------------- repairs ----------------
     if fix:
         changed = False
@@ -225,6 +317,8 @@ def main():
                     hi = max(0.0, p - fv)
                     o = v["optionality"]
                     o["high"] = sig(hi)
+                changed = True
+            if sync_dex_market_cap(v):
                 changed = True
             v["price_source"] = f["source"]
             v["price_time_et"] = fmt_et(f["time"]) if f.get("time") else None
@@ -290,8 +384,25 @@ def main():
             row["note"] = "No public price feed for this basket; price not verified."
             rows.append(row)
             continue
+        refs = references.get(t) or []
+        if t in rejected:
+            row["rejected_quote"] = rejected[t]
+            row["problems"].extend(rejected[t]["problems"])
+        row["problems"].extend(extreme_problems("stored price", stored, refs))
+        row["problems"].extend(extreme_problems("engine price", e.get("px"), refs))
+        if t in FLOOR:
+            by = {i.get("label"): i.get("value") for i in (v.get("inputs") or []) if isinstance(i, dict)}
+            cap = positive(num(by.get("Market cap")))
+            supply = positive(num(by.get("Supply (market cap ÷ price)")))
+            px = positive(stored)
+            implied = cap / supply if cap and supply else None
+            if implied and ((px and extreme(implied, px)) or extreme_problems("market cap", implied, refs)):
+                expected = px if px and extreme(implied, px) else refs[0][1]
+                row["problems"].append(
+                    "extreme market cap mismatch: market cap " + f"{cap:,.0f} USD vs {supply * expected:,.0f} USD from supply and price")
         if not f:
-            row["problems"].append("no fresh quote could be pulled")
+            if t not in rejected:
+                row["problems"].append("no fresh quote could be pulled")
         else:
             if stored is None:
                 row["problems"].append("no stored price")

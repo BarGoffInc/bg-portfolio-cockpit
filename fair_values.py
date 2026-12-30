@@ -38,6 +38,8 @@ Methods
 import json, os, re, sys, time, math, subprocess, urllib.request, urllib.error
 from datetime import datetime, date, timedelta
 from zoneinfo import ZoneInfo
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from dex_quotes import best_pool, consistent_pools
 
 ET = ZoneInfo("America/New_York")
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -638,8 +640,8 @@ def m_wma(t, today, as_of, crypto=True, d=None):
 def m_floor(t, today, as_of):
     a = FLOOR[t]
     d = get(f"https://api.dexscreener.com/latest/dex/tokens/{a}")
-    ps = [p for p in (d.get("pairs") or []) if p["baseToken"]["address"].lower() == a.lower()]
-    if not ps: return None, "no DEX pairs for the contract"
+    ps, rejected_pools = consistent_pools(d.get("pairs") or [], a)
+    if not ps: return None, "no consistent DEX pairs for the contract"
     liq = sum(((p.get("liquidity") or {}).get("usd") or 0) for p in ps)
     top = max(ps, key=lambda p: (p.get("liquidity") or {}).get("usd") or 0)
     price = num(top.get("priceUsd")); mc = top.get("marketCap") or top.get("fdv")
@@ -649,7 +651,7 @@ def m_floor(t, today, as_of):
     supply = mc / price if (mc and price) else None
     if not supply: return None, "no supply / market cap from DexScreener"
     base = (liq / 2) / supply
-    ins = [inp("Live mark", money(price)), inp("DEX pools for this contract", f"{len(ps)} (top: {top.get('dexId')} on {top.get('chainId')})"),
+    ins = [inp("Live mark", money(price)), inp("DEX pools for this contract", f"{len(ps)} (top: {top.get('dexId')} on {top.get('chainId')})" + (f"; excluded {len(rejected_pools)} with outlier or conflicting prices" if rejected_pools else "")),
            inp("Total pooled liquidity (both sides)", f"${liq:,.0f}"), inp("Quote-side liquidity (≈ half)", f"${liq/2:,.0f}"),
            inp("Supply (market cap ÷ price)", f"{supply:,.0f}"), inp("Market cap", f"${mc:,.0f}"),
            inp("24h volume (top pool)", f"${((top.get('volume') or {}).get('h24') or 0):,.0f}")]
@@ -780,9 +782,9 @@ def prices(dirp):
         elif t in FLOOR:
             try:
                 d = get(f"https://api.dexscreener.com/latest/dex/tokens/{FLOOR[t]}", tries=2, timeout=15)
-                ps = [x for x in (d.get("pairs") or []) if x["baseToken"]["address"].lower() == FLOOR[t].lower()]
-                if ps:
-                    p = num(max(ps, key=lambda x: (x.get("liquidity") or {}).get("usd") or 0).get("priceUsd")); asof = fmt_et(now)
+                top = best_pool(d.get("pairs") or [], FLOOR[t])
+                if top:
+                    p = num(top.get("priceUsd")); asof = fmt_et(now)
             except Exception:
                 p = None
         if p is None and t not in NO_LIVE_PRICE and t not in CG:
@@ -793,6 +795,9 @@ def prices(dirp):
         if p:
             v["price"] = sig(p); v["as_of"] = asof
             v["pct_vs_value"] = pct_vs(p, v.get("fair_value"))
+            if t in FLOOR:
+                from price_audit import sync_dex_market_cap
+                sync_dex_market_cap(v)
             if v.get("optionality") and v.get("fair_value") is not None:
                 hi = max(0.0, p - v["fair_value"]); o = v["optionality"]
                 o["high"] = sig(hi)
