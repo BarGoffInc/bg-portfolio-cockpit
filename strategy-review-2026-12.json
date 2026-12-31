@@ -1,0 +1,463 @@
+{
+  "schema_version": 1,
+  "month": "2026-12",
+  "generated_at_iso": "2026-12-31T18:40:05.436092-05:00",
+  "generated_at_et": "Dec 31, 2026 6:40 PM ET",
+  "book_usd": 518492.77,
+  "executive_summary": "December 2026 exposed two clear levers: (1) Hyperliquid win rate was strong (70% on 10 closed trades), but two oversized Dec 30 losses (TAO -$2,475, CBRS -$1,486) pushed HL net P/L to -$2,254 \u2014 the Dec 30 ATR-spacing, 50% overnight cap, and 3:1 R:R second-opinion rules directly address this; (2) Valuation and weekly-wait gates protected against LAES (-22.9%) but caused Costly Misses on PANW (+36.6%), TLN (+21.8%), PLTR (+15.1%), and ZEC (ran to ~$1,020). Meanwhile, Dec 31 maker-only Coinbase tax resets harvested $66,981 in losses for $557 in fees and cut the maker fee tier to 0.15%. Three concrete rule adjustments are PROPOSED below for Pablo's OK.",
+  "scorecard": {
+    "present": true,
+    "generated_at_et": "Dec 31, 2026 06:36 PM ET",
+    "trade_counts": {
+      "total": 53,
+      "closed_scored": 21,
+      "open": 12,
+      "tax_reset": 6,
+      "legacy_cleanup": 14
+    },
+    "d30_total": {
+      "count": 11,
+      "wins": 8,
+      "losses": 3,
+      "win_rate_pct": 72.7,
+      "avg_r": 0.07,
+      "r_count": 1,
+      "net_usd": -132.61
+    },
+    "ytd_total": {
+      "count": 21,
+      "wins": 14,
+      "losses": 7,
+      "win_rate_pct": 66.7,
+      "avg_r": 0.07,
+      "r_count": 1,
+      "net_usd": -932.68
+    },
+    "d30_by_source": [
+      {
+        "key": "Conviction",
+        "count": 3,
+        "wins": 2,
+        "losses": 1,
+        "win_rate_pct": 66.7,
+        "avg_r": null,
+        "r_count": 0,
+        "net_usd": -200.64
+      },
+      {
+        "key": "Perp Desk",
+        "count": 3,
+        "wins": 2,
+        "losses": 1,
+        "win_rate_pct": 66.7,
+        "avg_r": null,
+        "r_count": 0,
+        "net_usd": -812.14
+      },
+      {
+        "key": "Pablo",
+        "count": 4,
+        "wins": 3,
+        "losses": 1,
+        "win_rate_pct": 75.0,
+        "avg_r": 0.07,
+        "r_count": 1,
+        "net_usd": 878.76
+      },
+      {
+        "key": "unknown",
+        "count": 1,
+        "wins": 1,
+        "losses": 0,
+        "win_rate_pct": 100.0,
+        "avg_r": null,
+        "r_count": 0,
+        "net_usd": 1.41
+      }
+    ],
+    "d30_by_venue": [
+      {
+        "key": "E*TRADE",
+        "count": 1,
+        "wins": 1,
+        "losses": 0,
+        "win_rate_pct": 100.0,
+        "avg_r": null,
+        "r_count": 0,
+        "net_usd": 2121.29
+      },
+      {
+        "key": "Hyperliquid",
+        "count": 10,
+        "wins": 7,
+        "losses": 3,
+        "win_rate_pct": 70.0,
+        "avg_r": 0.07,
+        "r_count": 1,
+        "net_usd": -2253.9
+      }
+    ],
+    "hl_audit": {
+      "source": "Hyperliquid live info API (userFillsByTime + userFunding)",
+      "fills_count": 537,
+      "funding_rows": 1024,
+      "api_closed_pnl_usd": -1798.98,
+      "api_fees_usd": 194.32,
+      "api_funding_usd": -1019.7,
+      "api_net_realized_usd": -3012.99
+    }
+  },
+  "dec30_postmortem": {
+    "tao_perp": {
+      "qty": 188,
+      "exit_px": 156.953,
+      "realized_pnl_usd": -2461.67,
+      "fees_usd": 13.28,
+      "net_usd": -2474.95,
+      "cause": "Tight buy rungs doubled into Bittensor exploit drop"
+    },
+    "cbrs_perp": {
+      "qty": 285,
+      "exit_px": 115.7979,
+      "realized_pnl_usd": -1482.57,
+      "fees_usd": 2.97,
+      "net_usd": -1485.54,
+      "cause": "Entered on Perp Desk enthusiasm despite poor R:R"
+    }
+  },
+  "missed_and_passed": {
+    "total_logged": 10,
+    "costly_misses": 4,
+    "good_passes": 2,
+    "zec_latest_close": 1017.39,
+    "zec_latest_date": "2026-12-31",
+    "by_rule_tag": [
+      {
+        "rule_tag": "valuation_too_rich",
+        "count": 2,
+        "avg_return_pct": 28.29,
+        "max_return_pct": 40.19,
+        "min_return_pct": 16.4
+      },
+      {
+        "rule_tag": "buy_signal_gate_wait",
+        "count": 1,
+        "avg_return_pct": 26.61,
+        "max_return_pct": 26.61,
+        "min_return_pct": 26.61
+      },
+      {
+        "rule_tag": "weekly_max_buy_wait",
+        "count": 3,
+        "avg_return_pct": 9.03,
+        "max_return_pct": 19.94,
+        "min_return_pct": 0.31
+      },
+      {
+        "rule_tag": "bearish_thesis",
+        "count": 2,
+        "avg_return_pct": 0.03,
+        "max_return_pct": 1.92,
+        "min_return_pct": -1.86
+      },
+      {
+        "rule_tag": "buy_now_not_acted",
+        "count": 1,
+        "avg_return_pct": -11.7,
+        "max_return_pct": -11.7,
+        "min_return_pct": -11.7
+      },
+      {
+        "rule_tag": "lottery_starter_hesitation",
+        "count": 1,
+        "avg_return_pct": -34.64,
+        "max_return_pct": -34.64,
+        "min_return_pct": -34.64
+      }
+    ],
+    "entries": [
+      {
+        "id": "PANW-20261129",
+        "ticker": "PANW",
+        "date_passed": "2026-11-29",
+        "rule_tag": "valuation_too_rich",
+        "price_at_pass": 366.76,
+        "latest_price": 514.17,
+        "latest_as_of": "2026-12-31",
+        "return_pct": 40.19,
+        "verdict": "Costly Miss",
+        "reason": "House verdict Nov 29 was pass: ~170x FY27 EPS after a 17% post-earnings run."
+      },
+      {
+        "id": "ZEC-20261226",
+        "ticker": "ZEC",
+        "date_passed": "2026-12-26",
+        "rule_tag": "buy_signal_gate_wait",
+        "price_at_pass": 803.57,
+        "latest_price": 1017.39,
+        "latest_as_of": "2026-12-31",
+        "return_pct": 26.61,
+        "verdict": "Costly Miss",
+        "reason": "ZEC had a locked weekly Max Buy (wk Dec 14 @ $721.56) and a forming Dec 21 Max Buy ($666.96) but stayed unowned; the HL 10 @ $750 bid was canceled 11:38pm ET Dec 26 because 3x HL entries need a live buy signal (moving lines bearish). Price had already run above the Max Buy level."
+      },
+      {
+        "id": "TLN-20261213",
+        "ticker": "TLN",
+        "date_passed": "2026-12-13",
+        "rule_tag": "weekly_max_buy_wait",
+        "price_at_pass": 360.81,
+        "latest_price": 432.75,
+        "latest_as_of": "2026-12-31",
+        "return_pct": 19.94,
+        "verdict": "Costly Miss",
+        "reason": "Dec 13 thesis review: TLN was the top score (82) and still unowned; the Dec 6 review had flagged that its Max Buy-only gate may never fire in an uptrend."
+      },
+      {
+        "id": "PLTR-20261210",
+        "ticker": "PLTR",
+        "date_passed": "2026-12-10",
+        "rule_tag": "valuation_too_rich",
+        "price_at_pass": 180.87,
+        "latest_price": 210.54,
+        "latest_as_of": "2026-12-31",
+        "return_pct": 16.4,
+        "verdict": "Costly Miss",
+        "reason": "Dec 10 house review: no seat, probability-weighted fair value ~$126 so ~41% above fair value; swing only on a pullback to $171/$167."
+      },
+      {
+        "id": "TSM-20261215",
+        "ticker": "TSM",
+        "date_passed": "2026-12-15",
+        "rule_tag": "weekly_max_buy_wait",
+        "price_at_pass": 317.41,
+        "latest_price": 339.09,
+        "latest_as_of": "2026-12-31",
+        "return_pct": 6.83,
+        "verdict": "Flat / Noise",
+        "reason": "TSM touched its second buy level at $318.50 (low $317.31) on Dec 15, but that level waited for a closed-week weekly Max Buy."
+      },
+      {
+        "id": "GOOG-20261129",
+        "ticker": "GOOG",
+        "date_passed": "2026-11-29",
+        "rule_tag": "bearish_thesis",
+        "price_at_pass": 272.44,
+        "latest_price": 277.68,
+        "latest_as_of": "2026-12-31",
+        "return_pct": 1.92,
+        "verdict": "Flat / Noise",
+        "reason": "House verdict Nov 29 was pass on a capex shock: negative free cash flow (-$9.1B in Q3) and slowing search growth."
+      },
+      {
+        "id": "APP-20261218",
+        "ticker": "APP",
+        "date_passed": "2026-12-18",
+        "rule_tag": "weekly_max_buy_wait",
+        "price_at_pass": 491.71,
+        "latest_price": 493.24,
+        "latest_as_of": "2026-12-31",
+        "return_pct": 0.31,
+        "verdict": "Flat / Noise",
+        "reason": "APP (score 86, top of board) sat at \"Waiting for weekly Max Buy\" on the Dec 18 accountability snapshot and stayed unowned; Conviction's Book plan still says APP only near $360."
+      },
+      {
+        "id": "SNDK-20261129",
+        "ticker": "SNDK",
+        "date_passed": "2026-11-29",
+        "rule_tag": "bearish_thesis",
+        "price_at_pass": 85.36,
+        "latest_price": 83.77,
+        "latest_as_of": "2026-12-31",
+        "return_pct": -1.86,
+        "verdict": "Flat / Noise",
+        "reason": "House verdict Nov 29 was pass: peak-cycle NAND margins, wait for pricing to stabilize."
+      },
+      {
+        "id": "ASTS-20261221",
+        "ticker": "ASTS",
+        "date_passed": "2026-12-21",
+        "rule_tag": "buy_now_not_acted",
+        "price_at_pass": 28.12,
+        "latest_price": 24.83,
+        "latest_as_of": "2026-12-31",
+        "return_pct": -11.7,
+        "verdict": "Good Pass",
+        "reason": "ASTS first showed \"Buy now: confirmed weekly Max Buy\" on the Dec 20 snapshot and was still not held through Dec 22."
+      },
+      {
+        "id": "LAES-20261209",
+        "ticker": "LAES",
+        "date_passed": "2026-12-09",
+        "rule_tag": "lottery_starter_hesitation",
+        "price_at_pass": 3.06,
+        "latest_price": 2.0,
+        "latest_as_of": "2026-12-31",
+        "return_pct": -34.64,
+        "verdict": "Good Pass",
+        "reason": "The $500 LAES lottery starter was the only live call on Dec 9 if the 4 PM 4h candle held $2.75; it held, but no starter was placed, and by Dec 10 the $2.90-3.00 window had gapped away."
+      }
+    ]
+  },
+  "signal_age_outcomes": {
+    "backtest_present": true,
+    "weekly_max_buy_1_8w_pct": 66.0,
+    "weekly_max_buy_1_8w_n": 32,
+    "weekly_max_buy_9w_plus_pct": 44.0,
+    "weekly_max_buy_9w_plus_n": 226,
+    "daily_max_buy_1_5d_pct": 56.0,
+    "daily_max_buy_1_5d_n": 54,
+    "daily_max_buy_6d_plus_pct": 29.0,
+    "daily_max_buy_6d_plus_n": 622
+  },
+  "rung_spacing_status": "Live Coinbase (BTC, TAO) and Hyperliquid (HYPE) ladders pass >= 1x ATR(14) spacing as of Dec 31.",
+  "gate_history": {
+    "runs": 4,
+    "passes": 3,
+    "fails": 1,
+    "latest": {
+      "ts": "2026-12-31T18:40:05.381352-05:00",
+      "et": "Dec 31, 2026 6:40 PM ET",
+      "status": "PASS",
+      "mode": "pre-push",
+      "commit": "2bbeda63",
+      "book_usd": 518492.77,
+      "failed_checks": [],
+      "warnings": 3
+    },
+    "top_failing_checks": [
+      {
+        "check": "check_2_live_balances",
+        "count": 1
+      },
+      {
+        "check": "check_8_reports_and_fair_values",
+        "count": 1
+      },
+      {
+        "check": "check_9_fills_and_options",
+        "count": 1
+      },
+      {
+        "check": "check_10_live_site",
+        "count": 1
+      },
+      {
+        "check": "check_11_rules_lint",
+        "count": 1
+      }
+    ]
+  },
+  "plans_log": {
+    "total_entries": 1211,
+    "month_entries": 143,
+    "by_status": {
+      "superseded": 856,
+      "planned": 303,
+      "cancelled": 45,
+      "filled": 7
+    },
+    "by_kind": {
+      "buy_rung": 735,
+      "kill_line": 256,
+      "sell_target": 168,
+      "runner": 30,
+      "option": 16,
+      "rebuy_rung": 5,
+      "strength_add": 1
+    }
+  },
+  "proposed_changes": [
+    {
+      "id": "PROP-2026-12-01",
+      "status": "PROPOSED",
+      "needs_approval": "Pablo",
+      "title": "Require a hard max-loss dollar cap ($1,000 or 0.20% of book) at entry on every Hyperliquid perp",
+      "rule_area": "Hyperliquid risk & payoff asymmetry",
+      "evidence": "In Dec 2026 Hyperliquid closed 10 trades with a 70.0% win rate (7W/3L) yet finished net -$2,253.90. Two losses on Dec 30 \u2014 TAO (-$2,475 incl. fees) and CBRS (-$1,486 incl. fees) \u2014 erased all 7 winners combined. Realized R was only logged on 1 of 11 scored 30-day trades because entry stops weren't recorded uniformly.",
+      "proposed_change": "Before any HL perp entry is approved, log entry, mental stop, and exact dollar risk in scorecard/plans. Size so a stop-out loses at most $1,000 (~0.20% of book) on alts/stock perps (up to $1,500 on core BTC/TAO/HYPE), enforcing positive expectancy alongside the Dec 30 3:1 R:R second-opinion rule."
+    },
+    {
+      "id": "PROP-2026-12-02",
+      "status": "PROPOSED",
+      "needs_approval": "Pablo",
+      "title": "Allow a half-size starter (50%) when a fresh Weekly Max Buy (<= 8 weeks) prints on a high-conviction name even if valuation is rich",
+      "rule_area": "Missed & passed ideas (valuation & weekly-wait gates)",
+      "evidence": "Three of the 10 logged missed/passed names became Costly Misses (+15% to +37%): PANW (+36.6%, valuation_too_rich), TLN (+21.8%, weekly_max_buy_wait), and PLTR (+15.1%, valuation_too_rich). Separately, ZEC printed weekly Max Buys in late Nov/Dec and ran toward ~$1,020 after resting bids were canceled. Meanwhile the Dec 31 signal-lifespan backtest shows fresh weekly Max Buy visits (weeks 1-8) rallied 10%+ 66% of the time (n=32) vs 44% after week 8.",
+      "proposed_change": "Keep the full buy gate (no trend-gate exception), but when a name passes the full gate on a fresh weekly Max Buy (1-8 weeks old) and only fails on rich multiple (not a broken thesis), allow a capped 0.5x starter with the remaining 0.5x on an ATR(14)-spaced pullback rung."
+    },
+    {
+      "id": "PROP-2026-12-03",
+      "status": "PROPOSED",
+      "needs_approval": "Pablo",
+      "title": "Mandate an explicit R-multiple entry log on every Conviction & Perp Desk proposal",
+      "rule_area": "Accountability & attribution by source",
+      "evidence": "In Dec 2026 scorecard rollups, 30-day win rates were solid across all sources (Conviction 66.7%, -$201; Perp Desk 66.7%, -$812; Pablo 75.0%, +$879), but only 1 of 11 closed trades had a recorded initial stop to compute realized R (avg_r=null for Conviction and Perp Desk).",
+      "proposed_change": "Require every approved trade ticket (Conviction, Perp Desk, or Pablo) to include planned stop and target at entry so monthly reviews can grade true realized R by source."
+    }
+  ],
+  "changelog_entries": [
+    {
+      "id": "RULE-2026-12-13-01",
+      "date": "2026-12-13",
+      "title": "No-trading rule (Conviction advisory only)",
+      "status": "SUPERSEDED",
+      "superseded_by": "RULE-2026-12-29-01",
+      "summary": "Conviction could not place, change, or cancel orders on any venue; all tickets were planned for manual execution.",
+      "reason": "Initial safety guardrail while establishing process and venue separation."
+    },
+    {
+      "id": "RULE-2026-12-16-01",
+      "date": "2026-12-16",
+      "title": "Core 70/30 take-profit & overheating trim rule",
+      "status": "ACTIVE",
+      "superseded_by": null,
+      "summary": "Keep ~70% of each top business as core (never sold over price). Trim 25% of the other 30% only when expensive and overheated on a weekly close, at most once every 8 weeks. Rebuy on a 15%+ pullback once weekly Money Line turns up. Half size when PEG > 3 or price is in the priciest fifth of history.",
+      "reason": "Avoid selling compounding winners early while still harvesting parabolic blow-offs."
+    },
+    {
+      "id": "RULE-2026-12-29-01",
+      "date": "2026-12-29",
+      "title": "Execution permission on Hyperliquid (Conviction API wallet) & Robinhood MCP",
+      "status": "ACTIVE",
+      "superseded_by": null,
+      "summary": "Reversed Dec 13 no-trading rule. Conviction may place, change, or cancel trades on Hyperliquid (via its dedicated CONVICTION API wallet, never Perp Desk's wallet) and Robinhood MCP agentic account, strictly on Pablo's explicit chat OK. Main Robinhood account stays read-only.",
+      "reason": "Faster, cleaner execution on approved tickets without manual slippage."
+    },
+    {
+      "id": "RULE-2026-12-30-01",
+      "date": "2026-12-30",
+      "title": "ATR(14) buy-rung spacing, 50% overnight leverage cap, and 5% drop news check",
+      "status": "ACTIVE",
+      "superseded_by": null,
+      "summary": "Space buy rungs at least 1x 14-day daily ATR apart anchored to real support. Overnight leveraged buy orders may not grow an existing position by more than 50%. On a 5%+ drop within a few hours in a held name, check news before any hold call.",
+      "reason": "Adopted after the Dec 30 TAO perp loss (-$2,475 incl. fees) during the Bittensor exploit, where tight buy rungs doubled into a news-driven drop."
+    },
+    {
+      "id": "RULE-2026-12-30-02",
+      "date": "2026-12-30",
+      "title": "Mandatory 3:1 R:R & fair-value second opinion on all Hyperliquid leveraged entries",
+      "status": "ACTIVE",
+      "superseded_by": null,
+      "summary": "Before any leveraged Hyperliquid entry (from Perp Desk or Conviction), Conviction delivers a second opinion with house fair value, stop distance, and real reward-to-risk, and plainly calls PASS if R:R < 3:1 or price is far above fair value.",
+      "reason": "Adopted after the Dec 30 CBRS perp loss (-$1,486 incl. fees) entered on enthusiasm despite poor R:R."
+    },
+    {
+      "id": "RULE-2026-12-31-01",
+      "date": "2026-12-31",
+      "title": "Gemini signal-age guideposts (8-week weekly / 5-day daily Max Buy), no trend-gate exception",
+      "status": "ACTIVE",
+      "superseded_by": null,
+      "summary": "A weekly Gemini Max Buy stays a fresh add zone for up to 8 weekly candles and a daily Max Buy for ~5 daily candles; older signals are flagged stale (not vetoed) because every trade is judged on its own merits. No trend-gate exception for fresh weekly Max Buys.",
+      "reason": "Grounded in Dec 31 signal-lifespan backtest: weekly Max Buy 1-8w visits rallied 10%+ 66% (n=32) vs 44% (n=226) after week 8; daily Max Buy 1-5d 56% (n=54) vs 29% (n=622) later."
+    },
+    {
+      "id": "RULE-2026-12-31-02",
+      "date": "2026-12-31",
+      "title": "Execution permission extended to Coinbase (user-Coinbase connector)",
+      "status": "ACTIVE",
+      "superseded_by": null,
+      "summary": "Extended explicit-chat-OK trading permission to Coinbase. Used for Dec 31 maker-only year-end tax resets (82 maker fills, $557 fees, $66,981 harvested losses, fee tier lowered to 0.15% maker).",
+      "reason": "Enable low-fee maker execution and structured scale-in ladders directly on Coinbase."
+    }
+  ]
+}

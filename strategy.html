@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Strategy log · BG Portfolio</title><meta name="theme-color" content="#102832"/>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"/><link rel="apple-touch-icon" href="favicon.svg"/>
+<link rel="stylesheet" href="v2.20261115b.css"/><link rel="stylesheet" href="v2.20261118b.css"/>
+<link rel="stylesheet" href="ui.20261202e.css"/>
+<link rel="stylesheet" href="shell.20261212a.css"/>
+<style>
+  .sl-wrap { max-width: 1120px; margin: 16px auto 40px; padding: 0 16px; display: grid; gap: 16px; }
+  .sl-card { background: #fff; border: 1px solid #d9e2e7; border-radius: 10px; padding: 18px 20px; }
+  .sl-card h2 { margin: 0 0 8px; font-size: 18px; color: #102832; }
+  .sl-card h3 { margin: 14px 0 6px; font-size: 15px; color: #1f3b47; }
+  .sl-meta { font-size: 12px; color: #5b6e77; margin-bottom: 10px; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .02em; }
+  .pill-ok { background: #e7f6ec; color: #146c2e; border: 1px solid #b7e1c4; }
+  .pill-fail { background: #fdecea; color: #b3261e; border: 1px solid #f5c2c0; }
+  .pill-prop { background: #fff4e5; color: #8a4b00; border: 1px solid #f2cf96; }
+  .pill-old { background: #eef2f5; color: #54656e; border: 1px solid #cfd9df; }
+  .sl-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  .sl-table th, .sl-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e6edf0; vertical-align: top; }
+  .sl-table th { color: #526771; font-weight: 600; font-size: 12px; }
+  .prop-item { border: 1px solid #f2cf96; background: #fffcf7; border-radius: 8px; padding: 12px 14px; margin-top: 10px; }
+  .prop-item p { margin: 6px 0 0; font-size: 13px; line-height: 1.45; color: #24363f; }
+  .pos { color: #146c2e; font-weight: 600; }
+  .neg { color: #b3261e; font-weight: 600; }
+</style>
+</head>
+<body data-page="strategy">
+<header class="top"><a class="brand" href="index.html" style="color:#fff;text-decoration:none"><span class="mk">BG</span> Portfolio</a><nav aria-label="Main"><a href="index.html">Home</a><a href="holdings.html">What I own</a><a href="plan.html">The plan</a><a href="sleeves.html">Sleeves</a><a href="charts.html">Charts</a><a href="returns.html">Returns</a><a href="model-book.html">Conviction's book</a><a href="ticker.html" class="score">Score a ticker</a><a href="perps.html" class="quiet sep">Perps</a><a href="engine.html" class="quiet">Engine</a><a href="pnl-plans.html" class="quiet">Levels P&amp;L</a><a href="scorecard.html" class="quiet">Scorecard</a><a href="strategy.html" class="quiet on" aria-current="page">Strategy log</a></nav>
+<form class="tks" role="search" autocomplete="off"><input name="q" placeholder="Look up a symbol…" aria-label="Look up a symbol" autocapitalize="characters" spellcheck="false" enterkeyhint="search"/><button type="submit">Go</button><ul id="tksug" class="sug" hidden></ul></form>
+<div class="asof"><span class="dot"></span><span data-asof>…</span><span class="pagestamp" data-pagestamp></span> <button class="rf" type="button" data-refresh>Refresh</button></div></header>
+
+<main class="sl-wrap">
+  <section class="sl-card" id="summary-card">
+    <h2>Strategy Log &amp; Monthly Review</h2>
+    <div class="sl-meta" id="rev-meta">Loading latest review…</div>
+    <p id="rev-exec" style="font-size:14px;line-height:1.5;color:#18303b;margin:0"></p>
+  </section>
+
+  <section class="sl-card" id="proposals-card">
+    <h2>Proposed Rule Changes <span class="pill pill-prop">Needs Pablo's OK</span></h2>
+    <div class="sl-meta">Nothing here takes effect until Pablo explicitly approves it in chat.</div>
+    <div id="proposals-list">Loading…</div>
+  </section>
+
+  <section class="sl-card" id="evidence-card">
+    <h2>What Helped &amp; What Hurt (Numbers)</h2>
+    <div id="scorecard-block"></div>
+    <h3>Missed &amp; Passed Attribution</h3>
+    <div id="missed-block"></div>
+    <h3>Signal-Age Backtest Guideposts (Dec 31)</h3>
+    <div id="signal-block"></div>
+  </section>
+
+  <section class="sl-card" id="changelog-card">
+    <h2>Adopted Strategy Changelog (Append-Only)</h2>
+    <div class="sl-meta">Permanent record of adopted rules with date and reason.</div>
+    <table class="sl-table"><thead><tr><th>Date</th><th>Status</th><th>Rule</th><th>Reason</th></tr></thead><tbody id="changelog-body"></tbody></table>
+  </section>
+
+  <section class="sl-card" id="integrity">
+    <h2>Data-Integrity Gate Status</h2>
+    <div class="sl-meta" id="gate-meta">Loading gate report…</div>
+    <table class="sl-table"><thead><tr><th>Status</th><th>Check</th><th>Details</th></tr></thead><tbody id="gate-body"></tbody></table>
+  </section>
+</main>
+
+<footer>Numbers come straight from the account APIs and verified logs. Nothing on this site places trades.</footer>
+<script src="shell.20261212a.js?v=20261217a"></script>
+<script>
+(function () {
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c];
+    });
+  }
+  function fmtUsd(v) {
+    if (v == null || isNaN(v)) return "—";
+    var n = Number(v);
+    var cls = n > 0 ? "pos" : (n < 0 ? "neg" : "");
+    return '<span class="' + cls + '">' + (n >= 0 ? "+" : "-") + "$" + Math.abs(n).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "</span>";
+  }
+
+  var q = "?t=" + Date.now();
+  Promise.all([
+    fetch("strategy-review-latest.json" + q).then(function (r) { return r.ok ? r.json() : null; }),
+    fetch("strategy-changelog.json" + q).then(function (r) { return r.ok ? r.json() : null; }),
+    fetch("integrity-report.json" + q).then(function (r) { return r.ok ? r.json() : null; })
+  ]).then(function (arr) {
+    var rev = arr[0], chg = arr[1], gate = arr[2];
+
+    if (rev) {
+      document.getElementById("rev-meta").textContent =
+        "Review month: " + rev.month + " · Generated: " + rev.generated_at_et + " · Book: $" + Number(rev.book_usd || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById("rev-exec").textContent = rev.executive_summary || "";
+
+      var props = rev.proposed_changes || [];
+      document.getElementById("proposals-list").innerHTML = props.map(function (p) {
+        return '<div class="prop-item"><div><span class="pill pill-prop">' + esc(p.status) + '</span> <strong>' + esc(p.id) + ': ' + esc(p.title) + '</strong></div>' +
+          '<p><strong>Evidence:</strong> ' + esc(p.evidence) + '</p>' +
+          '<p><strong>Change:</strong> ' + esc(p.proposed_change) + '</p></div>';
+      }).join("");
+
+      var sc = rev.scorecard || {};
+      if (sc.present) {
+        var rows = (sc.d30_by_source || []).map(function (s) {
+          var rStr = s.avg_r != null ? (Number(s.avg_r) >= 0 ? "+" : "") + Number(s.avg_r).toFixed(2) + "R" : "n/a";
+          return "<tr><td><strong>" + esc(s.key) + "</strong></td><td>" + s.count + " (" + s.wins + "W / " + s.losses + "L)</td><td>" + s.win_rate_pct + "%</td><td>" + fmtUsd(s.net_usd) + "</td><td>" + esc(rStr) + "</td></tr>";
+        }).join("");
+        document.getElementById("scorecard-block").innerHTML =
+          '<h3>30-Day Realized Outcomes by Source</h3><table class="sl-table"><thead><tr><th>Source</th><th>Closed</th><th>Win Rate</th><th>Net P/L</th><th>Avg R</th></tr></thead><tbody>' + rows + '</tbody></table>';
+      }
+
+      var mi = (rev.missed_and_passed || {}).entries || [];
+      document.getElementById("missed-block").innerHTML =
+        '<table class="sl-table"><thead><tr><th>Ticker</th><th>Date</th><th>Rule</th><th>Return Since Pass</th><th>Verdict</th></tr></thead><tbody>' +
+        mi.map(function (e) {
+          var rp = e.return_pct != null ? (Number(e.return_pct) >= 0 ? "+" : "") + Number(e.return_pct).toFixed(1) + "%" : "—";
+          var cls = e.return_pct >= 15 ? "neg" : (e.return_pct <= -10 ? "pos" : "");
+          return "<tr><td><strong>" + esc(e.ticker) + "</strong></td><td>" + esc(e.date_passed) + "</td><td><code>" + esc(e.rule_tag) + '</code></td><td class="' + cls + '">' + rp + "</td><td>" + esc(e.verdict) + "</td></tr>";
+        }).join("") + "</tbody></table>";
+
+      var sa = rev.signal_age_outcomes || {};
+      document.getElementById("signal-block").innerHTML =
+        '<p style="font-size:13px;line-height:1.5;margin:6px 0 0">Weekly Max Buy visits 1–8 weeks old rallied 10%+ before a lower low <strong>' + sa.weekly_max_buy_1_8w_pct + '%</strong> (n=' + sa.weekly_max_buy_1_8w_n + ') vs <strong>' + sa.weekly_max_buy_9w_plus_pct + '%</strong> after week 8 (n=' + sa.weekly_max_buy_9w_plus_n + '). Daily Max Buy visits 1–5 days old rallied 10%+ <strong>' + sa.daily_max_buy_1_5d_pct + '%</strong> (n=' + sa.daily_max_buy_1_5d_n + ') vs <strong>' + sa.daily_max_buy_6d_plus_pct + '%</strong> after day 5 (n=' + sa.daily_max_buy_6d_plus_n + ').</p>';
+    }
+
+    if (chg) {
+      var entries = (chg.entries || []).slice().reverse();
+      document.getElementById("changelog-body").innerHTML = entries.map(function (c) {
+        var pcls = c.status === "ACTIVE" ? "pill-ok" : "pill-old";
+        return "<tr><td style='white-space:nowrap'>" + esc(c.date) + "</td><td><span class='pill " + pcls + "'>" + esc(c.status) + "</span></td><td><strong>" + esc(c.title) + "</strong><br/>" + esc(c.summary) + "</td><td>" + esc(c.reason) + "</td></tr>";
+      }).join("");
+    }
+
+    if (gate) {
+      var ok = !!gate.passed;
+      document.getElementById("gate-meta").innerHTML =
+        '<span class="pill ' + (ok ? "pill-ok" : "pill-fail") + '">' + esc(gate.status) + "</span> · Checked: " + esc(gate.checked_at_et) +
+        " · Last pass: " + esc(gate.last_pass_et || "—") + " · Commit: <code>" + esc(gate.commit || "—") + "</code>";
+      document.getElementById("gate-body").innerHTML = (gate.checks || []).map(function (c) {
+        var tag = c.skipped ? "SKIP" : (c.passed ? "PASS" : "FAIL");
+        var pcls = c.skipped ? "pill-old" : (c.passed ? "pill-ok" : "pill-fail");
+        var det = (c.failures || []).concat(c.warnings || []).join(" · ") || (c.reason || "OK");
+        return "<tr><td><span class='pill " + pcls + "'>" + tag + "</span></td><td><strong>" + esc(c.name) + "</strong></td><td>" + esc(det) + "</td></tr>";
+      }).join("");
+    }
+  });
+})();
+</script>
+</body></html>

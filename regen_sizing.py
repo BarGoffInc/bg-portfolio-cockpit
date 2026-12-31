@@ -239,7 +239,7 @@ def build(hl=None):
     # ---- planned tickets ----
     planned = []
     for t in cfg["planned"]:
-        p = dict(t); tk = t["ticker"]; px_ = live_px(tk)
+        p = dict(t); tk = t["ticker"]; px_ = live_px(tk); p.setdefault("status", "PLANNED, NOT PLACED")
         if t["kind"] == "synthetic":
             coll = t["contracts"] * t["strike"] * 100
             p.update(notional=coll, pct=round(coll / book * 100, 2), good_usd=None, good_basis="Backs the put sleeve; not an extra cash outlay if cash-secured", filled=crdo_put_in_book,

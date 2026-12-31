@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "about": "Append-only strategy rule changelog for BG Portfolio (Pablo Barg / Adriano Goffi). Never delete or rewrite prior entries; supersede with a new entry.",
+  "entries": [
+    {
+      "id": "RULE-2026-12-13-01",
+      "date": "2026-12-13",
+      "title": "No-trading rule (Conviction advisory only)",
+      "status": "SUPERSEDED",
+      "superseded_by": "RULE-2026-12-29-01",
+      "summary": "Conviction could not place, change, or cancel orders on any venue; all tickets were planned for manual execution.",
+      "reason": "Initial safety guardrail while establishing process and venue separation."
+    },
+    {
+      "id": "RULE-2026-12-16-01",
+      "date": "2026-12-16",
+      "title": "Core 70/30 take-profit & overheating trim rule",
+      "status": "ACTIVE",
+      "superseded_by": null,
+      "summary": "Keep ~70% of each top business as core (never sold over price). Trim 25% of the other 30% only when expensive and overheated on a weekly close, at most once every 8 weeks. Rebuy on a 15%+ pullback once weekly Money Line turns up. Half size when PEG > 3 or price is in the priciest fifth of history.",
+      "reason": "Avoid selling compounding winners early while still harvesting parabolic blow-offs."
+    },
+    {
+      "id": "RULE-2026-12-29-01",
+      "date": "2026-12-29",
+      "title": "Execution permission on Hyperliquid (Conviction API wallet) & Robinhood MCP",
+      "status": "ACTIVE",
+      "superseded_by": null,
+      "summary": "Reversed Dec 13 no-trading rule. Conviction may place, change, or cancel trades on Hyperliquid (via its dedicated CONVICTION API wallet, never Perp Desk's wallet) and Robinhood MCP agentic account, strictly on Pablo's explicit chat OK. Main Robinhood account stays read-only.",
+      "reason": "Faster, cleaner execution on approved tickets without manual slippage."
+    },
+    {
+      "id": "RULE-2026-12-30-01",
+      "date": "2026-12-30",
+      "title": "ATR(14) buy-rung spacing, 50% overnight leverage cap, and 5% drop news check",
+      "status": "ACTIVE",
+      "superseded_by": null,
+      "summary": "Space buy rungs at least 1x 14-day daily ATR apart anchored to real support. Overnight leveraged buy orders may not grow an existing position by more than 50%. On a 5%+ drop within a few hours in a held name, check news before any hold call.",
+      "reason": "Adopted after the Dec 30 TAO perp loss (-$2,475 incl. fees) during the Bittensor exploit, where tight buy rungs doubled into a news-driven drop."
+    },
+    {
+      "id": "RULE-2026-12-30-02",
+      "date": "2026-12-30",
+      "title": "Mandatory 3:1 R:R & fair-value second opinion on all Hyperliquid leveraged entries",
+      "status": "ACTIVE",
+      "superseded_by": null,
+      "summary": "Before any leveraged Hyperliquid entry (from Perp Desk or Conviction), Conviction delivers a second opinion with house fair value, stop distance, and real reward-to-risk, and plainly calls PASS if R:R < 3:1 or price is far above fair value.",
+      "reason": "Adopted after the Dec 30 CBRS perp loss (-$1,486 incl. fees) entered on enthusiasm despite poor R:R."
+    },
+    {
+      "id": "RULE-2026-12-31-01",
+      "date": "2026-12-31",
+      "title": "Gemini signal-age guideposts (8-week weekly / 5-day daily Max Buy), no trend-gate exception",
+      "status": "ACTIVE",
+      "superseded_by": null,
+      "summary": "A weekly Gemini Max Buy stays a fresh add zone for up to 8 weekly candles and a daily Max Buy for ~5 daily candles; older signals are flagged stale (not vetoed) because every trade is judged on its own merits. No trend-gate exception for fresh weekly Max Buys.",
+      "reason": "Grounded in Dec 31 signal-lifespan backtest: weekly Max Buy 1-8w visits rallied 10%+ 66% (n=32) vs 44% (n=226) after week 8; daily Max Buy 1-5d 56% (n=54) vs 29% (n=622) later."
+    },
+    {
+      "id": "RULE-2026-12-31-02",
+      "date": "2026-12-31",
+      "title": "Execution permission extended to Coinbase (user-Coinbase connector)",
+      "status": "ACTIVE",
+      "superseded_by": null,
+      "summary": "Extended explicit-chat-OK trading permission to Coinbase. Used for Dec 31 maker-only year-end tax resets (82 maker fills, $557 fees, $66,981 harvested losses, fee tier lowered to 0.15% maker).",
+      "reason": "Enable low-fee maker execution and structured scale-in ladders directly on Coinbase."
+    }
+  ]
+}

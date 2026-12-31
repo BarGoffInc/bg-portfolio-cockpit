@@ -1,0 +1,471 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "passed": true,
+  "mode": "pre-push",
+  "checked_at_iso": "2026-12-31T18:40:05.381352-05:00",
+  "checked_at_et": "Dec 31, 2026 6:40 PM ET",
+  "last_pass_et": "Dec 31, 2026 6:40 PM ET",
+  "elapsed_s": 5.04,
+  "commit": "2bbeda63",
+  "book_usd": 518492.77,
+  "book_as_of_et": "Dec 31, 5:59 PM ET",
+  "summary": {
+    "total_checks": 12,
+    "passed_checks": 11,
+    "skipped_checks": 1,
+    "failed_checks": 0,
+    "warnings": 3,
+    "live_api_errors": []
+  },
+  "checks": [
+    {
+      "id": "check_1_account_math",
+      "name": "Account & headline math ($0.01 tolerance)",
+      "passed": true,
+      "failures": [],
+      "evidence": {
+        "headline": 518492.77,
+        "sum_of_accounts": 518492.77,
+        "diff": 0.0,
+        "accounts": [
+          {
+            "account": "coinbase",
+            "value": 216099.83,
+            "expected": 216099.83,
+            "diff": 0.0
+          },
+          {
+            "account": "etrade",
+            "value": 72666.14,
+            "expected": 72666.14,
+            "diff": 0.0
+          },
+          {
+            "account": "robinhood",
+            "value": 79067.52,
+            "expected": 79067.52,
+            "diff": 0.0
+          },
+          {
+            "account": "hyperliquid",
+            "value": 95219.39,
+            "expected": 95219.38,
+            "diff": 0.01
+          },
+          {
+            "account": "hl_conviction",
+            "value": 0.0,
+            "expected": 0.0,
+            "diff": 0.0
+          },
+          {
+            "account": "solana1",
+            "value": 40954.51,
+            "expected": 40954.52,
+            "diff": -0.01
+          },
+          {
+            "account": "solana2",
+            "value": 1034.1,
+            "expected": 1034.1,
+            "diff": 0.0
+          },
+          {
+            "account": "evm_ac40",
+            "value": 0.0,
+            "expected": 0.0,
+            "diff": 0.0
+          },
+          {
+            "account": "evm_acb6",
+            "value": 11831.48,
+            "expected": 11831.48,
+            "diff": 0.0
+          },
+          {
+            "account": "evm_453e",
+            "value": 1577.77,
+            "expected": 1577.77,
+            "diff": 0.0
+          },
+          {
+            "account": "evm_622f",
+            "value": 28.66,
+            "expected": 28.66,
+            "diff": 0.0
+          },
+          {
+            "account": "evm_hl_spot",
+            "value": 13.37,
+            "expected": 13.37,
+            "diff": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "check_2_live_balances",
+      "name": "Live venue balances vs book.json",
+      "passed": true,
+      "failures": [],
+      "warnings": [],
+      "evidence": {
+        "etrade_manual_ledger_usd": 72666.14,
+        "coinbase": [
+          {
+            "symbol": "BTC",
+            "live": 1.5,
+            "book": 1.5,
+            "diff": 0.0
+          },
+          {
+            "symbol": "TAO",
+            "live": 199.999927,
+            "book": 199.999927,
+            "diff": 0.0
+          },
+          {
+            "symbol": "HYPE",
+            "live": 59.442991,
+            "book": 59.442991,
+            "diff": 0.0
+          },
+          {
+            "symbol": "ETH",
+            "live": 6.551023,
+            "book": 6.551023,
+            "diff": 0.0
+          },
+          {
+            "symbol": "SOL",
+            "live": 0.0,
+            "book": 0.0,
+            "diff": 0.0
+          },
+          {
+            "symbol": "USDC",
+            "live": 35775.347288,
+            "book": 35775.347288,
+            "diff": 0.0
+          }
+        ],
+        "hyperliquid": {
+          "live_perps": 4,
+          "book_perps": 4,
+          "live_hype_spot": 229.8939,
+          "book_hype_spot": 229.8939,
+          "live_margin_used": 12271.93,
+          "book_margin_used": 12334.25
+        },
+        "solana_jupiter": {
+          "live_vault_usdc": 14400.0,
+          "book_vault_usdc": 14395.68,
+          "live_jupsol": 294.913146,
+          "book_jupsol": 294.9131,
+          "live_sol": 42.334782
+        }
+      }
+    },
+    {
+      "id": "check_3_cost_basis",
+      "name": "Cost basis vs venue average entry (with explicit allowlist)",
+      "passed": true,
+      "failures": [],
+      "evidence": {
+        "checked": [
+          {
+            "venue": "coinbase",
+            "symbol": "BTC",
+            "book": 49514.77949722733,
+            "live": 49514.7795
+          },
+          {
+            "venue": "coinbase",
+            "symbol": "TAO",
+            "book": 153.23847642997458,
+            "live": 153.2385
+          },
+          {
+            "venue": "coinbase",
+            "symbol": "HYPE",
+            "book": 70.91989010937623,
+            "live": 70.9199
+          },
+          {
+            "venue": "coinbase",
+            "symbol": "PYR",
+            "book": 4.6325,
+            "live": 4.6325
+          },
+          {
+            "venue": "coinbase",
+            "symbol": "SUI",
+            "book": 0.5715,
+            "live": 0.5715
+          },
+          {
+            "venue": "coinbase",
+            "symbol": "SKY",
+            "book": 0.059785,
+            "live": 0.0598
+          },
+          {
+            "venue": "hyperliquid",
+            "symbol": "VVV",
+            "book": 32.7585,
+            "live": 32.7585
+          },
+          {
+            "venue": "hyperliquid",
+            "symbol": "MRVL",
+            "book": 161.9814,
+            "live": 161.9814
+          },
+          {
+            "venue": "hyperliquid",
+            "symbol": "SPCX",
+            "book": 150.2092,
+            "live": 150.2092
+          },
+          {
+            "venue": "hyperliquid",
+            "symbol": "AVGO",
+            "book": 380.957,
+            "live": 380.957
+          }
+        ],
+        "allowlisted": [
+          {
+            "venue": "coinbase",
+            "symbol": "ETH",
+            "book_basis": 1300.0,
+            "reason": "Deliberate blended historical basis override ($1,300) across transfer-ins"
+          },
+          {
+            "venue": "coinbase",
+            "symbol": "PONS",
+            "book_basis": 0.1754074418575171,
+            "reason": "Transferred in from external venue; verified lot cost $7,451"
+          },
+          {
+            "venue": "coinbase",
+            "symbol": "STONK",
+            "book_basis": 0.2347167287652501,
+            "reason": "DEX/transfer-in token without Coinbase brokerage avg entry"
+          },
+          {
+            "venue": "coinbase",
+            "symbol": "ZCAT",
+            "book_basis": 0.1662638677095928,
+            "reason": "DEX/transfer-in token without Coinbase brokerage avg entry"
+          },
+          {
+            "venue": "robinhood",
+            "symbol": "ALAB",
+            "book_basis": 325.68,
+            "reason": "Verified Robinhood purchase basis ($325.68)"
+          },
+          {
+            "venue": "robinhood",
+            "symbol": "TSLA",
+            "book_basis": 478.1441,
+            "reason": "Robinhood TSLA CSV historical basis"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check_4_resting_orders",
+      "name": "Live resting orders on Plan & Sizing pages (no missing or ghost orders)",
+      "passed": true,
+      "failures": [],
+      "evidence": {
+        "live_count": 16,
+        "plan_now_count": 16,
+        "sizing_count": 16
+      }
+    },
+    {
+      "id": "check_5_stale_prices",
+      "name": "No stale prices on held names (>24h crypto / >96h stocks; allowlist ['SN112', 'SN132', 'SN135', 'SN41'])",
+      "passed": true,
+      "failures": [],
+      "warnings": [],
+      "evidence": {
+        "checked_positions": 50,
+        "allowlist": [
+          "SN112",
+          "SN132",
+          "SN135",
+          "SN41"
+        ]
+      }
+    },
+    {
+      "id": "check_6_roles_and_core",
+      "name": "Role and core list consistency everywhere",
+      "passed": true,
+      "failures": [],
+      "evidence": {
+        "plan_now_core": [
+          "AVGO",
+          "BTC",
+          "HYPE",
+          "SOL",
+          "SPCX",
+          "TAO",
+          "TSLA"
+        ],
+        "canonical_core": [
+          "AVGO",
+          "BTC",
+          "HYPE",
+          "SOL",
+          "SPCX",
+          "TAO",
+          "TSLA"
+        ],
+        "exiting_in_plan_now": [],
+        "active_count": 0
+      }
+    },
+    {
+      "id": "check_7_deposits_and_pace",
+      "name": "Fresh deposits excluded from Conviction's Book & pace anchor intact",
+      "passed": true,
+      "failures": [],
+      "evidence": {
+        "anchor_day": "2026-12-10",
+        "anchor_book_usd": 484280.3,
+        "model_book_live_flows_usd": 17000.0,
+        "model_book_now": {
+          "model_usd": 507877.74,
+          "live_usd": 518492.77,
+          "live_adj_usd": 501492.77,
+          "live_as_of_et": "Dec 31, 5:59 PM ET",
+          "model_pct": 6.178,
+          "live_pct": 4.843
+        }
+      }
+    },
+    {
+      "id": "check_8_reports_and_fair_values",
+      "name": "Ticker reports (5 opening fields) & house fair values for held/ready names",
+      "passed": true,
+      "failures": [],
+      "warnings": [],
+      "evidence": {
+        "report_js": "report-price.20261222a.js",
+        "report_fields_ok": true,
+        "held_checked": [
+          "ALAB",
+          "AVGO",
+          "BTC",
+          "CLS",
+          "CRDO",
+          "DJI6930",
+          "ETH",
+          "HOOD",
+          "HYPE",
+          "MRVL",
+          "NVDA",
+          "POWL",
+          "SOL",
+          "SPCX",
+          "TAO",
+          "TSLA",
+          "VVV"
+        ],
+        "ready_checked": [
+          "ASTS",
+          "CRDO",
+          "MRVL",
+          "POWL"
+        ],
+        "missing_fv": []
+      }
+    },
+    {
+      "id": "check_9_fills_and_options",
+      "name": "No duplicate fills & option notionals sane",
+      "passed": true,
+      "failures": [],
+      "warnings": [],
+      "evidence": {
+        "fills_checked": 120,
+        "duplicates": 0,
+        "options_checked": 10
+      }
+    },
+    {
+      "id": "check_10_live_site",
+      "name": "Live published site matches local commit & HTTP 200 on every page",
+      "passed": true,
+      "skipped": true,
+      "reason": "Skipped in --pre-push mode (run post-push to verify GitHub Pages serves the new commit)",
+      "failures": [],
+      "evidence": {}
+    },
+    {
+      "id": "check_11_rules_lint",
+      "name": "Rules-compliance lint on planned tickets & resting orders",
+      "passed": true,
+      "failures": [],
+      "warnings": [
+        "ATR(14) unavailable for USELESS (no candles/USELESS.json)",
+        "Planned stock ticket CLS on Coinbase has 140 shares (not a 100-share lot; no CCs on Coinbase)",
+        "Planned stock ticket FIX (3 sh on E*TRADE) marked call=merge"
+      ],
+      "evidence": {
+        "atr_checks": [
+          {
+            "ticker": "BTC",
+            "hi": 45650.0,
+            "lo": 42450.0,
+            "gap": 3200.0,
+            "atr14": 2547.2542
+          },
+          {
+            "ticker": "BTC",
+            "hi": 42450.0,
+            "lo": 39000.0,
+            "gap": 3450.0,
+            "atr14": 2547.2542
+          },
+          {
+            "ticker": "HYPE",
+            "hi": 57.5,
+            "lo": 44.0,
+            "gap": 13.5,
+            "atr14": 4.044
+          },
+          {
+            "ticker": "HYPE",
+            "hi": 44.0,
+            "lo": 28.0,
+            "gap": 16.0,
+            "atr14": 4.044
+          },
+          {
+            "ticker": "TAO",
+            "hi": 139.0,
+            "lo": 125.0,
+            "gap": 14.0,
+            "atr14": 13.8027
+          }
+        ],
+        "planned_checked": 7
+      }
+    },
+    {
+      "id": "check_12_scorecard",
+      "name": "Optional scorecard.json validation",
+      "passed": true,
+      "failures": [],
+      "evidence": {
+        "present": true
+      }
+    }
+  ]
+}
