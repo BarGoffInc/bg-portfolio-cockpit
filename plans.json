@@ -1,7 +1,7 @@
 {
  "version": 1,
  "about": "Append-only plan log for charts.html. Edit only via plans.py.",
- "updated_at": "2026-12-31T17:44:19-05:00",
+ "updated_at": "2026-12-31T18:05:52-05:00",
  "entries": [
   {
    "id": "TAO-20261115-001",
@@ -50179,6 +50179,102 @@
    "cond_short": "Buy/MB or Fri < low",
    "mb_close": null,
    "mb_week_end": null
+  },
+  {
+   "id": "BTC-20261231-001",
+   "ticker": "BTC",
+   "asset_type": "stock",
+   "set": "BTC-reset-20261231",
+   "set_label": "Dec 31 tax reset",
+   "created_at": "2026-12-31T18:05:51-05:00",
+   "created_et": "Dec 31, 2026 6:05 PM ET",
+   "kind": "kill_line",
+   "price": 9902.96,
+   "price_hi": null,
+   "size_usd": null,
+   "size_units": null,
+   "unit_label": null,
+   "size_note": "",
+   "ladder_pct": null,
+   "close_basis": "weekly",
+   "trigger": "weekly close",
+   "notes": "Core last resort: 80% below Dec 31 tax-reset basis (9,514.78)",
+   "source": "",
+   "chart": true,
+   "supersedes": [],
+   "fills": [],
+   "status": "planned",
+   "status_history": [
+    {
+     "at": "2026-12-31T18:05:51-05:00",
+     "status": "planned",
+     "note": "created"
+    }
+   ]
+  },
+  {
+   "id": "TAO-20261231-001",
+   "ticker": "TAO",
+   "asset_type": "stock",
+   "set": "TAO-reset-20261231",
+   "set_label": "Dec 31 tax reset",
+   "created_at": "2026-12-31T18:05:51-05:00",
+   "created_et": "Dec 31, 2026 6:05 PM ET",
+   "kind": "kill_line",
+   "price": 30.65,
+   "price_hi": null,
+   "size_usd": null,
+   "size_units": null,
+   "unit_label": null,
+   "size_note": "",
+   "ladder_pct": null,
+   "close_basis": "weekly",
+   "trigger": "weekly close",
+   "notes": "Core last resort: 80% below Dec 31 tax-reset basis (python3 - <<'PY'\nfrom pathlib import Path\n\n# 1. Fix values.json key (\"names\") in regen_plan_page.py\nrp_path = Path('/workspace/conviction/cockpit-deploy/regen_plan_page.py')\nrp = rp_path.read_text()\nold_v = '_vdict = _vals.get(\"items\") or _vals.get(\"values\") or _vals'\nnew_v = '_vdict = _vals.get(\"names\") or _vals.get(\"items\") or _vals.get(\"values\") or _vals'\nassert old_v in rp, 'old_v not found'\nrp = rp.replace(old_v, new_v, 1)\nrp_path.write_text(rp)\nprint('1. Fixed values.json[\"names\"] lookup in regen_plan_page.py')\n\n# 2. Fix buy conditional trigger order (e.g. MRVL) in regen_sizing.py\nrs_path = Path('/workspace/conviction/cockpit-deploy/regen_sizing.py')\nrs = rs_path.read_text()\nold_t = '''            for o in trig:\n                ords.append(dict(name=t + \" stop-market order\", ticker=t, kind=\"trigger\", notional=None, pct=None, platform=\"Hyperliquid\", good_usd=None, good_basis=\"Rule check\",\n                                 detail=[\"stop-market, trigger $%g (sell-only)\" % o[\"trigger_px\"]], call=\"rule\", why=\"Pablo's rule is mental stops only. This stop is resting in the market. Cancel it by hand if you want it gone.\", mark=live_px(t), small_dollars=False, small_pct=False))'''\nnew_t = '''            for o in trig:\n                if o.get(\"side\") == \"buy\" and not o.get(\"reduce\"):\n                    _tn = round(float(o.get(\"sz\") or 0) * float(o.get(\"px\") or o.get(\"trigger_px\") or 0))\n                    _tg = round(_tn * 0.20)\n                    _tc = dict(cfg[\"orders\"].get(t) or dict(call=\"keep\", why=\"Conditional breakout buy order.\"))\n                    ords.append(dict(name=t + \" conditional buy\", ticker=t, kind=\"trigger_buy\", notional=_tn, pct=round(_tn / book * 100, 2) if book else 0, platform=\"Hyperliquid\", good_usd=_tg, good_basis=\"a 20% move from the entry\",\n                                     detail=[\"buy %g @ $%g, trigger $%g\" % (o[\"sz\"], o[\"px\"], o[\"trigger_px\"])], mark=live_px(t), small_dollars=_tg < R[\"min_good_usd\"], small_pct=(_tn / book * 100 < R[\"min_pct_book\"]) if book else False, **_tc))\n                else:\n                    ords.append(dict(name=t + \" stop-market order\", ticker=t, kind=\"trigger\", notional=None, pct=None, platform=\"Hyperliquid\", good_usd=None, good_basis=\"Rule check\",\n                                     detail=[\"stop-market, trigger $%g (sell-only)\" % o[\"trigger_px\"]], call=\"rule\", why=\"Pablo's rule is mental stops only. This stop is resting in the market. Cancel it by hand if you want it gone.\", mark=live_px(t), small_dollars=False, small_pct=False))'''\nassert old_t in rs, 'old_t not found'\nrs = rs.replace(old_t, new_t, 1)\nrs_path.write_text(rs)\nprint('2. Fixed conditional buy trigger rendering in regen_sizing.py')\nPY\n\ncd /workspace/conviction/cockpit-deploy\npython3 plans.py add --ticker BTC --kind kill_line --price 9902.96 --trigger \"weekly close\" --notes \"Core last resort: 80% below Dec 31 tax-reset basis ($49,514.78)\" --set BTC-reset-20261231 --set-label \"Dec 31 tax reset\"\npython3 plans.py add --ticker TAO --kind kill_line --price 30.65 --trigger \"weekly close\" --notes \"Core last resort: 80% below Dec 31 tax-reset basis ($153.24)\" --set TAO-reset-20261231 --set-label \"Dec 31 tax reset\"\npython3 plans.py add --ticker HYPE --kind kill_line --price 14.18 --trigger \"weekly close\" --notes \"Core last resort: 80% below Dec 31 tax-reset basis ($70.92)\" --set HYPE-reset-20261231 --set-label \"Dec 31 tax reset\"\n\npython3 -m py_compile regen_plan_page.py regen_sizing.py\npython3 master_plan.py rebuild\necho \"=== CONSISTENCY ERRORS ===\"\npython3 -c \"import json; print(json.load(open('consistency-report.json')).get('errors'))\"\necho \"=== PLAN-NOW PUTS ===\"\npython3 -c \"import json; print([(r['u'], r['underlying_price'], r['price_src'], r['vs_strike_pct']) for r in json.load(open('plan-now.json'))['puts']['rows']])\"\necho \"=== SIZING MRVL ===\"\npython3 -c \"import json; print([o for o in json.load(open('sizing.json'))['orders'] if o['ticker']=='MRVL'])\"53.24)",
+   "source": "",
+   "chart": true,
+   "supersedes": [],
+   "fills": [],
+   "status": "planned",
+   "status_history": [
+    {
+     "at": "2026-12-31T18:05:51-05:00",
+     "status": "planned",
+     "note": "created"
+    }
+   ]
+  },
+  {
+   "id": "HYPE-20261231-001",
+   "ticker": "HYPE",
+   "asset_type": "stock",
+   "set": "HYPE-reset-20261231",
+   "set_label": "Dec 31 tax reset",
+   "created_at": "2026-12-31T18:05:52-05:00",
+   "created_et": "Dec 31, 2026 6:05 PM ET",
+   "kind": "kill_line",
+   "price": 14.18,
+   "price_hi": null,
+   "size_usd": null,
+   "size_units": null,
+   "unit_label": null,
+   "size_note": "",
+   "ladder_pct": null,
+   "close_basis": "weekly",
+   "trigger": "weekly close",
+   "notes": "Core last resort: 80% below Dec 31 tax-reset basis (0.92)",
+   "source": "",
+   "chart": true,
+   "supersedes": [],
+   "fills": [],
+   "status": "planned",
+   "status_history": [
+    {
+     "at": "2026-12-31T18:05:52-05:00",
+     "status": "planned",
+     "note": "created"
+    }
+   ]
   }
  ],
  "events": [

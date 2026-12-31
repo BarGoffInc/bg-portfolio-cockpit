@@ -93,10 +93,15 @@ try:
         req = urllib.request.Request("https://api.hyperliquid.xyz/info", data=json.dumps({"type": "frontendOpenOrders", "user": addr, "dex": dex}).encode(), headers={"Content-Type": "application/json"})
         for x in json.load(urllib.request.urlopen(req, timeout=20)):
             coin = str(x.get("coin", "")).replace("xyz:", "")
+            if coin == "@107": coin = "HYPE"
             orders.append(dict(t=coin, side="buy" if x.get("side") == "B" else "sell", sz=float(x.get("sz") or 0), px=float(x.get("limitPx") or 0),
                                reduce=bool(x.get("reduceOnly")), trigger=bool(x.get("isTrigger")), trigger_px=float(x.get("triggerPx") or 0), otype=x.get("orderType"), venue="xyz" if dex else "main"))
 except Exception as e:
     orders, orders_err = None, str(e)[:160]
+for _co in (bk.get("cb_open_orders") or []):
+    if orders is None: orders = []
+    orders.append(dict(t=str(_co.get("t") or ""), side=str(_co.get("side") or "buy"), sz=float(_co.get("sz") or 0), px=float(_co.get("px") or 0),
+                       reduce=False, trigger=False, trigger_px=0.0, otype="Limit GTC" + (" (post-only)" if _co.get("post_only") else ""), venue="coinbase"))
 
 LIVE_PX = {}
 # Dec 20 audit: a venue whose sync is stale (E*TRADE, disabled since Dec 15) carries an old mark;
@@ -111,6 +116,22 @@ for _ac, _ps in (bk.get("positions") or {}).items():
             if _ac in _STALE_AC: _STALE_PX.setdefault(_t, float(_p["mark"]))
             else: LIVE_PX.setdefault(_t, float(_p["mark"]))
 for _t, _v in _STALE_PX.items(): LIVE_PX.setdefault(_t, _v)
+try:
+    _req_m = urllib.request.Request("https://api.hyperliquid.xyz/info", data=json.dumps({"type": "allMids", "dex": "xyz"}).encode(), headers={"Content-Type": "application/json"})
+    for _k, _v in (json.load(urllib.request.urlopen(_req_m, timeout=15)) or {}).items():
+        _tk = str(_k).replace("xyz:", "")
+        if _tk and _v is not None: LIVE_PX.setdefault(_tk, float(_v))
+except Exception:
+    pass
+try:
+    _vals = json.load(open(Path(__file__).resolve().parent / "values.json"))
+    _vdict = _vals.get("names") or _vals.get("items") or _vals.get("values") or _vals
+    if isinstance(_vdict, dict):
+        for _k, _v in _vdict.items():
+            if isinstance(_v, dict) and (_v.get("price") or _v.get("price_now")):
+                LIVE_PX.setdefault(_k, float(_v.get("price") or _v.get("price_now")))
+except Exception:
+    pass
 def price_of(t):
     if t in LIVE_PX: return LIVE_PX[t]
     r = board.get(t)

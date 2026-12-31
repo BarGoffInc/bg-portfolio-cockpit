@@ -35,7 +35,8 @@ def hl_read(bk):
         for dex in ("", "xyz"):
             out["mids"].update(post({"type": "allMids", "dex": dex}))
             for x in post({"type": "frontendOpenOrders", "user": addr, "dex": dex}):
-                orders.append(dict(t=str(x.get("coin", "")).replace("xyz:", ""), side="buy" if x.get("side") == "B" else "sell", sz=float(x.get("sz") or 0), px=float(x.get("limitPx") or 0),
+                _tk = str(x.get("coin", "")).replace("xyz:", ""); _tk = "HYPE" if _tk == "@107" else _tk
+                orders.append(dict(t=_tk, side="buy" if x.get("side") == "B" else "sell", sz=float(x.get("sz") or 0), px=float(x.get("limitPx") or 0),
                                    reduce=bool(x.get("reduceOnly")), trigger=bool(x.get("isTrigger")), trigger_px=float(x.get("triggerPx") or 0), otype=x.get("orderType")))
         out["orders"] = orders
     except Exception as e:
@@ -206,8 +207,28 @@ def build(hl=None):
                 ords.append(dict(name=t + " take-profit", ticker=t, kind="sell", notional=round(notional), pct=round(notional / book * 100, 2), platform="Hyperliquid", good_usd=None, good_basis="Closes part of an open position",
                                  detail=[("sell %g @ $%g%s" % (o["sz"], o["px"], " (sell-only)" if o["reduce"] else "")) for o in sells], mark=px_, small_dollars=False, small_pct=False, **c))
             for o in trig:
-                ords.append(dict(name=t + " stop-market order", ticker=t, kind="trigger", notional=None, pct=None, platform="Hyperliquid", good_usd=None, good_basis="Rule check",
-                                 detail=["stop-market, trigger $%g (sell-only)" % o["trigger_px"]], call="rule", why="Pablo's rule is mental stops only. This stop is resting in the market. Cancel it by hand if you want it gone.", mark=live_px(t), small_dollars=False, small_pct=False))
+                if o.get("side") == "buy" and not o.get("reduce"):
+                    _tn = round(float(o.get("sz") or 0) * float(o.get("px") or o.get("trigger_px") or 0))
+                    _tg = round(_tn * 0.20)
+                    _tc = dict(cfg["orders"].get(t) or dict(call="keep", why="Conditional breakout buy order."))
+                    ords.append(dict(name=t + " conditional buy", ticker=t, kind="trigger_buy", notional=_tn, pct=round(_tn / book * 100, 2) if book else 0, platform="Hyperliquid", good_usd=_tg, good_basis="a 20% move from the entry",
+                                     detail=["buy %g @ $%g, trigger $%g" % (o["sz"], o["px"], o["trigger_px"])], mark=live_px(t), small_dollars=_tg < R["min_good_usd"], small_pct=(_tn / book * 100 < R["min_pct_book"]) if book else False, **_tc))
+                else:
+                    ords.append(dict(name=t + " stop-market order", ticker=t, kind="trigger", notional=None, pct=None, platform="Hyperliquid", good_usd=None, good_basis="Rule check",
+                                     detail=["stop-market, trigger $%g (sell-only)" % o["trigger_px"]], call="rule", why="Pablo's rule is mental stops only. This stop is resting in the market. Cancel it by hand if you want it gone.", mark=live_px(t), small_dollars=False, small_pct=False))
+    # ---- resting orders (Coinbase, live from book.json) ----
+    _cb_by_t = {}
+    for _co in (bk.get("cb_open_orders") or []):
+        _t = str(_co.get("t") or "")
+        if _t:
+            _cb_by_t.setdefault(_t, []).append(_co)
+    for _t, _rows in sorted(_cb_by_t.items()):
+        _notional = sum(float(r.get("sz") or 0) * float(r.get("px") or 0) for r in _rows)
+        _det = ["%s %g @ $%s" % (r.get("side", "buy"), float(r.get("sz") or 0), format(float(r.get("px") or 0), ",.2f")) for r in _rows]
+        _good = _notional * 0.20
+        _c = dict(cfg["orders"].get(_t) or dict(call="keep", why="Coinbase GTC post-only scale-in rung (Dec 31 tax-reset plan)."))
+        ords.append(dict(name=_t + " bids (Coinbase)", ticker=_t, kind="buy", notional=round(_notional), pct=round(_notional / book * 100, 2) if book else 0, platform="Coinbase", good_usd=round(_good), good_basis="a 20% move from the bid", detail=_det, **_c))
+
     # ---- puts ----
     puts_sorted = sorted(puts, key=lambda x: -x["coll"])
     put_total = sum(p["coll"] for p in puts)
