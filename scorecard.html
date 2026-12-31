@@ -2,26 +2,95 @@
 <html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Scorecard · BG Portfolio</title><meta name="theme-color" content="#102832"/>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"/><link rel="apple-touch-icon" href="favicon.svg"/>
-<link rel="stylesheet" href="v2.20261115b.css"/><link rel="stylesheet" href="v2.20261118b.css"/><link rel="stylesheet" href="scorecard.20261129a.css"/>
-
+<link rel="stylesheet" href="v2.20261115b.css"/><link rel="stylesheet" href="v2.20261118b.css"/>
 <link rel="stylesheet" href="ui.20261202e.css"/>
-<link rel="stylesheet" href="shell.20261212a.css"/></head>
+<link rel="stylesheet" href="shell.20261212a.css"/>
+<link rel="stylesheet" href="scorecard.20261231a.css"/></head>
 <body data-page="scorecard">
 <header class="top"><a class="brand" href="index.html" style="color:#fff;text-decoration:none"><span class="mk">BG</span> Portfolio</a><nav aria-label="Main"><a href="index.html">Home</a><a href="holdings.html">What I own</a><a href="plan.html">The plan</a><a href="sleeves.html">Sleeves</a><a href="charts.html">Charts</a><a href="returns.html">Returns</a><a href="model-book.html">Conviction's book</a><a href="ticker.html" class="score">Score a ticker</a><a href="perps.html" class="quiet sep">Perps</a><a href="engine.html" class="quiet">Engine</a><a href="pnl-plans.html" class="quiet">Levels P&amp;L</a><a href="scorecard.html" class="quiet on" aria-current="page">Scorecard</a></nav>
 <form class="tks" role="search" autocomplete="off"><input name="q" placeholder="Look up a symbol…" aria-label="Look up a symbol" autocapitalize="characters" spellcheck="false" enterkeyhint="search"/><button type="submit">Go</button><ul id="tksug" class="sug" hidden></ul></form>
 <div class="asof"><span class="dot"></span><span data-asof>…</span><span class="pagestamp" data-pagestamp></span> <button class="rf" type="button" data-refresh>Refresh</button></div></header>
+
 <main>
-<div class="pagehead">
-  <h1>Scorecard</h1>
-  <p>This page keeps us honest. Every week we save the Top 25 “should make us money if we buy now” list, each name’s quality score, and our fair-value call, along with the price that day. As time passes, we check whether the names we ranked highest, scored best, or called cheap actually made more money than the rest.</p>
-</div>
-<section class="card wide" id="hero">Loading the scorecard…</section>
-<section class="card wide" id="windows"></section>
-<section class="card wide" id="results" hidden></section>
-<section class="card wide" id="notes"></section>
+  <!-- 1. TOP: FOR ADRIANO -->
+  <section class="sc-adriano" id="for-adriano">
+    <div class="sc-section-label">For Adriano · 30-Second Check</div>
+    <h1>How the Portfolio Is Doing</h1>
+    <p class="sc-sub" id="sc-asof-line">Loading live accountability data…</p>
+    <div class="sc-tiles" id="sc-tiles"></div>
+    <div class="sc-oneline" id="sc-oneline" hidden>
+      <strong>This month in one line</strong>
+      <p id="sc-oneline-text"></p>
+    </div>
+  </section>
+
+  <!-- 2. PACE -->
+  <section class="card wide" id="pace-section">
+    <div class="sc-section-label">For Pablo · Goal Pace (Ex-Deposits)</div>
+    <h2>Pace vs. 2×, 5× &amp; August 2027 $750k Checkpoint</h2>
+    <p class="lead muted">Flow-adjusted portfolio value since the Dec 10, 2026 reset ($484,280), stripping out new cash deposits so performance is never blurred.</p>
+    <div class="sc-kpi-row" id="pace-kpis"></div>
+    <div class="sc-legend">
+      <span class="sc-leg-item"><i class="sc-leg-sw" style="background:#0f6e6e;height:4px"></i>Actual book (ex-deposits)</span>
+      <span class="sc-leg-item"><i class="sc-leg-sw" style="background:#1e8a4c;border-top:2px dashed #1e8a4c;height:0"></i>2× end-2028 ($969k)</span>
+      <span class="sc-leg-item"><i class="sc-leg-sw" style="background:#c2410c;border-top:2px dashed #c2410c;height:0"></i>5× end-2028 ($2.42M)</span>
+      <span class="sc-leg-item"><i class="sc-leg-sw" style="background:#6d28d9;border-top:2px dotted #6d28d9;height:0"></i>Aug 2027 $750k pace</span>
+    </div>
+    <div class="sc-chart-wrap" id="pace-chart"></div>
+    <details id="pace-table-wrap"><summary>Weekly pace numbers</summary><div class="sc-tbl-wrap" id="pace-table"></div></details>
+  </section>
+
+  <!-- 3. TRADE SCORECARD -->
+  <section class="card wide" id="trades-section">
+    <div class="sc-section-label">For Pablo · Strategy vs. Execution</div>
+    <h2>Trade Scorecard</h2>
+    <p class="lead muted">Every placed trade reconciled against live venue APIs and journal fills. Year-end tax resets and legacy dust cleanups are tagged and excluded from performance.</p>
+
+    <div class="sc-tabs" id="rollup-tabs">
+      <button class="sc-fbtn on" data-rtab="d30">Last 30 Days</button>
+      <button class="sc-fbtn" data-rtab="ytd">Year to Date (2026)</button>
+      <button class="sc-fbtn" data-rtab="weekly">Weekly Roll-up</button>
+      <button class="sc-fbtn" data-rtab="monthly">Monthly Roll-up</button>
+    </div>
+    <div id="rollup-view"></div>
+
+    <h3 style="margin-top:18px">Trade Log</h3>
+    <div class="sc-filters" id="trade-filters">
+      <button class="sc-fbtn on" data-tfilter="perf">Active &amp; Closed Trades</button>
+      <button class="sc-fbtn" data-tfilter="closed">Closed (Scored)</button>
+      <button class="sc-fbtn" data-tfilter="open">Open Positions</button>
+      <button class="sc-fbtn" data-tfilter="tax">Tax Resets</button>
+      <button class="sc-fbtn" data-tfilter="all">All Rows</button>
+      <select class="sc-select" id="src-filter" aria-label="Filter by proposer">
+        <option value="ALL">All proposers</option>
+        <option value="Conviction">Conviction</option>
+        <option value="Perp Desk">Perp Desk</option>
+        <option value="Pablo">Pablo</option>
+        <option value="unknown">unknown</option>
+      </select>
+      <select class="sc-select" id="venue-filter" aria-label="Filter by venue">
+        <option value="ALL">All venues</option>
+      </select>
+    </div>
+    <div class="sc-tbl-wrap" id="trade-log"></div>
+  </section>
+
+  <!-- 4. PLAN VS DONE & MISSED/PASSED -->
+  <section class="card wide" id="plan-vs-done-section">
+    <div class="sc-section-label">For Pablo · Daily Deployment Discipline</div>
+    <h2>Plan vs. Done</h2>
+    <p class="lead muted">Compares each night's deployment plan against what actually happened the next day. Auto-updates from <code>deploy/</code> as nightly plans are archived.</p>
+    <div class="sc-tbl-wrap" id="pvd-table"></div>
+
+    <h3 style="margin-top:20px">Weekly Missed &amp; Passed Ideas Attribution Log</h3>
+    <p class="note">High-ranked names we passed on or missed, scored against live prices so we can see which rules are too tight vs. which saved us. <a href="missed-ideas.json" target="_blank" rel="noopener">Raw JSON →</a></p>
+    <div class="sc-tbl-wrap" id="missed-table"></div>
+  </section>
 </main>
-<footer>This scorecard measures equal-weight price changes from weekly snapshots, not the book’s actual P&amp;L. Numbers are never invented. Nothing on this site places trades. See the <a href="charts.html">Charts</a> page for the live ranking.</footer>
-<script src="scorecard.20261202d.js"></script>
+
+<footer>Numbers are reconciled against live venue APIs and the journal. Nothing on this site places trades. · <a href="pace.html">Full Goal Pace</a> · <a href="signal-scorecard.html">Weekly Ranking Signal Scorecard</a></footer>
+
+<script src="scorecard.20261231a.js"></script>
 <script src="shell.20261212a.js"></script>
 <script src="refresh-all.20261217a.js"></script>
 </body></html>
