@@ -1,31 +1,32 @@
 {
-  "as_of": "2026-12-31T16:49:40.216449+00:00",
-  "as_of_et": "Dec 31, 11:49 AM ET",
+  "as_of": "2026-12-31T19:49:08.952272+00:00",
+  "as_of_et": "Dec 31, 2:49 PM ET",
   "timezone": "America/New_York",
   "book_name": "BG Portfolio Cockpit",
   "exclude_retirement": true,
   "interim": true,
   "version": "interim-2026.09.19-refresh",
   "totals": {
-    "book_usd": 516161.01,
-    "cash_usd": 75718.05,
-    "cash_gross": 79304.91,
-    "cash_net": 75718.05,
+    "book_usd": 487410.53,
+    "cash_usd": 76257.32,
+    "cash_gross": 79844.18,
+    "cash_net": 76257.32,
     "cash_breakdown": {
       "coinbase": 9659.81,
       "etrade": -3586.86,
       "robinhood": 1022.78,
-      "evm_acb6": 1475.95,
-      "evm_453e": 163.87,
-      "hyperliquid_free": 33316.01,
-      "hyperliquid_held_margin": 33666.49
+      "solana1": 746.52,
+      "evm_acb6": 1475.94,
+      "evm_453e": 163.86,
+      "hyperliquid_free": 34389.11,
+      "hyperliquid_held_margin": 32386.16
     },
-    "cash_free_net": 42051.56,
-    "cash_held_margin": 33666.49,
-    "cash_pct": 14.67,
-    "cash_gross_pct": 15.37,
+    "cash_free_net": 43871.16,
+    "cash_held_margin": 32386.16,
+    "cash_pct": 15.65,
+    "cash_gross_pct": 16.38,
     "cash_note": "cash = fiat + stablecoins (USDC/USDT/USDG/PYUSD/USDe/DAI...) across all venues and wallets; net subtracts negative margin cash. Already inside book_usd (not additive).",
-    "uPnL_usd": -61984.68,
+    "uPnL_usd": -62169.91,
     "note": "Book total includes Coinbase, E*TRADE, Robinhood, Hyperliquid perps (main + Conviction sub-account incl. its spot USDC), and all EVM/Solana wallet MVs from live Zerion/Helius. HL spot USDC not double-counted. Coinbase cost basis still incomplete for many transfer-ins.",
     "excluded": [
       "retirement"
@@ -37,11 +38,11 @@
       "name": "Coinbase",
       "kind": "broker",
       "status": "live",
-      "value": 215437.88,
+      "value": 215269.62,
       "cash": 9659.8,
       "cash_on_hold": 0.0,
       "cash_free": 9659.8,
-      "uPnL": -64832.81,
+      "uPnL": -65167.15,
       "position_count": 19,
       "note": "Qty from Coinbase Advanced Trade available+hold, plus staked balances, DEX-wallet tokens (PLATFORM_WALLET, e.g. STONK), and CCM equity/stock holdings (PLATFORM_CCM, e.g. POWL) from the portfolio breakdown (not added again when already in liquid qty). cash_on_hold = USD/USDC reserved by open orders. Live marks. V2 bank buys are fills only. Cost basis preserved from prior where fills incomplete (transfer-ins).",
       "sol_basis_fixed": true
@@ -51,9 +52,9 @@
       "name": "E*TRADE",
       "kind": "broker",
       "status": "stale",
-      "value": 72103.14,
+      "value": 72306.14,
       "cash": -3586.86,
-      "uPnL": 37170.94,
+      "uPnL": 37373.94,
       "position_count": 2,
       "completeness": "computed",
       "last_sync": "2026-12-14T19:22:14.158264+00:00",
@@ -62,8 +63,8 @@
       "connection_disabled": true,
       "disabled_date": "2026-12-15T07:49:30.169320Z",
       "stale": true,
-      "stale_reason": "connection disabled since Dec 15; last holdings sync Dec 14, 2:22 PM ET (406h ago)",
-      "age_h": 405.5,
+      "stale_reason": "connection disabled since Dec 15; last holdings sync Dec 14, 2:22 PM ET (408h ago)",
+      "age_h": 408.4,
       "manual_ledger_applied": [
         "etrade-20261224-order40-avgo-close",
         "etrade-20261224-order41-cbrs-roll"
@@ -75,17 +76,17 @@
       "name": "Robinhood",
       "kind": "broker",
       "status": "live",
-      "last_sync": "2026-12-30T17:28:05.072402+00:00",
-      "last_sync_et": "Dec 30, 12:28 PM ET",
-      "tx_last_sync": "2026-12-29",
+      "last_sync": "2026-12-31T18:38:50.819458+00:00",
+      "last_sync_et": "Dec 31, 1:38 PM ET",
+      "tx_last_sync": "2026-12-30",
       "connection_disabled": false,
       "disabled_date": null,
       "stale": false,
       "stale_reason": null,
-      "age_h": 23.4,
-      "value": 78775.87,
+      "age_h": 1.2,
+      "value": 78318.09,
       "cash": 1022.78,
-      "uPnL": -35161.83,
+      "uPnL": -35619.6,
       "position_count": 9,
       "completeness": "computed",
       "history": "robinhood_csv_2026-09-19",
@@ -97,9 +98,9 @@
       "kind": "perp",
       "status": "live",
       "wallet": "0x8E4387b4Ddaf01F6B70B5A477d22b0F22f8D500f",
-      "value": 94660.36,
+      "value": 95054.73,
       "cash": null,
-      "uPnL": 839.02,
+      "uPnL": 1242.9,
       "position_count": 6,
       "completeness": "computed",
       "note": "Perps equity from Hyperliquid clearinghouseState including HIP-3 builder dexes (xyz equity perps such as TSM). Spot USDC balance (spotClearinghouseState) added as cash; in unified/portfolio-margin accounts (userAbstraction) that spot balance already includes perps margin and PnL, so the account value is the spot pool only (no double count); otherwise perps accountValue excludes it."
@@ -125,10 +126,10 @@
       "kind": "wallet",
       "status": "live",
       "wallet": "F5DSyXxc6i1de548wSYCzMuEhnCC8KPwqv4Qj71QtmUi",
-      "value": 40788.53,
+      "value": 12047.65,
       "cash": null,
       "uPnL": null,
-      "position_count": 6,
+      "position_count": 7,
       "completeness": "computed",
       "note": "Helius DAS fungibles + native; JupSOL LST as staked. Native stake accounts included when present."
     },
@@ -138,7 +139,7 @@
       "kind": "wallet",
       "status": "live",
       "wallet": "9AT17mgyzesULv6D8CqiDqenFB7huACXJKSyuf5oNGNL",
-      "value": 1040.28,
+      "value": 1045.55,
       "cash": null,
       "uPnL": null,
       "position_count": 3,
@@ -155,12 +156,13 @@
       "cash": null,
       "uPnL": null,
       "position_count": 0,
-      "completeness": "computed",
+      "completeness": "partial",
       "chains": {},
-      "note": "Zerion portfolio $0 (legacy HL-labeled addr; unindexed historically).",
+      "note": "Zerion portfolio $0 (legacy HL-labeled addr; unindexed historically).. Zerion DeFi positions rate-limited; 0 previous DeFi position(s) carried forward",
       "evm_complex_cache": [],
       "zerion_portfolio_value": 0.0,
-      "zerion_portfolio_difference": 0.0
+      "zerion_portfolio_difference": 0.0,
+      "defi_warning": "Zerion DeFi positions rate-limited; 0 previous DeFi position(s) carried forward"
     },
     {
       "id": "evm_acb6",
@@ -168,18 +170,18 @@
       "kind": "wallet",
       "status": "live",
       "wallet": "0xACB6bE8D3E6A582e98dB6F4cDe91Ac6e705162aD",
-      "value": 11749.32,
+      "value": 11760.17,
       "cash": null,
       "uPnL": null,
       "position_count": 12,
-      "completeness": "computed",
+      "completeness": "partial",
       "chains": {
-        "base": 7511.05,
-        "robinhood": 2701.25,
-        "ethereum": 1476.71,
-        "binance-smart-chain": 60.31
+        "base": 7503.17,
+        "robinhood": 2719.96,
+        "ethereum": 1476.68,
+        "binance-smart-chain": 60.36
       },
-      "note": "Zerion all-chains; base $7,511, robinhood $2,701, ethereum $1,477, binance-smart-chain $60",
+      "note": "Zerion all-chains; base $7,503, robinhood $2,720, ethereum $1,477, binance-smart-chain $60. Zerion DeFi positions rate-limited; 3 previous DeFi position(s) carried forward",
       "evm_complex_cache": [
         {
           "id": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913-base-cygnus finance yield: usdc pool-deposit",
@@ -187,13 +189,15 @@
           "symbol": "USDC",
           "name": "Cygnus Finance Yield: USDC Pool",
           "amount": 1e-06,
-          "value_usd": 9.99654e-07,
-          "price_usd": 0.999654,
+          "value_usd": 9.996429999999998e-07,
+          "price_usd": 0.999643,
           "chain": "base",
           "position_type": "deposit",
           "protocol": "Cygnus Finance",
           "feed": "only_complex",
-          "last_seen": "2026-12-31T16:49:41.340731+00:00"
+          "last_seen": "2026-12-31T16:49:41.340731+00:00",
+          "carried_from": "2026-12-31T16:49:41.340731+00:00",
+          "carry_price_source": "current Zerion wallet feed"
         },
         {
           "id": "0x321b7ff75154472b18edb199033ff4d116f340ff-base-venice svvv pool-reward",
@@ -201,13 +205,15 @@
           "symbol": "sVVV",
           "name": "Venice sVVV Pool",
           "amount": 0.4592215260107382,
-          "value_usd": 15.97824614108004,
-          "price_usd": 34.794201134000005,
+          "value_usd": 15.944052666843044,
+          "price_usd": 34.7197414837,
           "chain": "base",
           "position_type": "reward",
           "protocol": "Venice",
           "feed": "only_complex",
-          "last_seen": "2026-12-31T16:49:41.340731+00:00"
+          "last_seen": "2026-12-31T16:49:41.340731+00:00",
+          "carried_from": "2026-12-31T16:49:41.340731+00:00",
+          "carry_price_source": "current Zerion VVV feed"
         },
         {
           "id": "0x321b7ff75154472b18edb199033ff4d116f340ff-base-venice svvv pool-staked",
@@ -215,17 +221,20 @@
           "symbol": "sVVV",
           "name": "Venice sVVV Pool",
           "amount": 212.9264807054623,
-          "value_usd": 7408.606796420627,
-          "price_usd": 34.794201134000005,
+          "value_usd": 7400.727746096174,
+          "price_usd": 34.7571975152,
           "chain": "base",
           "position_type": "staked",
           "protocol": "Venice",
           "feed": "only_complex",
-          "last_seen": "2026-12-31T16:49:41.340731+00:00"
+          "last_seen": "2026-12-31T16:49:41.340731+00:00",
+          "carried_from": "2026-12-31T16:49:41.340731+00:00",
+          "carry_price_source": "current Zerion wallet feed"
         }
       ],
-      "zerion_portfolio_value": 11749.23,
-      "zerion_portfolio_difference": -0.09
+      "zerion_portfolio_value": 11760.35,
+      "zerion_portfolio_difference": 0.18,
+      "defi_warning": "Zerion DeFi positions rate-limited; 3 previous DeFi position(s) carried forward"
     },
     {
       "id": "evm_453e",
@@ -233,19 +242,19 @@
       "kind": "wallet",
       "status": "live",
       "wallet": "0x453e101591d317982AADebB66E8677500168E1DE",
-      "value": 1564.05,
+      "value": 1566.8,
       "cash": null,
       "uPnL": null,
       "position_count": 7,
-      "completeness": "computed",
+      "completeness": "partial",
       "chains": {
-        "zksync-era": 809.96,
-        "ethereum": 603.27,
-        "binance-smart-chain": 150.77,
+        "zksync-era": 810.7,
+        "ethereum": 605.27,
+        "binance-smart-chain": 150.78,
         "base": 0.04,
         "monad": 0.01
       },
-      "note": "Zerion all-chains; zksync-era $810, ethereum $603, binance-smart-chain $151, base $0, monad $0",
+      "note": "Zerion all-chains; zksync-era $811, ethereum $605, binance-smart-chain $151, base $0, monad $0. Zerion DeFi positions rate-limited; 3 previous DeFi position(s) carried forward",
       "evm_complex_cache": [
         {
           "id": "base-ethereum-swell yield: eth pool-deposit",
@@ -253,27 +262,32 @@
           "symbol": "ETH",
           "name": "Swell Yield: ETH Pool",
           "amount": 2.2e-15,
-          "value_usd": 3.4272288000000002e-12,
-          "price_usd": 1586.68,
+          "value_usd": 3.4925659999999996e-12,
+          "price_usd": 1587.53,
           "chain": "ethereum",
           "position_type": "deposit",
           "protocol": "Swell",
           "feed": "only_complex",
-          "last_seen": "2026-12-31T16:49:41.341001+00:00"
+          "last_seen": "2026-12-31T16:49:41.341001+00:00",
+          "carried_from": "2026-12-31T16:49:41.341001+00:00",
+          "carry_price_source": "current Zerion wallet feed"
         },
         {
           "id": "base-ethereum-superverse dao nft staked-reward",
           "impl": "ethereum:",
           "symbol": "ETH",
           "name": "SuperVerse DAO NFT Staked",
-          "amount": 0.0251750571218057,
-          "value_usd": 39.9447596340267,
-          "price_usd": 1586.68,
+          "amount": 0.02517505712180572,
+          "value_usd": 39.96615843258023,
+          "price_usd": 1587.53,
           "chain": "ethereum",
           "position_type": "reward",
           "protocol": "SuperVerse",
           "feed": "only_complex",
-          "last_seen": "2026-12-31T16:49:41.341001+00:00"
+          "last_seen": "2026-12-31T16:49:41.341001+00:00",
+          "carried_from": "2026-12-31T16:49:41.341001+00:00",
+          "onchain_verified": true,
+          "carry_price_source": "current Zerion wallet feed"
         },
         {
           "id": "0xe53ec727dbdeb9e2d5456c3be40cff031ab40a55-ethereum-superverse dao nft staked-staked",
@@ -281,17 +295,21 @@
           "symbol": "SUPER",
           "name": "SuperVerse DAO NFT Staked",
           "amount": 5205.57939096,
-          "value_usd": 521.1049517895608,
-          "price_usd": 0.100105082,
+          "value_usd": 523.0528691864993,
+          "price_usd": 0.10047927999999999,
           "chain": "ethereum",
           "position_type": "staked",
           "protocol": "SuperVerse",
           "feed": "only_complex",
-          "last_seen": "2026-12-31T16:49:41.341001+00:00"
+          "last_seen": "2026-12-31T16:49:41.341001+00:00",
+          "carried_from": "2026-12-31T16:49:41.341001+00:00",
+          "onchain_verified": true,
+          "carry_price_source": "DefiLlama"
         }
       ],
-      "zerion_portfolio_value": 1565.23,
-      "zerion_portfolio_difference": 1.18
+      "zerion_portfolio_value": 1565.51,
+      "zerion_portfolio_difference": -1.29,
+      "defi_warning": "Zerion DeFi positions rate-limited; 3 previous DeFi position(s) carried forward"
     },
     {
       "id": "evm_622f",
@@ -299,20 +317,21 @@
       "kind": "wallet",
       "status": "live",
       "wallet": "0x622Fad71b701A0249e69BD723415415A6D0bfdda",
-      "value": 28.31,
+      "value": 28.34,
       "cash": null,
       "uPnL": null,
       "position_count": 1,
-      "completeness": "computed",
+      "completeness": "partial",
       "chains": {
-        "base": 27.97,
+        "base": 28.0,
         "ethereum": 0.32,
         "robinhood": 0.02
       },
-      "note": "Zerion all-chains; base $28, ethereum $0, robinhood $0",
+      "note": "Zerion all-chains; base $28, ethereum $0, robinhood $0. Zerion DeFi positions rate-limited; 0 previous DeFi position(s) carried forward",
       "evm_complex_cache": [],
-      "zerion_portfolio_value": 28.32,
-      "zerion_portfolio_difference": 0.01
+      "zerion_portfolio_value": 28.33,
+      "zerion_portfolio_difference": -0.01,
+      "defi_warning": "Zerion DeFi positions rate-limited; 0 previous DeFi position(s) carried forward"
     },
     {
       "id": "evm_hl_spot",
@@ -320,17 +339,17 @@
       "kind": "wallet",
       "status": "live",
       "wallet": "0x8E4387b4Ddaf01F6B70B5A477d22b0F22f8D500f",
-      "value": 13.27,
+      "value": 13.44,
       "cash": null,
       "uPnL": null,
       "position_count": 1,
       "completeness": "partial",
       "chains": {
-        "hyperevm": 13.27
+        "hyperevm": 13.44
       },
       "note": "No EVM/token balances on Zerion; Hyperliquid perps equity lives in Hyperliquid account (spot USDC is perp collateral, not double-counted).. Zerion DeFi positions rate-limited; 0 previous DeFi position(s) carried forward",
       "evm_complex_cache": [],
-      "zerion_portfolio_value": 13.27,
+      "zerion_portfolio_value": 13.44,
       "zerion_portfolio_difference": -0.0,
       "defi_warning": "Zerion DeFi positions rate-limited; 0 previous DeFi position(s) carried forward"
     }
@@ -342,11 +361,11 @@
         "kind": "stock",
         "qty": 200,
         "cost_basis": 202.0068,
-        "mark": 387.45,
-        "mv": 77490.0,
+        "mark": 388.74,
+        "mv": 77748.0,
         "cost_total": 40401.36,
-        "uPnL": 37088.64,
-        "uPnL_pct": 91.8,
+        "uPnL": 37346.64,
+        "uPnL_pct": 92.44,
         "opened": "2023-10-24",
         "mark_source": "yfinance (E*TRADE SnapTrade stale)",
         "buyer": "P"
@@ -356,11 +375,11 @@
         "kind": "option",
         "qty": -1,
         "cost_basis": 18.823,
-        "mark": 18.0,
-        "mv": -1800.0,
-        "uPnL": 82.3,
+        "mark": 18.55,
+        "mv": -1855.0,
+        "uPnL": 27.3,
         "cost_total": 1882.3,
-        "uPnL_pct": 4.37,
+        "uPnL_pct": 1.45,
         "mark_source": "yfinance mid/last",
         "buyer": "P",
         "basis_source": "Rolled up from short Mar 19 2027 $95P for $4.11 net credit (E*TRADE order #41, Dec 24 2026). Cost basis = prior $95P credit $14.713 + $4.11 roll credit (roll-chain credit).",
@@ -373,11 +392,11 @@
         "kind": "stock",
         "qty": 100,
         "cost_basis": 325.68,
-        "mark": 191.16,
-        "mv": 19116.0,
+        "mark": 190.165,
+        "mv": 19016.5,
         "cost_total": 32568.0,
-        "uPnL": -13452.0,
-        "uPnL_pct": -41.3,
+        "uPnL": -13551.5,
+        "uPnL_pct": -41.61,
         "basis_source": "Manager 2026-10-16: real basis = $365 assignment less all CSP roll-chain credits ($3,932 since 2026-09-17)",
         "buyer": "P",
         "basis_status": "owner_estimate"
@@ -387,11 +406,11 @@
         "kind": "stock",
         "qty": 110.022928,
         "cost_basis": 478.1441,
-        "mark": 387.52,
-        "mv": 42636.09,
+        "mark": 388.74,
+        "mv": 42770.31,
         "cost_total": 52606.81,
-        "uPnL": -9970.73,
-        "uPnL_pct": -18.95,
+        "uPnL": -9836.5,
+        "uPnL_pct": -18.7,
         "lots": [
           {
             "qty": 10.0,
@@ -420,11 +439,11 @@
         "kind": "stock",
         "qty": 100,
         "cost_basis": 115.701,
-        "mark": 70.15,
-        "mv": 7015.0,
+        "mark": 69.705,
+        "mv": 6970.5,
         "cost_total": 11570.1,
-        "uPnL": -4555.1,
-        "uPnL_pct": -39.37,
+        "uPnL": -4599.6,
+        "uPnL_pct": -39.75,
         "buyer": "P"
       },
       {
@@ -432,11 +451,11 @@
         "kind": "option",
         "qty": 2,
         "cost_basis": 44.0,
-        "mark": 41.8,
-        "mv": 8360.0,
+        "mark": 41.53,
+        "mv": 8306.0,
         "cost_total": 8800.0,
-        "uPnL": -440.0,
-        "uPnL_pct": -5.0,
+        "uPnL": -494.0,
+        "uPnL_pct": -5.61,
         "buyer": "P"
       },
       {
@@ -444,11 +463,11 @@
         "kind": "option",
         "qty": -1,
         "cost_basis": 94.5,
-        "mark": 95.8,
-        "mv": -9580.0,
+        "mark": 95.7,
+        "mv": -9570.0,
         "cost_total": 9450.0,
-        "uPnL": -130.0,
-        "uPnL_pct": -1.38,
+        "uPnL": -120.0,
+        "uPnL_pct": -1.27,
         "buyer": "P"
       },
       {
@@ -456,11 +475,11 @@
         "kind": "option",
         "qty": 2,
         "cost_basis": 31.65,
-        "mark": 31.38,
-        "mv": 6276.0,
+        "mark": 30.88,
+        "mv": 6176.0,
         "cost_total": 6330.0,
-        "uPnL": -54.0,
-        "uPnL_pct": -0.85,
+        "uPnL": -154.0,
+        "uPnL_pct": -2.43,
         "buyer": "P"
       },
       {
@@ -468,11 +487,11 @@
         "kind": "option",
         "qty": 2,
         "cost_basis": 30.0,
-        "mark": 26.6,
-        "mv": 5320.0,
+        "mark": 26.25,
+        "mv": 5250.0,
         "cost_total": 6000.0,
-        "uPnL": -680.0,
-        "uPnL_pct": -11.33,
+        "uPnL": -750.0,
+        "uPnL_pct": -12.5,
         "buyer": "P"
       },
       {
@@ -480,11 +499,11 @@
         "kind": "option",
         "qty": -2,
         "cost_basis": 20.5,
-        "mark": 17.95,
-        "mv": -3590.0,
+        "mark": 18.45,
+        "mv": -3690.0,
         "cost_total": 4100.0,
-        "uPnL": 510.0,
-        "uPnL_pct": 12.44,
+        "uPnL": 410.0,
+        "uPnL_pct": 10.0,
         "buyer": "P"
       },
       {
@@ -492,11 +511,11 @@
         "kind": "option",
         "qty": 2,
         "cost_basis": 42.95,
-        "mark": 11.0,
-        "mv": 2200.0,
+        "mark": 10.33,
+        "mv": 2066.0,
         "cost_total": 8590.0,
-        "uPnL": -6390.0,
-        "uPnL_pct": -74.39,
+        "uPnL": -6524.0,
+        "uPnL_pct": -75.95,
         "buyer": "P"
       }
     ],
@@ -506,15 +525,15 @@
         "kind": "perp",
         "qty": 220.0,
         "entry": 32.7585,
-        "mark": 34.7467,
+        "mark": 34.693,
         "leverage": 3.0,
         "leverage_type": "cross",
-        "uPnL": 437.39,
-        "margin": 2548.09,
+        "uPnL": 425.58,
+        "margin": 2544.15,
         "liq": null,
-        "mv": 2985.48,
+        "mv": 2969.73,
         "side": "long",
-        "notional": 7644.27,
+        "notional": 7632.46,
         "equity_in_pool": true,
         "buyer": "P"
       },
@@ -523,20 +542,20 @@
         "kind": "perp",
         "qty": 108.0,
         "entry": 161.9814,
-        "mark": 154.81,
+        "mark": 154.62,
         "leverage": 4.0,
         "leverage_type": "isolated",
-        "uPnL": -774.52,
-        "margin": 3581.66,
-        "liq": 128.0489109064,
-        "mv": 2807.14,
+        "uPnL": -795.04,
+        "margin": 3560.83,
+        "liq": 128.0519620078,
+        "mv": 2765.79,
         "side": "long",
         "ticker": "MRVL",
         "venue": "Hyperliquid",
         "instrument": "perp",
         "dex": "xyz",
         "market": "xyz:MRVL",
-        "notional": 16719.48,
+        "notional": 16698.96,
         "equity_in_pool": true,
         "buyer": "P"
       },
@@ -545,20 +564,20 @@
         "kind": "perp",
         "qty": 99.0,
         "entry": 150.2092,
-        "mark": 149.78,
+        "mark": 151.73,
         "leverage": 4.0,
         "leverage_type": "isolated",
-        "uPnL": -42.5,
-        "margin": 3630.73,
-        "liq": 116.0060722404,
-        "mv": 3588.23,
+        "uPnL": 150.55,
+        "margin": 3823.38,
+        "liq": 116.0102472831,
+        "mv": 3973.93,
         "side": "long",
         "ticker": "SPCX",
         "venue": "Hyperliquid",
         "instrument": "perp",
         "dex": "xyz",
         "market": "xyz:SPCX",
-        "notional": 14828.22,
+        "notional": 15021.27,
         "equity_in_pool": true,
         "buyer": "P"
       },
@@ -567,29 +586,29 @@
         "kind": "perp",
         "qty": 27.0,
         "entry": 380.957,
-        "mark": 386.41,
+        "mark": 387.54,
         "leverage": 5.0,
         "leverage_type": "isolated",
-        "uPnL": 147.23,
-        "margin": 2135.94,
-        "liq": 323.4746909552,
-        "mv": 2283.17,
+        "uPnL": 177.74,
+        "margin": 2165.79,
+        "liq": 323.5006645614,
+        "mv": 2343.53,
         "side": "long",
         "ticker": "AVGO",
         "venue": "Hyperliquid",
         "instrument": "perp",
         "dex": "xyz",
         "market": "xyz:AVGO",
-        "notional": 10433.07,
+        "notional": 10463.58,
         "equity_in_pool": true,
         "buyer": "P"
       },
       {
         "symbol": "USDC",
         "kind": "cash",
-        "qty": 66982.5,
+        "qty": 66775.27,
         "mark": 1.0,
-        "mv": 66982.5,
+        "mv": 66775.27,
         "position_type": "spot",
         "buyer": "P"
       },
@@ -597,15 +616,15 @@
         "symbol": "HYPE",
         "kind": "crypto",
         "qty": 229.89386004,
-        "mark": 69.6575,
-        "mv": 16013.83,
+        "mark": 70.5825,
+        "mv": 16226.48,
         "position_type": "spot",
         "venue": "Hyperliquid",
         "instrument": "spot",
         "hl_spot_token": true,
         "cost_total": 14942.41,
         "cost_basis": 64.997,
-        "uPnL": 1071.42,
+        "uPnL": 1284.07,
         "basis_status": "hl_entryNtl",
         "buyer": "P"
       }
@@ -616,12 +635,12 @@
         "kind": "crypto",
         "qty": 1.80621908,
         "cost_basis": 69155.94,
-        "mark": 49089.03,
-        "mv": 88665.54,
-        "uPnL": -36245.24,
+        "mark": 49251.8,
+        "mv": 88959.54,
+        "uPnL": -35951.24,
         "basis_status": "incomplete_history_short",
         "mark_source": "Coinbase BTC-USD",
-        "mark_time": "2026-12-31T16:48:43.005149+00:00",
+        "mark_time": "2026-12-31T19:48:04.899531+00:00",
         "buyer": "++"
       },
       {
@@ -629,12 +648,12 @@
         "kind": "crypto",
         "qty": 225.13942663,
         "cost_basis": 220.0,
-        "mark": 153.98,
-        "mv": 34666.97,
-        "uPnL": -14863.7,
+        "mark": 152.58,
+        "mv": 34351.77,
+        "uPnL": -15178.9,
         "basis_status": "incomplete_history_short",
         "mark_source": "Coinbase TAO-USD",
-        "mark_time": "2026-12-31T16:48:43.224520+00:00",
+        "mark_time": "2026-12-31T19:47:53.111722+00:00",
         "buyer": "P"
       },
       {
@@ -642,14 +661,14 @@
         "kind": "crypto",
         "qty": 275.422864683,
         "cost_basis": 85.54065406002368,
-        "mark": 59.28,
-        "mv": 16327.07,
-        "uPnL": -7232.78,
+        "mark": 59.33,
+        "mv": 16340.84,
+        "uPnL": -7219.01,
         "basis_status": "coinbase_staked_avg_entry",
         "position_type": "staked",
         "name": "Staked SOL (Coinbase)",
         "mark_source": "Coinbase SOL-USD",
-        "mark_time": "2026-12-31T16:48:45.228683+00:00",
+        "mark_time": "2026-12-31T19:48:07.682568+00:00",
         "buyer": "++"
       },
       {
@@ -657,14 +676,14 @@
         "kind": "crypto",
         "qty": 6.5510229560042275,
         "cost_basis": 1300.0,
-        "mark": 1585.55,
-        "mv": 10386.97,
-        "uPnL": 1870.64,
+        "mark": 1587.16,
+        "mv": 10397.52,
+        "uPnL": 1881.19,
         "basis_status": "owner_estimate",
         "mark_source": "Coinbase ETH-USD",
-        "mark_time": "2026-12-31T16:48:44.634708+00:00",
+        "mark_time": "2026-12-31T19:48:05.549335+00:00",
         "cost_total": 8516.33,
-        "uPnL_pct": 21.97,
+        "uPnL_pct": 22.09,
         "basis_source": "Manager's estimate 2026-10-13: most/all ETH bought ~ $1,300 (not fill-verified)",
         "plan": "EXIT (target 0%)"
       },
@@ -683,9 +702,9 @@
         "kind": "option",
         "qty": 2.0,
         "cost_basis": 48.5,
-        "mark": 47.71,
-        "mv": 9542.0,
-        "uPnL": -158.0,
+        "mark": 45.6,
+        "mv": 9120.0,
+        "uPnL": -580.0,
         "cost_total": 9700.0,
         "basis_status": "coinbase_option_fill_avg",
         "position_type": "coinbase_ccm_equity_option",
@@ -696,9 +715,9 @@
         "kind": "stock",
         "qty": 100.0,
         "cost_basis": 95.39,
-        "mark": 87.28,
-        "mv": 8728.0,
-        "uPnL": -811.15,
+        "mark": 86.51,
+        "mv": 8651.0,
+        "uPnL": -888.15,
         "cost_total": 9539.15,
         "basis_status": "coinbase_equity_avg_entry",
         "position_type": "coinbase_ccm_equity",
@@ -709,12 +728,12 @@
         "kind": "crypto",
         "qty": 14021.462458894,
         "cost_basis": null,
-        "mark": 0.5401,
-        "mv": 7572.99,
+        "mark": 0.5465,
+        "mv": 7662.73,
         "uPnL": null,
         "basis_status": "incomplete_no_fills",
         "mark_source": "Coinbase SUI-USD",
-        "mark_time": "2026-12-31T16:48:39.325463+00:00",
+        "mark_time": "2026-12-31T19:48:02.577222+00:00",
         "buyer": "A"
       },
       {
@@ -722,9 +741,9 @@
         "kind": "option",
         "qty": 2.0,
         "cost_basis": 33.85,
-        "mark": 31.0,
-        "mv": 6200.0,
-        "uPnL": -570.0,
+        "mark": 31.53,
+        "mv": 6306.0,
+        "uPnL": -464.0,
         "cost_total": 6770.0,
         "basis_status": "coinbase_option_fill_avg",
         "position_type": "coinbase_ccm_equity_option",
@@ -735,9 +754,9 @@
         "kind": "stock",
         "qty": 40.0,
         "cost_basis": 154.85,
-        "mark": 152.95,
-        "mv": 6118.0,
-        "uPnL": -75.82,
+        "mark": 151.97,
+        "mv": 6079.0,
+        "uPnL": -114.82,
         "cost_total": 6193.82,
         "basis_status": "coinbase_equity_avg_entry",
         "position_type": "coinbase_ccm_equity",
@@ -748,9 +767,9 @@
         "kind": "option",
         "qty": 2.0,
         "cost_basis": 33.0,
-        "mark": 28.64,
-        "mv": 5728.0,
-        "uPnL": -872.0,
+        "mark": 28.9,
+        "mv": 5780.0,
+        "uPnL": -820.0,
         "cost_total": 6600.0,
         "basis_status": "coinbase_option_fill_avg",
         "position_type": "coinbase_ccm_equity_option",
@@ -761,42 +780,42 @@
         "kind": "crypto",
         "qty": 42479.14666137,
         "cost_basis": null,
-        "mark": 0.1079,
-        "mv": 4583.5,
+        "mark": 0.1097,
+        "mv": 4659.96,
         "uPnL": null,
         "basis_status": "incomplete_no_fills",
         "mark_source": "Coinbase PONS-USD",
-        "mark_time": "2026-12-31T16:48:19.385854+00:00"
+        "mark_time": "2026-12-31T19:47:38.138507+00:00"
       },
       {
         "symbol": "HYPE",
         "kind": "crypto",
         "qty": 59.44299052,
         "cost_basis": 82.05,
-        "mark": 69.71,
-        "mv": 4143.77,
-        "uPnL": -733.53,
+        "mark": 70.67,
+        "mv": 4200.84,
+        "uPnL": -676.46,
         "basis_status": "solid_fifo",
         "mark_source": "Coinbase HYPE-USD",
-        "mark_time": "2026-12-31T16:48:40.239236+00:00"
+        "mark_time": "2026-12-31T19:48:04.611527+00:00"
       },
       {
         "symbol": "ETH (staked)",
         "kind": "crypto",
         "qty": 1.3655554,
         "cost_basis": 1300.0,
-        "mark": 1585.55,
-        "mv": 2165.16,
-        "uPnL": 389.94,
+        "mark": 1587.16,
+        "mv": 2167.35,
+        "uPnL": 392.13,
         "basis_status": "owner_estimate",
         "position_type": "staked",
         "name": "Staked ETH (Coinbase)",
         "unstaking_pending": true,
         "book_note": "Unstaking on Coinbase (requested Dec 18, 2026); still owned, arrives in the ETH wallet when the unstake finishes.",
         "mark_source": "Coinbase ETH-USD",
-        "mark_time": "2026-12-31T16:48:44.634708+00:00",
+        "mark_time": "2026-12-31T19:48:05.549335+00:00",
         "cost_total": 1775.22,
-        "uPnL_pct": 21.97,
+        "uPnL_pct": 22.09,
         "basis_source": "Manager's estimate 2026-10-13: most/all ETH bought ~ $1,300 (not fill-verified)",
         "plan": "EXIT (target 0%)"
       },
@@ -805,9 +824,9 @@
         "kind": "crypto",
         "qty": 8000.1367,
         "cost_basis": 0.2347167287652501,
-        "mark": 0.06464108294549517,
-        "mv": 517.14,
-        "uPnL": -1360.63,
+        "mark": 0.06317446550632067,
+        "mv": 505.4,
+        "uPnL": -1372.36,
         "basis_status": "coinbase_breakdown_avg_entry",
         "position_type": "coinbase_dex_wallet",
         "name": "STONK (Coinbase DEX wallet)",
@@ -819,9 +838,9 @@
         "kind": "crypto",
         "qty": 15036.34,
         "cost_basis": 0.1662638677095928,
-        "mark": 0.028624088042701883,
-        "mv": 430.4,
-        "uPnL": -2069.6,
+        "mark": 0.028291294291030927,
+        "mv": 425.4,
+        "uPnL": -2074.6,
         "basis_status": "coinbase_breakdown_avg_entry",
         "position_type": "coinbase_dex_wallet",
         "name": "ZCAT (Coinbase DEX wallet)",
@@ -833,12 +852,12 @@
         "kind": "crypto",
         "qty": 153.0,
         "cost_basis": null,
-        "mark": 0.01674507,
-        "mv": 2.56,
+        "mark": 0.01607864,
+        "mv": 2.46,
         "uPnL": null,
         "basis_status": "incomplete_no_fills",
         "mark_source": "CoinGecko (vulcan-forged)",
-        "mark_time": "2026-12-31T16:48:36+00:00",
+        "mark_time": "2026-12-31T19:48:03+00:00",
         "price_warning": "Coinbase status delisted; Coinbase trading disabled; Coinbase ticker unavailable"
       },
       {
@@ -856,21 +875,21 @@
         "kind": "crypto",
         "qty": 8.86344144e-05,
         "cost_basis": null,
-        "mark": 0.04256,
+        "mark": 0.04217,
         "mv": 0.0,
         "uPnL": null,
         "basis_status": "incomplete_no_fills",
         "mark_source": "Coinbase SKY-USD",
-        "mark_time": "2026-12-31T16:48:42.923726+00:00"
+        "mark_time": "2026-12-31T19:46:11.470669+00:00"
       }
     ],
     "solana1": [
       {
         "symbol": "JupSOL \u00b7 LST",
         "kind": "defi",
-        "qty": 505.051505809,
-        "mark": 72.7185,
-        "mv": 36726.6,
+        "qty": 98.734446251,
+        "mark": 72.8382,
+        "mv": 7191.64,
         "chain": "solana",
         "position_type": "staked",
         "protocol": "LST",
@@ -878,18 +897,18 @@
         "mint": "jupSoLaHXQiZZTSfEWMTRRgpnyFm8f6sZdosWBjx93v",
         "buyer": "P",
         "cost_basis": 149.2592,
-        "cost_total": 75383.6,
-        "uPnL": -38657.0,
-        "uPnL_pct": -51.28,
+        "cost_total": 14737.03,
+        "uPnL": -7545.39,
+        "uPnL_pct": -51.2,
         "basis_status": "fifo",
         "basis_source": "our FIFO over full on-chain history (Zerion + explorer cross-check)"
       },
       {
         "symbol": "SOL",
         "kind": "crypto",
-        "qty": 32.274097132,
-        "mark": 59.2382,
-        "mv": 1911.86,
+        "qty": 32.271793996,
+        "mark": 59.3322,
+        "mv": 1914.76,
         "chain": "solana",
         "position_type": "wallet",
         "protocol": null,
@@ -897,9 +916,9 @@
         "mint": null,
         "buyer": "P",
         "cost_basis": 137.1776,
-        "cost_total": 4427.28,
-        "uPnL": -2515.42,
-        "uPnL_pct": -56.82,
+        "cost_total": 4426.97,
+        "uPnL": -2512.21,
+        "uPnL_pct": -56.75,
         "basis_status": "fifo",
         "basis_source": "our FIFO over full on-chain history (Zerion + explorer cross-check)"
       },
@@ -908,7 +927,7 @@
         "kind": "crypto",
         "qty": 572227.695323,
         "mark": 0.0026,
-        "mv": 1470.59,
+        "mv": 1487.79,
         "chain": "solana",
         "position_type": "wallet",
         "protocol": null,
@@ -920,11 +939,27 @@
         "basis_source": null
       },
       {
+        "symbol": "USDC",
+        "kind": "crypto",
+        "qty": 746.743221,
+        "mark": 0.9997,
+        "mv": 746.52,
+        "chain": "solana",
+        "position_type": "wallet",
+        "protocol": null,
+        "name": "USD Coin",
+        "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "buyer": "P",
+        "basis_status": "unknown",
+        "basis_reason": "no transaction history found for this token",
+        "basis_source": null
+      },
+      {
         "symbol": "SAFEMARS",
         "kind": "crypto",
         "qty": 1647805.979987,
         "mark": 0.0004,
-        "mv": 581.82,
+        "mv": 607.95,
         "chain": "solana",
         "position_type": "wallet",
         "protocol": null,
@@ -933,17 +968,17 @@
         "buyer": "P",
         "cost_basis": 0.00063877,
         "cost_total": 1052.57,
-        "uPnL": -470.75,
-        "uPnL_pct": -44.72,
+        "uPnL": -444.62,
+        "uPnL_pct": -42.24,
         "basis_status": "fifo",
         "basis_source": "our FIFO over full on-chain history (Zerion + explorer cross-check)"
       },
       {
         "symbol": "SPCXx",
         "kind": "crypto",
-        "qty": 0.19806655,
-        "mark": 148.6114,
-        "mv": 29.43,
+        "qty": 0.20235536,
+        "mark": 151.4785,
+        "mv": 30.65,
         "chain": "solana",
         "position_type": "wallet",
         "protocol": null,
@@ -951,9 +986,9 @@
         "mint": "Xs3oZwbHvqis4NYcf4YKWmEia2eC84wSiVrcYcTqpH8",
         "buyer": "P",
         "cost_basis": 154.6955,
-        "cost_total": 30.64,
-        "uPnL": -1.21,
-        "uPnL_pct": -3.95,
+        "cost_total": 31.3,
+        "uPnL": -0.65,
+        "uPnL_pct": -2.09,
         "basis_status": "fifo",
         "basis_source": "our FIFO over full on-chain history (Zerion + explorer cross-check)"
       },
@@ -993,8 +1028,8 @@
         "symbol": "SOL (staked)",
         "kind": "crypto",
         "qty": 1.1162,
-        "mark": 59.2382,
-        "mv": 66.12,
+        "mark": 59.3322,
+        "mv": 66.23,
         "chain": "solana",
         "position_type": "staked",
         "protocol": "native stake",
@@ -1026,7 +1061,7 @@
         "kind": "crypto",
         "qty": 170773.888417,
         "mark": 0.0026,
-        "mv": 438.88,
+        "mv": 444.01,
         "chain": "solana",
         "position_type": "wallet",
         "protocol": null,
@@ -1035,8 +1070,8 @@
         "buyer": "P",
         "cost_basis": 0.01264684,
         "cost_total": 2159.75,
-        "uPnL": -1720.87,
-        "uPnL_pct": -79.68,
+        "uPnL": -1715.74,
+        "uPnL_pct": -79.44,
         "basis_status": "fifo",
         "basis_source": "our FIFO over full on-chain history (Zerion + explorer cross-check)"
       },
@@ -1044,8 +1079,8 @@
         "symbol": "SOL",
         "kind": "crypto",
         "qty": 1.432811385,
-        "mark": 59.2382,
-        "mv": 84.88,
+        "mark": 59.3322,
+        "mv": 85.01,
         "chain": "solana",
         "position_type": "wallet",
         "protocol": null,
@@ -1076,12 +1111,15 @@
         "symbol": "sVVV",
         "kind": "crypto",
         "qty": 212.9264807054623,
-        "mark": 34.794201134000005,
-        "mv": 7408.61,
+        "mark": 34.7571975152,
+        "mv": 7400.73,
         "chain": "base",
         "position_type": "staked",
         "name": "Venice sVVV Pool",
         "impl": "base:0x321b7ff75154472b18edb199033ff4d116f340ff",
+        "carried_from": "2026-12-31T16:49:41.340731+00:00",
+        "mark_source": "current Zerion wallet feed",
+        "book_note": "Zerion DeFi feed unavailable; position carried forward.",
         "zerion_id": "0x321b7ff75154472b18edb199033ff4d116f340ff-base-venice svvv pool-staked",
         "buyer": "P",
         "basis_status": "unknown",
@@ -1092,8 +1130,8 @@
         "symbol": "PONS",
         "kind": "crypto",
         "qty": 24713,
-        "mark": 0.1089414488,
-        "mv": 2692.27,
+        "mark": 0.10969832299999999,
+        "mv": 2710.97,
         "chain": "robinhood",
         "position_type": "wallet",
         "name": "Asset",
@@ -1101,8 +1139,8 @@
         "buyer": "A",
         "cost_basis": 0.54,
         "cost_total": 13345.02,
-        "uPnL": -10652.75,
-        "uPnL_pct": -79.83,
+        "uPnL": -10634.05,
+        "uPnL_pct": -79.69,
         "basis_status": "verified",
         "basis_source": "owner-stated cost $0.54 x 24,713 PONS (owner sent tokens; per Manager 2026-10-13)"
       },
@@ -1110,8 +1148,8 @@
         "symbol": "USDC",
         "kind": "crypto",
         "qty": 1470.0001,
-        "mark": 0.999654,
-        "mv": 1469.49,
+        "mark": 0.999643,
+        "mv": 1469.48,
         "chain": "ethereum",
         "position_type": "wallet",
         "name": "Asset",
@@ -1119,8 +1157,8 @@
         "buyer": "P",
         "cost_basis": 1.0004,
         "cost_total": 1470.59,
-        "uPnL": -1.1,
-        "uPnL_pct": -0.07,
+        "uPnL": -1.11,
+        "uPnL_pct": -0.08,
         "basis_status": "fifo",
         "basis_source": "our FIFO over full on-chain history (Zerion + explorer cross-check)"
       },
@@ -1128,8 +1166,8 @@
         "symbol": "ETH",
         "kind": "crypto",
         "qty": 0.0493202930243603,
-        "mark": 1586.68,
-        "mv": 78.26,
+        "mark": 1587.53,
+        "mv": 78.3,
         "chain": "base",
         "position_type": "wallet",
         "name": "Asset",
@@ -1139,16 +1177,16 @@
         "basis_source": "Manager's estimate 2026-10-13: most/all ETH bought ~ $1,300 (not fill-verified)",
         "cost_basis": 1300.0,
         "cost_total": 64.12,
-        "uPnL": 14.14,
-        "uPnL_pct": 22.06,
+        "uPnL": 14.18,
+        "uPnL_pct": 22.12,
         "plan": "EXIT (target 0%)"
       },
       {
         "symbol": "BROWNIE",
         "kind": "crypto",
         "qty": 327330.9150560395,
-        "mark": 0.00017555841275760918,
-        "mv": 57.47,
+        "mark": 0.0001757188967435495,
+        "mv": 57.52,
         "chain": "binance-smart-chain",
         "position_type": "wallet",
         "name": "Asset",
@@ -1156,8 +1194,8 @@
         "buyer": "P",
         "cost_basis": 0.00152751,
         "cost_total": 500.0,
-        "uPnL": -442.53,
-        "uPnL_pct": -88.51,
+        "uPnL": -442.48,
+        "uPnL_pct": -88.5,
         "basis_status": "verified",
         "basis_source": "swap of 500 USDC on 2025-02-13"
       },
@@ -1165,12 +1203,15 @@
         "symbol": "sVVV",
         "kind": "crypto",
         "qty": 0.4592215260107382,
-        "mark": 34.794201134000005,
-        "mv": 15.98,
+        "mark": 34.7197414837,
+        "mv": 15.94,
         "chain": "base",
         "position_type": "reward",
         "name": "Venice sVVV Pool",
         "impl": "base:0x321b7ff75154472b18edb199033ff4d116f340ff",
+        "carried_from": "2026-12-31T16:49:41.340731+00:00",
+        "mark_source": "current Zerion VVV feed",
+        "book_note": "Zerion DeFi feed unavailable; position carried forward.",
         "zerion_id": "0x321b7ff75154472b18edb199033ff4d116f340ff-base-venice svvv pool-reward",
         "buyer": "P",
         "basis_status": "unknown",
@@ -1181,7 +1222,7 @@
         "symbol": "ETH",
         "kind": "crypto",
         "qty": 0.0056593314590452,
-        "mark": 1586.68,
+        "mark": 1587.53,
         "mv": 8.98,
         "chain": "robinhood",
         "position_type": "wallet",
@@ -1200,7 +1241,7 @@
         "symbol": "USDC",
         "kind": "crypto",
         "qty": 6.45983,
-        "mark": 0.999654,
+        "mark": 0.999643,
         "mv": 6.46,
         "chain": "base",
         "position_type": "wallet",
@@ -1215,7 +1256,7 @@
         "symbol": "CND",
         "kind": "crypto",
         "qty": 200000,
-        "mark": 2.31961275e-05,
+        "mark": 2.3186109759999996e-05,
         "mv": 4.64,
         "chain": "ethereum",
         "position_type": "wallet",
@@ -1230,7 +1271,7 @@
         "symbol": "BNB",
         "kind": "crypto",
         "qty": 0.0061002893742065,
-        "mark": 460.607729954,
+        "mark": 461.15862101889996,
         "mv": 2.81,
         "chain": "binance-smart-chain",
         "position_type": "wallet",
@@ -1245,7 +1286,7 @@
         "symbol": "VVV",
         "kind": "crypto",
         "qty": 0.0494563948980478,
-        "mark": 34.794201134000005,
+        "mark": 34.7197414837,
         "mv": 1.72,
         "chain": "base",
         "position_type": "wallet",
@@ -1260,7 +1301,7 @@
         "symbol": "ETH",
         "kind": "crypto",
         "qty": 0.0010013415369751,
-        "mark": 1586.68,
+        "mark": 1587.53,
         "mv": 1.59,
         "chain": "ethereum",
         "position_type": "wallet",
@@ -1280,7 +1321,7 @@
         "kind": "crypto",
         "qty": null,
         "mark": null,
-        "mv": 1.04,
+        "mv": 1.03,
         "chain": null,
         "position_type": "dust",
         "name": null,
@@ -1292,16 +1333,16 @@
         "symbol": "ETH",
         "kind": "crypto",
         "qty": 0.5106808362979144,
-        "mark": 1586.0600000000002,
-        "mv": 809.97,
+        "mark": 1587.53,
+        "mv": 810.72,
         "chain": "zksync-era",
         "position_type": "wallet",
         "name": "Asset",
         "impl": "zksync-era:",
         "cost_basis": 1300.0,
         "cost_total": 663.89,
-        "uPnL": 146.08,
-        "uPnL_pct": 22.0,
+        "uPnL": 146.83,
+        "uPnL_pct": 22.12,
         "basis_status": "owner_estimate",
         "basis_source": "Manager's estimate 2026-10-13: most/all ETH bought ~ $1,300 (not fill-verified)",
         "plan": "EXIT (target 0%)"
@@ -1310,12 +1351,15 @@
         "symbol": "SUPER",
         "kind": "crypto",
         "qty": 5205.57939096,
-        "mark": 0.100105082,
-        "mv": 521.1,
+        "mark": 0.10047927999999999,
+        "mv": 523.05,
         "chain": "ethereum",
         "position_type": "staked",
         "name": "SuperVerse DAO NFT Staked",
         "impl": "ethereum:0xe53ec727dbdeb9e2d5456c3be40cff031ab40a55",
+        "carried_from": "2026-12-31T16:49:41.341001+00:00",
+        "mark_source": "DefiLlama",
+        "book_note": "Zerion DeFi feed unavailable; quantity verified on-chain.",
         "zerion_id": "0xe53ec727dbdeb9e2d5456c3be40cff031ab40a55-ethereum-superverse dao nft staked-staked",
         "buyer": "A",
         "basis_status": "unknown",
@@ -1326,44 +1370,47 @@
         "symbol": "USDC",
         "kind": "crypto",
         "qty": 147.25697521157696,
-        "mark": 0.999654,
-        "mv": 147.21,
+        "mark": 0.999643,
+        "mv": 147.2,
         "chain": "binance-smart-chain",
         "position_type": "wallet",
         "name": "Asset",
         "impl": "binance-smart-chain:0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
         "cost_basis": 1.0,
         "cost_total": 147.26,
-        "uPnL": -0.05,
-        "uPnL_pct": -0.03,
+        "uPnL": -0.06,
+        "uPnL_pct": -0.04,
         "basis_status": "verified",
         "basis_source": "stablecoin at $1"
       },
       {
         "symbol": "ETH",
         "kind": "crypto",
-        "qty": 0.0251750571218057,
-        "mark": 1586.68,
-        "mv": 39.94,
+        "qty": 0.02517505712180572,
+        "mark": 1587.53,
+        "mv": 39.97,
         "chain": "ethereum",
         "position_type": "reward",
         "name": "SuperVerse DAO NFT Staked",
         "impl": "ethereum:",
+        "carried_from": "2026-12-31T16:49:41.341001+00:00",
+        "mark_source": "current Zerion wallet feed",
+        "book_note": "Zerion DeFi feed unavailable; quantity verified on-chain.",
         "zerion_id": "base-ethereum-superverse dao nft staked-reward",
         "basis_status": "owner_estimate",
         "basis_source": "Manager's estimate 2026-10-13: most/all ETH bought ~ $1,300 (not fill-verified)",
         "cost_basis": 1300.0,
         "cost_total": 32.73,
-        "uPnL": 7.21,
-        "uPnL_pct": 22.04,
+        "uPnL": 7.24,
+        "uPnL_pct": 22.13,
         "plan": "EXIT (target 0%)"
       },
       {
         "symbol": "ETH",
         "kind": "crypto",
         "qty": 0.0161146027371296,
-        "mark": 1586.0600000000002,
-        "mv": 25.56,
+        "mark": 1587.53,
+        "mv": 25.58,
         "chain": "ethereum",
         "position_type": "wallet",
         "name": "Asset",
@@ -1372,15 +1419,15 @@
         "basis_source": "Manager's estimate 2026-10-13: most/all ETH bought ~ $1,300 (not fill-verified)",
         "cost_basis": 1300.0,
         "cost_total": 20.95,
-        "uPnL": 4.61,
-        "uPnL_pct": 22.01,
+        "uPnL": 4.63,
+        "uPnL_pct": 22.11,
         "plan": "EXIT (target 0%)"
       },
       {
         "symbol": "USDC",
         "kind": "crypto",
         "qty": 16.669389,
-        "mark": 0.999654,
+        "mark": 0.999643,
         "mv": 16.66,
         "chain": "ethereum",
         "position_type": "wallet",
@@ -1397,8 +1444,8 @@
         "symbol": "BNB",
         "kind": "crypto",
         "qty": 0.007741792,
-        "mark": 460.427746093,
-        "mv": 3.56,
+        "mark": 461.15862101889996,
+        "mv": 3.57,
         "chain": "binance-smart-chain",
         "position_type": "wallet",
         "name": "Asset",
@@ -1423,8 +1470,8 @@
         "symbol": "ETH",
         "kind": "crypto",
         "qty": 0.0176336095198761,
-        "mark": 1586.0600000000002,
-        "mv": 27.97,
+        "mark": 1587.65,
+        "mv": 28.0,
         "chain": "base",
         "position_type": "wallet",
         "name": "Asset",
@@ -1434,8 +1481,8 @@
         "basis_source": "Manager's estimate 2026-10-13: most/all ETH bought ~ $1,300 (not fill-verified)",
         "cost_basis": 1300.0,
         "cost_total": 22.92,
-        "uPnL": 5.05,
-        "uPnL_pct": 22.01,
+        "uPnL": 5.08,
+        "uPnL_pct": 22.14,
         "plan": "EXIT (target 0%)"
       },
       {
@@ -1455,8 +1502,8 @@
         "symbol": "HYPE",
         "kind": "crypto",
         "qty": 0.1899886394,
-        "mark": 69.826058102,
-        "mv": 13.27,
+        "mark": 70.7175874951,
+        "mv": 13.44,
         "chain": "hyperevm",
         "position_type": "wallet",
         "name": "Asset",
@@ -1464,15 +1511,15 @@
         "buyer": "P",
         "cost_basis": 58.4737,
         "cost_total": 11.11,
-        "uPnL": 2.16,
-        "uPnL_pct": 19.45,
+        "uPnL": 2.33,
+        "uPnL_pct": 20.98,
         "basis_status": "fifo",
         "basis_source": "our FIFO over full on-chain history (Zerion + explorer cross-check)"
       }
     ],
     "hl_conviction": []
   },
-  "hl_account_value": 94660.36,
+  "hl_account_value": 95054.73,
   "largest_holdings": [
     {
       "symbol": "TSLA",
@@ -1482,7 +1529,7 @@
         "E*TRADE",
         "Robinhood"
       ],
-      "mv": 120126.09,
+      "mv": 120518.31,
       "qty": 310.02,
       "chain": null,
       "buyer": "P"
@@ -1494,38 +1541,26 @@
       "accounts": [
         "Coinbase"
       ],
-      "mv": 88665.54,
+      "mv": 88959.54,
       "qty": 1.81,
       "chain": null,
       "buyer": "++"
     },
     {
       "symbol": "USDC",
-      "account": "Coinbase + Hyperliquid +2 more",
+      "account": "Coinbase + Hyperliquid +3 more",
       "account_id": "merged",
       "accounts": [
         "Coinbase",
         "Hyperliquid",
+        "Solana 1 \u00b7 F5DS\u2026tmUi",
         "EVM \u00b7 0xACB6\u202662aD",
         "EVM \u00b7 0x453e\u2026E1DE"
       ],
-      "mv": 78282.12,
-      "qty": 78282.68,
-      "chain": "ethereum",
-      "buyer": "P"
-    },
-    {
-      "symbol": "SOL",
-      "account": "Solana 1 \u00b7 F5DS\u2026tmUi + Solana 2 \u00b7 9AT1\u2026NGNL",
-      "account_id": "merged",
-      "accounts": [
-        "Solana 1 \u00b7 F5DS\u2026tmUi",
-        "Solana 2 \u00b7 9AT1\u2026NGNL"
-      ],
-      "mv": 38723.34,
-      "qty": 538.76,
+      "mv": 78821.39,
+      "qty": 78822.2,
       "chain": "solana",
-      "buyer": "++"
+      "buyer": "P"
     },
     {
       "symbol": "TAO",
@@ -1534,7 +1569,7 @@
       "accounts": [
         "Coinbase"
       ],
-      "mv": 34666.97,
+      "mv": 34351.77,
       "qty": 225.14,
       "chain": null,
       "buyer": "P"
@@ -1548,7 +1583,7 @@
         "Hyperliquid",
         "EVM \u00b7 HL trading 0x8E43\u2026500f"
       ],
-      "mv": 20170.87,
+      "mv": 20440.76,
       "qty": 289.53,
       "chain": "hyperevm",
       "buyer": "P"
@@ -1560,7 +1595,7 @@
       "accounts": [
         "Robinhood"
       ],
-      "mv": 19116.0,
+      "mv": 19016.5,
       "qty": 100.0,
       "chain": null,
       "buyer": "P"
@@ -1572,7 +1607,7 @@
       "accounts": [
         "Coinbase"
       ],
-      "mv": 16327.07,
+      "mv": 16340.84,
       "qty": 275.42,
       "chain": null,
       "buyer": "++"
@@ -1587,7 +1622,7 @@
         "EVM \u00b7 0x453e\u2026E1DE",
         "EVM \u00b7 0x622F\u2026fdda"
       ],
-      "mv": 11379.24,
+      "mv": 11390.66,
       "qty": 7.18,
       "chain": "base",
       "buyer": "P"
@@ -1599,10 +1634,23 @@
       "accounts": [
         "Robinhood"
       ],
-      "mv": -9580.0,
+      "mv": -9570.0,
       "qty": -1.0,
       "chain": null,
       "buyer": "P"
+    },
+    {
+      "symbol": "SOL",
+      "account": "Solana 1 \u00b7 F5DS\u2026tmUi + Solana 2 \u00b7 9AT1\u2026NGNL",
+      "account_id": "merged",
+      "accounts": [
+        "Solana 1 \u00b7 F5DS\u2026tmUi",
+        "Solana 2 \u00b7 9AT1\u2026NGNL"
+      ],
+      "mv": 9191.41,
+      "qty": 132.44,
+      "chain": "solana",
+      "buyer": "++"
     },
     {
       "symbol": "CLS 280121C00300000",
@@ -1611,7 +1659,7 @@
       "accounts": [
         "Coinbase"
       ],
-      "mv": 9542.0,
+      "mv": 9120.0,
       "qty": 2.0,
       "chain": null
     },
@@ -1622,7 +1670,7 @@
       "accounts": [
         "Coinbase"
       ],
-      "mv": 8728.0,
+      "mv": 8651.0,
       "qty": 100.0,
       "chain": null
     },
@@ -1633,7 +1681,7 @@
       "accounts": [
         "Robinhood"
       ],
-      "mv": 8360.0,
+      "mv": 8306.0,
       "qty": 2.0,
       "chain": null,
       "buyer": "P"
@@ -1645,7 +1693,7 @@
       "accounts": [
         "Coinbase"
       ],
-      "mv": 7572.99,
+      "mv": 7662.73,
       "qty": 14021.46,
       "chain": null,
       "buyer": "A"
@@ -1657,7 +1705,7 @@
       "accounts": [
         "EVM \u00b7 0xACB6\u202662aD"
       ],
-      "mv": 7424.59,
+      "mv": 7416.67,
       "qty": 213.39,
       "chain": "base",
       "buyer": "P"
@@ -1670,7 +1718,7 @@
         "Coinbase",
         "EVM \u00b7 0xACB6\u202662aD"
       ],
-      "mv": 7275.77,
+      "mv": 7370.93,
       "qty": 67192.15,
       "chain": "robinhood",
       "buyer": "A"
@@ -1682,20 +1730,8 @@
       "accounts": [
         "Robinhood"
       ],
-      "mv": 7015.0,
+      "mv": 6970.5,
       "qty": 100.0,
-      "chain": null,
-      "buyer": "P"
-    },
-    {
-      "symbol": "NVDA 280121C00130000",
-      "account": "Robinhood",
-      "account_id": "robinhood",
-      "accounts": [
-        "Robinhood"
-      ],
-      "mv": 6276.0,
-      "qty": 2.0,
       "chain": null,
       "buyer": "P"
     },
@@ -1706,9 +1742,21 @@
       "accounts": [
         "Coinbase"
       ],
-      "mv": 6200.0,
+      "mv": 6306.0,
       "qty": 2.0,
       "chain": null
+    },
+    {
+      "symbol": "NVDA 280121C00130000",
+      "account": "Robinhood",
+      "account_id": "robinhood",
+      "accounts": [
+        "Robinhood"
+      ],
+      "mv": 6176.0,
+      "qty": 2.0,
+      "chain": null,
+      "buyer": "P"
     },
     {
       "symbol": "POWL",
@@ -1717,7 +1765,7 @@
       "accounts": [
         "Coinbase"
       ],
-      "mv": 6118.0,
+      "mv": 6079.0,
       "qty": 40.0,
       "chain": null
     },
@@ -1728,7 +1776,7 @@
       "accounts": [
         "Coinbase"
       ],
-      "mv": 5728.0,
+      "mv": 5780.0,
       "qty": 2.0,
       "chain": null
     },
@@ -1739,20 +1787,8 @@
       "accounts": [
         "Robinhood"
       ],
-      "mv": 5320.0,
+      "mv": 5250.0,
       "qty": 2.0,
-      "chain": null,
-      "buyer": "P"
-    },
-    {
-      "symbol": "CRDO 270617P00085000",
-      "account": "Robinhood",
-      "account_id": "robinhood",
-      "accounts": [
-        "Robinhood"
-      ],
-      "mv": -3590.0,
-      "qty": -2.0,
       "chain": null,
       "buyer": "P"
     },
@@ -1763,8 +1799,20 @@
       "accounts": [
         "Hyperliquid"
       ],
-      "mv": 3588.23,
+      "mv": 3973.93,
       "qty": 99.0,
+      "chain": null,
+      "buyer": "P"
+    },
+    {
+      "symbol": "CRDO 270617P00085000",
+      "account": "Robinhood",
+      "account_id": "robinhood",
+      "accounts": [
+        "Robinhood"
+      ],
+      "mv": -3690.0,
+      "qty": -2.0,
       "chain": null,
       "buyer": "P"
     },
@@ -1775,7 +1823,7 @@
       "accounts": [
         "Hyperliquid"
       ],
-      "mv": 2985.48,
+      "mv": 2969.73,
       "qty": 220.0,
       "chain": null,
       "buyer": "P"
@@ -2380,6 +2428,18 @@
       "notional": 4104.0,
       "source": "hyperliquid",
       "raw_type": "Open Long",
+      "buyer": "P"
+    },
+    {
+      "ts": "2026-12-30T00:00:00Z",
+      "account": "Robinhood",
+      "symbol": "Monthly margin used of $25.06. Robinhood Gold interest is calculated daily based on margin used over $1,000. You are charged for the total interest accumulated at the end of each billing cycle.",
+      "side": "FEE",
+      "qty": null,
+      "price": null,
+      "notional": -25.06,
+      "source": "snaptrade",
+      "raw_type": "FEE",
       "buyer": "P"
     },
     {
@@ -3229,18 +3289,6 @@
       "qty": 0.06,
       "price": 386.0,
       "notional": 23.16,
-      "source": "hyperliquid",
-      "raw_type": "Open Long",
-      "buyer": "P"
-    },
-    {
-      "ts": "2026-12-22T08:36:38.607Z",
-      "account": "Hyperliquid",
-      "symbol": "AVGO-PERP",
-      "side": "BUY",
-      "qty": 2.08,
-      "price": 386.0,
-      "notional": 802.88,
       "source": "hyperliquid",
       "raw_type": "Open Long",
       "buyer": "P"
@@ -4626,7 +4674,7 @@
   },
   "attribution_note": "Buyer tags survive refresh. New unmatched fills stay blank until mapped. A=account Owner, P=Manager, ++=both bought that holding.",
   "wallet_pnl": {
-    "as_of": "2026-12-31T10:56:44+00:00",
+    "as_of": "2026-12-31T16:59:23+00:00",
     "method": "Headline = our own FIFO over the full cached Zerion tx history (all-time from first tx, every chain incl. Solana). Second opinion = Zerion wallet PnL. Cross-checked against Routescan/Blockscout tx hashes (EVM), Helius RPC signatures (Solana) and the Sep-19 on-chain FIFO.",
     "totals": {
       "zerion_realized_gain": 69836.2,
@@ -4635,14 +4683,14 @@
       "zerion_net_invested": 116104.42,
       "zerion_total_fee": 191.27,
       "fifo_realized_gain": 49452.86,
-      "fifo_unrealized_gain": -54955.65,
-      "value": 56872.11
+      "fifo_unrealized_gain": -52557.23,
+      "value": 55180.74
     },
     "zerion_quota": {
       "tier": "demo (300 req/day, 1 rps)",
-      "day_remaining": 179,
-      "reset_in_h": 13.1,
-      "calls_this_run": 6,
+      "day_remaining": 109,
+      "reset_in_h": 7.0,
+      "calls_this_run": 37,
       "exhausted": null
     },
     "wallets": [
@@ -4684,7 +4732,7 @@
         "address": "0xACB6bE8D3E6A582e98dB6F4cDe91Ac6e705162aD",
         "family": "evm",
         "status": "ok",
-        "value": 12382.51,
+        "value": 11748.28,
         "zerion": {
           "total_gain": -309.72,
           "realized_gain": 2230.58,
@@ -4702,8 +4750,8 @@
         },
         "fifo": {
           "realized_gain": -1860.9,
-          "unrealized_gain": -2497.32,
-          "basis": 14879.8
+          "unrealized_gain": -3126.78,
+          "basis": 14875.03
         },
         "history": {
           "count": 260,
@@ -4726,8 +4774,8 @@
         "by_chain": {
           "base": {
             "fifo_realized": 31.27,
-            "fifo_unrealized": 2304.52,
-            "value": 7923.35,
+            "fifo_unrealized": 1892.2,
+            "value": 7511.03,
             "txs": 69,
             "spam_txs": 48,
             "fees": 0.37,
@@ -4737,8 +4785,8 @@
           },
           "binance-smart-chain": {
             "fifo_realized": -0.01,
-            "fifo_unrealized": -434.36,
-            "value": 62.43,
+            "fifo_unrealized": -436.51,
+            "value": 60.28,
             "txs": 18,
             "spam_txs": 1,
             "fees": 1.99,
@@ -4748,8 +4796,8 @@
           },
           "ethereum": {
             "fifo_realized": 546.94,
-            "fifo_unrealized": -0.4,
-            "value": 1476.84,
+            "fifo_unrealized": 3.25,
+            "value": 1475.72,
             "txs": 61,
             "spam_txs": 21,
             "fees": 59.52,
@@ -4759,8 +4807,8 @@
           },
           "robinhood": {
             "fifo_realized": -2439.1,
-            "fifo_unrealized": -4367.08,
-            "value": 2919.89,
+            "fifo_unrealized": -4585.72,
+            "value": 2701.25,
             "txs": 14,
             "spam_txs": 7,
             "fees": 0.01,
@@ -4772,7 +4820,7 @@
         "by_chain_as_of": "2026-12-31T04:57:11+00:00",
         "reconcile": {
           "realized_diff": 4091.48,
-          "unrealized_diff": -42.98
+          "unrealized_diff": 586.48
         },
         "sep19_fifo_compare": [
           {
@@ -4804,15 +4852,15 @@
           {
             "sym": "sVVV",
             "chain": "base",
-            "value": 7834.53,
-            "held_qty": 213.3779787945316,
+            "value": 7424.59,
+            "held_qty": 213.38570223147303,
             "basis_status": "ok",
             "z_realized": 0.0,
             "z_unrealized": 2294.02,
             "z_net_invested": 5457.29,
             "z_avg_buy": 25.62990397,
             "f_realized": 0.0,
-            "f_unrealized": 2377.24,
+            "f_unrealized": 1967.3,
             "f_basis": 5457.29,
             "disagree": null,
             "unpriced": null
@@ -4820,7 +4868,7 @@
           {
             "sym": "PONS",
             "chain": "robinhood",
-            "value": 2910.65,
+            "value": 2692.27,
             "held_qty": 24713.0,
             "basis_status": "ok",
             "z_realized": 0.0,
@@ -4828,7 +4876,7 @@
             "z_net_invested": 7278.35,
             "z_avg_buy": 0.29451485,
             "f_realized": 0.0,
-            "f_unrealized": -4367.7,
+            "f_unrealized": -4586.08,
             "f_basis": 7278.35,
             "disagree": null,
             "unpriced": null
@@ -4836,7 +4884,7 @@
           {
             "sym": "ETH",
             "chain": "ethereum",
-            "value": 1.64,
+            "value": 1.59,
             "held_qty": 0.0010013415369751,
             "basis_status": null,
             "z_realized": 3003.19,
@@ -4844,7 +4892,7 @@
             "z_net_invested": 1.88,
             "z_avg_buy": 1051.32825929,
             "f_realized": 546.94,
-            "f_unrealized": -0.24,
+            "f_unrealized": -0.29,
             "f_basis": 1.88,
             "disagree": true,
             "unpriced": null
@@ -4868,7 +4916,7 @@
           {
             "sym": "USDC",
             "chain": "ethereum",
-            "value": 1469.47,
+            "value": 1469.49,
             "held_qty": 1470.0001,
             "basis_status": "ok",
             "z_realized": -5.88,
@@ -4876,7 +4924,7 @@
             "z_net_invested": 1470.59,
             "z_avg_buy": 1.00091776,
             "f_realized": 0.0,
-            "f_unrealized": -1.12,
+            "f_unrealized": -1.1,
             "f_basis": 1470.59,
             "disagree": null,
             "unpriced": null
@@ -4884,7 +4932,7 @@
           {
             "sym": "BROWNIE",
             "chain": "binance-smart-chain",
-            "value": 59.54,
+            "value": 57.47,
             "held_qty": 327330.9150560395,
             "basis_status": "ok",
             "z_realized": 0.0,
@@ -4892,7 +4940,7 @@
             "z_net_invested": 499.89,
             "z_avg_buy": 0.00152717,
             "f_realized": 0.0,
-            "f_unrealized": -434.84,
+            "f_unrealized": -436.91,
             "f_basis": 494.38,
             "disagree": null,
             "unpriced": null
@@ -4900,7 +4948,7 @@
           {
             "sym": "ETH",
             "chain": "base",
-            "value": 80.54,
+            "value": 78.26,
             "held_qty": 0.0493202930243603,
             "basis_status": "ok",
             "z_realized": -0.41,
@@ -4908,7 +4956,7 @@
             "z_net_invested": 153.69,
             "z_avg_buy": 3116.12,
             "f_realized": 0.0,
-            "f_unrealized": -73.15,
+            "f_unrealized": -75.43,
             "f_basis": 153.69,
             "disagree": null,
             "unpriced": null
@@ -4916,7 +4964,7 @@
           {
             "sym": "BNB",
             "chain": "binance-smart-chain",
-            "value": 2.89,
+            "value": 2.81,
             "held_qty": 0.0061002893742065,
             "basis_status": null,
             "z_realized": 125.21,
@@ -4924,31 +4972,15 @@
             "z_net_invested": 2.41,
             "z_avg_buy": 408.13579624,
             "f_realized": 0.0,
-            "f_unrealized": 0.48,
+            "f_unrealized": 0.4,
             "f_basis": 2.41,
             "disagree": true,
             "unpriced": null
           },
           {
-            "sym": "ETH",
-            "chain": "robinhood",
-            "value": 9.24,
-            "held_qty": 0.0056593314590452,
-            "basis_status": "ok",
-            "z_realized": 0.0,
-            "z_unrealized": 0.72,
-            "z_net_invested": 8.62,
-            "z_avg_buy": 1522.35,
-            "f_realized": 0.0,
-            "f_unrealized": 0.62,
-            "f_basis": 8.62,
-            "disagree": null,
-            "unpriced": null
-          },
-          {
             "sym": "CND",
             "chain": "ethereum",
-            "value": 4.71,
+            "value": 4.64,
             "held_qty": 200000.0,
             "basis_status": null,
             "z_realized": 0.0,
@@ -4956,31 +4988,31 @@
             "z_net_invested": 0.0,
             "z_avg_buy": 0.0,
             "f_realized": 0.0,
-            "f_unrealized": 4.71,
+            "f_unrealized": 4.64,
             "f_basis": 0.0,
             "disagree": null,
             "unpriced": null
           },
           {
-            "sym": "RNDR",
-            "chain": "ethereum",
-            "value": 1.02,
-            "held_qty": 1.0,
-            "basis_status": null,
+            "sym": "ETH",
+            "chain": "robinhood",
+            "value": 8.98,
+            "held_qty": 0.0056593314590452,
+            "basis_status": "ok",
             "z_realized": 0.0,
-            "z_unrealized": -3.74,
-            "z_net_invested": 4.77,
-            "z_avg_buy": 4.76811414,
+            "z_unrealized": 0.72,
+            "z_net_invested": 8.62,
+            "z_avg_buy": 1522.35,
             "f_realized": 0.0,
-            "f_unrealized": -3.75,
-            "f_basis": 4.77,
+            "f_unrealized": 0.36,
+            "f_basis": 8.62,
             "disagree": null,
             "unpriced": null
           },
           {
             "sym": "VVV",
             "chain": "base",
-            "value": 1.82,
+            "value": 1.72,
             "held_qty": 0.0494563948980478,
             "basis_status": null,
             "z_realized": 0.19,
@@ -4988,7 +5020,7 @@
             "z_net_invested": 1.39,
             "z_avg_buy": 25.62462602,
             "f_realized": 31.79,
-            "f_unrealized": 0.43,
+            "f_unrealized": 0.33,
             "f_basis": 1.39,
             "disagree": null,
             "unpriced": null
@@ -5023,6 +5055,22 @@
             "f_unrealized": 0.0,
             "f_basis": 0.0,
             "disagree": true,
+            "unpriced": null
+          },
+          {
+            "sym": "RNDR",
+            "chain": "ethereum",
+            "value": 0.0,
+            "held_qty": null,
+            "basis_status": null,
+            "z_realized": 0.0,
+            "z_unrealized": -3.74,
+            "z_net_invested": 4.77,
+            "z_avg_buy": 4.76811414,
+            "f_realized": 0.0,
+            "f_unrealized": 0.0,
+            "f_basis": 0.0,
+            "disagree": null,
             "unpriced": null
           },
           {
@@ -5136,6 +5184,11 @@
           },
           {
             "kind": "fifo_disagree",
+            "asset": "wallet",
+            "msg": "Unrealized: Zerion $-2,540 vs our FIFO $-3,127 (diff $586)."
+          },
+          {
+            "kind": "fifo_disagree",
             "asset": "ETH",
             "chain": "ethereum",
             "msg": "ETH (ethereum): Zerion realized $3,003 / basis $2 vs our FIFO $547 / $2."
@@ -5221,7 +5274,7 @@
         "address": "0x453e101591d317982AADebB66E8677500168E1DE",
         "family": "evm",
         "status": "ok",
-        "value": 1604.77,
+        "value": 1564.0,
         "zerion": {
           "total_gain": -5348.62,
           "realized_gain": 1017.11,
@@ -5239,8 +5292,8 @@
         },
         "fifo": {
           "realized_gain": 2653.55,
-          "unrealized_gain": -4321.45,
-          "basis": 5926.22
+          "unrealized_gain": -277.2,
+          "basis": 1841.19
         },
         "history": {
           "count": 229,
@@ -5273,8 +5326,8 @@
           },
           "binance-smart-chain": {
             "fifo_realized": -1.8,
-            "fifo_unrealized": -4080.54,
-            "value": 154.32,
+            "fifo_unrealized": 0.93,
+            "value": 150.77,
             "txs": 13,
             "spam_txs": 6,
             "fees": 2.03,
@@ -5284,8 +5337,8 @@
           },
           "ethereum": {
             "fifo_realized": 2660.07,
-            "fifo_unrealized": 533.05,
-            "value": 616.5,
+            "fifo_unrealized": 519.81,
+            "value": 603.26,
             "txs": 72,
             "spam_txs": 21,
             "fees": 282.96,
@@ -5317,8 +5370,8 @@
           },
           "zksync-era": {
             "fifo_realized": 0.99,
-            "fifo_unrealized": -773.96,
-            "value": 833.95,
+            "fifo_unrealized": -797.94,
+            "value": 809.97,
             "txs": 3,
             "spam_txs": 1,
             "fees": 0.04,
@@ -5330,7 +5383,7 @@
         "by_chain_as_of": "2026-12-31T04:57:20+00:00",
         "reconcile": {
           "realized_diff": -1636.44,
-          "unrealized_diff": -2044.28
+          "unrealized_diff": -6088.53
         },
         "sep19_fifo_compare": [
           {
@@ -5352,25 +5405,9 @@
         },
         "assets": [
           {
-            "sym": "AITECH",
-            "chain": "binance-smart-chain",
-            "value": 5.22,
-            "held_qty": 22224.575744231755,
-            "basis_status": "ok",
-            "z_realized": 0.0,
-            "z_unrealized": -4050.58,
-            "z_net_invested": 4091.61,
-            "z_avg_buy": 0.18410279,
-            "f_realized": 0.0,
-            "f_unrealized": -4079.8,
-            "f_basis": 4085.02,
-            "disagree": null,
-            "unpriced": null
-          },
-          {
             "sym": "ETH",
             "chain": "zksync-era",
-            "value": 833.95,
+            "value": 809.97,
             "held_qty": 0.5106808362979144,
             "basis_status": "ok",
             "z_realized": 0.97,
@@ -5378,7 +5415,7 @@
             "z_net_invested": 1607.91,
             "z_avg_buy": 3148.57,
             "f_realized": 0.99,
-            "f_unrealized": -773.96,
+            "f_unrealized": -797.94,
             "f_basis": 1607.91,
             "disagree": null,
             "unpriced": null
@@ -5386,7 +5423,7 @@
           {
             "sym": "ETH",
             "chain": "ethereum",
-            "value": 67.43,
+            "value": 65.5,
             "held_qty": 0.041289659858935304,
             "basis_status": "ok",
             "z_realized": -1010.91,
@@ -5394,7 +5431,7 @@
             "z_net_invested": 26.33,
             "z_avg_buy": 2822.52095911,
             "f_realized": -46.31,
-            "f_unrealized": 0.6,
+            "f_unrealized": -1.33,
             "f_basis": 66.83,
             "disagree": true,
             "unpriced": null
@@ -5402,7 +5439,7 @@
           {
             "sym": "SUPER",
             "chain": "ethereum",
-            "value": 532.41,
+            "value": 521.1,
             "held_qty": 5205.57939096,
             "basis_status": "missing",
             "z_realized": 3.43,
@@ -5410,7 +5447,7 @@
             "z_net_invested": 0.0,
             "z_avg_buy": 0.81713019,
             "f_realized": 0.0,
-            "f_unrealized": 532.41,
+            "f_unrealized": 521.1,
             "f_basis": 0.0,
             "disagree": null,
             "unpriced": null
@@ -5418,15 +5455,15 @@
           {
             "sym": "USDC",
             "chain": "binance-smart-chain",
-            "value": 145.43,
-            "held_qty": 145.4855141258974,
+            "value": 147.21,
+            "held_qty": 147.25697521157696,
             "basis_status": "ok",
             "z_realized": -1.8,
             "z_unrealized": -0.07,
             "z_net_invested": 145.51,
             "z_avg_buy": 1.0002727,
             "f_realized": -1.8,
-            "f_unrealized": -0.08,
+            "f_unrealized": 1.7,
             "f_basis": 145.51,
             "disagree": null,
             "unpriced": null
@@ -5450,7 +5487,7 @@
           {
             "sym": "BNB",
             "chain": "binance-smart-chain",
-            "value": 3.67,
+            "value": 3.56,
             "held_qty": 0.007741792,
             "basis_status": null,
             "z_realized": -1.29,
@@ -5458,9 +5495,25 @@
             "z_net_invested": 4.3,
             "z_avg_buy": 559.53207171,
             "f_realized": 0.0,
-            "f_unrealized": -0.66,
+            "f_unrealized": -0.77,
             "f_basis": 4.33,
             "disagree": null,
+            "unpriced": null
+          },
+          {
+            "sym": "AITECH",
+            "chain": "binance-smart-chain",
+            "value": 0.0,
+            "held_qty": null,
+            "basis_status": null,
+            "z_realized": 0.0,
+            "z_unrealized": -4050.58,
+            "z_net_invested": 4091.61,
+            "z_avg_buy": 0.18410279,
+            "f_realized": 0.0,
+            "f_unrealized": 0.0,
+            "f_basis": 0.0,
+            "disagree": true,
             "unpriced": null
           },
           {
@@ -5691,7 +5744,7 @@
             "kind": "missing_basis",
             "asset": "SUPER",
             "chain": "ethereum",
-            "msg": "SUPER on ethereum ($532) has no cost basis (received/airdropped/bridged-in without a priced buy)"
+            "msg": "SUPER on ethereum ($521) has no cost basis (received/airdropped/bridged-in without a priced buy)"
           },
           {
             "kind": "fifo_disagree",
@@ -5701,7 +5754,13 @@
           {
             "kind": "fifo_disagree",
             "asset": "wallet",
-            "msg": "Unrealized: Zerion $-6,366 vs our FIFO $-4,321 (diff $-2,044)."
+            "msg": "Unrealized: Zerion $-6,366 vs our FIFO $-277 (diff $-6,089)."
+          },
+          {
+            "kind": "fifo_disagree",
+            "asset": "AITECH",
+            "chain": "binance-smart-chain",
+            "msg": "AITECH (binance-smart-chain): Zerion realized $0 / basis $4,092 vs our FIFO $0 / $0."
           },
           {
             "kind": "fifo_disagree",
@@ -5779,7 +5838,7 @@
         "address": "0x622Fad71b701A0249e69BD723415415A6D0bfdda",
         "family": "evm",
         "status": "ok",
-        "value": 28.8,
+        "value": 27.97,
         "zerion": {
           "total_gain": -5569.08,
           "realized_gain": -4391.14,
@@ -5797,7 +5856,7 @@
         },
         "fifo": {
           "realized_gain": -333.69,
-          "unrealized_gain": 2.05,
+          "unrealized_gain": 1.22,
           "basis": 26.75
         },
         "history": {
@@ -5819,8 +5878,8 @@
         "by_chain": {
           "base": {
             "fifo_realized": 0.0,
-            "fifo_unrealized": 2.05,
-            "value": 28.8,
+            "fifo_unrealized": 1.22,
+            "value": 27.97,
             "txs": 4,
             "spam_txs": 0,
             "fees": 0.01,
@@ -5854,7 +5913,7 @@
         "by_chain_as_of": "2026-12-31T04:57:27+00:00",
         "reconcile": {
           "realized_diff": -4057.45,
-          "unrealized_diff": -1179.99
+          "unrealized_diff": -1179.16
         },
         "sep19_fifo_compare": [
           {
@@ -5876,7 +5935,7 @@
           {
             "sym": "ETH",
             "chain": "base",
-            "value": 28.8,
+            "value": 27.97,
             "held_qty": 0.0176336095198761,
             "basis_status": "ok",
             "z_realized": 1.05,
@@ -5884,7 +5943,7 @@
             "z_net_invested": 26.75,
             "z_avg_buy": 1517.03,
             "f_realized": 0.0,
-            "f_unrealized": 2.05,
+            "f_unrealized": 1.22,
             "f_basis": 26.75,
             "disagree": null,
             "unpriced": null
@@ -6057,7 +6116,7 @@
           {
             "kind": "fifo_disagree",
             "asset": "wallet",
-            "msg": "Unrealized: Zerion $-1,178 vs our FIFO $2 (diff $-1,180)."
+            "msg": "Unrealized: Zerion $-1,178 vs our FIFO $1 (diff $-1,179)."
           },
           {
             "kind": "fifo_disagree",
@@ -6115,7 +6174,7 @@
         "address": "0x8E4387b4Ddaf01F6B70B5A477d22b0F22f8D500f",
         "family": "evm",
         "status": "ok",
-        "value": 13.45,
+        "value": 13.27,
         "zerion": {
           "total_gain": 15.05,
           "realized_gain": 12.76,
@@ -6133,7 +6192,7 @@
         },
         "fifo": {
           "realized_gain": 0.0,
-          "unrealized_gain": 2.34,
+          "unrealized_gain": 2.16,
           "basis": 11.11
         },
         "history": {
@@ -6152,8 +6211,8 @@
         "by_chain": {
           "hyperevm": {
             "fifo_realized": 0.0,
-            "fifo_unrealized": 2.34,
-            "value": 13.45,
+            "fifo_unrealized": 2.16,
+            "value": 13.27,
             "txs": 7,
             "spam_txs": 2,
             "fees": 0.0,
@@ -6165,7 +6224,7 @@
         "by_chain_as_of": "2026-12-31T04:57:30+00:00",
         "reconcile": {
           "realized_diff": 12.76,
-          "unrealized_diff": -0.05
+          "unrealized_diff": 0.13
         },
         "sep19_fifo_compare": [],
         "fees_usd_by_chain": {
@@ -6175,7 +6234,7 @@
           {
             "sym": "HYPE",
             "chain": "hyperevm",
-            "value": 13.45,
+            "value": 13.27,
             "held_qty": 0.1899886394,
             "basis_status": "ok",
             "z_realized": -0.0,
@@ -6183,7 +6242,7 @@
             "z_net_invested": 11.11,
             "z_avg_buy": 58.48195404,
             "f_realized": 0.0,
-            "f_unrealized": 2.34,
+            "f_unrealized": 2.16,
             "f_basis": 11.11,
             "disagree": null,
             "unpriced": null
@@ -6241,7 +6300,7 @@
         "address": "F5DSyXxc6i1de548wSYCzMuEhnCC8KPwqv4Qj71QtmUi",
         "family": "solana",
         "status": "ok",
-        "value": 41798.89,
+        "value": 40787.83,
         "zerion": {
           "total_gain": 34469.48,
           "realized_gain": 79744.51,
@@ -6259,7 +6318,7 @@
         },
         "fifo": {
           "realized_gain": 47049.09,
-          "unrealized_gain": -43185.56,
+          "unrealized_gain": -44196.62,
           "basis": 84984.44
         },
         "history": {
@@ -6281,8 +6340,8 @@
         "by_chain": {
           "solana": {
             "fifo_realized": 47049.09,
-            "fifo_unrealized": -43185.56,
-            "value": 41798.89,
+            "fifo_unrealized": -44196.62,
+            "value": 40787.83,
             "txs": 1764,
             "spam_txs": 1183,
             "fees": 22.77,
@@ -6294,7 +6353,7 @@
         "by_chain_as_of": "2026-12-31T04:57:33+00:00",
         "reconcile": {
           "realized_diff": 32695.42,
-          "unrealized_diff": -2089.47
+          "unrealized_diff": -1078.41
         },
         "sep19_fifo_compare": [
           {
@@ -6323,7 +6382,7 @@
           {
             "sym": "JupSOL \u00b7 LST",
             "chain": "solana",
-            "value": 37654.19,
+            "value": 36726.6,
             "held_qty": 505.051505809,
             "basis_status": "ok",
             "z_realized": 97.73,
@@ -6331,7 +6390,7 @@
             "z_net_invested": 75447.49,
             "z_avg_buy": 148.78921254,
             "f_realized": 3.62,
-            "f_unrealized": -37871.08,
+            "f_unrealized": -38798.67,
             "f_basis": 75525.27,
             "disagree": null,
             "unpriced": null
@@ -6339,7 +6398,7 @@
           {
             "sym": "SOL",
             "chain": "solana",
-            "value": 2028.01,
+            "value": 1977.98,
             "held_qty": 33.390297132,
             "basis_status": "ok",
             "z_realized": -34931.09,
@@ -6347,7 +6406,7 @@
             "z_net_invested": 4463.34,
             "z_avg_buy": 120.93534033,
             "f_realized": -68961.91,
-            "f_unrealized": -2834.7,
+            "f_unrealized": -2884.73,
             "f_basis": 4862.71,
             "disagree": true,
             "unpriced": null
@@ -6355,7 +6414,7 @@
           {
             "sym": "DJI6930",
             "chain": "solana",
-            "value": 1477.83,
+            "value": 1470.59,
             "held_qty": 572227.695323,
             "basis_status": "ok",
             "z_realized": 0.0,
@@ -6363,7 +6422,7 @@
             "z_net_invested": 3465.8,
             "z_avg_buy": 0.00605669,
             "f_realized": 0.0,
-            "f_unrealized": -1979.86,
+            "f_unrealized": -1987.1,
             "f_basis": 3457.69,
             "disagree": null,
             "unpriced": null
@@ -6371,7 +6430,7 @@
           {
             "sym": "SAFEMARS",
             "chain": "solana",
-            "value": 607.51,
+            "value": 581.82,
             "held_qty": 1647805.979987,
             "basis_status": "ok",
             "z_realized": 0.0,
@@ -6379,7 +6438,7 @@
             "z_net_invested": 1118.68,
             "z_avg_buy": 0.00065853,
             "f_realized": 0.0,
-            "f_unrealized": -477.61,
+            "f_unrealized": -503.3,
             "f_basis": 1085.12,
             "disagree": null,
             "unpriced": null
@@ -6387,7 +6446,7 @@
           {
             "sym": "SPCXx",
             "chain": "solana",
-            "value": 29.94,
+            "value": 29.43,
             "held_qty": 0.19806655,
             "basis_status": "ok",
             "z_realized": 0.0,
@@ -6395,7 +6454,7 @@
             "z_net_invested": 30.64,
             "z_avg_buy": 154.68287782,
             "f_realized": 0.0,
-            "f_unrealized": -0.7,
+            "f_unrealized": -1.21,
             "f_basis": 30.64,
             "disagree": null,
             "unpriced": null
@@ -6887,7 +6946,7 @@
         "address": "9AT17mgyzesULv6D8CqiDqenFB7huACXJKSyuf5oNGNL",
         "family": "solana",
         "status": "ok",
-        "value": 1043.69,
+        "value": 1039.39,
         "zerion": {
           "total_gain": -14418.53,
           "realized_gain": -8777.62,
@@ -6905,7 +6964,7 @@
         },
         "fifo": {
           "realized_gain": 1944.81,
-          "unrealized_gain": -4955.71,
+          "unrealized_gain": -4960.01,
           "basis": 5999.4
         },
         "history": {
@@ -6927,8 +6986,8 @@
         "by_chain": {
           "solana": {
             "fifo_realized": 1944.81,
-            "fifo_unrealized": -4955.71,
-            "value": 1043.69,
+            "fifo_unrealized": -4960.01,
+            "value": 1039.39,
             "txs": 22959,
             "spam_txs": 5744,
             "fees": 487.13,
@@ -6940,7 +6999,7 @@
         "by_chain_as_of": "2026-12-31T04:57:36+00:00",
         "reconcile": {
           "realized_diff": -10722.43,
-          "unrealized_diff": -685.2
+          "unrealized_diff": -680.9
         },
         "sep19_fifo_compare": [
           {
@@ -6960,7 +7019,7 @@
           {
             "sym": "SOL",
             "chain": "solana",
-            "value": 87.02,
+            "value": 84.88,
             "held_qty": 1.432811385,
             "basis_status": "fifo_only",
             "z_realized": null,
@@ -6968,7 +7027,7 @@
             "z_net_invested": null,
             "z_avg_buy": null,
             "f_realized": 5580.63,
-            "f_unrealized": -134.71,
+            "f_unrealized": -136.85,
             "f_basis": 221.73,
             "disagree": null,
             "unpriced": null
@@ -6976,7 +7035,7 @@
           {
             "sym": "DJI6930",
             "chain": "solana",
-            "value": 441.04,
+            "value": 438.88,
             "held_qty": 170773.888417,
             "basis_status": "ok",
             "z_realized": -2550.01,
@@ -6984,7 +7043,7 @@
             "z_net_invested": 2224.7,
             "z_avg_buy": 0.01917066,
             "f_realized": -2396.45,
-            "f_unrealized": -1718.71,
+            "f_unrealized": -1720.87,
             "f_basis": 2159.75,
             "disagree": null,
             "unpriced": null
@@ -7516,7 +7575,7 @@
     ]
   },
   "venue_pnl": {
-    "as_of": "2026-12-31T16:50:22+00:00",
+    "as_of": "2026-12-31T19:49:49+00:00",
     "venues": [
       {
         "venue": "Hyperliquid",
@@ -7524,23 +7583,23 @@
         "account": "0x8E4387b4Ddaf01F6B70B5A477d22b0F22f8D500f",
         "status": "ok",
         "totals": {
-          "realized_gain": -3009.41,
-          "unrealized_gain": -232.4,
-          "total_gain": -3241.81,
+          "realized_gain": -3011.08,
+          "unrealized_gain": -41.17,
+          "total_gain": -3052.25,
           "closed_pnl": -1798.98,
           "fees": 194.32,
-          "funding": -1016.12
+          "funding": -1017.79
         },
         "history": {
           "fills": 537,
-          "funding_rows": 3674,
+          "funding_rows": 3686,
           "ledger_rows": 11,
           "first_ts": "2026-08-27T15:31:56+00:00",
           "last_ts": "2026-12-30T15:51:02+00:00"
         },
         "crosscheck": {
-          "hl_portfolio_alltime_pnl": -2170.71,
-          "diff": 1071.1
+          "hl_portfolio_alltime_pnl": -1774.92,
+          "diff": 1277.33
         },
         "ledger_flows": {
           "spotTransfer": 68850.57,
@@ -7554,9 +7613,9 @@
             "sym": "xyz:AVGO",
             "closed_pnl": -2934.98,
             "fees": 3.81,
-            "funding": -94.21,
-            "realized_gain": -3032.99,
-            "unrealized_gain": 147.23,
+            "funding": -94.87,
+            "realized_gain": -3033.66,
+            "unrealized_gain": 177.74,
             "fills": 77,
             "volume": 79970.86
           },
@@ -7594,9 +7653,9 @@
             "sym": "xyz:MRVL",
             "closed_pnl": 618.75,
             "fees": 1.34,
-            "funding": -17.97,
-            "realized_gain": 599.44,
-            "unrealized_gain": -774.52,
+            "funding": -18.28,
+            "realized_gain": 599.13,
+            "unrealized_gain": -795.04,
             "fills": 29,
             "volume": 30757.75
           },
@@ -7604,9 +7663,9 @@
             "sym": "VVV",
             "closed_pnl": 920.59,
             "fees": 14.54,
-            "funding": -63.42,
-            "realized_gain": 842.63,
-            "unrealized_gain": 437.39,
+            "funding": -63.71,
+            "realized_gain": 842.34,
+            "unrealized_gain": 425.58,
             "fills": 98,
             "volume": 48348.03
           },
@@ -7641,6 +7700,16 @@
             "volume": 170107.49
           },
           {
+            "sym": "xyz:SPCX",
+            "closed_pnl": 0.0,
+            "fees": 0.84,
+            "funding": -20.32,
+            "realized_gain": -21.17,
+            "unrealized_gain": 150.55,
+            "fills": 9,
+            "volume": 14870.72
+          },
+          {
             "sym": "USELESS",
             "closed_pnl": 313.47,
             "fees": 9.98,
@@ -7649,16 +7718,6 @@
             "unrealized_gain": 0.0,
             "fills": 67,
             "volume": 30995.57
-          },
-          {
-            "sym": "xyz:SPCX",
-            "closed_pnl": 0.0,
-            "fees": 0.84,
-            "funding": -19.92,
-            "realized_gain": -20.77,
-            "unrealized_gain": -42.5,
-            "fills": 9,
-            "volume": 14870.72
           },
           {
             "sym": "HYPE",
@@ -7695,7 +7754,7 @@
         "flags": [
           {
             "kind": "venue_disagree",
-            "msg": "HL portfolio all-time PnL $-2,171 vs fills+funding+uPnL $-3,242 (diff $1,071)."
+            "msg": "HL portfolio all-time PnL $-1,775 vs fills+funding+uPnL $-3,052 (diff $1,277)."
           }
         ]
       },
@@ -7771,10 +7830,10 @@
         "totals": {
           "realized_gain": -81039.31,
           "income": 3907.69,
-          "unrealized_gain": -76159.3,
-          "total_gain": -153290.92,
+          "unrealized_gain": -75930.82,
+          "total_gain": -153062.44,
           "fees_lost": 345.32,
-          "value_priced": 168514.53
+          "value_priced": 168743.02
         },
         "history": {
           "txs": 1492,
@@ -7825,10 +7884,10 @@
             "transfer_in_fmv": 353638.65,
             "transfer_out_cost": 161815.48,
             "held_qty": 1.80621908,
-            "mark": 49089.03,
-            "value": 88665.54,
+            "mark": 49251.8,
+            "value": 88959.54,
             "basis": 128720.53,
-            "unrealized_gain": -40054.99,
+            "unrealized_gain": -39760.99,
             "basis_status": "transfer_in_fmv"
           },
           {
@@ -7842,12 +7901,12 @@
             "transfer_in_fmv": 0.0,
             "transfer_out_cost": 198551.2,
             "held_qty": 275.422864683,
-            "mark": 59.28,
+            "mark": 59.33,
             "prehistory_qty_sold": 6.87853506,
             "prehistory_proceeds": 0.0,
-            "value": 16327.07,
+            "value": 16340.84,
             "basis": 23644.01,
-            "unrealized_gain": -7316.94,
+            "unrealized_gain": -7303.17,
             "basis_status": "over"
           },
           {
@@ -7861,10 +7920,10 @@
             "transfer_in_fmv": 0.0,
             "transfer_out_cost": 0.0,
             "held_qty": 225.13942663,
-            "mark": 153.98,
-            "value": 34666.97,
+            "mark": 152.58,
+            "value": 34351.77,
             "basis": 52305.98,
-            "unrealized_gain": -17639.01,
+            "unrealized_gain": -17954.21,
             "basis_status": "ok"
           },
           {
@@ -7891,10 +7950,10 @@
             "transfer_in_fmv": 0.0,
             "transfer_out_cost": 0.0,
             "held_qty": 14021.462458894,
-            "mark": 0.5401,
-            "value": 7572.99,
+            "mark": 0.5465,
+            "value": 7662.73,
             "basis": 14787.26,
-            "unrealized_gain": -7214.26,
+            "unrealized_gain": -7124.53,
             "basis_status": "ok"
           },
           {
@@ -7934,10 +7993,10 @@
             "transfer_in_fmv": 20591.31,
             "transfer_out_cost": 902.49,
             "held_qty": 7.916578356004227,
-            "mark": 1585.55,
-            "value": 12552.13,
+            "mark": 1587.16,
+            "value": 12564.88,
             "basis": 13500.19,
-            "unrealized_gain": -948.06,
+            "unrealized_gain": -935.31,
             "basis_status": "transfer_in_fmv"
           },
           {
@@ -7964,10 +8023,10 @@
             "transfer_in_fmv": 0.0,
             "transfer_out_cost": 0.0,
             "held_qty": 59.44299052,
-            "mark": 69.71,
-            "value": 4143.77,
+            "mark": 70.67,
+            "value": 4200.84,
             "basis": 3507.1,
-            "unrealized_gain": 636.67,
+            "unrealized_gain": 693.74,
             "basis_status": "ok"
           },
           {
@@ -7981,10 +8040,10 @@
             "transfer_in_fmv": 0.0,
             "transfer_out_cost": 0.0,
             "held_qty": 42479.14666137,
-            "mark": 0.1079,
-            "value": 4583.5,
+            "mark": 0.1097,
+            "value": 4659.96,
             "basis": 7500.0,
-            "unrealized_gain": -2916.5,
+            "unrealized_gain": -2840.04,
             "basis_status": "ok"
           },
           {
@@ -8050,10 +8109,10 @@
             "transfer_in_fmv": 708.77,
             "transfer_out_cost": 0.0,
             "held_qty": 153.0,
-            "mark": 0.01674507,
-            "value": 2.56,
+            "mark": 0.01607864,
+            "value": 2.46,
             "basis": 708.77,
-            "unrealized_gain": -706.21,
+            "unrealized_gain": -706.31,
             "basis_status": "transfer_in_fmv"
           },
           {
@@ -8158,7 +8217,7 @@
             "transfer_in_fmv": 0.0,
             "transfer_out_cost": 0.0,
             "held_qty": 8.86344144e-05,
-            "mark": 0.04256,
+            "mark": 0.04217,
             "value": 0.0,
             "basis": 0.0,
             "unrealized_gain": 0.0,
@@ -8192,17 +8251,17 @@
         "status": "ok",
         "totals": {
           "realized_gain": 21565.72,
-          "unrealized_gain": -31929.93,
+          "unrealized_gain": -32387.7,
           "interest": 0.0,
           "dividends": 0.0,
-          "total_gain": -10364.21,
+          "total_gain": -10821.98,
           "fees": 1.74,
           "net_contributions": 89250.0
         },
         "history": {
           "first_ts": "2025-03-09T16:33:51Z",
-          "last_ts": "2026-12-29T18:15:39Z",
-          "source": "SnapTrade activities (59 rows from account open) + 2026-09-19 CSV"
+          "last_ts": "2026-12-30T00:00:00Z",
+          "source": "SnapTrade activities (60 rows from account open) + 2026-09-19 CSV"
         },
         "crosscheck": null,
         "ledger_flows": null,
@@ -8238,20 +8297,20 @@
           {
             "sym": "TSLA",
             "realized_gain": 16551.6,
-            "unrealized_gain": -3950.81,
-            "value": 42636.09
+            "unrealized_gain": -3816.58,
+            "value": 42770.31
           },
           {
             "sym": "ALAB",
             "realized_gain": 3558.6,
-            "unrealized_gain": -16240.08,
-            "value": 19116.0
+            "unrealized_gain": -16339.58,
+            "value": 19016.5
           },
           {
             "sym": "HOOD",
             "realized_gain": 0.0,
-            "unrealized_gain": -10945.04,
-            "value": 9215.0
+            "unrealized_gain": -11123.54,
+            "value": 9036.5
           },
           {
             "sym": "SPCX",
@@ -8262,8 +8321,14 @@
           {
             "sym": "MRVL",
             "realized_gain": 0.0,
-            "unrealized_gain": -440.0,
-            "value": 8360.0
+            "unrealized_gain": -494.0,
+            "value": 8306.0
+          },
+          {
+            "sym": "CRDO",
+            "realized_gain": 0.0,
+            "unrealized_gain": -340.0,
+            "value": 1560.0
           },
           {
             "sym": "IONQ",
@@ -8272,22 +8337,16 @@
             "value": 0.0
           },
           {
-            "sym": "CRDO",
+            "sym": "NVDA",
             "realized_gain": 0.0,
-            "unrealized_gain": -170.0,
-            "value": 1730.0
+            "unrealized_gain": -154.0,
+            "value": 6176.0
           },
           {
             "sym": "CLS",
             "realized_gain": 0.0,
-            "unrealized_gain": -130.0,
-            "value": -9580.0
-          },
-          {
-            "sym": "NVDA",
-            "realized_gain": 0.0,
-            "unrealized_gain": -54.0,
-            "value": 6276.0
+            "unrealized_gain": -120.0,
+            "value": -9570.0
           }
         ],
         "assets_total": 9,
@@ -8315,10 +8374,10 @@
         "status": "ok",
         "totals": {
           "realized_gain": 6468.15,
-          "unrealized_gain": 37170.94,
+          "unrealized_gain": 37373.94,
           "interest": -3543.23,
           "dividends": 0.0,
-          "total_gain": 40095.86,
+          "total_gain": 40298.86,
           "fees": 14.55,
           "net_contributions": 0.0
         },
@@ -8345,8 +8404,8 @@
           {
             "sym": "TSLA",
             "realized_gain": 3511.99,
-            "unrealized_gain": 37088.64,
-            "value": 77490.0
+            "unrealized_gain": 37346.64,
+            "value": 77748.0
           },
           {
             "sym": "MRVL",
@@ -8369,8 +8428,8 @@
           {
             "sym": "CBRS",
             "realized_gain": 245.32,
-            "unrealized_gain": 82.3,
-            "value": -1800.0
+            "unrealized_gain": 27.3,
+            "value": -1855.0
           }
         ],
         "assets_total": 5,
@@ -8400,7 +8459,7 @@
     ]
   },
   "alltime_pnl": {
-    "as_of": "2026-12-31T16:50:22.341187+00:00",
+    "as_of": "2026-12-31T19:49:49.367281+00:00",
     "rows": [
       {
         "id": "evm_ac40",
@@ -8415,7 +8474,7 @@
         "alt_source": null,
         "value": null,
         "source": "our FIFO",
-        "as_of": "2026-12-31T10:56:44+00:00",
+        "as_of": "2026-12-31T16:59:23+00:00",
         "since": null,
         "status": "untrackable",
         "flags": 1
@@ -8425,49 +8484,49 @@
         "name": "EVM 0xACB6\u202662aD (WOOD wallet)",
         "kind": "wallet",
         "realized": -1860.9,
-        "unrealized": -2497.32,
+        "unrealized": -3126.78,
         "income": null,
-        "total": -4358.22,
+        "total": -4987.68,
         "alt_realized": 2230.58,
         "alt_unrealized": -2540.3,
         "alt_source": "Zerion (second opinion)",
-        "value": 12382.51,
+        "value": 11748.28,
         "source": "our FIFO",
         "as_of": "2026-12-31T10:56:39+00:00",
         "since": "2018-06-03T16:11:28Z",
         "status": "ok",
-        "flags": 16
+        "flags": 17
       },
       {
         "id": "evm_453e",
         "name": "EVM 0x453e\u2026E1DE",
         "kind": "wallet",
         "realized": 2653.55,
-        "unrealized": -4321.45,
+        "unrealized": -277.2,
         "income": null,
-        "total": -1667.9,
+        "total": 2376.35,
         "alt_realized": 1017.11,
         "alt_unrealized": -6365.73,
         "alt_source": "Zerion (second opinion)",
-        "value": 1604.77,
+        "value": 1564.0,
         "source": "our FIFO",
         "as_of": "2026-12-31T10:56:40+00:00",
         "since": "2023-12-11T23:23:35Z",
         "status": "ok",
-        "flags": 16
+        "flags": 17
       },
       {
         "id": "evm_622f",
         "name": "EVM 0x622F\u2026fdda",
         "kind": "wallet",
         "realized": -333.69,
-        "unrealized": 2.05,
+        "unrealized": 1.22,
         "income": null,
-        "total": -331.64,
+        "total": -332.47,
         "alt_realized": -4391.14,
         "alt_unrealized": -1177.94,
         "alt_source": "Zerion (second opinion)",
-        "value": 28.8,
+        "value": 27.97,
         "source": "our FIFO",
         "as_of": "2026-12-31T10:56:41+00:00",
         "since": "2023-12-27T21:14:47Z",
@@ -8479,13 +8538,13 @@
         "name": "EVM 0x8E43\u2026500f (HL trading)",
         "kind": "wallet",
         "realized": 0.0,
-        "unrealized": 2.34,
+        "unrealized": 2.16,
         "income": null,
-        "total": 2.34,
+        "total": 2.16,
         "alt_realized": 12.76,
         "alt_unrealized": 2.29,
         "alt_source": "Zerion (second opinion)",
-        "value": 13.45,
+        "value": 13.27,
         "source": "our FIFO",
         "as_of": "2026-12-31T10:56:42+00:00",
         "since": "2026-10-07T14:14:30Z",
@@ -8497,13 +8556,13 @@
         "name": "Solana 1 F5DS\u2026tmUi",
         "kind": "wallet",
         "realized": 47049.09,
-        "unrealized": -43185.56,
+        "unrealized": -44196.62,
         "income": null,
-        "total": 3863.53,
+        "total": 2852.47,
         "alt_realized": 79744.51,
         "alt_unrealized": -45275.03,
         "alt_source": "Zerion (second opinion)",
-        "value": 41798.89,
+        "value": 40787.83,
         "source": "our FIFO",
         "as_of": "2026-12-31T10:56:43+00:00",
         "since": "2023-08-19T20:54:34Z",
@@ -8515,13 +8574,13 @@
         "name": "Solana 2 9AT1\u2026NGNL",
         "kind": "wallet",
         "realized": 1944.81,
-        "unrealized": -4955.71,
+        "unrealized": -4960.01,
         "income": null,
-        "total": -3010.9,
+        "total": -3015.2,
         "alt_realized": -8777.62,
         "alt_unrealized": -5640.91,
         "alt_source": "Zerion (second opinion)",
-        "value": 1043.69,
+        "value": 1039.39,
         "source": "our FIFO",
         "as_of": "2026-12-31T10:56:44+00:00",
         "since": "2023-11-21T04:56:39Z",
@@ -8532,13 +8591,13 @@
         "id": "hyperliquid",
         "name": "Hyperliquid \u00b7 0x8E43\u2026",
         "kind": "venue",
-        "realized": -3009.41,
-        "unrealized": -232.4,
-        "value": 94660.36,
+        "realized": -3011.08,
+        "unrealized": -41.17,
+        "value": 95054.73,
         "income": null,
-        "total": -3241.81,
+        "total": -3052.25,
         "source": "HL fills+funding",
-        "as_of": "2026-12-31T16:50:22+00:00",
+        "as_of": "2026-12-31T19:49:49+00:00",
         "since": "2026-08-27T15:31:56+00:00",
         "status": "ok",
         "flags": 1
@@ -8553,7 +8612,7 @@
         "income": null,
         "total": 0.0,
         "source": "HL fills+funding",
-        "as_of": "2026-12-31T16:50:22+00:00",
+        "as_of": "2026-12-31T19:49:49+00:00",
         "since": null,
         "status": "empty",
         "flags": 0
@@ -8568,7 +8627,7 @@
         "income": null,
         "total": 0.0,
         "source": "HL fills+funding",
-        "as_of": "2026-12-31T16:50:22+00:00",
+        "as_of": "2026-12-31T19:49:49+00:00",
         "since": null,
         "status": "empty",
         "flags": 0
@@ -8578,12 +8637,12 @@
         "name": "Coinbase",
         "kind": "venue",
         "realized": -81039.31,
-        "unrealized": -76159.3,
-        "value": 215437.88,
+        "unrealized": -75930.82,
+        "value": 215269.62,
         "income": 3907.69,
-        "total": -153290.92,
+        "total": -153062.44,
         "source": "Coinbase v2 txns FIFO",
-        "as_of": "2026-12-31T16:50:22+00:00",
+        "as_of": "2026-12-31T19:49:49+00:00",
         "since": "2024-04-18T14:36:00Z",
         "status": "ok",
         "flags": 4
@@ -8593,12 +8652,12 @@
         "name": "Robinhood",
         "kind": "venue",
         "realized": 21565.72,
-        "unrealized": -31929.93,
-        "value": 78775.87,
+        "unrealized": -32387.7,
+        "value": 78318.09,
         "income": null,
-        "total": -10364.21,
+        "total": -10821.98,
         "source": "SnapTrade activities FIFO",
-        "as_of": "2026-12-31T16:50:22+00:00",
+        "as_of": "2026-12-31T19:49:49+00:00",
         "since": "2025-03-09T16:33:51Z",
         "status": "ok",
         "flags": 3
@@ -8608,47 +8667,47 @@
         "name": "E*TRADE",
         "kind": "venue",
         "realized": 6468.15,
-        "unrealized": 37170.94,
-        "value": 72103.14,
+        "unrealized": 37373.94,
+        "value": 72306.14,
         "income": -3543.23,
-        "total": 40095.86,
+        "total": 40298.86,
         "source": "confirm ledger + SnapTrade",
-        "as_of": "2026-12-31T16:50:22+00:00",
+        "as_of": "2026-12-31T19:49:49+00:00",
         "since": "2023-10-05",
         "status": "ok",
         "flags": 5
       }
     ],
     "totals": {
-      "realized": -6561.99,
-      "unrealized": -126106.34,
+      "realized": -6563.66,
+      "unrealized": -123542.98,
       "income": 364.46,
-      "total": -132303.87
+      "total": -129742.18
     },
     "note": "Wallets: our own FIFO over full on-chain history (Zerion all-time as second opinion). Venues: own FIFO over full API history. Barometer-grade, not tax-grade. See flags for gaps."
   },
   "wallet_basis_summary": {
     "with_basis": 13,
-    "unknown": 18,
-    "cost": 100175.34,
-    "mv": 44896.34,
-    "upnl": -55279.0,
-    "unknown_mv": 10284.4
+    "unknown": 19,
+    "cost": 39529.12,
+    "mv": 15416.41,
+    "upnl": -24112.71,
+    "unknown_mv": 11042.52
   },
-  "hl_perps_account_value": 19476.58,
-  "hl_perps_withdrawable": 16.0,
-  "hl_spot_usdc": 78646.52,
+  "hl_perps_account_value": 18579.13,
+  "hl_perps_withdrawable": 5.24,
+  "hl_spot_usdc": 78828.25,
   "since_start": {
     "label": "Since Aug 15",
     "start_date": "2026-08-15",
-    "as_of": "2026-12-31T16:49:40.216449+00:00",
+    "as_of": "2026-12-31T19:49:08.952272+00:00",
     "start_nav_usd": 451000.0,
     "start_nav_range_usd": [
       441000,
       461000
     ],
     "start_nav_method": "bottom-up rebuild estimate \u00b1$10k. $451,000 starting capital on Aug 15, 2026, pending Aug 14\u201315 venue statements.",
-    "book_usd": 516161.01,
+    "book_usd": 487410.53,
     "net_flows_usd": 201682.57,
     "flows_by_source": {
       "Coinbase bank buy": 159500.0,
@@ -8890,12 +8949,12 @@
         }
       }
     ],
-    "pnl_usd": -136521.56,
+    "pnl_usd": -165272.04,
     "pnl_range_usd": [
-      -146521.56,
-      -126521.56
+      -175272.04,
+      -155272.04
     ],
-    "return_pct": -24.43,
+    "return_pct": -29.57,
     "days": 138,
     "realized_known_usd": 6399.13,
     "realized_detail": {
@@ -8907,7 +8966,7 @@
       "wallets": null,
       "note": "HL closedPnl-fees+funding (all since Aug 27). E*TRADE closed option premium $3,679 less $254 margin interest (AVGO put chain still open). Robinhood SPCX puts +$1,663, TSLA call +$204, IONQ roll -$1,235 (ALAB/HOOD credits sit in share basis). Coinbase: stock round-trip -$1,078, WIF +$141, income +$999. Solana/EVM wallet realized since Aug 15 not separated."
     },
-    "unrealized_residual_usd": -142920.69,
+    "unrealized_residual_usd": -171671.17,
     "notes": "Trades before Aug 15, 2026 (e.g. June 2026 Coinbase de-risk, -$55k booked) are the prior manager's and excluded.",
     "method": "Combined P&L = book - start (estimate) - external flows. Flows = bank-funded buys + in-kind transfers in (PONS); moves between own accounts are internal. Per-person % = TWR (headline) and Modified Dietz (MWR); see people.method.",
     "people": {
@@ -8924,51 +8983,51 @@
         "cash_owner|oil_marked": {
           "451000": {
             "owner": {
-              "pnl": -51013.52807972382,
-              "mwr": -0.6648074590746866,
-              "twr": -0.46410875711656485
+              "pnl": -50771.380522801555,
+              "mwr": -0.6612492262257796,
+              "twr": -0.46243817525257525
             },
             "manager": {
-              "pnl": -85508.03192027619,
-              "mwr": -0.1773472692577689,
-              "twr": -0.15371667671773148
+              "pnl": -114500.6594771984,
+              "mwr": -0.23746067389120748,
+              "twr": -0.20967297630006498
             },
             "total": {
-              "pnl": -136521.56,
-              "mwr": -0.2442750657337585,
-              "twr": -0.19971065885731
+              "pnl": -165272.03999999995,
+              "mwr": -0.29567305726864707,
+              "twr": -0.244287258505424
             },
             "flows": {
               "owner": 124521.02,
               "manager": 77161.55
             },
             "end_value": {
-              "owner": 77676.38212614918,
-              "manager": 438484.6278738508,
-              "total": 516161.01
+              "owner": 77918.52968307145,
+              "manager": 409492.0003169286,
+              "total": 487410.53
             },
             "start_value": {
               "owner": 4168.890205873,
               "manager": 446831.109794127,
               "total": 451000
             },
-            "days": 138.49282657927083
+            "days": 138.61746472537035
           },
           "verified": {
             "owner": {
-              "pnl": -52202.72747600515,
-              "mwr": -0.47919879396007325,
-              "twr": -0.4858103207166655
+              "pnl": -51960.579919082884,
+              "mwr": -0.4768409962233032,
+              "twr": -0.48420739108445243
             },
             "manager": {
-              "pnl": -155557.63252399495,
-              "mwr": -0.2689584627961566,
-              "twr": -0.2696769231715088
+              "pnl": -184550.26008091716,
+              "mwr": -0.3190738566485628,
+              "twr": -0.31796592492143005
             },
             "total": {
-              "pnl": -207760.3600000001,
-              "mwr": -0.3022813112836781,
-              "twr": -0.3051723763900648
+              "pnl": -236510.84000000003,
+              "mwr": -0.34408488193406295,
+              "twr": -0.3438746946764557
             },
             "start_value": {
               "owner": 73060.65960215434,
@@ -8976,61 +9035,61 @@
               "total": 651738.8
             },
             "end_value": {
-              "owner": 77676.38212614918,
-              "manager": 438484.6278738508,
-              "total": 516161.01
+              "owner": 77918.52968307145,
+              "manager": 409492.0003169286,
+              "total": 487410.53
             },
-            "days": 84.51365991260417
+            "days": 84.6382980587037
           }
         },
         "cash_owner|oil_zero": {
           "451000": {
             "owner": {
-              "pnl": -51013.52807972382,
-              "mwr": -0.6648074590746866,
-              "twr": -0.4902786885140238
+              "pnl": -50771.380522801555,
+              "mwr": -0.6612492262257796,
+              "twr": -0.4886896885257507
             },
             "manager": {
-              "pnl": -85508.03192027619,
-              "mwr": -0.1773472692577689,
-              "twr": -0.15371667595669702
+              "pnl": -114500.6594771984,
+              "mwr": -0.23746067389120748,
+              "twr": -0.20967297558935016
             },
             "total": {
-              "pnl": -136521.56,
-              "mwr": -0.2442750657337585,
-              "twr": -0.20038494352623903
+              "pnl": -165272.03999999995,
+              "mwr": -0.29567305726864707,
+              "twr": -0.2449239851110495
             },
             "flows": {
               "owner": 124521.02,
               "manager": 77161.55
             },
             "end_value": {
-              "owner": 77676.38212614918,
-              "manager": 438484.6278738508,
-              "total": 516161.01
+              "owner": 77918.52968307145,
+              "manager": 409492.0003169286,
+              "total": 487410.53
             },
             "start_value": {
               "owner": 4168.890205873,
               "manager": 446831.109794127,
               "total": 451000
             },
-            "days": 138.49282657927083
+            "days": 138.61746472537035
           },
           "verified": {
             "owner": {
-              "pnl": -51501.56371600514,
-              "mwr": -0.47582500210649215,
-              "twr": -0.49895708428392793
+              "pnl": -51259.41615908287,
+              "mwr": -0.4734528956998234,
+              "twr": -0.4973951382376146
             },
             "manager": {
-              "pnl": -155557.63628399483,
-              "mwr": -0.2689584675486746,
-              "twr": -0.26967692788619113
+              "pnl": -184550.26384091703,
+              "mwr": -0.3190738610751029,
+              "twr": -0.3179659293243773
             },
             "total": {
-              "pnl": -207059.19999999995,
-              "mwr": -0.30156880389878177,
-              "twr": -0.3048561852718712
+              "pnl": -235809.6799999999,
+              "mwr": -0.34341511677362285,
+              "twr": -0.34357611559451373
             },
             "start_value": {
               "owner": 72359.49584215433,
@@ -9038,61 +9097,61 @@
               "total": 651037.64
             },
             "end_value": {
-              "owner": 77676.38212614918,
-              "manager": 438484.6278738508,
-              "total": 516161.01
+              "owner": 77918.52968307145,
+              "manager": 409492.0003169286,
+              "total": 487410.53
             },
-            "days": 84.51365991260417
+            "days": 84.6382980587037
           }
         },
         "cash_manager|oil_marked": {
           "451000": {
             "owner": {
-              "pnl": -32731.27541359341,
-              "mwr": -0.5414595262496076,
-              "twr": -0.39872794259147404
+              "pnl": -32563.87922224078,
+              "mwr": -0.5383297370209145,
+              "twr": -0.3973445437962766
             },
             "manager": {
-              "pnl": -103790.2845864066,
-              "mwr": -0.20823256101004803,
-              "twr": -0.17981684232974582
+              "pnl": -132708.1607777592,
+              "mwr": -0.2662265524305303,
+              "twr": -0.23330734861318392
             },
             "total": {
-              "pnl": -136521.56,
-              "mwr": -0.2442750657337585,
-              "twr": -0.19971065885731
+              "pnl": -165272.03999999998,
+              "mwr": -0.2956730572686471,
+              "twr": -0.244287258505424
             },
             "flows": {
               "owner": 101318.45000000001,
               "manager": 100364.12
             },
             "end_value": {
-              "owner": 72756.0647922796,
-              "manager": 443404.9452077204,
-              "total": 516161.01
+              "owner": 72923.46098363223,
+              "manager": 414487.0690163678,
+              "total": 487410.53
             },
             "start_value": {
               "owner": 4168.890205873,
               "manager": 446831.109794127,
               "total": 451000
             },
-            "days": 138.49282657927083
+            "days": 138.61746472537035
           },
           "verified": {
             "owner": {
-              "pnl": -34463.752342933905,
-              "mwr": -0.3920719232966397,
-              "twr": -0.44626117683636124
+              "pnl": -34296.356151581276,
+              "mwr": -0.39004133396488416,
+              "twr": -0.44498714187767674
             },
             "manager": {
-              "pnl": -173296.6076570662,
-              "mwr": -0.28911371848997264,
-              "twr": -0.2897273003005427
+              "pnl": -202214.4838484188,
+              "mwr": -0.33734357617796396,
+              "twr": -0.33604969298920473
             },
             "total": {
-              "pnl": -207760.3600000001,
-              "mwr": -0.3022813112836781,
-              "twr": -0.3051723763900648
+              "pnl": -236510.84000000008,
+              "mwr": -0.34408488193406295,
+              "twr": -0.3438746946764557
             },
             "start_value": {
               "owner": 55401.367135213506,
@@ -9100,61 +9159,61 @@
               "total": 651738.8
             },
             "end_value": {
-              "owner": 72756.0647922796,
-              "manager": 443404.9452077204,
-              "total": 516161.01
+              "owner": 72923.46098363223,
+              "manager": 414487.0690163678,
+              "total": 487410.53
             },
-            "days": 84.51365991260417
+            "days": 84.6382980587037
           }
         },
         "cash_manager|oil_zero": {
           "451000": {
             "owner": {
-              "pnl": -32731.27541359341,
-              "mwr": -0.5414595262496076,
-              "twr": -0.39872794259147404
+              "pnl": -32563.87922224078,
+              "mwr": -0.5383297370209145,
+              "twr": -0.3973445437962766
             },
             "manager": {
-              "pnl": -103790.2845864066,
-              "mwr": -0.20823256101004803,
-              "twr": -0.17996140499816615
+              "pnl": -132708.1607777592,
+              "mwr": -0.2662265524305303,
+              "twr": -0.23344248322855143
             },
             "total": {
-              "pnl": -136521.56,
-              "mwr": -0.2442750657337585,
-              "twr": -0.2003849435262388
+              "pnl": -165272.03999999998,
+              "mwr": -0.2956730572686471,
+              "twr": -0.2449239851110493
             },
             "flows": {
               "owner": 101318.45000000001,
               "manager": 100364.12
             },
             "end_value": {
-              "owner": 72756.0647922796,
-              "manager": 443404.9452077204,
-              "total": 516161.01
+              "owner": 72923.46098363223,
+              "manager": 414487.0690163678,
+              "total": 487410.53
             },
             "start_value": {
               "owner": 4168.890205873,
               "manager": 446831.109794127,
               "total": 451000
             },
-            "days": 138.49282657927083
+            "days": 138.61746472537035
           },
           "verified": {
             "owner": {
-              "pnl": -34463.752342933905,
-              "mwr": -0.3920719232966397,
-              "twr": -0.44626117683636124
+              "pnl": -34296.356151581276,
+              "mwr": -0.39004133396488416,
+              "twr": -0.44498714187767674
             },
             "manager": {
-              "pnl": -172595.44765706616,
-              "mwr": -0.28828118019269916,
-              "twr": -0.28889119472939284
+              "pnl": -201513.32384841878,
+              "mwr": -0.3365675541932384,
+              "twr": -0.33526811634843945
             },
             "total": {
-              "pnl": -207059.20000000007,
-              "mwr": -0.30156880389878193,
-              "twr": -0.3048561852718712
+              "pnl": -235809.68000000005,
+              "mwr": -0.34341511677362296,
+              "twr": -0.34357611559451373
             },
             "start_value": {
               "owner": 55401.367135213506,
@@ -9162,11 +9221,11 @@
               "total": 651037.64
             },
             "end_value": {
-              "owner": 72756.0647922796,
-              "manager": 443404.9452077204,
-              "total": 516161.01
+              "owner": 72923.46098363223,
+              "manager": 414487.0690163678,
+              "total": 487410.53
             },
-            "days": 84.51365991260417
+            "days": 84.6382980587037
           }
         }
       },
@@ -9503,19 +9562,19 @@
         "Dec 18 2026 6:08-6:11 PM ET: Owner Coinbase UNI, DRIFT, SUPER, XRP, NEAR sold (proceeds $20,364.12). Owner locks in the realized result; the proceeds moved to the Manager sleeve as new capital to reinvest (internal owner->manager transfer, combined $0). Unstaked SUI stays Owner until sold. Pablo, Dec 19 2026: after the SUI and ETH sales are finalized, everything going forward is on the Manager."
       ]
     },
-    "return_twr_pct": -19.97,
+    "return_twr_pct": -24.43,
     "split": {
-      "manager_pnl_usd": -85508.03,
-      "owner_pnl_usd": -51013.53,
-      "manager_twr_pct": -15.37,
-      "owner_twr_pct": -46.41,
-      "manager_mwr_pct": -17.73,
-      "owner_mwr_pct": -66.48,
+      "manager_pnl_usd": -114500.66,
+      "owner_pnl_usd": -50771.38,
+      "manager_twr_pct": -20.97,
+      "owner_twr_pct": -46.24,
+      "manager_mwr_pct": -23.75,
+      "owner_mwr_pct": -66.12,
       "verified_since": "2026-10-07",
-      "verified_manager_pnl_usd": -155557.63,
-      "verified_owner_pnl_usd": -52202.73,
-      "adriano_directed_pnl_usd": -85508.03,
-      "owner_direct_pnl_usd": -51013.53,
+      "verified_manager_pnl_usd": -184550.26,
+      "verified_owner_pnl_usd": -51960.58,
+      "adriano_directed_pnl_usd": -114500.66,
+      "owner_direct_pnl_usd": -50771.38,
       "note": "Manager and Owner sleeves; see people{} for TWR/MWR, start-NAV sensitivity and toggles."
     }
   },
@@ -9525,25 +9584,25 @@
       "name": "E*TRADE",
       "last_sync": "2026-12-14T19:22:14.158264+00:00",
       "last_sync_et": "Dec 14, 2:22 PM ET",
-      "reason": "connection disabled since Dec 15; last holdings sync Dec 14, 2:22 PM ET (406h ago)"
+      "reason": "connection disabled since Dec 15; last holdings sync Dec 14, 2:22 PM ET (408h ago)"
     }
   ],
   "true_returns": {
     "label": "True returns since inception",
     "inception": "2026-08-15",
-    "as_of": "2026-12-31T16:49:40.216449+00:00",
-    "as_of_et": "Dec 31, 11:49 AM ET",
+    "as_of": "2026-12-31T19:49:08.952272+00:00",
+    "as_of_et": "Dec 31, 2:49 PM ET",
     "days": 138,
     "starting_capital_usd": 451000.0,
     "deposits_usd": 201682.57,
     "withdrawals_usd": 0,
     "net_contributed_usd": 652682.57,
-    "value_usd": 516161.01,
-    "true_pnl_usd": -136521.56,
-    "simple_return_pct": -20.92,
-    "mwr_xirr_annualized_pct": -51.89,
-    "mwr_period_pct": -24.17,
-    "twr_pct": -19.99,
+    "value_usd": 487410.53,
+    "true_pnl_usd": -165272.04,
+    "simple_return_pct": -25.32,
+    "mwr_xirr_annualized_pct": -59.86,
+    "mwr_period_pct": -29.19,
+    "twr_pct": -24.45,
     "twr_legs": [
       {
         "from": "2026-08-15",
@@ -9562,7 +9621,7 @@
         "from": "2026-12-30",
         "to": "2026-12-31 (live)",
         "method": "last EOD to live book",
-        "return_pct": -2.1,
+        "return_pct": -7.56,
         "flows_usd": 0.0
       }
     ],
@@ -9571,7 +9630,7 @@
       {
         "id": "coinbase",
         "name": "Coinbase",
-        "value_usd": 215437.88,
+        "value_usd": 215269.62,
         "deposits_usd": 159500.0,
         "withdrawals_usd": 0.0,
         "net_usd": 159500.0,
@@ -9788,19 +9847,19 @@
       {
         "id": "etrade",
         "name": "E*TRADE",
-        "value_usd": 72103.14,
+        "value_usd": 72306.14,
         "deposits_usd": 0.0,
         "withdrawals_usd": 0.0,
         "net_usd": 0.0,
         "flow_count": 0,
         "flows": [],
         "coverage": "SnapTrade activity through 2026-12-13; no deposits or withdrawals since Aug 15 in that window.",
-        "stale": "connection disabled since Dec 15; last holdings sync Dec 14, 2:22 PM ET (406h ago)"
+        "stale": "connection disabled since Dec 15; last holdings sync Dec 14, 2:22 PM ET (408h ago)"
       },
       {
         "id": "robinhood",
         "name": "Robinhood",
-        "value_usd": 78775.87,
+        "value_usd": 78318.09,
         "deposits_usd": 35000.0,
         "withdrawals_usd": 0.0,
         "net_usd": 35000.0,
@@ -9819,13 +9878,13 @@
             "memo": "+$15,000.00 Robinhood cash (-5,152.12 -> +9,847.88), confirmed live via SnapTrade at 4:12 PM ET Dec 22. New money deposited to clear the Rob"
           }
         ],
-        "coverage": "SnapTrade activity through 2026-12-29 (ACH contributions are listed).",
+        "coverage": "SnapTrade activity through 2026-12-30 (ACH contributions are listed).",
         "stale": null
       },
       {
         "id": "hyperliquid",
         "name": "Hyperliquid",
-        "value_usd": 94660.36,
+        "value_usd": 95054.73,
         "deposits_usd": 0.0,
         "withdrawals_usd": 0.0,
         "net_usd": 0.0,
@@ -9837,7 +9896,7 @@
       {
         "id": "wallets",
         "name": "On-chain wallets",
-        "value_usd": 55183.76,
+        "value_usd": 26461.95,
         "deposits_usd": 7182.57,
         "withdrawals_usd": 0.0,
         "net_usd": 7182.57,
@@ -9862,15 +9921,15 @@
       "target_value_usd": 2983840.0,
       "elapsed_days": 60,
       "total_days": 700,
-      "value_now_usd": 516161.01,
+      "value_now_usd": 487410.53,
       "flows_since_start_usd": 64500.0,
-      "multiple_now": 0.8649,
-      "multiple_ex_deposits": 0.7568,
-      "progress_pct": -3.38,
+      "multiple_now": 0.8168,
+      "multiple_ex_deposits": 0.7087,
+      "progress_pct": -4.58,
       "on_path_value_today_usd": 685042.07,
-      "vs_path_usd": -168881.06,
-      "required_cagr_pct": 172.0,
-      "required_monthly_pct": 8.7,
+      "vs_path_usd": -197631.54,
+      "required_cagr_pct": 181.0,
+      "required_monthly_pct": 8.99,
       "note": "Path = steady compounding from $596,768 on November 1, 2026 to 5x by October 1, 2028 (about 7.2% a month). multiple_ex_deposits removes new money added since Nov 1."
     },
     "gaps": [
@@ -9884,7 +9943,7 @@
         "id": "etrade_feed",
         "severity": "high",
         "amount": "Unknown until re-link. The frozen value carries the old Nov 20 $360 put at about \u2212$3.9k and misses the roll to Dec 18 $340 and its credit.",
-        "text": "E*TRADE data is frozen: connection disabled since Dec 15; last holdings sync Dec 14, 2:22 PM ET (406h ago). Deposits or withdrawals after the last activity sync (2026-12-13) are not visible."
+        "text": "E*TRADE data is frozen: connection disabled since Dec 15; last holdings sync Dec 14, 2:22 PM ET (408h ago). Deposits or withdrawals after the last activity sync (2026-12-13) are not visible."
       },
       {
         "id": "withdrawals",
@@ -9918,95 +9977,95 @@
   },
   "hl_live": {
     "abstraction": "unifiedAccount",
-    "pool_usd": 78646.52,
-    "held_margin_usd": 45330.51,
-    "free_usd": 33316.01,
-    "perps_equity_in_positions_usd": 11664.02,
-    "perps_account_value_usd": 19476.58,
+    "pool_usd": 78828.25,
+    "held_margin_usd": 44439.14,
+    "free_usd": 34389.1,
+    "perps_equity_in_positions_usd": 12052.98,
+    "perps_account_value_usd": 18579.13,
     "open_positions": 4,
     "source": "api.hyperliquid.xyz/info spotClearinghouseState + clearinghouseState (main + xyz)",
     "note": "Unified account: spot USDC is the single pool. held_margin = HL 'hold' (reserved for perps margin and orders); free = pool minus hold. Total is the pool, counted once. Non-USDC spot balances (spot HYPE etc.) are holdings outside the USDC pool and are added on top; they are not cash.",
-    "spot_tokens_usd": 16013.83,
+    "spot_tokens_usd": 16226.48,
     "spot_tokens": [
       {
         "coin": "HYPE",
         "qty": 229.89386004,
-        "mark": 69.6575,
-        "mv": 16013.83
+        "mark": 70.5825,
+        "mv": 16226.48
       }
     ]
   },
-  "hl_spot_tokens_usd": 16013.83,
+  "hl_spot_tokens_usd": 16226.48,
   "coinbase_quotes": {
     "BTC": {
       "symbol": "BTC",
       "status": "coinbase",
-      "price": 49089.03,
+      "price": 49251.8,
       "source": "Coinbase BTC-USD",
-      "time": "2026-12-31T16:48:43.005149+00:00",
-      "checked_at": "2026-12-31T16:48:45.001973+00:00",
-      "coinbase_price": 49089.03,
-      "coinbase_time": "2026-12-31T16:48:43.005149+00:00",
+      "time": "2026-12-31T19:48:04.899531+00:00",
+      "checked_at": "2026-12-31T19:48:06.346443+00:00",
+      "coinbase_price": 49251.8,
+      "coinbase_time": "2026-12-31T19:48:04.899531+00:00",
       "issues": []
     },
     "ETH": {
       "symbol": "ETH",
       "status": "coinbase",
-      "price": 1585.55,
+      "price": 1587.16,
       "source": "Coinbase ETH-USD",
-      "time": "2026-12-31T16:48:44.634708+00:00",
-      "checked_at": "2026-12-31T16:48:45.162992+00:00",
-      "coinbase_price": 1585.55,
-      "coinbase_time": "2026-12-31T16:48:44.634708+00:00",
+      "time": "2026-12-31T19:48:05.549335+00:00",
+      "checked_at": "2026-12-31T19:48:06.500509+00:00",
+      "coinbase_price": 1587.16,
+      "coinbase_time": "2026-12-31T19:48:05.549335+00:00",
       "issues": []
     },
     "HYPE": {
       "symbol": "HYPE",
       "status": "coinbase",
-      "price": 69.71,
+      "price": 70.67,
       "source": "Coinbase HYPE-USD",
-      "time": "2026-12-31T16:48:40.239236+00:00",
-      "checked_at": "2026-12-31T16:48:45.240035+00:00",
-      "coinbase_price": 69.71,
-      "coinbase_time": "2026-12-31T16:48:40.239236+00:00",
+      "time": "2026-12-31T19:48:04.611527+00:00",
+      "checked_at": "2026-12-31T19:48:06.592865+00:00",
+      "coinbase_price": 70.67,
+      "coinbase_time": "2026-12-31T19:48:04.611527+00:00",
       "issues": []
     },
     "IMX": {
       "symbol": "IMX",
       "status": "coinbase",
-      "price": 0.07076,
+      "price": 0.07016,
       "source": "Coinbase IMX-USD",
-      "time": "2026-12-31T16:44:28.889669+00:00",
-      "checked_at": "2026-12-31T16:48:45.319298+00:00",
-      "coinbase_price": 0.07076,
-      "coinbase_time": "2026-12-31T16:44:28.889669+00:00",
+      "time": "2026-12-31T19:31:01.072256+00:00",
+      "checked_at": "2026-12-31T19:48:06.668129+00:00",
+      "coinbase_price": 0.07016,
+      "coinbase_time": "2026-12-31T19:31:01.072256+00:00",
       "issues": []
     },
     "INJ": {
       "symbol": "INJ",
       "status": "coinbase",
-      "price": 4.961,
+      "price": 4.974,
       "source": "Coinbase INJ-USD",
-      "time": "2026-12-31T16:47:46.464306+00:00",
-      "checked_at": "2026-12-31T16:48:45.437639+00:00",
-      "coinbase_price": 4.961,
-      "coinbase_time": "2026-12-31T16:47:46.464306+00:00",
+      "time": "2026-12-31T19:47:11.519995+00:00",
+      "checked_at": "2026-12-31T19:48:06.762344+00:00",
+      "coinbase_price": 4.974,
+      "coinbase_time": "2026-12-31T19:47:11.519995+00:00",
       "issues": []
     },
     "PONS": {
       "symbol": "PONS",
       "status": "coinbase",
-      "price": 0.1079,
+      "price": 0.1097,
       "source": "Coinbase PONS-USD",
-      "time": "2026-12-31T16:48:19.385854+00:00",
-      "checked_at": "2026-12-31T16:48:45.532671+00:00",
-      "coinbase_price": 0.1079,
-      "coinbase_time": "2026-12-31T16:48:19.385854+00:00",
+      "time": "2026-12-31T19:47:38.138507+00:00",
+      "checked_at": "2026-12-31T19:48:06.890845+00:00",
+      "coinbase_price": 0.1097,
+      "coinbase_time": "2026-12-31T19:47:38.138507+00:00",
       "issues": []
     },
     "PYR": {
       "symbol": "PYR",
-      "checked_at": "2026-12-31T16:48:45.665478+00:00",
+      "checked_at": "2026-12-31T19:48:06.983258+00:00",
       "coinbase_price": null,
       "coinbase_time": null,
       "issues": [
@@ -10015,13 +10074,13 @@
         "Coinbase ticker unavailable"
       ],
       "status": "fallback",
-      "price": 0.01674507,
+      "price": 0.01607864,
       "source": "CoinGecko (vulcan-forged)",
-      "time": "2026-12-31T16:48:36+00:00"
+      "time": "2026-12-31T19:48:03+00:00"
     },
     "RNDR": {
       "symbol": "RNDR",
-      "checked_at": "2026-12-31T16:48:46.857190+00:00",
+      "checked_at": "2026-12-31T19:48:07.863995+00:00",
       "coinbase_price": null,
       "coinbase_time": null,
       "issues": [
@@ -10030,52 +10089,52 @@
         "Coinbase ticker unavailable"
       ],
       "status": "fallback",
-      "price": 0.985205,
+      "price": 0.981527,
       "source": "CoinGecko (render-token)",
-      "time": "2026-12-31T16:48:36+00:00"
+      "time": "2026-12-31T19:47:39+00:00"
     },
     "SKY": {
       "symbol": "SKY",
       "status": "coinbase",
-      "price": 0.04256,
+      "price": 0.04217,
       "source": "Coinbase SKY-USD",
-      "time": "2026-12-31T16:48:42.923726+00:00",
-      "checked_at": "2026-12-31T16:48:47.217184+00:00",
-      "coinbase_price": 0.04256,
-      "coinbase_time": "2026-12-31T16:48:42.923726+00:00",
+      "time": "2026-12-31T19:46:11.470669+00:00",
+      "checked_at": "2026-12-31T19:48:08.206889+00:00",
+      "coinbase_price": 0.04217,
+      "coinbase_time": "2026-12-31T19:46:11.470669+00:00",
       "issues": []
     },
     "SOL": {
       "symbol": "SOL",
       "status": "coinbase",
-      "price": 59.28,
+      "price": 59.33,
       "source": "Coinbase SOL-USD",
-      "time": "2026-12-31T16:48:45.228683+00:00",
-      "checked_at": "2026-12-31T16:48:47.314263+00:00",
-      "coinbase_price": 59.28,
-      "coinbase_time": "2026-12-31T16:48:45.228683+00:00",
+      "time": "2026-12-31T19:48:07.682568+00:00",
+      "checked_at": "2026-12-31T19:48:08.282339+00:00",
+      "coinbase_price": 59.33,
+      "coinbase_time": "2026-12-31T19:48:07.682568+00:00",
       "issues": []
     },
     "SUI": {
       "symbol": "SUI",
       "status": "coinbase",
-      "price": 0.5401,
+      "price": 0.5465,
       "source": "Coinbase SUI-USD",
-      "time": "2026-12-31T16:48:39.325463+00:00",
-      "checked_at": "2026-12-31T16:48:47.392897+00:00",
-      "coinbase_price": 0.5401,
-      "coinbase_time": "2026-12-31T16:48:39.325463+00:00",
+      "time": "2026-12-31T19:48:02.577222+00:00",
+      "checked_at": "2026-12-31T19:48:08.367761+00:00",
+      "coinbase_price": 0.5465,
+      "coinbase_time": "2026-12-31T19:48:02.577222+00:00",
       "issues": []
     },
     "TAO": {
       "symbol": "TAO",
       "status": "coinbase",
-      "price": 153.98,
+      "price": 152.58,
       "source": "Coinbase TAO-USD",
-      "time": "2026-12-31T16:48:43.224520+00:00",
-      "checked_at": "2026-12-31T16:48:47.470534+00:00",
-      "coinbase_price": 153.98,
-      "coinbase_time": "2026-12-31T16:48:43.224520+00:00",
+      "time": "2026-12-31T19:47:53.111722+00:00",
+      "checked_at": "2026-12-31T19:48:08.441881+00:00",
+      "coinbase_price": 152.58,
+      "coinbase_time": "2026-12-31T19:47:53.111722+00:00",
       "issues": []
     }
   }
