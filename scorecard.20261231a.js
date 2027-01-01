@@ -247,7 +247,7 @@
         <td class="num">${r.filled}</td>
         <td class="num">${r.skipped}</td>
         <td class="sc-note-cell">${esc(r.skipped_afterward || '—')}</td>
-        <td class="sc-note-cell">${esc(r.note || '')}</td>
+        <td class="sc-note-cell">${esc(r.note || '') + (r.resting_orders_summary ? ' Resting orders: ' + esc(r.resting_orders_summary) : '')}</td>
       </tr>`).join('')}</tbody>
     </table>`;
 

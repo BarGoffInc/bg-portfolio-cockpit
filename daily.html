@@ -43,6 +43,33 @@
     </div>
   </header>
   <div class="content">
+<!-- deployment-links:start --><section class="card" id="deployment-links" style="margin:0 0 16px;padding:14px 18px">
+<a href="deploy/">Deployment plan history</a> · <a href="daily/">Daily archive by day</a>
+<div id="deployment-selected" style="margin-top:6px"></div></section>
+<script>
+(function(){
+ fetch('deploy/archive-links.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(function(m){
+  var sel=document.getElementById('daily-day'),out=document.getElementById('deployment-selected');
+  var wanted=new URLSearchParams(location.search).get('day'),applied=false,last=null;
+  function update(){
+   if(wanted&&!applied&&sel&&Array.from(sel.options).some(o=>o.value===wanted)){
+    applied=true;sel.value=wanted;sel.dispatchEvent(new Event('change',{bubbles:true}));
+   }
+   var day=sel&&sel.value;
+   if(!day||day===last)return;
+   last=day;out.textContent='Deployment plan for '+day+': ';
+   var ps=m[day]||[];
+   if(!ps.length){out.appendChild(document.createTextNode('none archived'));return;}
+   ps.forEach(function(p,i){
+    if(i)out.appendChild(document.createTextNode(' · '));
+    var a=document.createElement('a');a.href='deploy/'+p.date+'.html';a.textContent=p.title;out.appendChild(a);
+   });
+  }
+  if(sel)sel.addEventListener('change',update);
+  update();setInterval(update,1000);
+ }).catch(function(){});
+})();
+</script><!-- deployment-links:end -->
     <div class="daily-controls">
       <label>Day
         <select id="daily-day" aria-label="Select day"></select>
