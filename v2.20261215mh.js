@@ -268,6 +268,89 @@ function ensureRfStyle(){
 }
 
 let cache=null,busy=false;
+/* Units shown on What I own come directly from book.json positions[].qty. */
+function holdingUnitTools(b){
+ const accountName=id=>{const a=(b.accounts||[]).find(a=>a.id===id);return a&&a.name?a.name:id;};
+ const qty=x=>{if(x.qty==null||x.qty==='')return null;const q=Number(x.qty);return Number.isFinite(q)?q:null;};
+ const num=(q,min=0,max=min)=>Number(q).toLocaleString('en-US',{minimumFractionDigits:min,maximumFractionDigits:max}).replace(/^-/,'−');
+ const fractional=(q,decimals=2)=>{const a=Math.abs(q);if(a===0)return '0';if(a>=1)return num(q,decimals,decimals);
+   if(a>=0.1)return num(q,2,4);
+   if(a>=0.01)return num(q,4,4);
+   const digits=Math.min(12,Math.max(6,Math.ceil(-Math.log10(a))+2));
+   return num(q,0,digits);};
+ const info=x=>{
+   const symbol=String(x.symbol||''),kind=String(x.kind||x.instrument||'').toLowerCase();
+   const op=symbol.trim().match(/^([A-Z0-9.]+)\s*(\d{2})(\d{2})(\d{2})([CP])(\d+)$/i);
+   const staked=String(x.position_type||'').toLowerCase()==='staked'||/\(staked\)/i.test(symbol);
+   let type=kind==='cash'?'crypto':kind;
+   if(kind==='option'||op)type='option';
+   else if(kind==='perp'||x.instrument==='perp'||/-PERP$/i.test(symbol))type='perp';
+   else if(['stock','stocks','equity','etf'].includes(kind))type='stock';
+   let base=symbol.replace(/\s*\(staked\)/ig,'').trim();
+   if(type==='perp')base=String(x.ticker||symbol.replace(/-PERP$/i,''));
+   if(/^JupSOL\s*·\s*LST$/i.test(symbol))base='JupSOL';
+   let contract='',optionType='';
+   if(type==='option'){
+     if(op){optionType=op[5].toUpperCase();const mi=+op[3]-1;contract=op[1].toUpperCase()+' '+(MONS[mi]||op[3])+' 20'+op[2]+' $'+num(+op[6]/1000,0,3)+' '+optionType;}
+     else contract=String(x.name||symbol);
+     base=symbol;
+   }
+   const state=staked?(x.unstaking_pending?'staked · unstaking':'staked'):x.position_type==='reward'?'reward':x.position_type==='escrow'?String(x.protocol||'order vault'):'';
+   const side=type==='perp'?String(x.side||((qty(x)||0)<0?'short':'long')).toLowerCase():'';
+   const lev=type==='perp'&&x.leverage!=null&&x.leverage!==''?num(Number(x.leverage),0,2)+'×':'';
+   const key=JSON.stringify(type==='perp'?[type,base,side,lev]:[type,base]);
+   return {type,base,contract,optionType,state,side,lev,key};
+ };
+ const text=(q,I,state)=>{
+   if(q==null)return I.base==='Other (dust)'?'Mixed tokens · units unavailable':'Units unavailable';
+   let s='';
+   if(I.type==='stock'){
+     const a=Math.abs(q);
+     s=num(q,0,a>0&&a<1?6:2)+' sh';
+     if(q<0)s+=' (short)';
+   }else if(I.type==='option'){
+     const a=Math.abs(q),count=num(q,0,4);
+     s=count+' '+(a===1?'contract':'contracts');
+     if(q<0)s+=' (short'+(I.optionType==='P'?' put':I.optionType==='C'?' call':'')+')';
+   }else if(I.type==='perp'){
+     const a=Math.abs(q);
+     s=(Number.isInteger(a)?num(a,0):fractional(a))+' '+I.base+' '+I.side+(I.lev?' '+I.lev:'');
+   }else if(I.type==='fiat'){
+     s=(Math.abs(q)>0&&Math.abs(q)<0.01?fractional(q):num(q,2,2))+' '+I.base;
+   }else{
+     const a=Math.abs(q);
+     s=(I.base.toUpperCase()==='BTC'&&a>=0.0001?num(q,4,4):fractional(q))+' '+I.base;
+   }
+   return s+(state?' · '+state:'');
+ };
+ const sum=items=>{let total=0,known=0;items.forEach(p=>{const q=qty(p.x);if(q!=null){total+=q;known++;}});return known?total:null;};
+ const render=(items,{single=false}={})=>{
+   if(!items||!items.length)return '<span class="muted">—</span>';
+   const groups=new Map();
+   items.forEach(p=>{const I=info(p.x);if(!groups.has(I.key))groups.set(I.key,{I,items:[]});groups.get(I.key).items.push(p);});
+   return [...groups.values()].map(({I,items})=>{
+     const total=sum(items);
+     const states=[...new Set(items.map(p=>info(p.x).state))];
+     const common=states.length===1?states[0]:'';
+     const title=items.map(p=>accountName(p.acc)+': '+(qty(p.x)==null?'qty unavailable':String(p.x.qty)+' '+p.x.symbol)).join('\n');
+     let html='<span class="hu-item"><b class="hu-total" title="'+esc(title)+'">'+esc(text(total,I,common))+'</b>';
+     if(I.type==='option')html+='<span class="hu-contract">'+esc(I.contract)+'</span>';
+     if(items.some(p=>qty(p.x)==null)&&total!=null)html+='<span class="hu-split">Some units unavailable</span>';
+     if(!single){
+       const splits=new Map();
+       items.forEach(p=>{const state=info(p.x).state,key=JSON.stringify([p.acc,state]);if(!splits.has(key))splits.set(key,{acc:p.acc,state,items:[]});splits.get(key).items.push(p);});
+       if(splits.size===1){
+         html+='<span class="hu-split">'+esc(accountName(items[0].acc))+'</span>';
+       }else{
+         splits.forEach(sp=>{html+='<span class="hu-split">'+esc(accountName(sp.acc))+': '+esc(text(sum(sp.items),I,common?'':sp.state))+'</span>';});
+       }
+     }
+     return html+'</span>';
+   }).join('');
+ };
+ return {render,info,accountName};
+}
+
 function paint(b,rk,v2,nav,live){
 
   if(!b){$('main').innerHTML='<section class="card wide">Could not load the book. Try Refresh.</section>';return;}
@@ -455,17 +538,43 @@ ${bar('Cash (ready to buy dips)',cashNet,'c')}
 <details><summary>Progress on the plan (${done} of ${prog.length} done)</summary><ul class="steps">${prog.map(p=>`<li class="${p[1]?'ok':'todo'}">${esc(p[0])}</li>`).join('')}</ul><p>Positions: ${names.length} now → target ${v2.target_positions||'15–18'}.</p></details>
 <a class="go" href="plan.html">See the plan →</a></section></div>`;}
   if(PAGE==='holdings'){
+    const U=holdingUnitTools(b),unitRows={};
+    const allUnitPositions=[];
+    Object.entries(b.positions||{}).forEach(([acc,lst])=>(lst||[]).forEach(x=>{
+      const p={acc,x};allUnitPositions.push(p);
+      const n=norm(x.symbol);if(n==='Cash')return;
+      const t=tickerOf(n),key=focusKey(t,fmap)||t.toUpperCase(),bucket=bucketOf(t,fmap);
+      (unitRows[bucket+'|'+key]=unitRows[bucket+'|'+key]||[]).push(p);
+    }));
+    let unitBucket='';
     const row=([n,G])=>{const c=cardFor(n),up=G.known?G.up:null,cls=up>0?'pos':up<0?'neg':'',stop=(c.disaster_stop||{}).price;
-      return `<details class="hrow"><summary><span class="sym"><a href="${tlink(n.split(' ')[0])}">${esc(n)}</a>${roleTag(n)}</span><span>${G.mv?k(G.mv):'<span class="muted">not owned</span>'}</span><span>${(G.mv/book*100).toFixed(1)}%</span><span>${!G.mv?'<span class="muted">—</span>':up!=null?`<span class="${cls}">${k(up,true)}</span>`:'<span class="muted">cost unknown</span>'}</span><span class="st">${esc(tagFor(n))}</span></summary><div class="det"><p>${esc(c.thesis||'No rule card yet.')}</p><p>Held at: ${esc([...G.ven].sort().join(', '))}${stop?' · Exit if a week closes under '+px(stop):''}</p>${(c.master_status?[c.master_status]:(c.notes||[]).slice(-1)).map(x=>`<p class="muted">${esc(x)}</p>`).join('')}<p><a class="go" href="${tlink(n.split(' ')[0])}">Full report →</a></p></div></details>`;};
-    const hsec=(title,key,note)=>{const {list,mv}=sleeves[key]||{list:[],mv:0};
-      return `<section class="card wide"><h2>${esc(title)} · ${k(mv)} (${share(mv)})</h2><p class="muted">${esc(note)}</p><div class="hhead"><span>Name</span><span>Value</span><span>Share</span><span>Gain/loss</span><span>Plan</span></div>${list.length?list.map(([n,G])=>row([n,G])).join(''):'<p class="note">None held.</p>'}</section>`;};
+      return `<details class="hrow"><summary><span class="sym"><a href="${tlink(n.split(' ')[0])}">${esc(n)}</a>${roleTag(n)}</span><span class="hu-units"><span class="hu-label">Units</span>${U.render(unitRows[unitBucket+'|'+n]||[])}</span><span class="hu-value">${G.mv?k(G.mv):'<span class="muted">not owned</span>'}</span><span class="hu-share">${(G.mv/book*100).toFixed(1)}%</span><span class="hu-gain">${!G.mv?'<span class="muted">—</span>':up!=null?`<span class="${cls}">${k(up,true)}</span>`:'<span class="muted">cost unknown</span>'}</span><span class="st">${esc(tagFor(n))}</span></summary><div class="det"><p>${esc(c.thesis||'No rule card yet.')}</p><p>Held at: ${esc([...G.ven].sort().join(', '))}${stop?' · Exit if a week closes under '+px(stop):''}</p>${(c.master_status?[c.master_status]:(c.notes||[]).slice(-1)).map(x=>`<p class="muted">${esc(x)}</p>`).join('')}<p><a class="go" href="${tlink(n.split(' ')[0])}">Full report →</a></p></div></details>`;};
+    const hsec=(title,key,note)=>{const {list,mv}=sleeves[key]||{list:[],mv:0};unitBucket=key;
+      return `<section class="card wide"><h2>${esc(title)} · ${k(mv)} (${share(mv)})</h2><p class="muted">${esc(note)}</p><div class="hhead"><span>Name</span><span>Units</span><span>Value</span><span>Share</span><span>Gain/loss</span><span>Plan</span></div>${list.length?list.map(([n,G])=>row([n,G])).join(''):'<p class="note">None held.</p>'}</section>`;};
+    const unitTable=items=>{
+      let h='<div class="hu-table"><div class="hu-tr hu-th"><span>Name</span><span>Units</span><span>Value</span></div>';
+      items.forEach(({acc,x})=>{
+        const I=U.info(x);
+        const label=I.type==='option'?I.contract.split(' ')[0]+' option':I.type==='perp'?I.base+' perp':String(x.symbol||'').replace(/\s*\(staked\)/ig,'');
+        h+='<div class="hu-tr"><span class="sym">'+esc(label)+'</span><span class="hu-units">'+U.render([{acc:acc,x:x}],{single:true})+'</span><span class="hu-value">'+(x.mv==null?'—':m(x.mv))+'</span></div>';
+      });
+      return h+'</div>';
+    };
+    const cashPositions=allUnitPositions.filter(p=>norm(p.x.symbol)==='Cash');
+    const cashUnits=cashPositions.length?'<details class="hu-account"><summary>Cash units by account</summary><div class="hu-cash">'+U.render(cashPositions)+'</div></details>':'';
+    const accountIds=[...new Set([...(b.accounts||[]).map(a=>a.id),...Object.keys(b.positions||{})])];
+    const accountUnits=accountIds.map(id=>{
+      const items=allUnitPositions.filter(p=>p.acc===id);
+      if(!items.length)return '';
+      return '<details class="hu-account"><summary>'+esc(U.accountName(id))+' · '+items.length+' '+(items.length===1?'holding':'holdings')+'</summary>'+unitTable(items)+'</details>';
+    }).join('');
     H=`<section class="pagehead"><h1>What you own</h1><p>${names.length} names worth ${m(book-cashNet)} plus ${k(cashNet)} cash. Groups match the Charts page: Core, Holding, Exiting, Other, and cash.</p></section>
 ${hsec('Core','Core',BUCKET_NOTE.Core)}
 ${hsec('Holding','Holding',BUCKET_NOTE.Holding)}
 ${hsec('Exiting','Exiting',BUCKET_NOTE.Exiting)}
 ${hsec('Other','Other',BUCKET_NOTE.Other)}
-<section class="card wide"><h2>Cash · ${k(cashNet)} (${share(cashNet)})</h2><p class="muted">${esc(BUCKET_NOTE.Cash)}</p>${bar('Cash (net)',cashNet,'c')}${(b.totals.cash_held_margin>0.5)?bar('of which free',cashNet-b.totals.cash_held_margin,'c')+bar('of which held as Hyperliquid margin',b.totals.cash_held_margin,'c')+'<p class="muted">Free cash is what you can deploy. The held part sits on Hyperliquid backing open perps and orders. Total cash is the same either way.</p>':''}</section>
-<section class="card wide"><h2>By account</h2>${venues.map(([v,val])=>bar(v,val)).join('')}<details><summary>Account details</summary><p>Margin owed: E*TRADE ${m(b.totals.cash_breakdown.etrade)}, Robinhood ${m(b.totals.cash_breakdown.robinhood)}. ${b.hl_live?`Hyperliquid is one USDC pool of ${k(b.hl_live.pool_usd)} (${k(b.hl_live.free_usd)} free, ${k(b.hl_live.held_margin_usd)} held as margin). Perp positions are shown at their equity and are inside that pool, not added on top.`:`Hyperliquid perps equity ${k(b.hl_perps_account_value||0)} is the residual after spot USDC.`}</p></details></section>`;}
+<section class="card wide"><h2>Cash · ${k(cashNet)} (${share(cashNet)})</h2><p class="muted">${esc(BUCKET_NOTE.Cash)}</p>${bar('Cash (net)',cashNet,'c')}${(b.totals.cash_held_margin>0.5)?bar('of which free',cashNet-b.totals.cash_held_margin,'c')+bar('of which held as Hyperliquid margin',b.totals.cash_held_margin,'c')+'<p class="muted">Free cash is what you can deploy. The held part sits on Hyperliquid backing open perps and orders. Total cash is the same either way.</p>':''}${cashUnits}</section>
+<section class="card wide"><h2>By account</h2>${venues.map(([v,val])=>bar(v,val)).join('')}<h3>Units held in each account</h3>${accountUnits}<details><summary>Account details</summary><p>Margin owed: E*TRADE ${m(b.totals.cash_breakdown.etrade)}, Robinhood ${m(b.totals.cash_breakdown.robinhood)}. ${b.hl_live?`Hyperliquid is one USDC pool of ${k(b.hl_live.pool_usd)} (${k(b.hl_live.free_usd)} free, ${k(b.hl_live.held_margin_usd)} held as margin). Perp positions are shown at their equity and are inside that pool, not added on top.`:`Hyperliquid perps equity ${k(b.hl_perps_account_value||0)} is the residual after spot USDC.`}</p></details></section>`;}
   if(PAGE==='plan'){
     const sc=r=>{const [a,det]=act(r),fill=r.tgt?Math.min(r.held/r.tgt,1)*100:0;
       return `<details class="seatc"><summary><span class="sym">${esc(r.t)}</span><span class="muted">${esc(r.name)}</span><span class="fill"><i style="width:${fill.toFixed(0)}%"></i></span><span>${k(r.held)} of ${k(r.tgt)}</span><span class="tag ${a==='In buy zone'?'go':a==='On hold'?'hold':''}">${a}</span></summary>
