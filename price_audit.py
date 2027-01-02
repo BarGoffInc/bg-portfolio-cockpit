@@ -21,7 +21,7 @@ import json, os, sys, time, datetime as dt, urllib.request, statistics
 from concurrent.futures import ThreadPoolExecutor
 from zoneinfo import ZoneInfo
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from dex_quotes import best_pool, positive
+from dex_quotes import best_pool, consistent_pools, positive, agrees, liquidity, MAX_POOL_RATIO
 
 ET = ZoneInfo("America/New_York")
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -154,12 +154,21 @@ def coingecko(ids):
 def dexscreener_quote(addr):
     try:
         d = get(f"https://api.dexscreener.com/latest/dex/tokens/{addr}", tries=2, timeout=15)
-        top = best_pool(d.get("pairs") or [], addr)
-        if not top:
+        good, rejected_pools = consistent_pools(d.get("pairs") or [], addr)
+        if not good:
             return None
+        top = max(good, key=liquidity)
         p = num(top.get("priceUsd"))
         mc = positive(top.get("marketCap")) or positive(top.get("fdv"))
-        return dict(price=p, market_cap=mc)
+
+        def describe(pool):
+            return dict(chain=pool.get("chainId"), dex=pool.get("dexId"),
+                        pair=pool.get("pairAddress"),
+                        quote_token=(pool.get("quoteToken") or {}).get("symbol"),
+                        price=num(pool.get("priceUsd")), liquidity_usd=liquidity(pool))
+
+        return dict(price=p, market_cap=mc, pool=describe(top),
+                    rejected_pools=[describe(x) for x in rejected_pools])
     except Exception:
         return None
 
@@ -216,6 +225,43 @@ def extreme_problems(label, price, refs):
         return []
     return [f"extreme price mismatch: {label} {price:.8g} vs {name} {ref:.8g} (at least {EXTREME_RATIO:g}x apart)"
             for name, ref in bad]
+
+
+def dex_reference_problems(label, price, refs):
+    """DEX quotes must agree with at least one independent current/recent mark."""
+    price = positive(price)
+    if price is None or not refs:
+        return []
+    if any(agrees(price, ref) for _, ref in refs):
+        return []
+    return [f"DEX price mismatch: {label} {price:.8g} vs {name} {ref:.8g} (more than {MAX_POOL_RATIO:g}x apart)"
+            for name, ref in refs]
+
+
+def alternate_contract_quote(addr, chain):
+    """Fetch a fresh independent contract price only after a DEX disagreement."""
+    if not addr or not chain:
+        return None
+    try:
+        if chain == "solana":
+            d = get(f"https://lite-api.jup.ag/price/v3?ids={addr}", tries=1, timeout=15)
+            p = positive((d.get(addr) or {}).get("usdPrice"))
+            if p:
+                return dict(price=p, time=now_et(), source="Jupiter")
+    except Exception:
+        pass
+    try:
+        key = f"{chain}:{addr}"
+        d = get(f"https://coins.llama.fi/prices/current/{key}", tries=1, timeout=15)
+        c = (d.get("coins") or {}).get(key) or {}
+        p = positive(c.get("price"))
+        ts = positive(c.get("timestamp"))
+        confidence = c.get("confidence")
+        if p and ts and -300 <= time.time() - ts <= 3600 and (confidence is None or confidence >= 0.9):
+            return dict(price=p, time=dt.datetime.fromtimestamp(ts, ET), source="DefiLlama")
+    except Exception:
+        pass
+    return None
 
 
 def sync_dex_market_cap(v):
@@ -357,7 +403,7 @@ def main():
             elif t in FLOOR:
                 q = dexscreener_quote(FLOOR[t])
                 if q and q.get("price"):
-                    fresh[t] = dict(price=q["price"], time=now, source="DexScreener", market_cap=q.get("market_cap"))
+                    fresh[t] = dict(price=q["price"], time=now, source="DexScreener", market_cap=q.get("market_cap"), pool=q.get("pool"), rejected_pools=q.get("rejected_pools", []))
         else:
             q = yq.get(t)
             if q and q.get("price"):
@@ -370,6 +416,8 @@ def main():
     book = load(book_path) if os.path.exists(book_path) else {}
     references = {}
     rejected = {}
+    dex_details = {}
+    dex_warnings = {}
     for t, c in names.items():
         bt = "SPX6900" if t == "SPX" else t
         refs = independent_references(book, bt, eng.get(bt) or {}, c)
@@ -377,6 +425,27 @@ def main():
         f = fresh.get(t)
         if f and t not in NO_FEED:
             issues = extreme_problems("fresh quote", f.get("price"), refs)
+            if t in FLOOR and f.get("source") == "DexScreener":
+                dex_details[t] = {k: f[k] for k in ("pool", "rejected_pools") if k in f}
+                dex_issues = dex_reference_problems("fresh quote", f.get("price"), refs)
+                if dex_issues:
+                    chain = (f.get("pool") or {}).get("chain")
+                    alt = alternate_contract_quote(FLOOR[t], chain)
+                    if alt and agrees(alt["price"], f["price"]):
+                        # A real market move can outrun an older book mark or chart.
+                        dex_warnings[t] = "; ".join(dex_issues) + f". Confirmed by {alt['source']} at {alt['price']:.8g}."
+                    elif alt and any(agrees(alt["price"], ref) for _, ref in refs):
+                        dex_warnings[t] = "; ".join(dex_issues) + f". Rejected DexScreener; using {alt['source']} at {alt['price']:.8g}."
+                        dex_details[t]["rejected_quote"] = dict(price=f["price"], source=f["source"], problems=dex_issues)
+                        fresh[t] = f = alt
+                        issues = extreme_problems("fresh quote", f["price"], refs)
+                    else:
+                        issues = issues or dex_issues
+                if issues:
+                    rejected[t] = dict(price=f.get("price"), source=f.get("source"), problems=issues)
+                    del fresh[t]
+                else:
+                    continue
             if issues:
                 rejected[t] = dict(price=f.get("price"), source=f.get("source"), problems=issues)
                 del fresh[t]
@@ -416,7 +485,8 @@ def main():
             f = fresh.get(t)
             if not f or not f.get("price") or not e.get("px"):
                 continue
-            if abs(e["px"] / f["price"] - 1) * 100 > ENGINE_FIX_PCT:
+            tolerance = 0.05 if t in FLOOR and f.get("source") in ("DexScreener", "Jupiter", "DefiLlama") else ENGINE_FIX_PCT
+            if abs(e["px"] / f["price"] - 1) * 100 > tolerance:
                 repairs.append(dict(ticker=bt, file="engine.json", old=e["px"], new=f["price"], why="engine price off the fresh quote"))
                 e["px_before_audit"] = e["px"]
                 e["px"] = f["price"]
@@ -495,6 +565,21 @@ def main():
             row["problems"].extend(rejected[t]["problems"])
         row["problems"].extend(extreme_problems("stored price", stored, refs))
         row["problems"].extend(extreme_problems("engine price", e.get("px"), refs))
+        if t in FLOOR:
+            if t in dex_details:
+                row["dex_quote"] = dex_details[t]
+            if t in dex_warnings:
+                row.setdefault("warnings", []).append(dex_warnings[t])
+            if cls == "crypto" and (t not in CG or (f and f.get("source") in ("DexScreener", "Jupiter", "DefiLlama")) or (t in rejected and rejected[t].get("source") == "DexScreener")):
+                # Use the current audit quote when an independent source confirmed a
+                # genuine move; otherwise compare against independent book/chart marks.
+                dex_refs = refs
+                confirmed = bool(f and t in dex_warnings and "Confirmed by" in dex_warnings[t])
+                if confirmed:
+                    dex_refs = [("confirmed audit quote", f["price"])]
+                for label, px in (("stored price", stored), ("engine price", e.get("px"))):
+                    if not extreme_problems(label, px, refs):
+                        row["problems"].extend(dex_reference_problems(label, px, dex_refs))
         if t in FLOOR:
             by = {i.get("label"): i.get("value") for i in (v.get("inputs") or []) if isinstance(i, dict)}
             cap = positive(num(by.get("Market cap")))

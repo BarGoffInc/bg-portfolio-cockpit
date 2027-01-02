@@ -3,6 +3,14 @@ import math
 import statistics
 
 STONK = "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx"
+# Simultaneous prices for the same token should agree closely. The previous
+# 0.5x-2x band let STONK/MM through at 1.95x the median (Jan 1, 2027).
+MAX_POOL_RATIO = 1.25
+
+
+def agrees(a, b):
+    a, b = positive(a), positive(b)
+    return bool(a and b and max(a / b, b / a) <= MAX_POOL_RATIO)
 
 
 def positive(x):
@@ -56,8 +64,7 @@ def consistent_pools(pairs, addr):
     median = statistics.median(prices)
     good, bad = [], []
     for p in valid:
-        ratio = float(p["priceUsd"]) / median
-        (good if 0.5 <= ratio <= 2.0 else bad).append(p)
+        (good if agrees(p["priceUsd"], median) else bad).append(p)
 
     # Two pools that disagree give no majority. Fail closed rather than guess.
     agreeing = [p for p in voters if p in good]

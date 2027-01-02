@@ -175,6 +175,30 @@ for t, mk in marks.items():
     for src, px in (("values.json", vals.get("names", {}).get(t, {}).get("price")), ("buynow-rank", allrows.get(t, {}).get("px"))):
         if px and mk > 0.5 and abs(px / mk - 1) > 0.05: W(f"price {t}: {src} {px:,.4g} vs book mark {mk:,.4g} ({(px/mk-1)*100:+.0f}%)")
         elif px and mk and abs(px / mk - 1) > 0.25: W(f"price {t}: {src} {px:.4g} vs book mark {mk:.4g} ({(px/mk-1)*100:+.0f}%)")
+
+# DEX-only holdings: a large disagreement between published prices blocks consistency.
+from price_audit import FLOOR as _DEX_FLOOR, CG as _CG_IDS, ALIAS as _DEX_ALIAS
+from dex_quotes import agrees as _dex_agrees, positive as _dex_positive
+_dex_engine = {e.get("t"): e for e in eng.get("names", [])}
+_dex_audit = {r.get("ticker"): r for r in (J("price_audit.json") or {}).get("names", [])}
+for _t in _DEX_FLOOR:
+    if _t in _CG_IDS:
+        continue
+    _bt = "SPX6900" if _t == "SPX" else _t
+    _prices = {"values.json": vals.get("names", {}).get(_t, {}).get("price"),
+               "engine.json": _dex_engine.get(_bt, {}).get("px"),
+               "buynow-rank": allrows.get(_t, {}).get("px") or allrows.get(_bt, {}).get("px")}
+    _audit_row = _dex_audit.get(_bt, {})
+    _confirmed = any("Confirmed by" in w for w in _audit_row.get("warnings", []))
+    if not _confirmed and _t in marks:
+        _prices["book.json"] = marks[_t]
+    _prices = {k: _dex_positive(v) for k, v in _prices.items() if _dex_positive(v)}
+    if _prices:
+        _keys = list(_prices)
+        _refname = "book.json" if "book.json" in _prices else _keys[0]
+        for _src, _px in _prices.items():
+            if not _dex_agrees(_px, _prices[_refname]):
+                E(f"DEX price mismatch {_t}: {_src} {_px:.8g} vs {_refname} {_prices[_refname]:.8g}")
 # perps: plan cut must sit above liquidation for a long (house rule), else the position dies before the cut
 for p in bk.get("positions", {}).get("hyperliquid", []):
     if p.get("kind") == "perp" and p.get("liq") and p.get("side") == "long":
